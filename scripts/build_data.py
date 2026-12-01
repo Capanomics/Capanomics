@@ -5,6 +5,7 @@ Inputs (all under data/):
   nba/<TEAM>.json         roster + tax payroll per NBA team (source: JJNBA team pages)
   nba/_hardcaps.json      hard-cap level and reason per NBA team
   nfl/<TEAM>.json         top cap hits, dead money, unit totals per NFL team (source: Over The Cap team pages)
+  nfl/_future.json        committed cap liabilities + players signed per season 2026-2030 (Over The Cap team pages)
   nfl/_league.json        team-level 2026/2027 cap space numbers (source: Over The Cap cap-space page)
 """
 import json, os, sys
@@ -26,6 +27,10 @@ for id, name, conf, div in NFL_META:
     nfl.append({"id": id, "name": name, "conf": conf, "div": conf + " " + div, "space": L["space"], "active": L["active"], "dead": L["dead"], "n": L["n"],
                 "space27": L["space27"], "eff27": L["eff27"], "active27": L["active27"], "dead27": L["dead27"], "n27": L["n27"],
                 "adj": round(L["space"] + L["active"] + L["dead"], 3), "p": d["p"], "deadList": d["dead"], "t": d["t"], "no27": d.get("no27", False)})
+fp = os.path.join(root, "data", "nfl", "_future.json")
+fut = json.load(open(fp))["teams"] if os.path.exists(fp) else {}
+for t in nfl:
+    if t["id"] in fut: t["fut"] = fut[t["id"]]
 out = {"asof": meta["asof"], "nba": sorted(nba, key=lambda t: t["name"]), "nfl": sorted(nfl, key=lambda t: t["name"])}
 cp = os.path.join(root, "data", "nba", "_careers.json")
 out["careers"] = json.load(open(cp)) if os.path.exists(cp) else {}

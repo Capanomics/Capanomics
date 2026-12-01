@@ -262,6 +262,7 @@ const NBA_YRS = ['2026-27','2027-28','2028-29','2029-30','2030-31'];
 const NBA_HIST = [["2023-24",136.021],["2024-25",140.588],["2025-26",154.647],["2026-27",164.961]];
 const MATCH = {t1:9.096, t2:35.316}; // 2026-27 salary-matching tiers (approx., scaled from 2025-26 $8.527M / $33.108M)
 const NFL_CAP = 301.2, NFL_CAP27 = 327.0;
+const NFL_FUT_CAPS = {2026:301.2,2027:327.0,2028:352.0}; // 2027-28 are Over The Cap projections; none published beyond 2028
 const NFL_HIST = [[2019,188.2],[2020,198.2],[2021,182.5],[2022,208.2],[2023,224.8],[2024,255.4],[2025,279.2],[2026,301.2],[2027,327.0]];
 const NFL_TAGS = [["Quarterback",43.895,37.833],["Running back",14.293,11.323],["Wide receiver",27.298,null],["Tight end",15.045,null],["Offensive line",25.773,null],["Defensive end",24.43,null],["Defensive tackle",27.127,22.521],["Linebacker",26.865,21.925],["Cornerback",21.161,18.119],["Safety",20.149,16.012],["Kicker / punter",6.649,6.005]];
 const NBA_DEADLINE = Date.UTC(2027,1,11,20,0,0); // Feb 11 2027, 3:00 pm ET
@@ -637,6 +638,13 @@ function rsCalc(){const B=+$('#rsB').value;const K=Math.min(+$('#rsK').value,B);
   $('#rsChart').innerHTML=s+`</svg><div class="legend"><span><i style="background:#e2e8f0"></i>Cap hit before</span><span><i style="background:#059669"></i>Cap hit after restructure</span></div>`;}
 
 /* ================= NFL TEAM ================= */
+function nflFuture(t){const f=t.fut;if(!f)return '';const ys=Object.keys(f).sort();
+  const bars=barsSvg(ys.map(y=>[y+(y>'2026'?'*':''),f[y][0],y==='2026'?'#059669':'#6ee7b7',NFL_FUT_CAPS[y]]),{h:230});
+  const rows=ys.map(y=>{const c=NFL_FUT_CAPS[y],v=f[y][0];return `<tr><td>${y}${y>'2026'?'*':''}</td><td>${fm(v)}</td><td>${f[y][1]}</td><td>${c?fm(c):'<span class="dim">not projected</span>'}</td><td class="${c?cls(c-v):''}">${c?fs(c-v):'<span class="dim">n/a</span>'}</td></tr>`}).join('');
+  return `<h2>Committed money by year</h2><p class="note">Every dollar already on the books for each season (signed contracts plus dead money), against the base cap (dashed). Contracts run out to ${ys[ys.length-1]}.</p>
+  <div class="chart">${bars}</div>
+  <div class="tablewrap"><table class="tb"><thead><tr><th>Season</th><th>Committed</th><th>Players signed</th><th>Base cap</th><th>Room vs base cap</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <p class="note">*2027 and 2028 caps are Over The Cap projections; the league hasn't projected beyond that. Later years look roomy mostly because few players are signed that far out, not because the team has saved money. Room here is before rollover, the rookie class and filling out the roster, so it's higher than ${TM('eff_space','effective space')}.</p>`}
 function viewNflTeam(t){const rank=NFL.slice().sort((a,b)=>b.space-a.space).findIndex(z=>z.id===t.id)+1;const rank27=NFL.slice().sort((a,b)=>b.eff27-a.eff27).findIndex(z=>z.id===t.id)+1;
   const tot26=Math.max(t.adj,NFL_CAP),s27=Math.max(t.space27,0),tot27=Math.max(t.active27+t.dead27+s27,NFL_CAP27);
   const players=t.p.slice().sort((a,b)=>b[1]-a[1]);const top=players[0];
@@ -658,6 +666,7 @@ function viewNflTeam(t){const rank=NFL.slice().sort((a,b)=>b.space-a.space).find
   <h3>2027 books (projected, before rollover)</h3><div class="gauge">${stackBar([['Committed',t.active27,'#059669'],['Dead',t.dead27,'#a16207'],['Space',s27,'#a7f3d0']],tot27,NFL_CAP27,'Proj. cap $327M')}</div>
   ${t.space27<0?`<p class="note">Committed 2027 money already exceeds the projected cap by ${fm(-t.space27)}.</p>`:''}
   ${capWalk27(t)}
+  ${nflFuture(t)}
   <div class="card" style="margin-top:12px"><h3>The details</h3>${nflRead(t).map(x=>`<p>${x}</p>`).join('')}<p>The biggest cap hit is ${esc(top[0])} at ${fm(top[1],2)} (${(top[1]/NFL_CAP*100).toFixed(1)}% of the cap)${top[5]!=='A'?', and he is currently on '+top[5]:''}.${injSum>0?` Players on IR/PUP with $2.5M+ cap hits account for ${fm(injSum)}.`:''}</p></div>
 
   <h2>Roster cap hits</h2><p class="note">Every player on the active roster by 2026 cap number, plus injured players with $2.5M+ cap hits. Prorated bonus = signing and option bonus money spread over the deal.</p>
