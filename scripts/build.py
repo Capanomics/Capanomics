@@ -24,6 +24,15 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from explain import add_explainers, GLOSSARY  # noqa: E402
 
 app = open(os.path.join(ROOT, "src", "app.html")).read()
+# Google Analytics: set "ga_measurement_id" (G-XXXXXXX) in site.json; blank = no analytics tag.
+_cfg = json.load(open(os.path.join(ROOT, "site.json"))) if os.path.exists(os.path.join(ROOT, "site.json")) else {}
+_ga = (_cfg.get("ga_measurement_id") or "").strip()
+if _ga and not re.fullmatch(r"G-[A-Z0-9]{4,15}", _ga):
+    raise SystemExit("site.json ga_measurement_id must look like G-XXXXXXX")
+app = app.replace("<!--ANALYTICS-->", (
+    f'<script async src="https://www.googletagmanager.com/gtag/js?id={_ga}"></script>\n'
+    f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{_ga}',{{send_page_view:false}});</script>"
+) if _ga else "", 1)
 T = dict(re.findall(r"(\w+):([\d.]+)", re.search(r"const NBA_T = \{([^}]*)\}", app).group(1)))
 T = {k: float(v) for k, v in T.items()}
 M = {k: float(v) for k, v in re.findall(r"(t\d):([\d.]+)", re.search(r"const MATCH = \{([^}]*)\}", app).group(1))}
