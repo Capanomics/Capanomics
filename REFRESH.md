@@ -67,7 +67,14 @@ From each team page fetched in section 4, also record every season table on the 
 **Required in every run, including quick checks with no roster changes.** Do it after section 4 and before section 5, and always state the count in the report ("Careers: +N, M remaining"), even if N is 0 and why.
 `data/nba/_careers.json` maps `"Player Name|TEAM"` (name and team exactly as in `data/nba/<TEAM>.json`) to `{"e": career NBA earnings in $M through 2025-26, "thru": "2025-26", "src": page URL, "asof": date}`. Player pages show a Career earnings section only for players with an entry.
 
-Each run, take up to **30** players with a 2026-27 salary and no entry, highest 2026-27 salary first. For each:
+**Parked players.** `data/nba/_careers_parked.json` maps `"Player Name|TEAM"` to `{"why", "last_line": latest year his page gives a salary for, "parked": date, "last_try": date}`. These are players whose Basketball-Reference page has no 2026 salary line (the page stops at 2024 or earlier). Spotrac and HoopsHype can't be fetched, so there is no other source. Rules:
+- The regular batch **skips parked players**, so it reaches new ones.
+- **Park a player** after his second run in a row skipped for "no 2026 figure" (track the first miss in the report; on the second, add him with `parked` and `last_try` = today). Don't park someone skipped for another reason (cut-off fetch, wrong player).
+- **Retry parked players on Sundays** (full-refresh day), in addition to the regular 30: try every parked player whose `last_try` is 7+ days old. On success, add the `_careers.json` entry and remove him from the parked file; otherwise set `last_try` to today.
+- If a parked player changes team, move his parked entry to the new `"Name|TEAM"` key.
+- Report as "Careers: +N, M remaining (P parked)".
+
+Each run, take up to **30** players with a 2026-27 salary, no entry, and not parked, highest 2026-27 salary first. For each:
 1. WebSearch (allowed domain `basketball-reference.com`, standard mode): `<Player Name> basketball-reference has made at least playing professional basketball`. This finds his main page (`/players/<x>/<id>.html`, title "<Name> Stats, Height, Weight…") and allows fetching it. In scheduled runs the search usually returns **titles and links only, no snippet text**, so don't expect the figure there.
 2. WebFetch that page and ask for two figures, worded plainly (e.g. "What career earnings figure does this page state, in the 'has made at least $X playing professional basketball' line, and what does it say he made in 2026?"). If the answer is cut off, fetch again with `offset` 100000. Record `e` = X in $M (2 decimals) **only if** the page also gives a 2026 figure ("made $Y in 2026", i.e. 2025-26 is included) and Y matches his 2025-26 salary as far as you know. If the 2026 figure is missing, or the page is clearly a different player, skip him this run.
 3. Rookies drafted in 2026 have no earnings before this season: record `e: 0`.
