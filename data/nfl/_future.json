@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-04",
+ "asof": "2026-12-05",
  "src": "https://overthecap.com/salary-cap/<team-slug> (Total Cap Liabilities and roster count in each season's table)",
  "teams": {
   "MIA": {
@@ -502,20 +502,24 @@
   },
   "NYG": {
    "2026": [
-    294.212,
-    53
+    295.601,
+    54
    ],
    "2027": [
     308.031,
-    38
+    39
    ],
    "2028": [
     223.03,
-    25
+    26
    ],
    "2029": [
     79.861,
-    9
+    10
+   ],
+   "2030": [
+    0.0,
+    1
    ]
   },
   "NYJ": {

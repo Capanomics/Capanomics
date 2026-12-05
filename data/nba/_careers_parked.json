@@ -160,5 +160,17 @@
   "last_line": 2023,
   "parked": "2026-12-04",
   "last_try": "2026-12-04"
+ },
+ "Tobias Harris|SAS": {
+  "why": "Basketball-Reference page has no 2026 salary line",
+  "last_line": 2024,
+  "parked": "2026-12-05",
+  "last_try": "2026-12-05"
+ },
+ "Mitchell Robinson|BOS": {
+  "why": "Basketball-Reference page has no 2026 salary line",
+  "last_line": 2023,
+  "parked": "2026-12-05",
+  "last_try": "2026-12-05"
  }
 }
