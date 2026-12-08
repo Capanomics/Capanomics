@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-06",
+ "asof": "2026-12-08",
  "src": "https://overthecap.com/salary-cap/<team-slug> (Total Cap Liabilities and roster count in each season's table)",
  "teams": {
   "MIA": {
@@ -286,7 +286,7 @@
   },
   "HOU": {
    "2026": [
-    302.44,
+    303.198,
     53
    ],
    "2027": [
