@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-09",
+ "asof": "2026-12-10",
  "src": "https://overthecap.com/salary-cap/<team-slug> (Total Cap Liabilities and roster count in each season's table)",
  "teams": {
   "MIA": {
@@ -330,19 +330,19 @@
   },
   "JAX": {
    "2026": [
-    300.584,
+    302.898,
     53
    ],
    "2027": [
-    349.112,
+    356.012,
     51
    ],
    "2028": [
-    275.187,
+    297.387,
     43
    ],
    "2029": [
-    194.873,
+    221.423,
     32
    ],
    "2030": [
