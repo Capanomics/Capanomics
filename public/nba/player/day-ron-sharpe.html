@@ -14,22 +14,22 @@
 <meta property="og:site_name" content="Cap Mechanics">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.capmechanics.com/"}, {"@type": "ListItem", "position": 2, "name": "NBA", "item": "https://www.capmechanics.com/nba"}, {"@type": "ListItem", "position": 3, "name": "Brooklyn Nets", "item": "https://www.capmechanics.com/nba/brooklyn-nets"}, {"@type": "ListItem", "position": 4, "name": "Day'Ron Sharpe", "item": "https://www.capmechanics.com/nba/player/day-ron-sharpe"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..900&display=swap" rel="stylesheet">
 <meta name="color-scheme" content="light dark">
 <script>try{var th=localStorage.getItem('cm-theme');if(th)document.documentElement.dataset.theme=th}catch(e){}</script>
 
 <style>
-/* Cap Mechanics: "the cap sheet". Ink on paper, numbers in condensed Archivo, team color only inside a team's own data. */
+/* Cap Mechanics: "the cap sheet". Ink on paper, Hanken Grotesk, team color only inside a team's own data. */
 :root{
   --bg:#ffffff; --card:#ffffff; --card2:#f2f4f7; --ink:#16213e; --ink2:#4f5a70; --ink3:#848ea1; --rule:#dde1e7; --rule2:#eceef2; --grid:#e9ecf0;
   --nba:#df4f06; --nba-soft:#fdf0e8; --nfl:#1d7a45; --nfl-soft:#e8f3ec;
   --good:#11795a; --warn:#b7791f; --bad:#c6362b;
-  --mono:'Archivo',system-ui,sans-serif; --head:'Archivo',system-ui,sans-serif; --body:'Archivo',system-ui,sans-serif;
+  --mono:'Hanken Grotesk',system-ui,sans-serif; --head:'Hanken Grotesk',system-ui,sans-serif; --body:'Hanken Grotesk',system-ui,sans-serif;
   --accent:var(--ink); --accent-soft:var(--card2);
   --r:8px; --r-sm:6px;
   --sh:none; --sh-lg:0 12px 32px rgba(22,33,62,.14);
   --hdr:rgba(255,255,255,.92); --pop:#16213e; --pop-ink:#f2f4f7;
-  --cond:72%; --semi:84%;
+  --cond:100%; --semi:100%;
   color-scheme:light;
 }
 html[data-theme=dark]{
@@ -52,7 +52,7 @@ a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
 /* header */
 header.top{background:var(--hdr);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:20}
 .top .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap;padding-top:4px;padding-bottom:4px}
-.brand{font-weight:800;font-stretch:var(--cond);font-size:23px;letter-spacing:-.005em;white-space:nowrap;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.03em;white-space:nowrap;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
 .brand::before{content:'';width:26px;height:16px;flex:none;background:
   linear-gradient(var(--ink),var(--ink)) 17px 0/2px 16px no-repeat,
   linear-gradient(var(--nba),var(--nba)) 0 5px/14px 6px no-repeat,
@@ -95,8 +95,8 @@ nav.tabs a[data-v=nfl].on{border-bottom-color:var(--nfl)}
 /* type */
 .hero{padding:56px 0 28px}
 .kicker{font-size:14px;color:var(--ink2);font-weight:500;display:block}
-h1{font-weight:800;font-stretch:var(--cond);font-size:clamp(44px,7vw,88px);line-height:.94;letter-spacing:-.012em;margin:8px 0 20px}
-h2{font-weight:800;font-stretch:var(--semi);font-size:32px;line-height:1.05;letter-spacing:-.01em;margin:64px 0 10px;padding-top:16px;border-top:2px solid var(--ink);scroll-margin-top:96px}
+h1{font-weight:800;font-size:clamp(40px,5.8vw,72px);line-height:1;letter-spacing:-.03em;margin:8px 0 20px}
+h2{font-weight:800;font-size:29px;line-height:1.1;letter-spacing:-.025em;margin:64px 0 10px;padding-top:16px;border-top:2px solid var(--ink);scroll-margin-top:96px}
 h3{font-weight:700;font-size:17px;letter-spacing:-.005em;margin:0 0 6px}
 .lede{font-size:20px;color:var(--ink2);max-width:62ch;line-height:1.5}
 .note{font-size:14px;color:var(--ink3);max-width:80ch}
@@ -121,7 +121,7 @@ a.card:hover h3{text-decoration:underline;text-underline-offset:3px}
 .stat{padding:16px 20px 16px 0;position:relative}
 .stat+.stat{padding-left:20px;border-left:1px solid var(--rule)}
 .stat .lab{font-size:14px;font-weight:500;color:var(--ink2)}
-.stat .val{font-weight:750;font-stretch:var(--cond);font-size:46px;letter-spacing:-.01em;margin:2px 0 0;line-height:1}
+.stat .val{font-weight:800;font-size:38px;letter-spacing:-.03em;margin:2px 0 0;line-height:1}
 .stat .sm{font-size:13px;color:var(--ink3);margin-top:6px}
 
 .ladder{border-top:1px solid var(--ink)}
@@ -183,7 +183,7 @@ details.more summary{cursor:pointer;color:var(--ink);font-size:14px;font-weight:
 .no::marker{content:'✕  ';color:var(--bad)}
 .tool label{display:block;font-size:14px;font-weight:600;color:var(--ink2);margin:14px 0 6px}
 .tool input[type=range]{width:100%;accent-color:var(--accent)}
-.tool .out,div.out{font-weight:800;font-stretch:var(--cond);font-size:52px;line-height:1;letter-spacing:-.01em;margin:10px 0 6px}
+.tool .out,div.out{font-weight:800;font-size:42px;line-height:1;letter-spacing:-.03em;margin:10px 0 6px}
 .brk{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
 .brk td,.brk th{padding:7px 6px;border-bottom:1px solid var(--rule);text-align:right}
 .brk th{font-size:13px;font-weight:600;color:var(--ink3)}
@@ -203,10 +203,10 @@ table.cmp td:first-child{font-weight:600;width:18%}
 .tile .v{grid-column:2;font-size:13.5px;color:var(--ink2)}
 
 /* deadline */
-.count{display:flex;gap:26px;flex-wrap:wrap}
-.count div{min-width:60px}
-.count b{display:block;font-weight:800;font-stretch:var(--cond);font-size:64px;line-height:.9;letter-spacing:-.01em}
-.count span{font-size:13px;font-weight:500;color:var(--ink3)}
+.count{display:flex;gap:10px;flex-wrap:wrap}
+.count div{background:var(--ink);color:var(--bg);padding:12px 16px;min-width:88px;text-align:center;border-radius:12px}
+.count b{display:block;font-weight:900;font-size:36px;line-height:1.05;letter-spacing:-.03em}
+.count span{font-size:11.5px;font-weight:500;opacity:.7}
 .story{font-size:18px;line-height:1.65;max-width:68ch;color:var(--ink2)}
 
 /* trade machine */
@@ -228,7 +228,7 @@ footer a{color:var(--ink2)}
 .thead{--tc:var(--ink);--tc2:var(--ink3);margin:18px 0 26px;padding:0 0 0;position:relative}
 .thead::before{content:'';display:block;height:10px;background:var(--tc);box-shadow:0 5px 0 0 var(--tc2);margin-bottom:26px;border-radius:1px}
 .thead>div:first-child{min-width:0}
-.thead .tn{font-weight:800;font-stretch:var(--cond);font-size:clamp(52px,9vw,120px);line-height:.9;letter-spacing:-.012em;margin:6px 0 0;overflow-wrap:anywhere}
+.thead .tn{font-weight:800;font-stretch:var(--cond);font-size:clamp(44px,7.2vw,92px);line-height:.98;letter-spacing:-.035em;margin:6px 0 0;overflow-wrap:anywhere}
 .thead .kicker{color:var(--ink2);font-size:15px}
 .thead .kicker a{color:var(--ink);font-weight:600}
 .thead .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
@@ -258,11 +258,11 @@ footer a{color:var(--ink2)}
 .wr.minus .wb{background:transparent}
 .wv{text-align:right;font-weight:700;font-stretch:var(--semi);font-size:19px}
 .wr.total{background:var(--card2);margin:0 -14px;padding:14px}
-.wr.total .wv{font-size:26px;font-weight:800;font-stretch:var(--cond)}
+.wr.total .wv{font-size:23px;font-weight:800}
 
 /* home: the league at a glance */
 .home-h{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:end;padding:60px 0 8px}
-.home-h h1{margin-bottom:0;font-size:clamp(60px,9.4vw,124px);line-height:.9}
+.home-h h1{margin-bottom:0;font-size:clamp(54px,8vw,104px);line-height:.95}
 .home-h .lede{margin:0 0 8px}
 .asof{font-size:14px;color:var(--ink3);margin-top:14px}
 .bigq{display:flex;align-items:center;gap:12px;width:100%;margin-top:22px;padding:15px 16px;font:inherit;font-size:17px;color:var(--ink3);background:var(--card2);border:1px solid var(--rule);border-radius:var(--r);cursor:text;text-align:left}
@@ -270,7 +270,7 @@ footer a{color:var(--ink2)}
 .bigq svg{width:20px;height:20px;flex:none}
 .boards{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:44px}
 .board-h{border-top:2px solid var(--ink);padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.board-h h2{border:0;padding:0;margin:0;font-size:40px;font-stretch:var(--cond)}
+.board-h h2{border:0;padding:0;margin:0;font-size:36px}
 .board-h h2 a{color:inherit;text-decoration:none}.board-h h2 a:hover{text-decoration:underline;text-decoration-thickness:2px}
 .board-h .bm{font-size:14px;color:var(--ink2);text-align:right}
 .board-k{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink3);margin:10px 0 6px}
@@ -297,7 +297,7 @@ a.line-i:hover b{text-decoration:underline;text-underline-offset:3px}
 svg [fill="#0f172a"]{fill:var(--ink)} svg [fill="#64748b"]{fill:var(--ink2)} svg [fill="#94a3b8"]{fill:var(--ink3)}
 svg [stroke="#eef1f5"]{stroke:var(--grid)} svg [stroke="#0f172a"]{stroke:var(--ink)} svg [fill="#e2e8f0"]{fill:var(--rule)}
 svg text:not([fill]){fill:var(--ink)}
-svg text{font-family:Archivo,sans-serif}
+svg text{font-family:'Hanken Grotesk',sans-serif}
 
 @media(max-width:900px){.home-h{grid-template-columns:1fr;gap:8px;padding-top:40px}.boards{grid-template-columns:1fr;gap:40px}}
 @media(max-width:760px){
@@ -309,7 +309,7 @@ svg text{font-family:Archivo,sans-serif}
   nav.tabs::-webkit-scrollbar{display:none}
   nav.tabs a{padding:10px 8px 9px;margin-bottom:0}
   h2{font-size:27px;margin-top:52px}
-  .stat .val{font-size:33px}
+  .stat .val{font-size:28px}
   .stat{padding-right:10px}.stat+.stat{padding-left:12px}
   .grid.g4:has(>.stat){grid-template-columns:1fr 1fr}
   .grid.g4:has(>.stat)>.stat:nth-child(odd){border-left:0;padding-left:0}
@@ -317,7 +317,7 @@ svg text{font-family:Archivo,sans-serif}
   .tl-row{grid-template-columns:1fr;gap:2px;font-size:16px}
   .wr{grid-template-columns:1fr 100px}.wb{display:none}
   .brow{grid-template-columns:34px minmax(0,1fr) 52px 66px;gap:8px;font-size:14px}.brow .fig{font-size:14px;padding-right:0}.brow .ab{padding-left:0;font-size:12.5px}
-  .board-h h2{font-size:34px}
+  .board-h h2{font-size:30px}
   .line-i{grid-template-columns:1fr;gap:2px}
   .thead::before{height:8px;box-shadow:0 4px 0 0 var(--tc2);margin-bottom:20px}
 }
@@ -450,9 +450,9 @@ function gaugeNba(p,hc,col){const T=NBA_T,sm=innerWidth<700,W=sm?440:1000,H=sm?1
   const segs=[[lo,T.cap,TIER_COL.space],[T.cap,T.tax,TIER_COL.over],[T.tax,T.a1,TIER_COL.tax],[T.a1,T.a2,TIER_COL.a1],[T.a2,hi,TIER_COL.a2]];
   let s=`<svg viewBox="0 -8 ${W} ${H+8}">`;segs.forEach(([a,b,c])=>s+=`<rect x="${x(a)}" y="30" width="${x(b)-x(a)}" height="16" rx="3" fill="${c}" opacity=".22"/>`);
   s+=`<rect x="${x(lo)}" y="30" width="${x(p)-x(lo)}" height="16" rx="1" fill="${col||'#0f172a'}"/>`;
-  [['Cap',T.cap],['Tax',T.tax],['A1',T.a1],['A2',T.a2]].forEach(([n,v])=>s+=`<line x1="${x(v)}" x2="${x(v)}" y1="24" y2="52" stroke="#0f172a"/><text x="${x(v)}" y="68" text-anchor="middle" font-size="${FS}" font-family="Archivo,sans-serif" fill="#64748b">${sm?n:n+' '+v.toFixed(1)}</text>`);
-  if(hc)s+=`<line x1="${x(hc)}" x2="${x(hc)}" y1="22" y2="54" stroke="#dc2626" stroke-width="4"/><text x="${x(hc)}" y="${sm?96:84}" text-anchor="middle" font-size="${sm?14:11.5}" font-weight="700" fill="#dc2626" font-family="Archivo,sans-serif">Hard cap</text>`;
-  s+=`<polygon points="${x(p)-7},10 ${x(p)+7},10 ${x(p)},24" fill="#0f172a"/><text x="${x(p)}" y="8" text-anchor="middle" font-size="${sm?16:12.5}" font-weight="700" font-family="Archivo,sans-serif">$${p.toFixed(1)}M</text></svg>`;return s;}
+  [['Cap',T.cap],['Tax',T.tax],['A1',T.a1],['A2',T.a2]].forEach(([n,v])=>s+=`<line x1="${x(v)}" x2="${x(v)}" y1="24" y2="52" stroke="#0f172a"/><text x="${x(v)}" y="68" text-anchor="middle" font-size="${FS}" font-family="Hanken Grotesk,sans-serif" fill="#64748b">${sm?n:n+' '+v.toFixed(1)}</text>`);
+  if(hc)s+=`<line x1="${x(hc)}" x2="${x(hc)}" y1="22" y2="54" stroke="#dc2626" stroke-width="4"/><text x="${x(hc)}" y="${sm?96:84}" text-anchor="middle" font-size="${sm?14:11.5}" font-weight="700" fill="#dc2626" font-family="Hanken Grotesk,sans-serif">Hard cap</text>`;
+  s+=`<polygon points="${x(p)-7},10 ${x(p)+7},10 ${x(p)},24" fill="#0f172a"/><text x="${x(p)}" y="8" text-anchor="middle" font-size="${sm?16:12.5}" font-weight="700" font-family="Hanken Grotesk,sans-serif">$${p.toFixed(1)}M</text></svg>`;return s;}
 function deadTable(t){const L=t.deadList.slice().sort((a,b)=>b[1]-a[1]),row=d=>`<tr><td>${esc(d[0])}</td><td>${fm(d[1],2)}</td></tr>`;
   const sum=L.reduce((a,d)=>a+d[1],0),rest=t.dead-sum;
   let h=`<table class="brk">${L.slice(0,8).map(row).join('')}</table>`;
@@ -469,8 +469,8 @@ function stackBar(parts,total,cap,capLabel){/* parts: [label,value,color,style] 
   s+=`</defs>${body}<line x1="${x(cap)}" x2="${x(cap)}" y1="20" y2="${sm?66:62}" stroke="#0f172a" stroke-width="2"/><text x="${x(cap)}" y="${sm?88:80}" text-anchor="${x(cap)>W-150?'end':'middle'}" font-size="${FS}" fill="#64748b">${capLabel}</text></svg>`;return s;}
 function barsSvg(data,opts){/* data: [[label,value,color,lineValue?]] */const W=opts.w||1000,H=opts.h||220,L=54,b=30,top=24;const max=Math.max(...data.map(d=>Math.max(d[1],d[3]||0)))*1.12||1;const bw=(W-L-10)/data.length;
   let s=`<svg viewBox="0 0 ${W} ${H}" style="min-width:${opts.min||520}px">`;
-  [0.25,0.5,0.75,1].forEach(f=>{const v=max*f/1.12,y=top+(1-v/max)*(H-top-b);s+=`<line x1="${L}" x2="${W-6}" y1="${y}" y2="${y}" stroke="#eef1f5"/><text x="${L-6}" y="${y+4}" font-size="10.5" text-anchor="end" fill="#94a3b8" font-family="Archivo,sans-serif">$${v.toFixed(0)}M</text>`});
-  data.forEach(([l,v,c,line],i)=>{const h=v/max*(H-top-b),x=L+i*bw+bw*.18,y=H-b-h,w=bw*.64;s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${c}"/><text x="${x+w/2}" y="${y-5}" font-size="11.5" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="600">${v.toFixed(1)}</text><text x="${x+w/2}" y="${H-10}" font-size="11.5" text-anchor="middle" fill="#64748b" font-family="Archivo,sans-serif">${l}</text>`;
+  [0.25,0.5,0.75,1].forEach(f=>{const v=max*f/1.12,y=top+(1-v/max)*(H-top-b);s+=`<line x1="${L}" x2="${W-6}" y1="${y}" y2="${y}" stroke="#eef1f5"/><text x="${L-6}" y="${y+4}" font-size="10.5" text-anchor="end" fill="#94a3b8" font-family="Hanken Grotesk,sans-serif">$${v.toFixed(0)}M</text>`});
+  data.forEach(([l,v,c,line],i)=>{const h=v/max*(H-top-b),x=L+i*bw+bw*.18,y=H-b-h,w=bw*.64;s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${c}"/><text x="${x+w/2}" y="${y-5}" font-size="11.5" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="600">${v.toFixed(1)}</text><text x="${x+w/2}" y="${H-10}" font-size="11.5" text-anchor="middle" fill="#64748b" font-family="Hanken Grotesk,sans-serif">${l}</text>`;
     if(line){const ly=top+(1-line/max)*(H-top-b);s+=`<line x1="${x-6}" x2="${x+w+6}" y1="${ly}" y2="${ly}" stroke="#0f172a" stroke-width="2" stroke-dasharray="5 3"/>`}});
   return s+'</svg>';}
 
@@ -592,10 +592,10 @@ function mountNBA(){drawNbaChart();drawNbaTable();bindJumps();
 function drawNbaChart(){const T=NBA_T;const teams=NBA.filter(t=>state.nbaConf==='All'||t.conf===state.nbaConf).sort((a,b)=>b.payroll-a.payroll);
   const W=1100,L=170,R=30,rowH=22,top=44,H=top+teams.length*rowH+16;const lo=140,hi=230;const x=v=>L+(v-lo)/(hi-lo)*(W-L-R);
   let s=`<svg viewBox="0 0 ${W} ${H}">`;
-  for(let v=lo;v<=hi;v+=10)s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${top-6}" y2="${H-10}" stroke="#eef1f5"/><text x="${x(v)}" y="${H}" font-size="10.5" text-anchor="middle" fill="#94a3b8" font-family="Archivo,sans-serif">$${v}M</text>`;
-  [['Floor',T.floor,'#94a3b8'],['Cap',T.cap,TIER_COL.space],['Tax',T.tax,TIER_COL.tax],['Apron 1',T.a1,TIER_COL.a1],['Apron 2',T.a2,TIER_COL.a2]].forEach(([n,v,c],i)=>{s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${top-8}" y2="${H-12}" stroke="${c}" stroke-width="1.6" stroke-dasharray="${n==='Floor'?'3 3':'0'}"/><text x="${x(v)}" y="${i%2?top-12:top-26}" font-size="11" text-anchor="middle" fill="${c}" font-weight="700" font-family="Archivo,sans-serif">${n} ${v.toFixed(1)}</text>`});
+  for(let v=lo;v<=hi;v+=10)s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${top-6}" y2="${H-10}" stroke="#eef1f5"/><text x="${x(v)}" y="${H}" font-size="10.5" text-anchor="middle" fill="#94a3b8" font-family="Hanken Grotesk,sans-serif">$${v}M</text>`;
+  [['Floor',T.floor,'#94a3b8'],['Cap',T.cap,TIER_COL.space],['Tax',T.tax,TIER_COL.tax],['Apron 1',T.a1,TIER_COL.a1],['Apron 2',T.a2,TIER_COL.a2]].forEach(([n,v,c],i)=>{s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${top-8}" y2="${H-12}" stroke="${c}" stroke-width="1.6" stroke-dasharray="${n==='Floor'?'3 3':'0'}"/><text x="${x(v)}" y="${i%2?top-12:top-26}" font-size="11" text-anchor="middle" fill="${c}" font-weight="700" font-family="Hanken Grotesk,sans-serif">${n} ${v.toFixed(1)}</text>`});
   teams.forEach((t,i)=>{const y=top+i*rowH;const tr=nbaTier(t.payroll);const hc=hardCapLine(t);
-    s+=`<g class="row" data-team="#nba-${t.id.toLowerCase()}" data-id="${t.id}"><rect class="bg" x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"/><text x="${L-10}" y="${y+15}" font-size="12.5" text-anchor="end" fill="#0f172a" font-family="Archivo,sans-serif" font-weight="500">${t.name}</text><rect x="${x(lo)}" y="${y+4}" width="${x(t.payroll)-x(lo)}" height="${rowH-8}" rx="4" fill="${TIER_COL[tr.k]}"/>${hc?`<rect x="${x(hc)-1.5}" y="${y+2}" width="3" height="${rowH-4}" fill="#dc2626"/>`:''}<text x="${x(t.payroll)+6}" y="${y+15}" font-size="11" fill="#64748b" font-family="Archivo,sans-serif">$${t.payroll.toFixed(1)}M</text></g>`});
+    s+=`<g class="row" data-team="#nba-${t.id.toLowerCase()}" data-id="${t.id}"><rect class="bg" x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"/><text x="${L-10}" y="${y+15}" font-size="12.5" text-anchor="end" fill="#0f172a" font-family="Hanken Grotesk,sans-serif" font-weight="500">${t.name}</text><rect x="${x(lo)}" y="${y+4}" width="${x(t.payroll)-x(lo)}" height="${rowH-8}" rx="4" fill="${TIER_COL[tr.k]}"/>${hc?`<rect x="${x(hc)-1.5}" y="${y+2}" width="3" height="${rowH-4}" fill="#dc2626"/>`:''}<text x="${x(t.payroll)+6}" y="${y+15}" font-size="11" fill="#64748b" font-family="Hanken Grotesk,sans-serif">$${t.payroll.toFixed(1)}M</text></g>`});
   $('#nbaChart').innerHTML=s+'</svg>';
   $('#nbaChart').querySelectorAll('.row').forEach(g=>{const t=nbaById[g.dataset.id];g.addEventListener('mousemove',e=>showTip(e,`<b>${t.name}</b><br>Payroll $${t.payroll.toFixed(1)}M<br>${nbaTier(t.payroll).label}<br>Tax line: ${fs(T.tax-t.payroll)}${hardCapLine(t)?`<br>Hard-capped at ${fm(hardCapLine(t),3)}`:''}`));g.addEventListener('mouseleave',hideTip);g.addEventListener('click',()=>{hideTip();go(g.dataset.team)})});}
 function drawNbaTable(){const T=NBA_T;const cols=[['name','Team'],['payroll','Payroll'],['cap','vs Cap'],['tax','vs Tax'],['a1','vs Apron 1'],['a2','vs Apron 2'],['bill','Est. tax'],['tier','Status']];
@@ -730,9 +730,9 @@ function drawNflChart(){const v=state.nflView;const key=v==='2026'?'space':v==='
   const teams=NFL.filter(t=>state.nflConf==='All'||t.conf===state.nflConf).sort((a,b)=>b[key]-a[key]);
   const W=1100,L=180,R=70,rowH=21,top=24,H=top+teams.length*rowH+20;const vals=teams.map(t=>t[key]);const lo=Math.min(0,...vals),hi=Math.max(...vals);
   const x=z=>L+(z-lo)/(hi-lo||1)*(W-L-R);let s=`<svg viewBox="0 0 ${W} ${H}">`;
-  const step=hi-lo>150?25:10;for(let g=Math.ceil(lo/step)*step;g<=hi;g+=step)s+=`<line x1="${x(g)}" x2="${x(g)}" y1="${top-4}" y2="${H-14}" stroke="${g===0?'#0f172a':'#eef1f5'}"/><text x="${x(g)}" y="${H-2}" font-size="10.5" text-anchor="middle" fill="#94a3b8" font-family="Archivo,sans-serif">${g<0?'−':''}$${Math.abs(g)}M</text>`;
+  const step=hi-lo>150?25:10;for(let g=Math.ceil(lo/step)*step;g<=hi;g+=step)s+=`<line x1="${x(g)}" x2="${x(g)}" y1="${top-4}" y2="${H-14}" stroke="${g===0?'#0f172a':'#eef1f5'}"/><text x="${x(g)}" y="${H-2}" font-size="10.5" text-anchor="middle" fill="#94a3b8" font-family="Hanken Grotesk,sans-serif">${g<0?'−':''}$${Math.abs(g)}M</text>`;
   teams.forEach((t,i)=>{const y=top+i*rowH,val=t[key];const col=teamCol('nfl',t.id);
-    s+=`<g class="row" data-team="#nfl-${t.id.toLowerCase()}" data-id="${t.id}"><rect class="bg" x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"/><text x="${L-10}" y="${y+14.5}" font-size="12.5" text-anchor="end" font-family="Archivo,sans-serif" font-weight="500">${t.name}</text><rect x="${Math.min(x(0),x(val))}" y="${y+4}" width="${Math.abs(x(val)-x(0))}" height="${rowH-8}" rx="4" fill="${col}"/><text x="${val<0?x(val)-5:x(val)+5}" y="${y+14.5}" font-size="11" text-anchor="${val<0?'end':'start'}" fill="#64748b" font-family="Archivo,sans-serif">${fm(val)}</text></g>`});
+    s+=`<g class="row" data-team="#nfl-${t.id.toLowerCase()}" data-id="${t.id}"><rect class="bg" x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"/><text x="${L-10}" y="${y+14.5}" font-size="12.5" text-anchor="end" font-family="Hanken Grotesk,sans-serif" font-weight="500">${t.name}</text><rect x="${Math.min(x(0),x(val))}" y="${y+4}" width="${Math.abs(x(val)-x(0))}" height="${rowH-8}" rx="4" fill="${col}"/><text x="${val<0?x(val)-5:x(val)+5}" y="${y+14.5}" font-size="11" text-anchor="${val<0?'end':'start'}" fill="#64748b" font-family="Hanken Grotesk,sans-serif">${fm(val)}</text></g>`});
   $('#nflChart').innerHTML=s+'</svg>';
   $('#nflChart').querySelectorAll('.row').forEach(g=>{const t=nflById[g.dataset.id];g.addEventListener('mousemove',e=>showTip(e,`<b>${t.name}</b><br>2026 space ${fm(t.space)}<br>Dead money ${fm(t.dead)}<br>2027 eff. space ${fm(t.eff27)}<br>With today's rollover ${fm(t.eff27r)}`));g.addEventListener('mouseleave',hideTip);g.addEventListener('click',()=>{hideTip();go(g.dataset.team)})});}
 function drawNflTable(){const cols=[['name','Team'],['space','2026 space'],['adj','Adjusted cap'],['active','Active spend'],['dead','Dead money'],['deadPct','Dead %'],['n','Signed'],['space27','2027 space'],['eff27','2027 eff.'],['eff27r','2027 eff. + rollover']];
@@ -747,8 +747,8 @@ function rsCalc(){const B=+$('#rsB').value;const K=Math.min(+$('#rsK').value,B);
   $('#rsSub').innerHTML=`Converts ${fm(conv)} into a bonus booked at ${fm(per)}/yr. ${t?`${t.name}: ${fm(t.space)} → <b>${fm(t.space+saved)}</b>.`:''} Adds ${fm(per)} to each of the next ${Y-1} cap years.`;
   const W=600,H=170,bw=(W-60)/Y,max=Math.max(B,per+2);let s=`<svg viewBox="0 0 ${W} ${H}">`;
   for(let i=0;i<Y;i++){const x=40+i*bw+bw*.2,w=bw*.6,before=i===0?B:0,after=(i===0?K:0)+per,sc=v=>v/max*(H-50);
-    if(i===0)s+=`<rect x="${x}" y="${H-30-sc(before)}" width="${w/2-2}" height="${sc(before)}" fill="#e2e8f0"/><text x="${x+w/4}" y="${H-34-sc(before)}" font-size="10.5" text-anchor="middle" font-family="Archivo,sans-serif">${fm(before)}</text>`;
-    const ax=i===0?x+w/2+2:x,aw=i===0?w/2-2:w;s+=`<rect x="${ax}" y="${H-30-sc(after)}" width="${aw}" height="${sc(after)}" fill="#059669"/><text x="${ax+aw/2}" y="${H-34-sc(after)}" font-size="10.5" text-anchor="middle" font-family="Archivo,sans-serif">+${fm(after)}</text><text x="${x+w/2}" y="${H-12}" font-size="11.5" text-anchor="middle" fill="#64748b" font-family="Archivo,sans-serif">Year ${i+1}</text>`}
+    if(i===0)s+=`<rect x="${x}" y="${H-30-sc(before)}" width="${w/2-2}" height="${sc(before)}" fill="#e2e8f0"/><text x="${x+w/4}" y="${H-34-sc(before)}" font-size="10.5" text-anchor="middle" font-family="Hanken Grotesk,sans-serif">${fm(before)}</text>`;
+    const ax=i===0?x+w/2+2:x,aw=i===0?w/2-2:w;s+=`<rect x="${ax}" y="${H-30-sc(after)}" width="${aw}" height="${sc(after)}" fill="#059669"/><text x="${ax+aw/2}" y="${H-34-sc(after)}" font-size="10.5" text-anchor="middle" font-family="Hanken Grotesk,sans-serif">+${fm(after)}</text><text x="${x+w/2}" y="${H-12}" font-size="11.5" text-anchor="middle" fill="#64748b" font-family="Hanken Grotesk,sans-serif">Year ${i+1}</text>`}
   $('#rsChart').innerHTML=s+`</svg><div class="legend"><span><i style="background:#e2e8f0"></i>Cap hit before</span><span><i style="background:#059669"></i>Cap hit after restructure</span></div>`;}
 
 /* ================= NFL TEAM ================= */
@@ -978,7 +978,7 @@ function viewNbaPlayer(pl){const T=NBA_T,t=nbaById[pl.tid],S=pl.s[0];
     <div class="stat"><div class="lab">After this season</div><div class="val">${fm(past+now)}</div><div class="sm">+${fm(now)} in 2026-27</div></div>
     <div class="stat"><div class="lab">By the end of this deal</div><div class="val">${fm(all)}</div><div class="sm">if he plays it out through ${yrs[yrs.length-1][0]}</div></div></div>
     <div class="gauge" style="margin-top:12px"><svg viewBox="0 0 ${W} 54"><rect x="0" y="6" width="${x(past)}" height="22" rx="4" fill="${col}"/><rect x="${x(past)}" y="6" width="${x(now)}" height="22" fill="${col}" opacity=".6"/>${fut>0?`<rect x="${x(past+now)}" y="6" width="${x(fut)}" height="22" rx="4" fill="${col}" opacity=".28"/>`:''}
-      <text x="4" y="46" font-size="13" fill="#64748b" font-family="Archivo,sans-serif">Earned ${fm(past,0)}</text><text x="${Math.min(x(past)+4,W-260)}" y="46" font-size="13" fill="#64748b" font-family="Archivo,sans-serif">This season ${fm(now,0)}${fut>0?` · Still to come ${fm(fut,0)}`:''}</text></svg></div>`})():''}
+      <text x="4" y="46" font-size="13" fill="#64748b" font-family="Hanken Grotesk,sans-serif">Earned ${fm(past,0)}</text><text x="${Math.min(x(past)+4,W-260)}" y="46" font-size="13" fill="#64748b" font-family="Hanken Grotesk,sans-serif">This season ${fm(now,0)}${fut>0?` · Still to come ${fm(fut,0)}`:''}</text></svg></div>`})():''}
   <h2>If he's traded</h2><p class="note">What another team has to send back to take on his ${fm(S)} salary this season.</p>${trade}
   <h2>If he's waived</h2>${waive}
   <h2>${t.name} teammates</h2><div class="tiles" style="margin-top:12px">${mates.map(p=>`<a class="tile" href="/nba/player/${p.slug}" style="--c:${col};--tc:${col}"><div class="ab">${p.pos} · No. ${p.rank} in NBA</div><div class="nm">${esc(p.n)}</div><div class="v">${fm(p.s[0],2)}${p.s[1]==null?' · expiring':''}</div></a>`).join('')}</div>`}
