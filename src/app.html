@@ -566,10 +566,23 @@ function mountNbaTeam(t){let sortI=0,dir=-1;const T=NBA_T;
   $('#toTrade').onclick=()=>{state.tradeA=t.id;state.selA=new Set();if(state.tradeB===t.id)state.tradeB=t.id==='BKN'?'MEM':'BKN';state.selB=new Set()};}
 
 /* ================= NFL LEAGUE ================= */
+function nflRollover(){const pos=NFL.filter(t=>t.space>0),tot=pos.reduce((a,t)=>a+t.space,0),top=NFL.slice().sort((a,b)=>b.space-a.space).slice(0,3),neg=NFL.filter(t=>t.space<=0).length;
+  return `<h2 id="nfl-rollover">What happens to this year's leftover cap?</h2>
+  <p class="lede" style="max-width:68ch">Nothing is wasted. Any 2026 cap space a team doesn't use can ${TM('rollover','roll over')} into 2027 and gets added to next year's cap, dollar for dollar, with no limit.</p>
+  <div class="grid g3">
+    <div class="card"><h3>The deadline</h3><p>The team tells the league in writing how much room it wants to carry over. The notice is due by 4:00 pm New York time on the day after its final regular-season game. Teams can carry all of it or only part, and almost every team carries all of it.</p></div>
+    <div class="card"><h3>Why it shrinks before then</h3><p>Once the season starts, everyone counts against the cap, including injured reserve and the practice squad. Every injury replacement or late signing eats into the room. If a team has less room at the deadline than it asked to carry, the carryover drops to whatever's left.</p></div>
+    <div class="card"><h3>Where it shows up</h3><p>Carried-over room is added to the base cap to make next year's <b>adjusted cap</b>. That's why teams start the new league year with different limits even though the base cap is the same for everyone.</p></div>
+  </div>
+  <div class="grid g4" style="margin-top:14px">
+    <div class="stat"><div class="lab">Unused 2026 room right now</div><div class="val">${fm(tot,0)}</div><div class="sm">${neg?`Across ${pos.length} teams with space; ${neg} at or over the line`:`All ${NFL.length} teams, totaled`}</div></div>
+    ${top.map(t=>`<div class="stat"><div class="lab">${t.name}</div><div class="val">${fm(t.space)}</div><div class="sm">Would add this to its 2027 cap if the season ended today</div></div>`).join('')}
+  </div>
+  <p class="note">The 2027 numbers elsewhere on this page leave rollover out, so a team with room left this year will have that much more in 2027 than shown. Unspent cap isn't unspent cash: teams still must pay at least 90% of the cap in cash over each multi-year period (see the cash floor below).</p>`}
 function viewNFL(){const most=NFL.slice().sort((a,b)=>b.space-a.space)[0];const dead=NFL.reduce((a,t)=>a+t.dead,0);
   return `<section class="hero"><div class="kicker">NFL · 2026 league year · hard cap</div><h1>Every dollar counts,<br>just not always this year.</h1>
   <p class="lede">The NFL has a <b>hard cap</b>: no team may exceed it, ever. But because signing bonuses are spread across a contract and unused room rolls forward, the real game is <i>when</i> money hits the books.</p></section>
-  ${subnav([['nfl-board','League board'],['nfl-learn','How it works'],['nfl-tools','Restructure simulator'],['nfl-tags','Franchise tags'],['nfl-glossary','Glossary']])}
+  ${subnav([['nfl-board','League board'],['nfl-rollover','Leftover cap'],['nfl-learn','How it works'],['nfl-tools','Restructure simulator'],['nfl-tags','Franchise tags'],['nfl-glossary','Glossary']])}
   <div class="grid g4">
     <div class="stat"><div class="lab">2026 salary cap</div><div class="val">$301.2M</div><div class="sm">+$22.0M vs 2025</div></div>
     <div class="stat"><div class="lab">Most 2026 space</div><div class="val">${fm(most.space)}</div><div class="sm">${most.name}</div></div>
@@ -581,6 +594,7 @@ function viewNFL(){const most=NFL.slice().sort((a,b)=>b.space-a.space)[0];const 
   <div class="chart" id="nflChart"></div>
   <div class="tablewrap" style="margin-top:14px"><table class="tb" id="nflTable"></table></div>
   <p class="note">"Effective" 2027 space assumes a full 51-man roster plus the projected rookie class. 2027 uses a $327M base and excludes 2026 rollover.</p>
+  ${nflRollover()}
   <h2 id="nfl-learn">How it works</h2>
   <div class="grid g3">
     <div class="card"><h3>The hard line</h3><p>The cap is set from projected league revenue, with players receiving roughly 48%. Teams must be under it when the league year opens and stay under all season. There's no tax option.</p></div>
