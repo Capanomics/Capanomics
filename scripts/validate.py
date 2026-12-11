@@ -6,8 +6,16 @@ import json, os, subprocess, sys
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 errors, warnings = [], []
 new = json.load(open(os.path.join(root, "data.json")))
+def _head(path):
+    return subprocess.run(["git", "-C", root, "show", f"HEAD:{path}"], capture_output=True, text=True, check=True).stdout
 try:
-    old = json.loads(subprocess.run(["git", "-C", root, "show", "HEAD:public/index.html"], capture_output=True, text=True, check=True).stdout.split("const DATA = ", 1)[1].split(";\n", 1)[0])
+    # Published data lives in public/assets/data.<hash>.js (older builds inlined it in public/index.html).
+    _files = subprocess.run(["git", "-C", root, "ls-tree", "--name-only", "HEAD", "public/assets/"], capture_output=True, text=True).stdout.split()
+    _df = [f for f in _files if f.startswith("public/assets/data.")]
+    if _df:
+        old = json.loads(_head(_df[0]).split("window.CM_DATA=", 1)[1].rsplit(";", 1)[0])
+    else:
+        old = json.loads(_head("public/index.html").split("const DATA = ", 1)[1].split(";\n", 1)[0])
 except Exception:
     old = None; warnings.append("No previously published data found; skipping change checks.")
 

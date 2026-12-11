@@ -7,6 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..900&display=swap" rel="stylesheet">
 <meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#16213e">
 <script>try{var th=localStorage.getItem('cm-theme');if(th)document.documentElement.dataset.theme=th}catch(e){}</script>
 <!--ANALYTICS-->
 <style>
@@ -219,7 +224,7 @@ footer a{color:var(--ink2)}
 .thead{--tc:var(--ink);--tc2:var(--ink3);margin:18px 0 26px;padding:0 0 0;position:relative}
 .thead::before{content:'';display:block;height:10px;background:var(--tc);box-shadow:0 5px 0 0 var(--tc2);margin-bottom:26px;border-radius:1px}
 .thead>div:first-child{min-width:0}
-.thead .tn{font-weight:800;font-stretch:var(--cond);font-size:clamp(44px,7.2vw,92px);line-height:.98;letter-spacing:-.035em;margin:6px 0 0;overflow-wrap:anywhere}
+.thead .tn{font-weight:800;margin:6px 0 0;font-stretch:var(--cond);font-size:clamp(44px,7.2vw,92px);line-height:.98;letter-spacing:-.035em;margin:6px 0 0;overflow-wrap:anywhere}
 .thead .kicker{color:var(--ink2);font-size:15px}
 .thead .kicker a{color:var(--ink);font-weight:600}
 .thead .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
@@ -617,7 +622,7 @@ function viewNbaTeam(t){const T=NBA_T,p=t.payroll,tr=nbaTier(p),tx=nbaTax(p,t.re
   story+=`Their top three salaries (${top.slice(0,3).map(r=>r[0]).join(', ')}) take up ${fm(big3)}, ${(big3/p*100).toFixed(0)}% of the payroll.`;
   const yrsHtml=NBA_YRS.map((y,i)=>`<th class="s" data-i="${i}">${y}</th>`).join('');
   return `<div class="crumb"><a href="/">Home</a> / <a href="/nba">NBA</a> / ${t.name}</div>
-  <div class="thead" style="${teamHead('nba',t.id)}"><div><div class="kicker">${t.conf}ern Conference, ${t.div} Division</div><div class="tn">${t.name}</div></div>
+  <div class="thead" style="${teamHead('nba',t.id)}"><div><div class="kicker">${t.conf}ern Conference, ${t.div} Division</div><h1 class="tn">${t.name}</h1></div>
     <div class="chips"><span class="chip" style="background:${TIER_COL[tr.k]}">${tr.label}</span>${hc?`<span class="chip" style="background:#dc2626"><span>${TM('hard_cap','Hard-capped')}&nbsp;· ${hc===T.a1?'1st':'2nd'} apron</span></span>`:''}${t.rep?`<span class="chip out"><span>${TM('repeater','Repeater rates')}&nbsp;if taxed</span></span>`:''}</div></div>
   <div class="gauge">${gaugeNba(p,hc,teamCol('nba',t.id))}</div>
   <div class="grid g4" style="margin-top:8px">
@@ -759,7 +764,7 @@ function viewNflTeam(t){const rank=NFL.slice().sort((a,b)=>b.space-a.space).find
   const tc=teamCol('nfl',t.id);const tag=t.eff27<0?['2027 crunch','#dc2626']:t.space>=20?['Flexible now','#059669']:['Tight now','#f59e0b'];
   const units=[['Offense',t.t.off,'#059669'],['Defense',t.t.def,'#10b981'],['Special teams',t.t.st,'#a7f3d0'],['Practice squad',t.t.ps,'#cbd5e1'],['Injured reserve',t.t.ir,'#dc2626']];const umax=Math.max(...units.map(u=>u[1]));
   return `<div class="crumb"><a href="/">Home</a> / <a href="/nfl">NFL</a> / ${t.name}</div>
-  <div class="thead" style="${teamHead('nfl',t.id)}"><div><div class="kicker">${t.div}</div><div class="tn">${t.name}</div></div><div class="chips"><span class="chip" style="background:${tag[1]}">${tag[0]}</span><span class="chip out">${t.n} contracts in 2026</span></div></div>
+  <div class="thead" style="${teamHead('nfl',t.id)}"><div><div class="kicker">${t.div}</div><h1 class="tn">${t.name}</h1></div><div class="chips"><span class="chip" style="background:${tag[1]}">${tag[0]}</span><span class="chip out">${t.n} contracts in 2026</span></div></div>
   <div class="gauge">${stackBar([['Active roster',t.active,tc],['Dead money',t.dead,tc,'hatch'],['Space',t.space,tc,'soft']],tot26,NFL_CAP,'Base cap $301.2M')}</div>
   <div class="grid g4">
    <div class="stat"><div class="lab">2026 ${TM('cap_space','cap space')}</div><div class="val ${cls(t.space)}">${fm(t.space)}</div><div class="sm">${ord(rank)} of 32</div></div>
@@ -894,7 +899,7 @@ function loadNflPlayers(ix){if(NFLPD[ix.tid]){return}fetch('/nfl/players/'+ix.ti
   const cur=NFLP_BY_SLUG[location.pathname.split('/').pop()];if(cur&&cur.tid===ix.tid)$('#app').innerHTML=viewNflPlayer(cur)}).catch(()=>{const el=$('#nflpBody');if(el)el.innerHTML='<p class="note">Couldn\'t load contract details. Refresh the page to try again.</p>'})}
 function viewNflPlayer(ix){const t=nflById[ix.tid],col=teamCol('nfl',t.id),pl=NFLPD[ix.tid]&&NFLPD[ix.tid][ix.slug];
   const head=`<div class="crumb"><a href="/">Home</a> / <a href="/nfl">NFL</a> / <a href="${P('nfl-'+t.id.toLowerCase())}">${t.name}</a> / ${esc(ix.n)}</div>
-  <div class="thead" style="${teamHead('nfl',t.id)}"><div><div class="kicker">${esc(ix.pos||'Player')} for the <a href="${P('nfl-'+t.id.toLowerCase())}">${t.name}</a>${pl&&pl.acc!=null?`, ${pl.acc} accrued season${pl.acc===1?'':'s'}`:''}</div><div class="tn">${esc(ix.n)}</div></div>
+  <div class="thead" style="${teamHead('nfl',t.id)}"><div><div class="kicker">${esc(ix.pos||'Player')} for the <a href="${P('nfl-'+t.id.toLowerCase())}">${t.name}</a>${pl&&pl.acc!=null?`, ${pl.acc} accrued season${pl.acc===1?'':'s'}`:''}</div><h1 class="tn">${esc(ix.n)}</h1></div>
   ${pl?`<div class="chips">${pl.hdr?`<span class="chip out">${esc(pl.hdr)}</span>`:''}${pl.fa?`<span class="chip out">Free agent ${esc(pl.fa)}</span>`:''}${pl.st&&pl.st!=='A'?`<span class="chip" style="background:#dc2626">${esc(pl.st)}</span>`:''}</div>`:''}</div>`;
   if(!pl)return head+`<div id="nflpBody"><p class="note">Loading contract…</p></div>`;
   const Y=pl.yrs,cur=Y[0],real=Y.filter(y=>y[2]!=null);
@@ -951,7 +956,7 @@ function viewNbaPlayer(pl){const T=NBA_T,t=nbaById[pl.tid],S=pl.s[0];
     :`<p class="story" style="margin-top:8px">He's on an expiring deal, so waiving him now would simply leave his ${fm(S)} on this season's books. Expiring contracts can't be ${TM('stretch','stretched')} once the season starts.</p>`;
   const mates=NBAP.filter(p=>p.tid===t.id&&p!==pl).sort((a,b)=>b.s[0]-a.s[0]);
   return `<div class="crumb"><a href="/">Home</a> / <a href="/nba">NBA</a> / <a href="${P('nba-'+t.id.toLowerCase())}">${t.name}</a> / ${esc(pl.n)}</div>
-  <div class="thead" style="${teamHead('nba',t.id)}"><div><div class="kicker">${pl.pos} for the <a href="${P('nba-'+t.id.toLowerCase())}">${t.name}</a>, age ${pl.age}</div><div class="tn">${esc(pl.n)}</div></div>
+  <div class="thead" style="${teamHead('nba',t.id)}"><div><div class="kicker">${pl.pos} for the <a href="${P('nba-'+t.id.toLowerCase())}">${t.name}</a>, age ${pl.age}</div><h1 class="tn">${esc(pl.n)}</h1></div>
     <div class="chips"><span class="chip out">No. ${pl.rank} salary in the NBA</span>${yrs.length===1?`<span class="chip out">${TM('expiring','Expiring')}</span>`:''}${pl.kick?`<span class="chip out">${TM('trade_kicker','Trade kicker')}&nbsp;${pl.kick}%</span>`:''}</div></div>
   <div id="plSum">${PSUM?tldr({sum:PSUM[pl.slug]}):''}</div>
   <div class="grid g4">
@@ -1016,6 +1021,7 @@ qr.addEventListener('click',e=>{const a=e.target.closest('a[data-i]');if(a&&!(e.
 document.addEventListener('click',e=>{if(!e.target.closest('.srch'))qclose()});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();qi.focus()}});
 
+const fitT=(full,short)=>full.length<=60?full:short;
 function route(){if(timer){clearInterval(timer);timer=null}hideTip();closeTerm();
   const h=keyFromPath();let view='home',team=null,lg=null;
   const m=h.match(/^(nba|nfl)-([a-z]+)$/);let player=null;
@@ -1030,15 +1036,15 @@ function route(){if(timer){clearInterval(timer);timer=null}hideTip();closeTerm()
   if(view==='home'){app.innerHTML=viewHome();mountHome()}
   else if(view==='nba'){app.innerHTML=viewNBA();mountNBA()}
   else if(view==='nfl'){app.innerHTML=viewNFL();mountNFL()}
-  else if(view==='nbateam'){app.innerHTML=viewNbaTeam(team);mountNbaTeam(team);document.title=team.name+' Salary Cap 2026-27 — Payroll & Contracts | Cap Mechanics'}
-  else if(view==='nbaplayer'){app.innerHTML=viewNbaPlayer(player);loadPlayerSummaries(player.slug);document.title=player.n+' Contract & Salary 2026-27 — '+nbaById[player.tid].name+' | Cap Mechanics'}
-  else if(view==='nflplayer'){app.innerHTML=viewNflPlayer(player);document.title=player.n+' Contract, Cap Hit & Dead Money 2026 — '+nflById[player.tid].name+' | Cap Mechanics';loadNflPlayers(player)}
-  else if(view==='nflteam'){app.innerHTML=viewNflTeam(team);document.title=team.name+' Salary Cap 2026 — Cap Space & Dead Money | Cap Mechanics'}
+  else if(view==='nbateam'){app.innerHTML=viewNbaTeam(team);mountNbaTeam(team);document.title=team.name+' Salary Cap & Payroll 2026-27'}
+  else if(view==='nbaplayer'){app.innerHTML=viewNbaPlayer(player);loadPlayerSummaries(player.slug);document.title=fitT(player.n+' Contract & Salary 2026-27 | '+nick(nbaById[player.tid].name),player.n+' Contract & Salary 2026-27')}
+  else if(view==='nflplayer'){app.innerHTML=viewNflPlayer(player);document.title=fitT(player.n+' Contract & Cap Hit 2026 | '+nick(nflById[player.tid].name),player.n+' Contract & Cap Hit 2026');loadNflPlayers(player)}
+  else if(view==='nflteam'){app.innerHTML=viewNflTeam(team);document.title=team.name+' Salary Cap 2026: Space & Dead Money'}
   else if(view==='trade'){app.innerHTML=viewTrade();mountTrade()}
   else if(view==='deadline'){app.innerHTML=viewDeadline();startCountdown()}
   else if(view==='compare'){app.innerHTML=viewCompare()}
   else if(view==='glossary'){app.innerHTML=viewGlossary()}
-  if(!team&&!player)document.title=({nba:'NBA Salary Cap 2026-27: All 30 Team Payrolls — Cap Mechanics',nfl:"NFL Salary Cap 2026: All 32 Teams' Cap Space — Cap Mechanics",trade:'NBA Trade Machine 2026-27 — Cap Mechanics',deadline:'NBA Trade Deadline Tracker 2027 — Cap Mechanics',compare:'NBA vs NFL Salary Cap Compared — Cap Mechanics',glossary:'Salary Cap Glossary: NBA & NFL Cap Terms Explained — Cap Mechanics'})[view]||'Cap Mechanics — NBA & NFL Salary Cap Explorer';
+  if(!team&&!player)document.title=({nba:'NBA Salary Cap 2026-27: All 30 Team Payrolls — Cap Mechanics',nfl:"NFL Salary Cap 2026: All 32 Teams' Cap Space — Cap Mechanics",trade:'NBA Trade Machine 2026-27 — Cap Mechanics',deadline:'NBA Trade Deadline Tracker 2027 — Cap Mechanics',compare:'NBA vs NFL Salary Cap Compared — Cap Mechanics',glossary:'Salary Cap Glossary: NBA & NFL Terms | Cap Mechanics'})[view]||'Cap Mechanics — NBA & NFL Salary Cap Explorer';
   $$('#app tr[data-team]').forEach(el=>el.onclick=e=>{if(!e.target.closest('a'))go(el.dataset.team)});
   scrollTo(0,0);
   try{if(window.gtag)gtag('event','page_view',{page_location:location.href,page_path:location.pathname,page_title:document.title})}catch(e){}}

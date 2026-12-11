@@ -94,6 +94,9 @@ Remove entries for players no longer in that team's `p`. Report "NFL players: +N
 ## 5. Build, check, publish
 ```
 python3 scripts/build.py      # data/ -> data.json -> public/ (one page per team)
+                              # renders every page in headless Chromium (~1 min); expect "prerender: 558 of 558 pages rendered".
+                              # If it says "skipped" or many pages "kept their summaries", the site still works (crawlers just see less): note it in the report.
+                              # Commit data/_lastmod.json and public/assets/ along with the rest.
 python3 scripts/validate.py   # exit 0 = PASS
 ```
 Set `data/meta.json` `asof` to today's date (America/New_York) before building.

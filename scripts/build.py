@@ -13,7 +13,7 @@ own title, description and crawlable summary for search engines:
 
 The JavaScript app takes over on load and handles navigation without page reloads.
 """
-import html as H, json, os, re, subprocess, sys
+import hashlib, html as H, json, os, re, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.capmechanics.com"
@@ -21,7 +21,8 @@ PUB = os.path.join(ROOT, "public")
 
 subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "build_data.py"), ROOT], check=True)
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-from explain import add_explainers, GLOSSARY  # noqa: E402
+from explain import add_explainers, GLOSSARY, nick  # noqa: E402
+from prerender import prerender  # noqa: E402
 
 app = open(os.path.join(ROOT, "src", "app.html")).read()
 # Google Analytics: set "ga_measurement_id" (G-XXXXXXX) in site.json; blank = no analytics tag.
@@ -43,9 +44,29 @@ PSUM = {p["slug"]: p.pop("sum") for p in DATA["nbaPlayers"]}
 NFLP = DATA.pop("nflPlayers", [])
 DATA["nflPIndex"] = [{"n": p["n"], "slug": p["slug"], "tid": p["tid"], "pos": p.get("pos")} for p in NFLP]
 data_txt = json.dumps(DATA, separators=(",", ":"), ensure_ascii=False)
-app = app.replace("__DATA__", data_txt.replace("</", "<\\/"), 1)
+# The league data and the app code are shared by every page, so they live in two files the
+# browser caches once (hashed names, so a new build never serves stale copies), not in each page.
+_ms = app.index("<script>\nconst DATA = __DATA__;")
+_me = app.index("</script>", _ms) + len("</script>")
+_app_js = app[_ms + len("<script>\n"):_me - len("</script>")].replace("const DATA = __DATA__;", "const DATA = window.CM_DATA;", 1)
+_data_js = "window.CM_DATA=" + data_txt + ";\n"
+_h = lambda t: hashlib.sha256(t.encode()).hexdigest()[:10]
+ASSETS = {f"assets/data.{_h(_data_js)}.js": _data_js, f"assets/app.{_h(_app_js)}.js": _app_js}
+app = app[:_ms] + "".join(f'<script src="/{a}"></script>' for a in ASSETS) + app[_me:]
 DEFAULT_TITLE = "Cap Mechanics — NBA &amp; NFL Salary Cap Explorer"
 assert f"<title>{DEFAULT_TITLE}</title>" in app
+
+
+def fit(full, short):
+    """Search results show about 60 characters; use the shorter title when the full one runs long."""
+    return full if len(full) <= 60 else short
+
+
+def clip(text, n=158):
+    """Trim a description to n characters at a word boundary."""
+    if len(text) <= n:
+        return text
+    return text[:n].rsplit(" ", 1)[0].rstrip(",;:") + "."
 
 
 def slug(name):
@@ -122,16 +143,19 @@ pages.append(("/nfl", "NFL Salary Cap 2026: All 32 Teams' Cap Space — Cap Mech
               f"2026 NFL cap space, active cap spending and dead money for all 32 teams, plus 2027 projections. Updated {asof}.",
               f"<h1>NFL salary cap 2026</h1>{nfl_links}", "nfl/index.html"))
 pages.append(("/trade", "NBA Trade Machine 2026-27 — Cap Mechanics",
-              "Check whether an NBA trade works under the 2026-27 CBA salary-matching and apron rules.", "<h1>NBA trade machine</h1>", "trade.html"))
+              "Pick two NBA teams and the players each sends out. The trade machine checks 2026-27 salary matching, apron limits and hard caps, and shows the new tax bills.",
+              "<h1>NBA trade machine</h1>", "trade.html"))
 pages.append(("/deadline", "NBA Trade Deadline Tracker 2027 — Cap Mechanics",
-              "Countdown and cap context for the NBA trade deadline.", "<h1>NBA trade deadline tracker</h1>", "deadline.html"))
+              "Countdown to the Feb 11, 2027 NBA trade deadline, with every team near the luxury tax line, hard-capped teams and the biggest expiring contracts.",
+              "<h1>NBA trade deadline tracker</h1>", "deadline.html"))
 gl_body = "<h1>Salary cap glossary</h1><p>Plain-English definitions of NBA and NFL salary cap terms.</p>" + "".join(
     f"<h2>{H.escape(term)}</h2><p>{H.escape(d)}</p>" for term, lg, d in GLOSSARY.values())
-pages.append(("/glossary", "Salary Cap Glossary: NBA & NFL Cap Terms Explained — Cap Mechanics",
+pages.append(("/glossary", "Salary Cap Glossary: NBA & NFL Terms | Cap Mechanics",
               "Plain-English definitions of salary cap terms: luxury tax, aprons, hard cap, mid-level exception, "
               "Bird rights, dead money, rollover, restructures and more.", gl_body, "glossary.html"))
 pages.append(("/compare", "NBA vs NFL Salary Cap Compared — Cap Mechanics",
-              "How the NBA's soft cap and luxury tax compare with the NFL's hard cap.", "<h1>NBA vs NFL salary cap</h1>", "compare.html"))
+              "How the NBA's soft cap and luxury tax compare with the NFL's hard cap: spending limits, signing bonuses, dead money, trades and what happens when teams go over.",
+              "<h1>NBA vs NFL salary cap</h1>", "compare.html"))
 
 pslug_of = {(p["tid"], p["n"]): p["slug"] for p in DATA["nbaPlayers"]}
 nfl_by_id = {t["id"]: t for t in DATA["nfl"]}
@@ -140,25 +164,25 @@ for pl in NFLP:
     t = nfl_by_id[pl["tid"]]
     n = pl["n"]
     real = [y for y in pl["yrs"] if y[2] is not None]
-    desc = (f"{n} contract: {pl.get('hdr', '')}, {m(pl['tv'])} total, {m(pl['fg'])} fully guaranteed. "
-            f"{m(pl['yrs'][0][6])} 2026 cap hit with the {t['name']}; dead money and cap savings if cut or traded.")
+    desc = clip(f"{n} contract: {pl.get('hdr', '')}, {m(pl['tv'])} total, {m(pl['fg'])} guaranteed. "
+                f"{m(pl['yrs'][0][6])} 2026 cap hit for the {nick(t['name'])}, plus dead money if cut or traded.")
     rows = "".join(f"<li>{y[0]}: cap hit ${y[6]:.2f}M" + (f", base salary ${y[2]:.2f}M" if y[2] is not None else " (void year)") +
                    f"; dead money if cut before June 1 ${y[7][0]:.2f}M</li>" for y in pl["yrs"])
     body = (f"<h1>{H.escape(n)} contract &amp; salary cap</h1>"
             f"<p>{H.escape(pl.get('pos') or '')}, <a href=\"/nfl/{slug(t['name'])}\">{H.escape(t['name'])}</a>. "
             f"Data as of {asof}.</p>" + summary_html(pl["sum"]) + "<h2>Contract by season</h2><ul>" + rows + "</ul>")
-    pages.append((f"/nfl/player/{pl['slug']}", f"{n} Contract, Cap Hit & Dead Money 2026 — {t['name']} | Cap Mechanics",
+    pages.append((f"/nfl/player/{pl['slug']}", fit(f"{n} Contract & Cap Hit 2026 | {nick(t['name'])}", f"{n} Contract & Cap Hit 2026"),
                   desc, body, f"nfl/player/{pl['slug']}.html"))
 for t in DATA["nba"]:
     s, n = slug(t["name"]), t["name"]
     top = sorted(t["p"], key=lambda r: -(r[3] or 0))[:5]
-    desc = (f"{n} salary cap 2026-27: {m(t['tp'])} payroll, {nba_tier(t['tp'])}. "
+    desc = clip(f"{n} salary cap 2026-27: {m(t['tp'])} payroll, {nba_tier(t['tp'])}. "
             f"Contracts, luxury tax, apron and hard-cap status. Updated {asof}.")
     body = (f"<h1>{H.escape(n)} salary cap 2026-27</h1>"
             f"<p>The {H.escape(n)} have a 2026-27 payroll of {m(t['tp'])}, {nba_tier(t['tp'])} "
             f"(cap {m(T['cap'])}, tax line {m(T['tax'])}). Data as of {asof}.</p>" + summary_html(t["sum"]) +
             "<h2>Biggest contracts</h2>" + ul(f"<a href=\"/nba/player/{pslug_of[(t['id'], r[0])]}\">{H.escape(r[0])}</a> — {m(r[3])}" for r in top if (t['id'], r[0]) in pslug_of))
-    pages.append((f"/nba/{s}", f"{n} Salary Cap 2026-27 — Payroll & Contracts | Cap Mechanics", desc, body, f"nba/{s}.html"))
+    pages.append((f"/nba/{s}", f"{n} Salary Cap & Payroll 2026-27", desc, body, f"nba/{s}.html"))
 
 YRS = ["2026-27", "2027-28", "2028-29", "2029-30", "2030-31"]
 nba_by_id = {t["id"]: t for t in DATA["nba"]}
@@ -167,19 +191,19 @@ for pl in DATA["nbaPlayers"]:
     n, ps = pl["n"], pl["slug"]
     yrs = [(YRS[i], v) for i, v in enumerate(pl["s"]) if v is not None]
     total = sum(v for _, v in yrs)
-    desc = (f"{n} contract and salary: {m(pl['s'][0])} in 2026-27 with the {t['name']}, {m(total)} over "
-            f"{len(yrs)} season{'s' if len(yrs) > 1 else ''} through {yrs[-1][0]}. Cap hit, trade and waiver scenarios.")
+    desc = clip(f"{n} contract and salary: {m(pl['s'][0])} in 2026-27 with the {t['name']}, {m(total)} over "
+                f"{len(yrs)} season{'s' if len(yrs) > 1 else ''} through {yrs[-1][0]}. Cap hit, trade and waiver scenarios.")
     body = (f"<h1>{H.escape(n)} contract &amp; salary</h1>"
             f"<p>{H.escape(pl['pos'])}, age {pl['age']}, <a href=\"/nba/{slug(t['name'])}\">{H.escape(t['name'])}</a>. "
             f"Data as of {asof}.</p>" + summary_html(PSUM[pl["slug"]]) +
             "<h2>Salary by season</h2>" + ul(f"{y}: ${v:.2f}M" for y, v in yrs))
-    pages.append((f"/nba/player/{ps}", f"{n} Contract & Salary 2026-27 — {t['name']} | Cap Mechanics", desc, body,
+    pages.append((f"/nba/player/{ps}", fit(f"{n} Contract & Salary 2026-27 | {nick(t['name'])}", f"{n} Contract & Salary 2026-27"), desc, body,
                   f"nba/player/{ps}.html"))
 
 for t in DATA["nfl"]:
     s, n = slug(t["name"]), t["name"]
     top = [r for r in t["p"] if r[5] == "A"][:5]
-    desc = (f"{n} salary cap 2026: {m(t['space'])} cap space, {m(t['dead'])} dead money, "
+    desc = clip(f"{n} salary cap 2026: {m(t['space'])} cap space, {m(t['dead'])} dead money, "
             f"{m(t.get('space27'))} projected 2027 space. Player cap hits and dead money. Updated {asof}.")
     body = (f"<h1>{H.escape(n)} salary cap 2026</h1>"
             f"<p>The {H.escape(n)} have {m(t['space'])} in 2026 cap space, {m(t['active'])} in active contracts "
@@ -188,7 +212,7 @@ for t in DATA["nfl"]:
             (("<h2>Player contracts</h2>" + ul(f"<a href=\"/nfl/player/{nflp_slug[(t['id'], r[0])]}\">{H.escape(r[0])}</a> — "
                f"{m(r[1])} cap hit" for r in t["p"] if (t["id"], r[0]) in nflp_slug)) if any((t["id"], r[0]) in nflp_slug for r in t["p"]) else "") +
             "<h2>Largest dead money</h2>" + ul(f"{H.escape(r[0])} — {m(r[1])}" for r in sorted(t.get("deadList", []), key=lambda r: -r[1])[:5]))
-    pages.append((f"/nfl/{s}", f"{n} Salary Cap 2026 — Cap Space & Dead Money | Cap Mechanics", desc, body, f"nfl/{s}.html"))
+    pages.append((f"/nfl/{s}", f"{n} Salary Cap 2026: Space & Dead Money", desc, body, f"nfl/{s}.html"))
 
 _tname = {f"/nba/{slug(t['name'])}": t["name"] for t in DATA["nba"]}
 _tname.update({f"/nfl/{slug(t['name'])}": t["name"] for t in DATA["nfl"]})
@@ -202,6 +226,20 @@ for _p, *_ in pages:
     elif _p in _pteam:
         tp, pn = _pteam[_p]
         CRUMBS[_p] = base + [(_tname[tp], tp), (pn, _p)]
+# Icons and the web manifest are copied as-is from src/static.
+for _f in os.listdir(os.path.join(ROOT, "src", "static")):
+    shutil.copy(os.path.join(ROOT, "src", "static", _f), os.path.join(PUB, _f))
+_adir = os.path.join(PUB, "assets")
+if os.path.isdir(_adir):
+    shutil.rmtree(_adir)
+for _rel, _txt in ASSETS.items():
+    write(_rel, _txt)
+# Player pages for players no longer in the data are removed, so old numbers are never served.
+_keep = {os.path.join(PUB, p[4]) for p in pages}
+for _d in ("nba/player", "nfl/player"):
+    for _f in os.listdir(os.path.join(PUB, _d)) if os.path.isdir(os.path.join(PUB, _d)) else []:
+        if _f.endswith(".html") and os.path.join(PUB, _d, _f) not in _keep:
+            os.remove(os.path.join(PUB, _d, _f))
 for path, title, desc, body, rel in pages:
     write(rel, page(path, title, desc, body))
 # Unknown URLs fall back to the home view.
@@ -213,8 +251,19 @@ for _tid in sorted({p["tid"] for p in NFLP}):
     write(f"nfl/players/{_tid}.json", json.dumps({p["slug"]: p for p in NFLP if p["tid"] == _tid},
                                                   separators=(",", ":"), ensure_ascii=False))
 write("nba/player-summaries.json", json.dumps(PSUM, separators=(",", ":"), ensure_ascii=False))
+# Render every page in a headless browser so crawlers get the full content (falls back to summaries).
+FPS = prerender(PUB, [(p[0], p[4]) for p in pages])
+# Sitemap lastmod = the date a page's content last changed, not today's date for every page.
+_lmf = os.path.join(ROOT, "data", "_lastmod.json")
+_lm = json.load(open(_lmf)) if os.path.exists(_lmf) else {}
+if FPS:
+    for _p, _fp in FPS.items():
+        if _lm.get(_p, [None])[0] != _fp:
+            _lm[_p] = [_fp, asof]
+    _lm = {k: v for k, v in _lm.items() if any(k == p[0] for p in pages)}
+    open(_lmf, "w").write(json.dumps(_lm, indent=0, sort_keys=True))
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-      + "".join(f"  <url><loc>{SITE}{'/' if p[0] == '/' else p[0]}</loc><lastmod>{asof}</lastmod></url>\n" for p in pages)
+      + "".join(f"  <url><loc>{SITE}{'/' if p[0] == '/' else p[0]}</loc><lastmod>{_lm.get(p[0], [None, asof])[1]}</lastmod></url>\n" for p in pages)
       + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 print(f"built {len(pages)} pages into public/ (+404, sitemap.xml, robots.txt)")
