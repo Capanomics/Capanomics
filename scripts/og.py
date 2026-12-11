@@ -1,4 +1,4 @@
-"""Share images (1200x630) for social cards: one per team, player and section page.
+"""Share images (1200x630) for social cards: one per team and section page (player pages use their team's).
 
 Each card is a small HTML page drawn in headless Chromium and saved as a JPEG under
 public/og/. A card is only redrawn when its content changes (hashes kept in
@@ -121,24 +121,7 @@ def cards(DATA, T, NFLP, cols, slug, nba_tier):
                 + _figs([("2026 cap space", _m(t["space"]), "pos" if t["space"] >= 0 else "neg"), ("Dead money", _m(t["dead"]), ""),
                          ("2027 effective space", _m(t["eff27"]), "pos" if t["eff27"] >= 0 else "neg")]) + "</div>" + bar)
         out.append((f"/nfl/{slug(t['name'])}", _page(c1, c2, body)))
-    nba_by = {t["id"]: t for t in DATA["nba"]}
-    YRS = ["2026-27", "2027-28", "2028-29", "2029-30", "2030-31"]
-    for pl in DATA["nbaPlayers"]:
-        t = nba_by[pl["tid"]]
-        c1, c2 = _col(cols, "nba", t["id"])
-        yrs = [(YRS[i], v) for i, v in enumerate(pl["s"]) if v is not None]
-        body = (f"<div class='in'><div class='k'>{H.escape(pl['pos'])}, {H.escape(t['name'])}</div><div class='n'>{H.escape(pl['n'])}</div>"
-                + _figs([("2026-27 salary", _m(pl["s"][0], 2), ""), ("Owed from here", _m(sum(v for _, v in yrs)), ""),
-                         ("Through", yrs[-1][0], "s")]) + "</div>")
-        out.append((f"/nba/player/{pl['slug']}", _page(c1, c2, body)))
-    nfl_by = {t["id"]: t for t in DATA["nfl"]}
-    for pl in NFLP:
-        t = nfl_by[pl["tid"]]
-        c1, c2 = _col(cols, "nfl", t["id"])
-        body = (f"<div class='in'><div class='k'>{H.escape(pl.get('pos') or 'Player')}, {H.escape(t['name'])}</div><div class='n'>{H.escape(pl['n'])}</div>"
-                + _figs([("2026 cap hit", _m(pl["yrs"][0][6], 2), ""), ("Contract", _m(pl.get("tv")), ""),
-                         ("Guaranteed", _m(pl.get("fg")), "")]) + "</div>")
-        out.append((f"/nfl/player/{pl['slug']}", _page(c1, c2, body)))
+    # Player pages reuse their team's card (thousands of player cards would bloat the site for little gain).
     return out
 
 

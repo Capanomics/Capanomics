@@ -95,6 +95,7 @@ def nba_tier(p):
 CRUMBS = {}
 LD = {}  # path -> extra schema.org objects for that page
 OG = set()  # paths that have a share image
+OG_ALIAS = {}  # player page -> its team page's card
 ORG_ID, PERSON_ID = SITE + "/#org", SITE + "/about#ian-mendez"
 ORG = {"@type": "Organization", "@id": ORG_ID, "name": "Cap Mechanics", "url": SITE + "/", "logo": SITE + "/icon-512.png",
        "founder": {"@id": PERSON_ID}}
@@ -109,8 +110,9 @@ def page(path, title, desc, body_html):
             f"<meta property=\"og:title\" content=\"{t}\">\n<meta property=\"og:description\" content=\"{d}\">\n"
             f"<meta property=\"og:url\" content=\"{url}\">\n<meta property=\"og:type\" content=\"website\">\n"
             f"<meta property=\"og:site_name\" content=\"Cap Mechanics\">")
-    if path in OG:
-        img = f"{SITE}/{og_rel(path)}"
+    card = OG_ALIAS.get(path, path)
+    if card in OG:
+        img = f"{SITE}/{og_rel(card)}"
         head += (f"\n<meta property=\"og:image\" content=\"{img}\">\n<meta property=\"og:image:width\" content=\"1200\">"
                  f"\n<meta property=\"og:image:height\" content=\"630\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">"
                  f"\n<meta name=\"twitter:image\" content=\"{img}\">")
@@ -283,6 +285,8 @@ for _pl in NFLP:
         "about": {"@type": "Person", "name": _pl["n"], "memberOf": {"@type": "SportsTeam", "name": nfl_by_id[_pl["tid"]]["name"]}}}, ORG, PERSON]
 # Share images (redrawn only when a card's content changes).
 OG = build_og(PUB, ROOT, DATA, T, NFLP, open(os.path.join(ROOT, "src", "app.html")).read(), slug, nba_tier)
+OG_ALIAS = {f"/nba/player/{p['slug']}": f"/nba/{slug(nba_by_id[p['tid']]['name'])}" for p in DATA["nbaPlayers"]}
+OG_ALIAS.update({f"/nfl/player/{p['slug']}": f"/nfl/{slug(nfl_by_id[p['tid']]['name'])}" for p in NFLP})
 # Player pages for players no longer in the data are removed, so old numbers are never served.
 _keep = {os.path.join(PUB, p[4]) for p in pages}
 for _d in ("nba/player", "nfl/player"):
