@@ -92,6 +92,11 @@ def nba_tier(p):
 
 
 CRUMBS = {}
+LD = {}  # path -> extra schema.org objects for that page
+ORG_ID, PERSON_ID = SITE + "/#org", SITE + "/about#ian-mendez"
+ORG = {"@type": "Organization", "@id": ORG_ID, "name": "Cap Mechanics", "url": SITE + "/", "logo": SITE + "/icon-512.png",
+       "founder": {"@id": PERSON_ID}}
+PERSON = {"@type": "Person", "@id": PERSON_ID, "name": "Ian Méndez", "url": SITE + "/about", "worksFor": {"@id": ORG_ID}}
 
 
 def page(path, title, desc, body_html):
@@ -102,11 +107,14 @@ def page(path, title, desc, body_html):
             f"<meta property=\"og:title\" content=\"{t}\">\n<meta property=\"og:description\" content=\"{d}\">\n"
             f"<meta property=\"og:url\" content=\"{url}\">\n<meta property=\"og:type\" content=\"website\">\n"
             f"<meta name=\"twitter:card\" content=\"summary\">\n<meta property=\"og:site_name\" content=\"Cap Mechanics\">")
+    graph = list(LD.get(path, []))
     crumbs = CRUMBS.get(path)
     if crumbs:
-        ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + p} for i, (n, p) in enumerate(crumbs)]}
-        head += "\n<script type=\"application/ld+json\">" + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + p} for i, (n, p) in enumerate(crumbs)]})
+    if graph:
+        ld = {"@context": "https://schema.org", "@graph": graph}
+        head += "\n<script type=\"application/ld+json\">" + json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
     out = app.replace(f"<title>{DEFAULT_TITLE}</title>", head, 1)
     # Crawlable summary inside #app; the app replaces it on load.
     out = out.replace('<main class="wrap" id="app"></main>', f'<main class="wrap" id="app">{body_html}</main>', 1)
@@ -153,6 +161,10 @@ gl_body = "<h1>Salary cap glossary</h1><p>Plain-English definitions of NBA and N
 pages.append(("/glossary", "Salary Cap Glossary: NBA & NFL Terms | Cap Mechanics",
               "Plain-English definitions of salary cap terms: luxury tax, aprons, hard cap, mid-level exception, "
               "Bird rights, dead money, rollover, restructures and more.", gl_body, "glossary.html"))
+pages.append(("/about", "About Cap Mechanics: Who Runs It and Our Sources",
+              "Cap Mechanics tracks the NBA and NFL salary cap for every team, updated daily by Ian Méndez: what it covers, where the numbers come from and what's estimated.",
+              "<h1>About Cap Mechanics</h1><p>Cap Mechanics tracks the salary cap for every NBA and NFL team and explains it in plain English. "
+              "It is built and updated daily by Ian Méndez, from JJNBA and Over The Cap team cap sheets.</p>", "about.html"))
 pages.append(("/compare", "NBA vs NFL Salary Cap Compared — Cap Mechanics",
               "How the NBA's soft cap and luxury tax compare with the NFL's hard cap: spending limits, signing bonuses, dead money, trades and what happens when teams go over.",
               "<h1>NBA vs NFL salary cap</h1>", "compare.html"))
@@ -234,6 +246,32 @@ if os.path.isdir(_adir):
     shutil.rmtree(_adir)
 for _rel, _txt in ASSETS.items():
     write(_rel, _txt)
+# Structured data per page type.
+LD["/"] = [ORG, PERSON, {"@type": "WebSite", "@id": SITE + "/#website", "name": "Cap Mechanics", "url": SITE + "/",
+                          "description": "NBA and NFL salary cap tracker for every team, updated daily.", "publisher": {"@id": ORG_ID}}]
+LD["/about"] = [{"@type": "AboutPage", "name": "About Cap Mechanics", "url": SITE + "/about", "mainEntity": {"@id": ORG_ID}}, ORG, PERSON]
+_lg = {"nba": ("National Basketball Association", "Basketball"), "nfl": ("National Football League", "American football")}
+for _key, _lname, _desc in (("nba", "NBA team payrolls 2026-27", "2026-27 payroll, luxury tax and apron status for all 30 NBA teams."),
+                            ("nfl", "NFL team cap space 2026", "2026 cap space, dead money and 2027 projections for all 32 NFL teams.")):
+    LD["/" + _key] = [{"@type": "Dataset", "name": _lname, "description": _desc, "url": SITE + "/" + _key, "dateModified": asof,
+                       "isAccessibleForFree": True, "creator": {"@id": ORG_ID}, "keywords": ["salary cap", _key.upper()]}, ORG]
+for _key, _teams in (("nba", DATA["nba"]), ("nfl", DATA["nfl"])):
+    for _t in _teams:
+        _p = f"/{_key}/{slug(_t['name'])}"
+        LD[_p] = [{"@type": "WebPage", "url": SITE + _p, "dateModified": asof, "author": {"@id": PERSON_ID}, "publisher": {"@id": ORG_ID},
+                   "about": {"@type": "SportsTeam", "name": _t["name"], "sport": _lg[_key][1],
+                             "memberOf": {"@type": "SportsOrganization", "name": _lg[_key][0]}}},
+                  {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                                                     for q, a in _t.get("faq", [])]},
+                  ORG, PERSON]
+for _pl in DATA["nbaPlayers"]:
+    LD[f"/nba/player/{_pl['slug']}"] = [{"@type": "WebPage", "url": f"{SITE}/nba/player/{_pl['slug']}", "dateModified": asof,
+        "author": {"@id": PERSON_ID}, "publisher": {"@id": ORG_ID},
+        "about": {"@type": "Person", "name": _pl["n"], "memberOf": {"@type": "SportsTeam", "name": nba_by_id[_pl["tid"]]["name"]}}}, ORG, PERSON]
+for _pl in NFLP:
+    LD[f"/nfl/player/{_pl['slug']}"] = [{"@type": "WebPage", "url": f"{SITE}/nfl/player/{_pl['slug']}", "dateModified": asof,
+        "author": {"@id": PERSON_ID}, "publisher": {"@id": ORG_ID},
+        "about": {"@type": "Person", "name": _pl["n"], "memberOf": {"@type": "SportsTeam", "name": nfl_by_id[_pl["tid"]]["name"]}}}, ORG, PERSON]
 # Player pages for players no longer in the data are removed, so old numbers are never served.
 _keep = {os.path.join(PUB, p[4]) for p in pages}
 for _d in ("nba/player", "nfl/player"):
@@ -265,5 +303,74 @@ if FPS:
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>{SITE}{'/' if p[0] == '/' else p[0]}</loc><lastmod>{_lm.get(p[0], [None, asof])[1]}</lastmod></url>\n" for p in pages)
       + "</urlset>\n")
-write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n# Plain-text site summary for AI tools: {SITE}/llms.txt\n")
+
+
+def llms_txt():
+    """A plain-Markdown summary of the site for AI assistants, rebuilt with every data refresh."""
+    nba, nfl = DATA["nba"], DATA["nfl"]
+    nba_s = sorted(nba, key=lambda t: -t["tp"])
+    nfl_s = sorted(nfl, key=lambda t: -t["space"])
+    taxed = [t for t in nba if t["tp"] > T["tax"]]
+    a2 = [t for t in nba if t["tp"] >= T["a2"]]
+    dead = sorted(nfl, key=lambda t: -t["dead"])
+    eff = sorted(nfl, key=lambda t: -t["eff27"])
+    U = lambda p: SITE + p
+    L = [
+        "# Cap Mechanics",
+        "",
+        "> NBA and NFL salary cap tracker for every team: payrolls, cap space, luxury tax and apron status, dead money, "
+        "player contracts and plain-English explanations of the rules. Updated daily. Run by Ian Méndez.",
+        "",
+        f"Numbers below are as of {asof}. Every page on the site shows its own update date.",
+        "",
+        "## What the site covers",
+        "",
+        f"- All 30 NBA teams for the 2026-27 season: payroll against the ${T['cap']:.3f}M salary cap, the ${T['tax']:.3f}M luxury tax line, "
+        f"the ${T['a1']:.3f}M first apron and the ${T['a2']:.3f}M second apron; hard caps, exceptions, tax bills and every contract.",
+        "- All 32 NFL teams for 2026: cap space against the $301.2M cap, adjusted cap, dead money, the full active roster's cap hits, "
+        "2027 cap space and effective cap space, and money committed through 2030.",
+        f"- {len(DATA['nbaPlayers'])} NBA player contract pages and {len(NFLP)} NFL player contract pages, with cut, trade and waiver scenarios.",
+        "- Tools: an NBA trade machine that checks salary matching and apron rules, an NBA trade deadline tracker, and an NBA vs NFL cap comparison.",
+        "",
+        "## Sources and updates",
+        "",
+        "- NBA payrolls and contracts: JJNBA team cap sheets; career earnings from Basketball-Reference.",
+        "- NFL cap figures and contracts: Over The Cap.",
+        "- League rules: the NBA and NFL collective bargaining agreements and league announcements.",
+        "- Data refreshes every morning (US Eastern). Tax bills and 2027 figures are estimates and projections, labeled as such on the site.",
+        "",
+        "## Key pages",
+        "",
+        f"- [NBA salary cap 2026-27, all 30 teams]({U('/nba')}): payrolls ranked against the cap, tax and aprons.",
+        f"- [NFL salary cap 2026, all 32 teams]({U('/nfl')}): cap space, dead money and 2027 projections.",
+        f"- [Salary cap glossary]({U('/glossary')}): plain-English definitions of cap terms.",
+        f"- [NBA trade machine]({U('/trade')}): checks whether a trade works under 2026-27 rules.",
+        f"- [NBA trade deadline tracker]({U('/deadline')}): teams near the tax line, hard-capped teams, expiring contracts.",
+        f"- [NBA vs NFL salary cap]({U('/compare')}): how a soft cap and a hard cap differ.",
+        f"- [About Cap Mechanics]({U('/about')}): who runs the site, sources and update schedule.",
+        "",
+        f"## Current headlines (as of {asof})",
+        "",
+        f"- Highest NBA payroll: {nba_s[0]['name']}, {m(nba_s[0]['tp'])}. Lowest: {nba_s[-1]['name']}, {m(nba_s[-1]['tp'])}.",
+        f"- NBA teams over the luxury tax line: {len(taxed)}; above the second apron: {len(a2)}.",
+        f"- Most NFL 2026 cap space: {nfl_s[0]['name']}, {m(nfl_s[0]['space'])}. Least: {nfl_s[-1]['name']}, {m(nfl_s[-1]['space'])}.",
+        f"- Most NFL dead money: {dead[0]['name']}, {m(dead[0]['dead'])}.",
+        f"- Most projected 2027 NFL effective cap space: {eff[0]['name']}, {m(eff[0]['eff27'])}.",
+        "",
+        "## Answers by team",
+        "",
+        "Each team page answers questions like \"How much cap space do the Dolphins have?\" or \"Are the Warriors over the luxury tax?\" "
+        "in its first lines, then shows every contract.",
+        "",
+        "### NBA teams (2026-27 payroll)",
+        "",
+    ]
+    L += [f"- [{t['name']} salary cap]({U('/nba/' + slug(t['name']))}): {m(t['tp'])} payroll, {nba_tier(t['tp'])}." for t in sorted(nba, key=lambda t: t["name"])]
+    L += ["", "### NFL teams (2026 cap space)", ""]
+    L += [f"- [{t['name']} salary cap]({U('/nfl/' + slug(t['name']))}): {m(t['space'])} cap space, {m(t['dead'])} dead money." for t in sorted(nfl, key=lambda t: t["name"])]
+    return "\n".join(L) + "\n"
+
+
+write("llms.txt", llms_txt())
 print(f"built {len(pages)} pages into public/ (+404, sitemap.xml, robots.txt)")

@@ -40,7 +40,8 @@ GRAB = """() => {
   const c = app.cloneNode(true);
   c.querySelectorAll('#count').forEach(e => e.remove());
   const on = document.querySelector('nav.tabs a.on');
-  return {html: app.innerHTML, text: c.innerText, body: document.body.className, nav: on ? on.dataset.v : ''};
+  const foot = document.querySelector('#foot');
+  return {html: app.innerHTML, text: c.innerText, foot: foot ? foot.innerHTML : '', body: document.body.className, nav: on ? on.dataset.v : ''};
 }"""
 
 
@@ -110,6 +111,8 @@ def prerender(pub, pages):
         f = os.path.join(pub, rel)
         s = open(f).read()
         s = re.sub(r'(<main class="wrap" id="app">).*?(</main>)', lambda m: m.group(1) + r["html"] + m.group(2), s, count=1, flags=re.S)
+        if r.get("foot"):
+            s = s.replace('<div class="wrap" id="foot"></div>', '<div class="wrap" id="foot">' + r["foot"] + '</div>', 1)
         if r["body"]:
             s = s.replace("<body>", f'<body class="{r["body"]}">', 1)
         if r["nav"]:

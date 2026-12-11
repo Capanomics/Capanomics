@@ -437,6 +437,61 @@ def nfl_players(data):
     return out
 
 
+def _plain_m(v, d=1):
+    return ("-$" if v < 0 else "$") + f"{abs(v):.{d}f}M"
+
+
+def nba_faq(t, T, rank):
+    """Common questions about an NBA team, each answered in its first sentence. Plain text (also used for FAQPage data)."""
+    n, nk, p = t["name"], nick(t["name"]), t["tp"]
+    pm = _plain_m
+    q = [(f"How much is the {n} payroll for 2026-27?",
+          f"The {nk} have a 2026-27 payroll of {pm(p)}, the {ordinal(rank)}-highest of 30 NBA teams, against a {pm(T['cap'], 3)} salary cap.")]
+    if p > T["tax"]:
+        bill = _nba_tax(p, T, t.get("rep"))
+        q.append((f"Are the {n} over the luxury tax?",
+                  f"Yes. The {nk} are {pm(p - T['tax'])} over the {pm(T['tax'], 3)} luxury tax line, for an estimated tax bill of {pm(bill)}"
+                  f"{' at repeater rates' if t.get('rep') else ''} if their payroll holds through the end of the season."))
+    else:
+        q.append((f"Are the {n} over the luxury tax?",
+                  f"No. The {nk} are {pm(T['tax'] - p)} under the {pm(T['tax'], 3)} luxury tax line, so they currently owe no tax."))
+    if p < T["cap"]:
+        q.append((f"Do the {n} have cap space?",
+                  f"Yes. The {nk} are {pm(T['cap'] - p)} under the {pm(T['cap'], 3)} salary cap, room they can use to sign free agents or absorb salary in trades."))
+    else:
+        q.append((f"Do the {n} have cap space?",
+                  f"No. The {nk} are {pm(p - T['cap'])} over the {pm(T['cap'], 3)} salary cap, so they add players through exceptions, trades and minimum contracts."))
+    lvl = (t.get("hc") or {}).get("level")
+    if lvl in ("a1", "a2"):
+        line = T[lvl]
+        q.append((f"Are the {n} hard-capped?",
+                  f"Yes. The {nk} are hard-capped at the {'first' if lvl == 'a1' else 'second'} apron of {pm(line, 3)} for the rest of 2026-27, "
+                  f"which leaves {pm(line - p)} of room."))
+    top = sorted(t["p"], key=lambda r: -(r[3] or 0))[0]
+    q.append((f"Who has the biggest contract on the {n}?",
+              f"{top[0]} has the largest 2026-27 salary on the {nk} at {pm(top[3], 2)}, {top[3] / p * 100:.0f}% of the team's payroll."))
+    return q
+
+
+def nfl_faq(t, rank, rank27):
+    n, nk, pm = t["name"], nick(t["name"]), _plain_m
+    q = [(f"How much cap space do the {n} have in 2026?",
+          f"The {nk} have {pm(t['space'])} of 2026 cap space, {ordinal(rank)} of 32 NFL teams, on an adjusted cap of {pm(t['adj'])}.")]
+    dl = sorted(t.get("deadList") or [], key=lambda r: -r[1])
+    lead = f", led by {dl[0][0]} ({pm(dl[0][1])})" if dl else ""
+    q.append((f"How much dead money do the {n} have?",
+              f"The {nk} carry {pm(t['dead'])} of dead money in 2026, {t['dead'] / t['adj'] * 100:.0f}% of their adjusted cap, for players no longer on the team{lead}."))
+    if t.get("space27") is not None and t.get("eff27") is not None:
+        q.append((f"How much cap space will the {n} have in 2027?",
+                  f"The {nk} project to {pm(t['space27'])} of 2027 cap space against the projected $327M cap, or {pm(t['eff27'])} of effective cap space "
+                  f"({ordinal(rank27)} of 32) once the roster is filled and draft picks are signed. Any 2026 room they roll over adds to both."))
+    act = [r for r in t["p"] if r[5] == "A"] or t["p"]
+    top = max(act, key=lambda r: r[1])
+    q.append((f"Who has the biggest cap hit on the {n}?",
+              f"{top[0]} has the largest 2026 cap hit on the {nk}{chr(39) if nk.endswith('s') else chr(39) + 's'} active roster at {pm(top[1], 2)}, {top[1] / 301.2 * 100:.1f}% of the $301.2M cap."))
+    return q
+
+
 def add_explainers(data, T, M=None):
     """Attach summaries and the glossary to the site data."""
     nba_rank = {t["id"]: i + 1 for i, t in enumerate(sorted(data["nba"], key=lambda t: -t["tp"]))}
@@ -444,8 +499,10 @@ def add_explainers(data, T, M=None):
     nfl_rank27 = {t["id"]: i + 1 for i, t in enumerate(sorted(data["nfl"], key=lambda t: -t["eff27"]))}
     for t in data["nba"]:
         t["sum"] = nba_summary(t, T, data["asof"], nba_rank[t["id"]])
+        t["faq"] = nba_faq(t, T, nba_rank[t["id"]])
     for t in data["nfl"]:
         t["sum"] = nfl_summary(t, nfl_rank[t["id"]], nfl_rank27[t["id"]])
+        t["faq"] = nfl_faq(t, nfl_rank[t["id"]], nfl_rank27[t["id"]])
     if M:
         data["nbaPlayers"] = nba_players(data, T, M)
     data["nflPlayers"] = nfl_players(data)

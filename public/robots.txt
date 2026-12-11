@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://www.capmechanics.com/sitemap.xml
+# Plain-text site summary for AI tools: https://www.capmechanics.com/llms.txt

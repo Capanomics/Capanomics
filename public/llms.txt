@@ -1,0 +1,109 @@
+# Cap Mechanics
+
+> NBA and NFL salary cap tracker for every team: payrolls, cap space, luxury tax and apron status, dead money, player contracts and plain-English explanations of the rules. Updated daily. Run by Ian Méndez.
+
+Numbers below are as of 2026-12-11. Every page on the site shows its own update date.
+
+## What the site covers
+
+- All 30 NBA teams for the 2026-27 season: payroll against the $164.961M salary cap, the $200.428M luxury tax line, the $209.015M first apron and the $221.686M second apron; hard caps, exceptions, tax bills and every contract.
+- All 32 NFL teams for 2026: cap space against the $301.2M cap, adjusted cap, dead money, the full active roster's cap hits, 2027 cap space and effective cap space, and money committed through 2030.
+- 436 NBA player contract pages and 53 NFL player contract pages, with cut, trade and waiver scenarios.
+- Tools: an NBA trade machine that checks salary matching and apron rules, an NBA trade deadline tracker, and an NBA vs NFL cap comparison.
+
+## Sources and updates
+
+- NBA payrolls and contracts: JJNBA team cap sheets; career earnings from Basketball-Reference.
+- NFL cap figures and contracts: Over The Cap.
+- League rules: the NBA and NFL collective bargaining agreements and league announcements.
+- Data refreshes every morning (US Eastern). Tax bills and 2027 figures are estimates and projections, labeled as such on the site.
+
+## Key pages
+
+- [NBA salary cap 2026-27, all 30 teams](https://www.capmechanics.com/nba): payrolls ranked against the cap, tax and aprons.
+- [NFL salary cap 2026, all 32 teams](https://www.capmechanics.com/nfl): cap space, dead money and 2027 projections.
+- [Salary cap glossary](https://www.capmechanics.com/glossary): plain-English definitions of cap terms.
+- [NBA trade machine](https://www.capmechanics.com/trade): checks whether a trade works under 2026-27 rules.
+- [NBA trade deadline tracker](https://www.capmechanics.com/deadline): teams near the tax line, hard-capped teams, expiring contracts.
+- [NBA vs NFL salary cap](https://www.capmechanics.com/compare): how a soft cap and a hard cap differ.
+- [About Cap Mechanics](https://www.capmechanics.com/about): who runs the site, sources and update schedule.
+
+## Current headlines (as of 2026-12-11)
+
+- Highest NBA payroll: New York Knicks, $220.9M. Lowest: Brooklyn Nets, $160.1M.
+- NBA teams over the luxury tax line: 13; above the second apron: 0.
+- Most NFL 2026 cap space: Tennessee Titans, $38.4M. Least: Kansas City Chiefs, $1.9M.
+- Most NFL dead money: Miami Dolphins, $192.5M.
+- Most projected 2027 NFL effective cap space: Atlanta Falcons, $110.9M.
+
+## Answers by team
+
+Each team page answers questions like "How much cap space do the Dolphins have?" or "Are the Warriors over the luxury tax?" in its first lines, then shows every contract.
+
+### NBA teams (2026-27 payroll)
+
+- [Atlanta Hawks salary cap](https://www.capmechanics.com/nba/atlanta-hawks): $198.4M payroll, over the cap but under the luxury tax.
+- [Boston Celtics salary cap](https://www.capmechanics.com/nba/boston-celtics): $198.7M payroll, over the cap but under the luxury tax.
+- [Brooklyn Nets salary cap](https://www.capmechanics.com/nba/brooklyn-nets): $160.1M payroll, under the salary cap.
+- [Charlotte Hornets salary cap](https://www.capmechanics.com/nba/charlotte-hornets): $171.0M payroll, over the cap but under the luxury tax.
+- [Chicago Bulls salary cap](https://www.capmechanics.com/nba/chicago-bulls): $164.9M payroll, under the salary cap.
+- [Cleveland Cavaliers salary cap](https://www.capmechanics.com/nba/cleveland-cavaliers): $212.6M payroll, above the first apron.
+- [Dallas Mavericks salary cap](https://www.capmechanics.com/nba/dallas-mavericks): $189.3M payroll, over the cap but under the luxury tax.
+- [Denver Nuggets salary cap](https://www.capmechanics.com/nba/denver-nuggets): $219.2M payroll, above the first apron.
+- [Detroit Pistons salary cap](https://www.capmechanics.com/nba/detroit-pistons): $194.5M payroll, over the cap but under the luxury tax.
+- [Golden State Warriors salary cap](https://www.capmechanics.com/nba/golden-state-warriors): $220.8M payroll, above the first apron.
+- [Houston Rockets salary cap](https://www.capmechanics.com/nba/houston-rockets): $200.3M payroll, over the cap but under the luxury tax.
+- [Indiana Pacers salary cap](https://www.capmechanics.com/nba/indiana-pacers): $206.3M payroll, a luxury-tax team.
+- [LA Clippers salary cap](https://www.capmechanics.com/nba/la-clippers): $183.2M payroll, over the cap but under the luxury tax.
+- [Los Angeles Lakers salary cap](https://www.capmechanics.com/nba/los-angeles-lakers): $200.9M payroll, a luxury-tax team.
+- [Memphis Grizzlies salary cap](https://www.capmechanics.com/nba/memphis-grizzlies): $161.2M payroll, under the salary cap.
+- [Miami Heat salary cap](https://www.capmechanics.com/nba/miami-heat): $206.4M payroll, a luxury-tax team.
+- [Milwaukee Bucks salary cap](https://www.capmechanics.com/nba/milwaukee-bucks): $187.6M payroll, over the cap but under the luxury tax.
+- [Minnesota Timberwolves salary cap](https://www.capmechanics.com/nba/minnesota-timberwolves): $215.4M payroll, above the first apron.
+- [New Orleans Pelicans salary cap](https://www.capmechanics.com/nba/new-orleans-pelicans): $199.8M payroll, over the cap but under the luxury tax.
+- [New York Knicks salary cap](https://www.capmechanics.com/nba/new-york-knicks): $220.9M payroll, above the first apron.
+- [Oklahoma City Thunder salary cap](https://www.capmechanics.com/nba/oklahoma-city-thunder): $217.7M payroll, above the first apron.
+- [Orlando Magic salary cap](https://www.capmechanics.com/nba/orlando-magic): $220.3M payroll, above the first apron.
+- [Philadelphia 76ers salary cap](https://www.capmechanics.com/nba/philadelphia-76ers): $207.2M payroll, a luxury-tax team.
+- [Phoenix Suns salary cap](https://www.capmechanics.com/nba/phoenix-suns): $210.3M payroll, above the first apron.
+- [Portland Trail Blazers salary cap](https://www.capmechanics.com/nba/portland-trail-blazers): $192.1M payroll, over the cap but under the luxury tax.
+- [Sacramento Kings salary cap](https://www.capmechanics.com/nba/sacramento-kings): $196.9M payroll, over the cap but under the luxury tax.
+- [San Antonio Spurs salary cap](https://www.capmechanics.com/nba/san-antonio-spurs): $198.3M payroll, over the cap but under the luxury tax.
+- [Toronto Raptors salary cap](https://www.capmechanics.com/nba/toronto-raptors): $201.4M payroll, a luxury-tax team.
+- [Utah Jazz salary cap](https://www.capmechanics.com/nba/utah-jazz): $183.6M payroll, over the cap but under the luxury tax.
+- [Washington Wizards salary cap](https://www.capmechanics.com/nba/washington-wizards): $194.5M payroll, over the cap but under the luxury tax.
+
+### NFL teams (2026 cap space)
+
+- [Arizona Cardinals salary cap](https://www.capmechanics.com/nfl/arizona-cardinals): $6.1M cap space, $110.0M dead money.
+- [Atlanta Falcons salary cap](https://www.capmechanics.com/nfl/atlanta-falcons): $32.1M cap space, $81.1M dead money.
+- [Baltimore Ravens salary cap](https://www.capmechanics.com/nfl/baltimore-ravens): $4.3M cap space, $23.1M dead money.
+- [Buffalo Bills salary cap](https://www.capmechanics.com/nfl/buffalo-bills): $4.7M cap space, $52.2M dead money.
+- [Carolina Panthers salary cap](https://www.capmechanics.com/nfl/carolina-panthers): $3.8M cap space, $30.3M dead money.
+- [Chicago Bears salary cap](https://www.capmechanics.com/nfl/chicago-bears): $2.4M cap space, $30.3M dead money.
+- [Cincinnati Bengals salary cap](https://www.capmechanics.com/nfl/cincinnati-bengals): $7.7M cap space, $14.5M dead money.
+- [Cleveland Browns salary cap](https://www.capmechanics.com/nfl/cleveland-browns): $11.6M cap space, $122.9M dead money.
+- [Dallas Cowboys salary cap](https://www.capmechanics.com/nfl/dallas-cowboys): $17.3M cap space, $53.1M dead money.
+- [Denver Broncos salary cap](https://www.capmechanics.com/nfl/denver-broncos): $7.8M cap space, $14.6M dead money.
+- [Detroit Lions salary cap](https://www.capmechanics.com/nfl/detroit-lions): $32.6M cap space, $35.9M dead money.
+- [Green Bay Packers salary cap](https://www.capmechanics.com/nfl/green-bay-packers): $6.8M cap space, $50.6M dead money.
+- [Houston Texans salary cap](https://www.capmechanics.com/nfl/houston-texans): $6.6M cap space, $77.5M dead money.
+- [Indianapolis Colts salary cap](https://www.capmechanics.com/nfl/indianapolis-colts): $36.2M cap space, $75.3M dead money.
+- [Jacksonville Jaguars salary cap](https://www.capmechanics.com/nfl/jacksonville-jaguars): $7.3M cap space, $62.4M dead money.
+- [Kansas City Chiefs salary cap](https://www.capmechanics.com/nfl/kansas-city-chiefs): $1.9M cap space, $17.9M dead money.
+- [Las Vegas Raiders salary cap](https://www.capmechanics.com/nfl/las-vegas-raiders): $8.8M cap space, $62.1M dead money.
+- [Los Angeles Chargers salary cap](https://www.capmechanics.com/nfl/los-angeles-chargers): $25.1M cap space, $10.8M dead money.
+- [Los Angeles Rams salary cap](https://www.capmechanics.com/nfl/los-angeles-rams): $2.7M cap space, $15.4M dead money.
+- [Miami Dolphins salary cap](https://www.capmechanics.com/nfl/miami-dolphins): $2.6M cap space, $192.5M dead money.
+- [Minnesota Vikings salary cap](https://www.capmechanics.com/nfl/minnesota-vikings): $6.6M cap space, $64.9M dead money.
+- [New England Patriots salary cap](https://www.capmechanics.com/nfl/new-england-patriots): $7.5M cap space, $49.9M dead money.
+- [New Orleans Saints salary cap](https://www.capmechanics.com/nfl/new-orleans-saints): $7.1M cap space, $128.9M dead money.
+- [New York Giants salary cap](https://www.capmechanics.com/nfl/new-york-giants): $4.6M cap space, $49.8M dead money.
+- [New York Jets salary cap](https://www.capmechanics.com/nfl/new-york-jets): $10.2M cap space, $120.5M dead money.
+- [Philadelphia Eagles salary cap](https://www.capmechanics.com/nfl/philadelphia-eagles): $6.8M cap space, $93.7M dead money.
+- [Pittsburgh Steelers salary cap](https://www.capmechanics.com/nfl/pittsburgh-steelers): $9.1M cap space, $48.1M dead money.
+- [San Francisco 49ers salary cap](https://www.capmechanics.com/nfl/san-francisco-49ers): $31.3M cap space, $60.4M dead money.
+- [Seattle Seahawks salary cap](https://www.capmechanics.com/nfl/seattle-seahawks): $12.1M cap space, $8.7M dead money.
+- [Tampa Bay Buccaneers salary cap](https://www.capmechanics.com/nfl/tampa-bay-buccaneers): $15.6M cap space, $20.1M dead money.
+- [Tennessee Titans salary cap](https://www.capmechanics.com/nfl/tennessee-titans): $38.4M cap space, $64.3M dead money.
+- [Washington Commanders salary cap](https://www.capmechanics.com/nfl/washington-commanders): $23.1M cap space, $29.4M dead money.
