@@ -32,7 +32,7 @@ if _ga and not re.fullmatch(r"G-[A-Z0-9]{4,15}", _ga):
     raise SystemExit("site.json ga_measurement_id must look like G-XXXXXXX")
 app = app.replace("<!--ANALYTICS-->", (
     f'<script async src="https://www.googletagmanager.com/gtag/js?id={_ga}"></script>\n'
-    f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{_ga}',{{send_page_view:false}});</script>"
+    f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{_ga}');</script>"
 ) if _ga else "", 1)
 T = dict(re.findall(r"(\w+):([\d.]+)", re.search(r"const NBA_T = \{([^}]*)\}", app).group(1)))
 T = {k: float(v) for k, v in T.items()}

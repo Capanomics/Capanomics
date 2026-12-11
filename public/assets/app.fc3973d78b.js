@@ -681,6 +681,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.srch'))qclose()});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();qi.focus()}});
 
 const fitT=(full,short)=>full.length<=60?full:short;
+let ROUTED=false;
 function route(){if(timer){clearInterval(timer);timer=null}hideTip();closeTerm();
   const h=keyFromPath();let view='home',team=null,lg=null;
   const m=h.match(/^(nba|nfl)-([a-z]+)$/);let player=null;
@@ -706,7 +707,9 @@ function route(){if(timer){clearInterval(timer);timer=null}hideTip();closeTerm()
   if(!team&&!player)document.title=({nba:'NBA Salary Cap 2026-27: All 30 Team Payrolls — Cap Mechanics',nfl:"NFL Salary Cap 2026: All 32 Teams' Cap Space — Cap Mechanics",trade:'NBA Trade Machine 2026-27 — Cap Mechanics',deadline:'NBA Trade Deadline Tracker 2027 — Cap Mechanics',compare:'NBA vs NFL Salary Cap Compared — Cap Mechanics',glossary:'Salary Cap Glossary: NBA & NFL Terms | Cap Mechanics'})[view]||'Cap Mechanics — NBA & NFL Salary Cap Explorer';
   $$('#app tr[data-team]').forEach(el=>el.onclick=e=>{if(!e.target.closest('a'))go(el.dataset.team)});
   scrollTo(0,0);
-  try{if(window.gtag)gtag('event','page_view',{page_location:location.href,page_path:location.pathname,page_title:document.title})}catch(e){}}
+  /* Google's tag counts the first page view itself; the app reports only in-site navigation after that. */
+  try{if(window.gtag&&ROUTED)gtag('event','page_view',{page_location:location.href,page_path:location.pathname,page_title:document.title})}catch(e){}
+  ROUTED=true;}
 if(/^#(home|nba|nfl|trade|deadline|compare|glossary|(nba|nfl)-[a-z]+)$/i.test(location.hash))history.replaceState(null,'',P(location.hash.slice(1)));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target)return;e.preventDefault();const u=a.getAttribute('href');if(u!==location.pathname)history.pushState(null,'',u);route()});
 addEventListener('popstate',route);route();
