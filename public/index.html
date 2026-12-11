@@ -286,6 +286,7 @@ const TIER_COL={space:'#16a34a',over:'#2563eb',tax:'#f59e0b',a1:'#ea580c',a2:'#9
 
 const NBA = DATA.nba.map(t=>({...t,payroll:t.tp}));
 const NFL = DATA.nfl;
+NFL.forEach(t=>{t.roll=Math.max(0,t.space);t.eff27r=t.eff27+t.roll}); // if today's unused 2026 room were carried into 2027
 const nbaById = Object.fromEntries(NBA.map(t=>[t.id,t]));
 const nflById = Object.fromEntries(NFL.map(t=>[t.id,t]));
 
@@ -586,7 +587,7 @@ function nflRollover(){const pos=NFL.filter(t=>t.space>0),tot=pos.reduce((a,t)=>
     <div class="stat"><div class="lab">Unused 2026 room right now</div><div class="val">${fm(tot,0)}</div><div class="sm">${neg?`Across ${pos.length} teams with space; ${neg} at or over the line`:`All ${NFL.length} teams, totaled`}</div></div>
     ${top.map(t=>`<div class="stat"><div class="lab">${t.name}</div><div class="val">${fm(t.space)}</div><div class="sm">Would add this to its 2027 cap if the season ended today</div></div>`).join('')}
   </div>
-  <p class="note">The 2027 numbers elsewhere on this page leave rollover out, so a team with room left this year will have that much more in 2027 than shown. Unspent cap isn't unspent cash: teams still must pay at least 90% of the cap in cash over each multi-year period (see the cash floor below).</p>`}
+  <p class="note">The "2027 effective + rollover" view above adds today's leftover room to each team's 2027 number. Unspent cap isn't unspent cash: teams still must pay at least 90% of the cap in cash over each multi-year period (see the cash floor below).</p>`}
 function viewNFL(){const most=NFL.slice().sort((a,b)=>b.space-a.space)[0];const dead=NFL.reduce((a,t)=>a+t.dead,0);
   return `<section class="hero"><div class="kicker">NFL · 2026 league year · hard cap</div><h1>Every dollar counts,<br>just not always this year.</h1>
   <p class="lede">The NFL has a <b>hard cap</b>: no team may exceed it, ever. But because signing bonuses are spread across a contract and unused room rolls forward, the real game is <i>when</i> money hits the books.</p></section>
@@ -598,10 +599,10 @@ function viewNFL(){const most=NFL.slice().sort((a,b)=>b.space-a.space)[0];const 
     <div class="stat"><div class="lab">Over 2027 projected cap</div><div class="val">${NFL.filter(t=>t.space27<0).length} teams</div><div class="sm">vs $327M projection, before rollover</div></div>
   </div>
   <h2 id="nfl-board">League board</h2><p class="note">Cap space by team, as of ${DATA.asof}. Click any team for its full page.</p>
-  <div class="toolbar"><div class="seg" id="nflView">${[['2026','2026 cap space'],['2027','2027 effective space (proj.)'],['dead','2026 dead money']].map(([v,l])=>`<button data-v="${v}" class="${state.nflView===v?'on':''}">${l}</button>`).join('')}</div><div class="seg" id="nflConf">${['All','AFC','NFC'].map(c=>`<button data-v="${c}" class="${state.nflConf===c?'on':''}">${c}</button>`).join('')}</div></div>
+  <div class="toolbar"><div class="seg" id="nflView">${[['2026','2026 space'],['2027','2027 effective'],['2027r','2027 + rollover'],['dead','Dead money']].map(([v,l])=>`<button data-v="${v}" class="${state.nflView===v?'on':''}">${l}</button>`).join('')}</div><div class="seg" id="nflConf">${['All','AFC','NFC'].map(c=>`<button data-v="${c}" class="${state.nflConf===c?'on':''}">${c}</button>`).join('')}</div></div>
   <div class="chart" id="nflChart"></div>
   <div class="tablewrap" style="margin-top:14px"><table class="tb" id="nflTable"></table></div>
-  <p class="note">"Effective" 2027 space assumes a full 51-man roster plus the projected rookie class. 2027 uses a $327M base and excludes 2026 rollover.</p>
+  <p class="note">"Effective" 2027 space assumes a full 51-man roster plus the projected rookie class, on a $327M projected base. "Effective + rollover" also adds each team's unused 2026 room as of ${DATA.asof}, as if the season ended today. The real carryover is set the day after a team's last regular-season game and is usually a bit smaller, since injury signings use some room first. ${TM('rollover','How rollover works')}.</p>
   ${nflRollover()}
   <h2 id="nfl-learn">How it works</h2>
   <div class="grid g3">
@@ -633,7 +634,7 @@ function mountNFL(){drawNflHist();drawNflChart();drawNflTable();bindJumps();['rs
   $('#nflView').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.nflView=b.dataset.v;$('#nflView').querySelectorAll('button').forEach(z=>z.classList.toggle('on',z===b));drawNflChart()});
   $('#nflConf').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.nflConf=b.dataset.v;$('#nflConf').querySelectorAll('button').forEach(z=>z.classList.toggle('on',z===b));drawNflChart();drawNflTable()});}
 function drawNflHist(){$('#nflHist').innerHTML=barsSvg(NFL_HIST.map(([y,v])=>[String(y)+(y===2027?'*':''),v,y===2027?'#a7f3d0':'#059669']),{h:200})}
-function drawNflChart(){const v=state.nflView;const key=v==='2026'?'space':v==='2027'?'eff27':'dead';
+function drawNflChart(){const v=state.nflView;const key=v==='2026'?'space':v==='2027'?'eff27':v==='2027r'?'eff27r':'dead';
   const teams=NFL.filter(t=>state.nflConf==='All'||t.conf===state.nflConf).sort((a,b)=>b[key]-a[key]);
   const W=1100,L=180,R=70,rowH=21,top=24,H=top+teams.length*rowH+20;const vals=teams.map(t=>t[key]);const lo=Math.min(0,...vals),hi=Math.max(...vals);
   const x=z=>L+(z-lo)/(hi-lo||1)*(W-L-R);let s=`<svg viewBox="0 0 ${W} ${H}">`;
@@ -641,11 +642,11 @@ function drawNflChart(){const v=state.nflView;const key=v==='2026'?'space':v==='
   teams.forEach((t,i)=>{const y=top+i*rowH,val=t[key];const col=teamCol('nfl',t.id);
     s+=`<g class="row" data-team="#nfl-${t.id.toLowerCase()}" data-id="${t.id}"><rect class="bg" x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"/><text x="${L-10}" y="${y+14.5}" font-size="12.5" text-anchor="end" font-family="Archivo,sans-serif" font-weight="500">${t.name}</text><rect x="${Math.min(x(0),x(val))}" y="${y+4}" width="${Math.abs(x(val)-x(0))}" height="${rowH-8}" rx="4" fill="${col}"/><text x="${val<0?x(val)-5:x(val)+5}" y="${y+14.5}" font-size="11" text-anchor="${val<0?'end':'start'}" fill="#64748b" font-family="Archivo,sans-serif">${fm(val)}</text></g>`});
   $('#nflChart').innerHTML=s+'</svg>';
-  $('#nflChart').querySelectorAll('.row').forEach(g=>{const t=nflById[g.dataset.id];g.addEventListener('mousemove',e=>showTip(e,`<b>${t.name}</b><br>2026 space ${fm(t.space)}<br>Dead money ${fm(t.dead)}<br>2027 eff. space ${fm(t.eff27)}`));g.addEventListener('mouseleave',hideTip);g.addEventListener('click',()=>{hideTip();go(g.dataset.team)})});}
-function drawNflTable(){const cols=[['name','Team'],['space','2026 space'],['adj','Adjusted cap'],['active','Active spend'],['dead','Dead money'],['deadPct','Dead %'],['n','Signed'],['space27','2027 space'],['eff27','2027 eff.']];
+  $('#nflChart').querySelectorAll('.row').forEach(g=>{const t=nflById[g.dataset.id];g.addEventListener('mousemove',e=>showTip(e,`<b>${t.name}</b><br>2026 space ${fm(t.space)}<br>Dead money ${fm(t.dead)}<br>2027 eff. space ${fm(t.eff27)}<br>With today's rollover ${fm(t.eff27r)}`));g.addEventListener('mouseleave',hideTip);g.addEventListener('click',()=>{hideTip();go(g.dataset.team)})});}
+function drawNflTable(){const cols=[['name','Team'],['space','2026 space'],['adj','Adjusted cap'],['active','Active spend'],['dead','Dead money'],['deadPct','Dead %'],['n','Signed'],['space27','2027 space'],['eff27','2027 eff.'],['eff27r','2027 eff. + rollover']];
   const rows=NFL.filter(t=>state.nflConf==='All'||t.conf===state.nflConf).map(t=>({...t,deadPct:t.dead/t.adj*100}));const k=state.nflSort,d=state.nflDir;
   rows.sort((a,b)=>typeof a[k]==='string'?d*a[k].localeCompare(b[k]):d*(a[k]-b[k]));
-  $('#nflTable').innerHTML=`<thead><tr>${cols.map(([c,l])=>`<th class="s ${k===c?'sorted':''}" data-k="${c}">${l}${k===c?(d>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr class="link" data-team="#nfl-${r.id.toLowerCase()}"><td>${TL('nfl',r)}</td><td class="${cls(r.space)}">${fm(r.space)}</td><td>${fm(r.adj)}</td><td>${fm(r.active)}</td><td>${fm(r.dead)}</td><td>${r.deadPct.toFixed(1)}%</td><td>${r.n}</td><td class="${cls(r.space27)}">${fm(r.space27)}</td><td class="${cls(r.eff27)}">${fm(r.eff27)}</td></tr>`).join('')}</tbody>`;
+  $('#nflTable').innerHTML=`<thead><tr>${cols.map(([c,l])=>`<th class="s ${k===c?'sorted':''}" data-k="${c}">${l}${k===c?(d>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr class="link" data-team="#nfl-${r.id.toLowerCase()}"><td>${TL('nfl',r)}</td><td class="${cls(r.space)}">${fm(r.space)}</td><td>${fm(r.adj)}</td><td>${fm(r.active)}</td><td>${fm(r.dead)}</td><td>${r.deadPct.toFixed(1)}%</td><td>${r.n}</td><td class="${cls(r.space27)}">${fm(r.space27)}</td><td class="${cls(r.eff27)}">${fm(r.eff27)}</td><td class="${cls(r.eff27r)}">${fm(r.eff27r)}</td></tr>`).join('')}</tbody>`;
   $('#nflTable').querySelectorAll('th').forEach(th=>th.onclick=()=>{const c=th.dataset.k;if(state.nflSort===c)state.nflDir*=-1;else{state.nflSort=c;state.nflDir=c==='name'?1:-1}drawNflTable()});
   $('#nflTable').querySelectorAll('tbody tr').forEach(tr=>tr.onclick=e=>{if(!e.target.closest('a'))go(tr.dataset.team)});}
 function rsCalc(){const B=+$('#rsB').value;const K=Math.min(+$('#rsK').value,B);const Y=+$('#rsY').value;const conv=B-K,per=conv/Y,saved=conv-per;const t=nflById[$('#rsTeam').value];
