@@ -18,227 +18,308 @@
 <script>try{var th=localStorage.getItem('cm-theme');if(th)document.documentElement.dataset.theme=th}catch(e){}</script>
 
 <style>
+/* Cap Mechanics: "the cap sheet". Ink on paper, numbers in condensed Archivo, team color only inside a team's own data. */
 :root{
-  --bg:#eef0f3; --card:#ffffff; --card2:#f6f7f9; --ink:#0a0d12; --ink2:#4b5563; --ink3:#8a93a1; --rule:#dadee4; --rule2:#eceef2; --grid:#e8ebef;
-  --nba:#f2550d; --nba-soft:#fff0e8; --nfl:#0f9a4c; --nfl-soft:#e6f6ec;
-  --good:#16a34a; --warn:#f59e0b; --bad:#dc2626;
+  --bg:#ffffff; --card:#ffffff; --card2:#f2f4f7; --ink:#16213e; --ink2:#4f5a70; --ink3:#848ea1; --rule:#dde1e7; --rule2:#eceef2; --grid:#e9ecf0;
+  --nba:#df4f06; --nba-soft:#fdf0e8; --nfl:#1d7a45; --nfl-soft:#e8f3ec;
+  --good:#11795a; --warn:#b7791f; --bad:#c6362b;
   --mono:'Archivo',system-ui,sans-serif; --head:'Archivo',system-ui,sans-serif; --body:'Archivo',system-ui,sans-serif;
-  --accent:#0a0d12; --accent-soft:#eef0f3;
-  --r:14px; --r-sm:8px;
-  --sh:none; --sh-lg:0 10px 30px rgba(10,13,18,.10);
-  --hdr:rgba(255,255,255,.86); --pop:#0a0d12; --pop-ink:#f4f5f7;
+  --accent:var(--ink); --accent-soft:var(--card2);
+  --r:8px; --r-sm:6px;
+  --sh:none; --sh-lg:0 12px 32px rgba(22,33,62,.14);
+  --hdr:rgba(255,255,255,.92); --pop:#16213e; --pop-ink:#f2f4f7;
+  --cond:72%; --semi:84%;
   color-scheme:light;
 }
 html[data-theme=dark]{
-  --bg:#000000; --card:#0f1114; --card2:#16191d; --ink:#f3f4f6; --ink2:#a7aeb9; --ink3:#6f7782; --rule:#24282e; --rule2:#1b1e23; --grid:#1d2025;
-  --nba:#ff6a2b; --nba-soft:#2a1307; --nfl:#22c06a; --nfl-soft:#06210f;
-  --good:#34d17a; --bad:#ff5a5a;
-  --sh-lg:0 10px 30px rgba(0,0,0,.6);
-  --hdr:rgba(0,0,0,.82); --pop:#f3f4f6; --pop-ink:#0a0d12;
+  --bg:#0b1120; --card:#0b1120; --card2:#141c31; --ink:#e6e9f0; --ink2:#a3acbf; --ink3:#6d778e; --rule:#263049; --rule2:#19213a; --grid:#1b2440;
+  --nba:#ff7a3a; --nba-soft:#2a1609; --nfl:#3dba70; --nfl-soft:#0d2419;
+  --good:#3cc48f; --warn:#e0a63c; --bad:#ff6b5f;
+  --sh-lg:0 12px 32px rgba(0,0,0,.55);
+  --hdr:rgba(11,17,32,.9); --pop:#e6e9f0; --pop-ink:#0b1120;
   color-scheme:dark;
 }
 body.nba{--accent:var(--nba); --accent-soft:var(--nba-soft)}
 body.nfl{--accent:var(--nfl); --accent-soft:var(--nfl-soft)}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums lining-nums}
 body{transition:background-color .2s,color .2s}
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-header.top{background:var(--hdr);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:20}
-.top .wrap{display:flex;align-items:center;gap:22px;min-height:62px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
-.brand{font-weight:900;font-stretch:118%;font-size:19px;letter-spacing:-.02em;white-space:nowrap;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:9px}
-.brand::before{content:'';width:20px;height:20px;border-radius:5px;background:linear-gradient(135deg,var(--nba) 0 50%,var(--nfl) 50% 100%);display:inline-block}
-.brand span,.brand b{color:inherit;font-weight:900}
-nav.tabs{display:flex;gap:4px;flex-wrap:wrap}
-nav.tabs a{font-weight:600;font-size:14px;padding:18px 10px 16px;color:var(--ink2);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-7px;transition:color .15s,border-color .15s}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* header */
+header.top{background:var(--hdr);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap;padding-top:4px;padding-bottom:4px}
+.brand{font-weight:800;font-stretch:var(--cond);font-size:23px;letter-spacing:-.005em;white-space:nowrap;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
+.brand::before{content:'';width:26px;height:16px;flex:none;background:
+  linear-gradient(var(--ink),var(--ink)) 17px 0/2px 16px no-repeat,
+  linear-gradient(var(--nba),var(--nba)) 0 5px/14px 6px no-repeat,
+  linear-gradient(var(--nfl),var(--nfl)) 14px 5px/12px 6px no-repeat}
+nav.tabs{display:flex;gap:2px;flex-wrap:wrap}
+nav.tabs a{font-weight:600;font-size:14.5px;padding:18px 9px 16px;color:var(--ink2);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-5px;transition:color .15s,border-color .15s}
 nav.tabs a:hover{color:var(--ink)}
 nav.tabs a.on{color:var(--ink);border-bottom-color:var(--ink)}
-nav.tabs a[data-v=nba].on{color:var(--nba);border-bottom-color:var(--nba)}
-nav.tabs a[data-v=nfl].on{color:var(--nfl);border-bottom-color:var(--nfl)}
+nav.tabs a[data-v=nba].on{border-bottom-color:var(--nba)}
+nav.tabs a[data-v=nfl].on{border-bottom-color:var(--nfl)}
 .jump{margin-left:auto;display:flex;gap:8px;align-items:center}
-.srch{position:relative;display:flex;align-items:center;width:290px}
+.srch{position:relative;display:flex;align-items:center;width:230px}
 .srch>svg{position:absolute;left:11px;width:16px;height:16px;color:var(--ink3);pointer-events:none}
-.srch input{width:100%;font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--card);color:var(--ink);padding:9px 34px 9px 34px;border-radius:var(--r-sm);outline:none;-webkit-appearance:none;appearance:none}
+.srch input{width:100%;font:inherit;font-size:14.5px;border:1px solid var(--rule);background:var(--card2);color:var(--ink);padding:9px 34px 9px 34px;border-radius:var(--r-sm);outline:none;-webkit-appearance:none;appearance:none;transition:background .15s,border-color .15s}
 .srch input::-webkit-search-cancel-button{display:none}
-.srch input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.srch kbd{position:absolute;right:9px;font:600 11px var(--body);color:var(--ink3);border:1px solid var(--rule);border-radius:5px;padding:1px 6px;pointer-events:none}
+.srch input:focus{border-color:var(--ink);background:var(--card)}
+.srch kbd{position:absolute;right:9px;font:600 11px var(--body);color:var(--ink3);border:1px solid var(--rule);border-radius:4px;padding:1px 6px;pointer-events:none;background:var(--card)}
 .srch input:focus~kbd,.srch input:not(:placeholder-shown)~kbd{display:none}
-.qres{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--card);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--sh-lg);padding:6px;z-index:70;max-height:min(420px,70vh);overflow:auto}
-.qres .qg{font-size:11.5px;font-weight:700;color:var(--ink3);padding:8px 10px 4px}
-.qres a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}
-.qres a .dot{width:10px;height:10px;border-radius:3px;flex:none}
-.qres a .qn{font-weight:600;font-size:14px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.qres a .qm{font-size:12.5px;color:var(--ink3);white-space:nowrap}
-.qres a.on,.qres a:hover{background:var(--rule2)}
-.qres .qe{padding:12px 10px;color:var(--ink2);font-size:13.5px}
+.qres{position:absolute;top:calc(100% + 6px);left:0;right:0;min-width:300px;background:var(--card);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--sh-lg);padding:6px;z-index:70;max-height:min(420px,70vh);overflow:auto}
+.qres .qg{font-size:12px;font-weight:600;color:var(--ink3);padding:8px 10px 4px}
+.qres a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:4px;text-decoration:none;color:var(--ink)}
+.qres a .dot{width:10px;height:10px;border-radius:2px;flex:none}
+.qres a .qn{font-weight:600;font-size:14.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qres a .qm{font-size:13px;color:var(--ink3);white-space:nowrap}
+.qres a.on,.qres a:hover{background:var(--card2)}
+.qres .qe{padding:12px 10px;color:var(--ink2);font-size:14px}
 .theme{width:38px;height:38px;border-radius:var(--r-sm);border:1px solid var(--rule);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
-.theme:hover{border-color:var(--ink3)}
+.theme:hover{border-color:var(--ink)}
 .theme svg{width:18px;height:18px}
 .theme .sun{display:none} html[data-theme=dark] .theme .sun{display:block} html[data-theme=dark] .theme .moon{display:none}
-.sub{display:flex;gap:6px;margin:4px 0 28px;overflow-x:auto;padding-bottom:2px}
-.sub a{font-weight:600;font-size:13.5px;color:var(--ink2);text-decoration:none;padding:7px 13px;border-radius:var(--r-sm);border:1px solid var(--rule);background:var(--card);white-space:nowrap;cursor:pointer;transition:color .15s,border-color .15s}
-.sub a:hover{color:var(--accent);border-color:var(--accent)}
-.crumb{font-size:13px;margin:26px 0 0;color:var(--ink3)}
+
+/* in-page section links */
+.sub{display:flex;gap:22px;margin:6px 0 34px;overflow-x:auto;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.sub a{font-weight:600;font-size:14px;color:var(--ink2);text-decoration:none;white-space:nowrap;cursor:pointer}
+.sub a:hover{color:var(--ink);text-decoration:underline}
+.crumb{font-size:13.5px;margin:26px 0 0;color:var(--ink3)}
 .crumb a{color:var(--ink2);text-decoration:none}
-.crumb a:hover{color:var(--accent)}
-.hero{padding:52px 0 24px}
-.kicker{font-size:13px;color:var(--accent);font-weight:700;display:inline-flex;align-items:center;gap:6px}
-h1{font-weight:900;font-stretch:115%;font-size:clamp(36px,5.6vw,68px);line-height:.98;letter-spacing:-.035em;margin:10px 0 18px}
-h2{font-weight:800;font-stretch:110%;font-size:27px;letter-spacing:-.025em;margin:56px 0 8px;scroll-margin-top:96px}
-h3{font-weight:700;font-size:16px;letter-spacing:-.01em;margin:0 0 6px}
-.lede{font-size:18.5px;color:var(--ink2);max-width:720px;line-height:1.55}
-.note{font-size:13px;color:var(--ink3)}
+.crumb a:hover{color:var(--ink);text-decoration:underline}
+
+/* type */
+.hero{padding:56px 0 28px}
+.kicker{font-size:14px;color:var(--ink2);font-weight:500;display:block}
+h1{font-weight:800;font-stretch:var(--cond);font-size:clamp(44px,7vw,88px);line-height:.94;letter-spacing:-.012em;margin:8px 0 20px}
+h2{font-weight:800;font-stretch:var(--semi);font-size:32px;line-height:1.05;letter-spacing:-.01em;margin:64px 0 10px;padding-top:16px;border-top:2px solid var(--ink);scroll-margin-top:96px}
+h3{font-weight:700;font-size:17px;letter-spacing:-.005em;margin:0 0 6px}
+.lede{font-size:20px;color:var(--ink2);max-width:62ch;line-height:1.5}
+.note{font-size:14px;color:var(--ink3);max-width:80ch}
+h2+.note{margin-top:0}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.grid{display:grid;gap:14px}
+.pos{color:var(--good)} .neg{color:var(--bad)}
+
+/* layout primitives: items sit on the page, a thin rule on top marks each one */
+.grid{display:grid;gap:30px 28px}
 .g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-.card{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:20px 22px;transition:border-color .15s}
-a.card:hover{border-color:var(--ink3)}
-.card p{margin:6px 0;color:var(--ink2)}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{border-top:1px solid var(--ink);padding:14px 0 0}
+a.card{color:inherit;text-decoration:none}
+a.card:hover h3{text-decoration:underline;text-underline-offset:3px}
+.card p{margin:6px 0;color:var(--ink2);max-width:62ch}
 .card ul{margin:6px 0;padding-left:18px;color:var(--ink2)}
-.stat{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px 18px;position:relative}
-.stat .lab{font-size:13px;font-weight:500;color:var(--ink2)}
-.stat .val{font-weight:800;font-stretch:112%;font-size:31px;letter-spacing:-.03em;margin:4px 0 2px;line-height:1.1}
-.stat .sm{font-size:12.5px;color:var(--ink3)}
-.ladder{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:6px 22px}
-.rung{display:grid;grid-template-columns:190px 120px 1fr;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--rule2)}
-.rung:first-child{border-top:none}
-.rung .nm{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:8px}
-.rung .nm .chip{width:10px;height:10px;padding:0;border-radius:50%;font-size:0}
-.rung .amt{font-weight:600;font-size:14px}
-.rung .ds{color:var(--ink2);font-size:14px}
-.chip{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:3px 9px;border-radius:6px;white-space:nowrap;color:#fff}
-.chip.out{background:var(--rule2);color:var(--ink2)}
-details.gl{background:var(--card);border:1px solid var(--rule);border-radius:var(--r-sm);margin:0 0 8px}
-details.gl summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.card .kicker{font-size:13.5px}
+
+/* figures: big numbers with a label, no boxes */
+.grid.g4:has(>.stat),.figs{gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.stat{padding:16px 20px 16px 0;position:relative}
+.stat+.stat{padding-left:20px;border-left:1px solid var(--rule)}
+.stat .lab{font-size:14px;font-weight:500;color:var(--ink2)}
+.stat .val{font-weight:750;font-stretch:var(--cond);font-size:46px;letter-spacing:-.01em;margin:2px 0 0;line-height:1}
+.stat .sm{font-size:13px;color:var(--ink3);margin-top:6px}
+
+.ladder{border-top:1px solid var(--ink)}
+.rung{display:grid;grid-template-columns:200px 120px 1fr;gap:18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
+.rung .nm{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.rung .nm .chip{width:10px;height:10px;padding:0;border-radius:2px;font-size:0}
+.rung .amt{font-weight:700;font-stretch:var(--semi);font-size:17px}
+.rung .ds{color:var(--ink2);font-size:15px}
+.chip{display:inline-flex;align-items:center;font-size:13px;font-weight:600;padding:4px 9px;border-radius:4px;white-space:nowrap;color:#fff;line-height:1.3}
+.chip.out{background:transparent;color:var(--ink2);box-shadow:inset 0 0 0 1px var(--rule)}
+details.gl{border-bottom:1px solid var(--rule)}
+details.gl:first-of-type{border-top:1px solid var(--ink)}
+details.gl summary{cursor:pointer;padding:15px 0;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:10px}
 details.gl summary::-webkit-details-marker{display:none}
-details.gl summary::after{content:'+';color:var(--ink3);font-weight:400;font-size:20px;line-height:1}
+details.gl summary::after{content:'+';color:var(--ink3);font-weight:400;font-size:22px;line-height:1}
 details.gl[open] summary::after{content:'−'}
-details.gl .bd{padding:0 18px 14px;color:var(--ink2)}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
-select,input[type=number]{font-family:var(--body);font-size:14px;border:1px solid var(--rule);background:var(--card);padding:8px 12px;color:var(--ink);border-radius:var(--r-sm)}
-.seg{display:inline-flex;border:1px solid var(--rule);background:var(--card);padding:3px;border-radius:10px}
-.seg button{border:none;background:transparent;font-family:var(--body);font-weight:600;font-size:13px;padding:6px 12px;cursor:pointer;color:var(--ink2);border-radius:7px}
+details.gl .bd{padding:0 0 16px;color:var(--ink2);max-width:72ch}
+
+/* controls */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0}
+select,input[type=number]{font-family:var(--body);font-size:14.5px;border:1px solid var(--rule);background:var(--card);padding:8px 12px;color:var(--ink);border-radius:var(--r-sm)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;border:1px solid var(--rule);background:var(--card);padding:3px;border-radius:var(--r)}
+.seg button{border:none;background:transparent;font-family:var(--body);font-weight:600;font-size:13.5px;padding:6px 12px;cursor:pointer;color:var(--ink2);border-radius:5px}
+.seg button:hover{color:var(--ink)}
 .seg button.on{background:var(--ink);color:var(--bg)}
-.chart{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:16px 12px 8px;overflow-x:auto}
+.btn{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;background:var(--ink);color:var(--bg);padding:11px 18px;text-decoration:none;border:none;cursor:pointer;border-radius:var(--r-sm)}
+.btn:hover{opacity:.88}
+.btn.nba{background:var(--nba);color:#fff} .btn.nfl{background:var(--nfl);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}
+
+/* charts and tables */
+.chart{padding:8px 0 0;overflow-x:auto}
 .chart svg{display:block;width:100%;min-width:620px;height:auto}
 .chart .row{cursor:pointer}
-.chart .row:hover rect.bg{fill:var(--accent-soft)}
-.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--ink2);margin:10px 4px}
-.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:3px}
-.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:var(--r);background:var(--card)}
-table.tb{width:100%;border-collapse:collapse;background:var(--card);font-size:14px}
-table.tb th{font-size:12.5px;font-weight:600;color:var(--ink3);text-align:right;padding:12px 14px;border-bottom:1px solid var(--rule);background:var(--card2);white-space:nowrap;user-select:none}
+.chart .row:hover rect.bg{fill:var(--card2)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:13.5px;color:var(--ink2);margin:10px 0}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+.tablewrap{overflow-x:auto;border-top:2px solid var(--ink)}
+table.tb{width:100%;border-collapse:collapse;font-size:15px}
+table.tb th{font-size:13px;font-weight:600;color:var(--ink2);text-align:right;padding:12px 14px 10px;border-bottom:1px solid var(--ink);white-space:nowrap;user-select:none;vertical-align:bottom}
 table.tb th.s{cursor:pointer}
 table.tb th.s:hover{color:var(--ink)}
-table.tb th:first-child,table.tb td:first-child{text-align:left}
+table.tb th:first-child,table.tb td:first-child{text-align:left;padding-left:0}
 table.tb td{padding:10px 14px;border-bottom:1px solid var(--rule2);text-align:right;white-space:nowrap}
 table.tb td:first-child{font-weight:600}
-table.tb tbody tr:last-child td{border-bottom:none}
-table.tb tr.link{cursor:pointer;transition:background .1s}
+table.tb tr.link{cursor:pointer}
 a.tl{color:inherit;text-decoration:none}a.tl:hover{text-decoration:underline}
-table.tb tbody tr.link:hover{background:var(--accent-soft)}
-table.tb tr.tot td{border-top:1px solid var(--rule);font-weight:700;background:var(--card2)}
+table.tb tbody tr.link:hover{background:var(--card2)}
+table.tb tr.tot td{border-top:1px solid var(--ink);border-bottom:none;font-weight:700}
 table.tb th.sorted{color:var(--ink)}
 table.tb td.dim{color:var(--ink3)}
-.pos{color:var(--good)} .neg{color:var(--bad)}
-.panel{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:22px;margin-top:14px}
-.thead{--tc:var(--accent);--tk:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end;padding:28px 30px 26px;margin:14px 0 18px;border-radius:18px;background:var(--tc);color:var(--tk);position:relative;overflow:hidden}
-.thead::after{content:'';position:absolute;right:-40px;top:-60px;width:260px;height:260px;border-radius:50%;border:26px solid var(--tc2,transparent);opacity:.35;pointer-events:none}
-.thead .tn{font-weight:900;font-stretch:120%;font-size:clamp(34px,5.4vw,64px);line-height:.95;letter-spacing:-.035em;position:relative;z-index:1}
-.thead .kicker{color:inherit;opacity:.8;position:relative;z-index:1}
-.thead .chips{display:flex;gap:6px;flex-wrap:wrap;position:relative;z-index:1}
-.thead .chip{font-size:12.5px;padding:6px 11px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
-.thead .chip.out{background:rgba(255,255,255,.92);color:#0a0d12}
-.thead .term{border-bottom-color:currentColor}
-.gauge{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:14px 18px;margin:6px 0 14px}
+.panel,.tool{background:var(--card2);border-radius:var(--r);padding:24px 26px;margin-top:16px}
+.gauge{padding:4px 0;margin:6px 0 14px}
 .gauge svg{width:100%;height:auto;display:block}
-details.more summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:600;margin:6px 0}
+details.more summary{cursor:pointer;color:var(--ink);font-size:14px;font-weight:600;margin:8px 0;text-decoration:underline;text-underline-offset:3px}
 .can{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:12px}
-.can li{margin:4px 0}
+.can li{margin:5px 0}
 .yes::marker{content:'✓  ';color:var(--good)}
 .no::marker{content:'✕  ';color:var(--bad)}
-.tool{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:22px}
-.tool label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin:14px 0 6px}
+.tool label{display:block;font-size:14px;font-weight:600;color:var(--ink2);margin:14px 0 6px}
 .tool input[type=range]{width:100%;accent-color:var(--accent)}
-.out{font-weight:900;font-stretch:112%;font-size:38px;letter-spacing:-.03em;margin:10px 0 4px}
-.brk{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
-.brk td,.brk th{padding:7px 6px;border-bottom:1px solid var(--rule2);text-align:right}
-.brk th{font-size:12px;font-weight:600;color:var(--ink3)}
-.brk th:first-child,.brk td:first-child{text-align:left;white-space:nowrap}
-table.cmp{width:100%;border-collapse:collapse;background:var(--card)}
-table.cmp th,table.cmp td{padding:14px 18px;border-bottom:1px solid var(--rule2);text-align:left;font-size:14px;vertical-align:top}
-table.cmp thead th{font-weight:700;font-size:14px;background:var(--card2);border-bottom:1px solid var(--rule)}
+.tool .out,div.out{font-weight:800;font-stretch:var(--cond);font-size:52px;line-height:1;letter-spacing:-.01em;margin:10px 0 6px}
+.brk{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
+.brk td,.brk th{padding:7px 6px;border-bottom:1px solid var(--rule);text-align:right}
+.brk th{font-size:13px;font-weight:600;color:var(--ink3)}
+.brk th:first-child,.brk td:first-child{text-align:left;white-space:nowrap;padding-left:0}
+table.cmp{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)}
+table.cmp th,table.cmp td{padding:14px 18px 14px 0;border-bottom:1px solid var(--rule);text-align:left;font-size:15px;vertical-align:top}
+table.cmp thead th{font-weight:800;font-stretch:var(--semi);font-size:19px;border-bottom:1px solid var(--ink)}
 table.cmp td:first-child{font-weight:600;width:18%}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
-.tile{display:block;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--tc,var(--c,#999));border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s;position:relative}
-.tile::after{content:'';position:absolute;top:14px;right:14px;width:8px;height:8px;border-radius:50%;background:var(--c,#999)}
-.tile:hover{transform:translateY(-1px);border-color:var(--ink3);border-left-color:var(--tc,var(--c,#999))}
-.tile .ab{font-size:11.5px;font-weight:600;color:var(--ink3)}
-.tile .nm{font-weight:700;font-size:14.5px;line-height:1.25;margin:3px 0 4px;padding-right:14px}
-.tile .v{font-size:12.5px;color:var(--ink2)}
-.league{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:26px;position:relative;overflow:hidden}
-.league::before{content:'';position:absolute;inset:0 0 auto 0;height:5px;background:var(--lc,var(--ink))}
-.league h3{font-size:32px;font-weight:900;font-stretch:118%;letter-spacing:-.03em;margin:4px 0 0}
-.league .rowstats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0 22px}
-.league .rowstats div{background:var(--card2);border-radius:10px;padding:12px 14px}
-.league .rowstats .l{font-size:12.5px;color:var(--ink3);font-weight:500}
-.league .rowstats .n{font-weight:800;font-stretch:110%;font-size:21px;letter-spacing:-.02em}
-.btn{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;background:var(--ink);color:var(--bg);padding:11px 18px;text-decoration:none;border:none;cursor:pointer;border-radius:10px;transition:transform .15s,opacity .15s}
-.btn:hover{transform:translateY(-1px);opacity:.92}
-.btn.nba{background:var(--nba);color:#fff} .btn.nfl{background:var(--nfl);color:#fff}
-.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--rule)}
-.count{display:flex;gap:10px;flex-wrap:wrap}
-.count div{background:var(--ink);color:var(--bg);padding:12px 16px;min-width:88px;text-align:center;border-radius:12px}
-.count b{display:block;font-weight:900;font-stretch:115%;font-size:36px;line-height:1.05;letter-spacing:-.03em}
-.count span{font-size:11.5px;font-weight:500;opacity:.7}
-.story{font-size:16.5px;line-height:1.7;max-width:780px;color:var(--ink2)}
-.pl{display:flex;flex-direction:column;gap:2px;max-height:380px;overflow:auto;border:1px solid var(--rule);padding:6px;background:var(--card);border-radius:12px}
-.pl label{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:500;color:var(--ink);margin:0;padding:7px 9px;cursor:pointer;border-radius:8px}
-.pl label:hover{background:var(--rule2)}
-.pl label.sel{background:var(--nba-soft)}
-.pl .sal{font-size:12.5px;color:var(--ink2)}
-.verdict{border-radius:var(--r);padding:16px 20px;background:color-mix(in srgb,var(--c) 9%,var(--card));border:1px solid color-mix(in srgb,var(--c) 35%,var(--card))}
-.verdict h3{color:var(--c);font-size:17px}
-.bar{height:8px;background:var(--rule2);position:relative;border-radius:99px;overflow:hidden}
-.bar i{position:absolute;top:0;bottom:0;left:0;background:var(--c);border-radius:99px}
-footer{border-top:1px solid var(--rule);margin-top:72px;padding:32px 0 56px;font-size:13px;color:var(--ink2);background:var(--card)}
+
+/* team lists: rows, not cards */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 28px;border-top:1px solid var(--ink)}
+.tile{display:grid;grid-template-columns:10px 1fr;column-gap:10px;padding:11px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.tile::before{content:'';grid-row:1/4;width:10px;height:10px;border-radius:2px;background:var(--c,#999);margin-top:6px}
+.tile:hover .nm{text-decoration:underline;text-underline-offset:3px}
+.tile .ab{grid-column:2;font-size:12.5px;font-weight:500;color:var(--ink3)}
+.tile .nm{grid-column:2;font-weight:700;font-size:15px;line-height:1.3}
+.tile .v{grid-column:2;font-size:13.5px;color:var(--ink2)}
+
+/* deadline */
+.count{display:flex;gap:26px;flex-wrap:wrap}
+.count div{min-width:60px}
+.count b{display:block;font-weight:800;font-stretch:var(--cond);font-size:64px;line-height:.9;letter-spacing:-.01em}
+.count span{font-size:13px;font-weight:500;color:var(--ink3)}
+.story{font-size:18px;line-height:1.65;max-width:68ch;color:var(--ink2)}
+
+/* trade machine */
+.pl{display:flex;flex-direction:column;gap:0;max-height:380px;overflow:auto;border-top:1px solid var(--ink);background:transparent}
+.pl label{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;font-weight:500;color:var(--ink);margin:0;padding:8px 6px;cursor:pointer;border-bottom:1px solid var(--rule)}
+.pl label:hover{background:var(--card)}
+.pl label.sel{background:var(--nba-soft);font-weight:700}
+.pl .sal{font-size:13.5px;color:var(--ink2)}
+.verdict{border-radius:var(--r);padding:16px 20px;background:color-mix(in srgb,var(--c) 10%,var(--card));border-left:4px solid var(--c)}
+.verdict h3{color:var(--c);font-size:18px}
+.bar{height:8px;background:var(--rule2);position:relative;border-radius:2px;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;left:0;background:var(--c);border-radius:2px}
+
+footer{border-top:1px solid var(--rule);margin-top:96px;padding:36px 0 60px;font-size:14px;color:var(--ink2);background:var(--card2)}
 footer ol{padding-left:18px;columns:2;column-gap:30px}
 footer a{color:var(--ink2)}
-@media(max-width:760px){footer ol{columns:1}.rung{grid-template-columns:1fr;gap:4px}.jump{margin-left:0;width:100%}.srch{flex:1;width:auto}nav.tabs a{padding:10px 8px 9px;margin-bottom:0}.thead{padding:22px 20px 20px;border-radius:14px}}
-.tldr{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:18px 24px 8px;margin:0 0 14px}
-.tldr-h{font-size:15px;font-weight:800;font-stretch:110%;color:var(--ink);margin-bottom:4px}
-.tl-row{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:10px 0;border-top:1px solid var(--rule2);font-size:15.5px;line-height:1.6}
-.tl-row:first-of-type{border-top:0}
-.tl-lab{font-weight:700;color:var(--accent);font-size:13.5px;padding-top:2px}
-@media(max-width:640px){.tl-row{grid-template-columns:1fr;gap:2px}.tldr{padding:14px 16px 4px}}
+
+/* team and player header: name set large, team color as a stripe, then the line */
+.thead{--tc:var(--ink);--tc2:var(--ink3);margin:18px 0 26px;padding:0 0 0;position:relative}
+.thead::before{content:'';display:block;height:10px;background:var(--tc);box-shadow:0 5px 0 0 var(--tc2);margin-bottom:26px;border-radius:1px}
+.thead>div:first-child{min-width:0}
+.thead .tn{font-weight:800;font-stretch:var(--cond);font-size:clamp(52px,9vw,120px);line-height:.9;letter-spacing:-.012em;margin:6px 0 0;overflow-wrap:anywhere}
+.thead .kicker{color:var(--ink2);font-size:15px}
+.thead .kicker a{color:var(--ink);font-weight:600}
+.thead .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.thead .term{border-bottom-color:currentColor}
+
+/* the short version */
+.tldr{margin:4px 0 22px;border-top:2px solid var(--ink)}
+.tldr-h{font-size:19px;font-weight:800;font-stretch:var(--semi);color:var(--ink);padding:14px 0 4px}
+.tl-row{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:17px;line-height:1.55}
+.tl-row>div:last-child{max-width:70ch}
+.tl-lab{font-weight:700;color:var(--ink2);font-size:14.5px;padding-top:3px}
 .term{border-bottom:1.5px dotted currentColor;cursor:help;text-decoration:none;outline-offset:2px}
 .term:hover,.term:focus{color:var(--accent)}
-.thead .term:hover,.thead .term:focus{color:inherit}
-.gpop{position:absolute;z-index:60;max-width:320px;background:var(--pop);color:var(--pop-ink);border-radius:12px;padding:12px 14px 10px;font-size:13.5px;line-height:1.5;box-shadow:var(--sh-lg)}
-.gpop b{display:block;font-size:13.5px;margin-bottom:3px}
-.gpop a{color:inherit;font-size:12.5px;display:inline-block;margin-top:6px;font-weight:600}
-.gl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
-.gl-grid .card h3{margin:0 0 6px;font-size:16.5px}
-.gl-grid .card p{margin:0;color:var(--ink2);font-size:14.5px}
-.gl-tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--accent-soft);color:var(--ink2);margin-left:6px;vertical-align:2px}
-.walk{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:4px 20px;margin-top:10px}
-.wr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 110px;gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--rule2)}
-.wr:first-child{border-top:0}
-.wl b{display:block;font-size:14.5px}.wl>span{font-size:13px;color:var(--ink3)}
-.wb{height:10px;background:var(--rule2);border-radius:99px;overflow:hidden}.wb i{display:block;height:100%;background:var(--accent);border-radius:99px}.wb.neg i{background:var(--bad)}
+.gpop{position:absolute;z-index:60;max-width:320px;background:var(--pop);color:var(--pop-ink);border-radius:var(--r);padding:12px 14px 10px;font-size:14px;line-height:1.5;box-shadow:var(--sh-lg)}
+.gpop b{display:block;font-size:14px;margin-bottom:3px}
+.gpop a{color:inherit;font-size:13px;display:inline-block;margin-top:6px;font-weight:600}
+.gl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px;margin-top:16px}
+.gl-grid .card h3{margin:0 0 6px;font-size:18px}
+.gl-grid .card p{margin:0;color:var(--ink2);font-size:15.5px}
+.gl-tag{font-size:12px;font-weight:600;padding:2px 7px;border-radius:3px;box-shadow:inset 0 0 0 1px var(--rule);color:var(--ink2);margin-left:6px;vertical-align:2px}
+
+/* cap walk */
+.walk{border-top:1px solid var(--ink);margin-top:12px}
+.wr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 120px;gap:18px;align-items:center;padding:13px 0;border-bottom:1px solid var(--rule)}
+.wl b{display:block;font-size:15.5px}.wl>span{font-size:13.5px;color:var(--ink3)}
+.wb{height:10px;background:var(--rule2);border-radius:1px;overflow:hidden}.wb i{display:block;height:100%;background:var(--accent);border-radius:1px}.wb.neg i{background:var(--bad)}
 .wr.minus .wb{background:transparent}
-.wv{text-align:right;font-weight:700;font-size:16px}
-.wr.total{background:linear-gradient(90deg,var(--accent-soft),transparent 70%);margin:0 -20px;padding:12px 20px}
-.wr.total .wv{font-size:19px;font-weight:800}
-@media(max-width:640px){.wr{grid-template-columns:1fr 92px}.wb{display:none}}
-.tip{position:fixed;pointer-events:none;background:var(--pop);color:var(--pop-ink);font-size:12.5px;padding:9px 11px;z-index:50;display:none;max-width:280px;border-radius:10px;box-shadow:var(--sh-lg);line-height:1.5}
+.wv{text-align:right;font-weight:700;font-stretch:var(--semi);font-size:19px}
+.wr.total{background:var(--card2);margin:0 -14px;padding:14px}
+.wr.total .wv{font-size:26px;font-weight:800;font-stretch:var(--cond)}
+
+/* home: the league at a glance */
+.home-h{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:end;padding:60px 0 8px}
+.home-h h1{margin-bottom:0;font-size:clamp(60px,9.4vw,124px);line-height:.9}
+.home-h .lede{margin:0 0 8px}
+.asof{font-size:14px;color:var(--ink3);margin-top:14px}
+.bigq{display:flex;align-items:center;gap:12px;width:100%;margin-top:22px;padding:15px 16px;font:inherit;font-size:17px;color:var(--ink3);background:var(--card2);border:1px solid var(--rule);border-radius:var(--r);cursor:text;text-align:left}
+.bigq:hover{border-color:var(--ink)}
+.bigq svg{width:20px;height:20px;flex:none}
+.boards{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:44px}
+.board-h{border-top:2px solid var(--ink);padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.board-h h2{border:0;padding:0;margin:0;font-size:40px;font-stretch:var(--cond)}
+.board-h h2 a{color:inherit;text-decoration:none}.board-h h2 a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.board-h .bm{font-size:14px;color:var(--ink2);text-align:right}
+.board-k{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink3);margin:10px 0 6px}
+.board-k>span:first-child{flex-basis:100%}
+.board-k i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}
+.brow{display:grid;grid-template-columns:44px minmax(0,1fr) 112px 78px;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule2);text-decoration:none;color:var(--ink);font-size:14.5px}
+.brow:hover{background:var(--card2)}
+.brow .ab{font-weight:700;font-stretch:var(--semi);color:var(--ink2);font-size:13.5px;padding-left:4px}
+.brow .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow .fig{text-align:right;font-weight:700;font-stretch:var(--semi);font-size:15.5px;padding-right:4px}
+.brow svg{display:block;width:100%;height:14px}
+.lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0 40px;border-top:1px solid var(--ink)}
+.line-i{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.line-i .lt{font-size:14px;color:var(--ink2);font-weight:500;padding-top:2px}
+.line-i b{display:block;font-size:17px}
+.line-i span{color:var(--ink2);font-size:15px}
+a.line-i:hover b{text-decoration:underline;text-underline-offset:3px}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:30px 48px;border-top:1px solid var(--ink);padding-top:18px}
+.dl p{color:var(--ink2);margin:10px 0;max-width:60ch}
+.dl .when{font-size:15px;font-weight:600;margin-bottom:10px}
+
+.tip{position:fixed;pointer-events:none;background:var(--pop);color:var(--pop-ink);font-size:13px;padding:9px 11px;z-index:50;display:none;max-width:280px;border-radius:var(--r-sm);box-shadow:var(--sh-lg);line-height:1.5}
 /* SVG charts: map the hard-coded light colors onto theme variables */
 svg [fill="#0f172a"]{fill:var(--ink)} svg [fill="#64748b"]{fill:var(--ink2)} svg [fill="#94a3b8"]{fill:var(--ink3)}
 svg [stroke="#eef1f5"]{stroke:var(--grid)} svg [stroke="#0f172a"]{stroke:var(--ink)} svg [fill="#e2e8f0"]{fill:var(--rule)}
 svg text:not([fill]){fill:var(--ink)}
+svg text{font-family:Archivo,sans-serif}
+
+@media(max-width:900px){.home-h{grid-template-columns:1fr;gap:8px;padding-top:40px}.boards{grid-template-columns:1fr;gap:40px}}
+@media(max-width:760px){
+  .wrap{padding:0 18px}
+  footer ol{columns:1}.rung{grid-template-columns:1fr;gap:4px}
+  .top .wrap{gap:4px 16px}
+  .jump{margin-left:0;width:100%;padding-bottom:6px}.srch{flex:1;width:auto}
+  nav.tabs{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;margin:0 -18px;padding:0 12px;scrollbar-width:none}
+  nav.tabs::-webkit-scrollbar{display:none}
+  nav.tabs a{padding:10px 8px 9px;margin-bottom:0}
+  h2{font-size:27px;margin-top:52px}
+  .stat .val{font-size:33px}
+  .stat{padding-right:10px}.stat+.stat{padding-left:12px}
+  .grid.g4:has(>.stat){grid-template-columns:1fr 1fr}
+  .grid.g4:has(>.stat)>.stat:nth-child(odd){border-left:0;padding-left:0}
+  .grid.g4:has(>.stat)>.stat:nth-child(n+3){border-top:1px solid var(--rule)}
+  .tl-row{grid-template-columns:1fr;gap:2px;font-size:16px}
+  .wr{grid-template-columns:1fr 100px}.wb{display:none}
+  .brow{grid-template-columns:34px minmax(0,1fr) 52px 66px;gap:8px;font-size:14px}.brow .fig{font-size:14px;padding-right:0}.brow .ab{padding-left:0;font-size:12.5px}
+  .board-h h2{font-size:34px}
+  .line-i{grid-template-columns:1fr;gap:2px}
+  .thead::before{height:8px;box-shadow:0 4px 0 0 var(--tc2);margin-bottom:20px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -315,7 +396,7 @@ let gpop=null;
 function closeTerm(){if(gpop){gpop.remove();gpop=null}}
 function openTerm(el){closeTerm();const g=DATA.glossary[el.dataset.term];if(!g)return;
   gpop=document.createElement('div');gpop.className='gpop';gpop.setAttribute('role','tooltip');
-  gpop.innerHTML=`<b>${esc(g[0])}</b>${esc(g[2])}<br><a href="/glossary">All cap terms →</a>`;document.body.appendChild(gpop);
+  gpop.innerHTML=`<b>${esc(g[0])}</b>${esc(g[2])}<br><a href="/glossary">All cap terms</a>`;document.body.appendChild(gpop);
   const r=el.getBoundingClientRect(),w=Math.min(320,innerWidth-24);gpop.style.maxWidth=w+'px';
   let x=r.left+scrollX;x=Math.max(12+scrollX,Math.min(x,scrollX+innerWidth-w-12));
   let y=r.bottom+scrollY+8;if(r.bottom+gpop.offsetHeight+16>innerHeight&&r.top>gpop.offsetHeight+16)y=r.top+scrollY-gpop.offsetHeight-8;
@@ -364,22 +445,27 @@ function nflRead(t){const s=[];const deadPct=t.dead/t.adj*100;
   return s;}
 
 /* ================= shared charts ================= */
-function gaugeNba(p,hc){const T=NBA_T,sm=innerWidth<700,W=sm?440:1000,H=sm?100:86,FS=sm?15:12,lo=140,hi=235,x=v=>20+(Math.min(Math.max(v,lo),hi)-lo)/(hi-lo)*(W-40);
+function gaugeNba(p,hc,col){const T=NBA_T,sm=innerWidth<700,W=sm?440:1000,H=sm?100:86,FS=sm?15:12,lo=140,hi=235,x=v=>20+(Math.min(Math.max(v,lo),hi)-lo)/(hi-lo)*(W-40);
   const segs=[[lo,T.cap,TIER_COL.space],[T.cap,T.tax,TIER_COL.over],[T.tax,T.a1,TIER_COL.tax],[T.a1,T.a2,TIER_COL.a1],[T.a2,hi,TIER_COL.a2]];
   let s=`<svg viewBox="0 -8 ${W} ${H+8}">`;segs.forEach(([a,b,c])=>s+=`<rect x="${x(a)}" y="30" width="${x(b)-x(a)}" height="16" rx="3" fill="${c}" opacity=".22"/>`);
-  s+=`<rect x="${x(lo)}" y="30" width="${x(p)-x(lo)}" height="16" rx="3" fill="#0f172a"/>`;
+  s+=`<rect x="${x(lo)}" y="30" width="${x(p)-x(lo)}" height="16" rx="1" fill="${col||'#0f172a'}"/>`;
   [['Cap',T.cap],['Tax',T.tax],['A1',T.a1],['A2',T.a2]].forEach(([n,v])=>s+=`<line x1="${x(v)}" x2="${x(v)}" y1="24" y2="52" stroke="#0f172a"/><text x="${x(v)}" y="68" text-anchor="middle" font-size="${FS}" font-family="Archivo,sans-serif" fill="#64748b">${sm?n:n+' '+v.toFixed(1)}</text>`);
-  if(hc)s+=`<line x1="${x(hc)}" x2="${x(hc)}" y1="22" y2="54" stroke="#dc2626" stroke-width="4"/><text x="${x(hc)}" y="${sm?96:84}" text-anchor="middle" font-size="${sm?14:11.5}" font-weight="700" fill="#dc2626" font-family="Archivo,sans-serif">HARD CAP</text>`;
-  s+=`<polygon points="${x(p)-7},10 ${x(p)+7},10 ${x(p)},24" fill="var(--accent)"/><text x="${x(p)}" y="8" text-anchor="middle" font-size="${sm?16:12.5}" font-weight="700" font-family="Archivo,sans-serif">$${p.toFixed(1)}M</text></svg>`;return s;}
+  if(hc)s+=`<line x1="${x(hc)}" x2="${x(hc)}" y1="22" y2="54" stroke="#dc2626" stroke-width="4"/><text x="${x(hc)}" y="${sm?96:84}" text-anchor="middle" font-size="${sm?14:11.5}" font-weight="700" fill="#dc2626" font-family="Archivo,sans-serif">Hard cap</text>`;
+  s+=`<polygon points="${x(p)-7},10 ${x(p)+7},10 ${x(p)},24" fill="#0f172a"/><text x="${x(p)}" y="8" text-anchor="middle" font-size="${sm?16:12.5}" font-weight="700" font-family="Archivo,sans-serif">$${p.toFixed(1)}M</text></svg>`;return s;}
 function deadTable(t){const L=t.deadList.slice().sort((a,b)=>b[1]-a[1]),row=d=>`<tr><td>${esc(d[0])}</td><td>${fm(d[1],2)}</td></tr>`;
   const sum=L.reduce((a,d)=>a+d[1],0),rest=t.dead-sum;
   let h=`<table class="brk">${L.slice(0,8).map(row).join('')}</table>`;
   if(L.length>8)h+=`<details class="more"><summary>Show all ${L.length} charges</summary><table class="brk">${L.slice(8).map(row).join('')}</table></details>`;
   if(rest>0.1)h+=`<table class="brk"><tr><td class="dim">Not itemized yet</td><td class="dim">${fm(rest,2)}</td></tr></table>`;
   return h}
-function stackBar(parts,total,cap,capLabel){const W=1000,H=78,x=v=>20+v/total*(W-40);let s=`<svg viewBox="0 0 ${W} ${H}">`,acc=0;
-  parts.forEach(([l,v,c])=>{if(v<=0)return;s+=`<rect x="${x(acc)}" y="22" width="${x(acc+v)-x(acc)}" height="22" rx="3" fill="${c}"/>`;if(x(acc+v)-x(acc)>90)s+=`<text x="${(x(acc)+x(acc+v))/2}" y="37" text-anchor="middle" font-size="12" fill="#fff" font-family="Archivo,sans-serif" font-weight="600">${l} ${fm(v)}</text>`;acc+=v});
-  s+=`<line x1="${x(cap)}" x2="${x(cap)}" y1="12" y2="54" stroke="#0f172a" stroke-width="2"/><text x="${x(cap)}" y="70" text-anchor="${x(cap)>W-140?'end':'middle'}" font-size="12" font-family="Archivo,sans-serif">${capLabel}</text></svg>`;return s;}
+let HATCH=0;
+function stackBar(parts,total,cap,capLabel){/* parts: [label,value,color,style] style: 'hatch' | 'soft' */
+  const sm=innerWidth<700,W=sm?520:1000,FS=sm?18:13,H=sm?96:86,x=v=>2+v/total*(W-4);let s=`<svg viewBox="0 0 ${W} ${H}"><defs>`,acc=0,body='';
+  parts.forEach(([l,v,c,st])=>{if(v<=0)return;let fill=c;
+    if(st==='hatch'){const id='h'+(++HATCH);s+=`<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${c}" opacity=".28"/><rect width="3.5" height="8" fill="${c}"/></pattern>`;fill=`url(#${id})`}
+    body+=`<rect x="${x(acc)}" y="28" width="${Math.max(x(acc+v)-x(acc)-2,1)}" height="${sm?30:26}" fill="${fill}" ${st==='soft'?'opacity=".22"':''}/>`;
+    if(x(acc+v)-x(acc)>(sm?120:130))body+=`<text x="${x(acc)}" y="20" font-size="${FS}" font-weight="600">${l} <tspan fill="#64748b" font-weight="500">${fm(v)}</tspan></text>`;acc+=v});
+  s+=`</defs>${body}<line x1="${x(cap)}" x2="${x(cap)}" y1="20" y2="${sm?66:62}" stroke="#0f172a" stroke-width="2"/><text x="${x(cap)}" y="${sm?88:80}" text-anchor="${x(cap)>W-150?'end':'middle'}" font-size="${FS}" fill="#64748b">${capLabel}</text></svg>`;return s;}
 function barsSvg(data,opts){/* data: [[label,value,color,lineValue?]] */const W=opts.w||1000,H=opts.h||220,L=54,b=30,top=24;const max=Math.max(...data.map(d=>Math.max(d[1],d[3]||0)))*1.12||1;const bw=(W-L-10)/data.length;
   let s=`<svg viewBox="0 0 ${W} ${H}" style="min-width:${opts.min||520}px">`;
   [0.25,0.5,0.75,1].forEach(f=>{const v=max*f/1.12,y=top+(1-v/max)*(H-top-b);s+=`<line x1="${L}" x2="${W-6}" y1="${y}" y2="${y}" stroke="#eef1f5"/><text x="${L-6}" y="${y+4}" font-size="10.5" text-anchor="end" fill="#94a3b8" font-family="Archivo,sans-serif">$${v.toFixed(0)}M</text>`});
@@ -398,53 +484,58 @@ function bindRows(){$$('[data-team]').forEach(el=>el.addEventListener('click',e=
 function nbaStatusColor(t){return TIER_COL[nbaTier(t.payroll).k]}
 function nflStatusColor(t){return t.eff27<0?'#dc2626':t.space>=20?'#059669':'#f59e0b'}
 function viewHome(){
-  const taxTeams=NBA.filter(t=>t.payroll>NBA_T.tax);const totalTax=NBA.reduce((a,t)=>a+nbaTax(t.payroll,t.rep).bill,0);
+  const totalTax=NBA.reduce((a,t)=>a+nbaTax(t.payroll,t.rep).bill,0),taxTeams=NBA.filter(t=>t.payroll>NBA_T.tax);
   const topTax=NBA.slice().sort((a,b)=>nbaTax(b.payroll,b.rep).bill-nbaTax(a.payroll,a.rep).bill)[0];
   const near2=NBA.filter(t=>t.payroll<NBA_T.a2&&t.payroll>NBA_T.a1).sort((a,b)=>b.payroll-a.payroll)[0];
-  const highest=NBA.slice().sort((a,b)=>b.payroll-a.payroll)[0],lowest=NBA.slice().sort((a,b)=>a.payroll-b.payroll)[0];
-  const mostDead=NFL.slice().sort((a,b)=>b.dead-a.dead)[0];const worst27=NFL.slice().sort((a,b)=>a.eff27-b.eff27)[0];const best27=NFL.slice().sort((a,b)=>b.eff27-a.eff27)[0];const mostSpace=NFL.slice().sort((a,b)=>b.space-a.space)[0];
+  const mostDead=NFL.slice().sort((a,b)=>b.dead-a.dead)[0];const worst27=NFL.slice().sort((a,b)=>a.eff27-b.eff27)[0];const best27=NFL.slice().sort((a,b)=>b.eff27-a.eff27)[0];
   const highestPaid=NBA.flatMap(t=>t.p.map(p=>({n:p[0],s:p[3],t})) ).sort((a,b)=>b.s-a.s)[0];
-  const nflTop=NFL.flatMap(t=>t.p.map(p=>({n:p[0],s:p[1],t}))).sort((a,b)=>b.s-a.s)[0];
-  const tiles=(arr,lg)=>arr.map(t=>{const c=lg==='nba'?nbaStatusColor(t):nflStatusColor(t);const v=lg==='nba'?`${fm(t.payroll)} · ${nbaTier(t.payroll).short}`:`${fm(t.space)} now · ${fm(t.eff27)} '27`;return `<a class="tile" href="${P(`${lg}-${t.id.toLowerCase()}`)}" style="--c:${c}"><div class="ab">${t.id} · ${lg==='nba'?t.conf:t.conf}</div><div class="nm">${t.name}</div><div class="v">${v}</div></a>`}).join('');
+  const T=NBA_T,lo=140,hi=235,xn=v=>(Math.min(Math.max(v,lo),hi)-lo)/(hi-lo)*120;
+  const tick=v=>`<line x1="${xn(v)}" x2="${xn(v)}" y1="0" y2="14" stroke="#94a3b8" stroke-width="1"/>`;
+  const nbaRow=t=>`<a class="brow" href="${P('nba-'+t.id.toLowerCase())}"><span class="ab">${t.id}</span><span class="nm">${t.name}</span><svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="3" width="${xn(t.payroll)}" height="8" fill="${TIER_COL[nbaTier(t.payroll).k]}"/>${[T.cap,T.tax,T.a1,T.a2].map(tick).join('')}</svg><span class="fig">${fm(t.payroll)}</span></a>`;
+  const mx=Math.max(...NFL.map(t=>Math.abs(t.space)),1);
+  const nflRow=t=>{const w=Math.abs(t.space)/mx*120;return `<a class="brow" href="${P('nfl-'+t.id.toLowerCase())}"><span class="ab">${t.id}</span><span class="nm">${t.name}</span><svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="3" width="${Math.max(w,1)}" height="8" fill="${t.space<0?'#dc2626':teamCol('nfl',t.id)}"/></svg><span class="fig ${t.space<0?'neg':''}">${fm(t.space)}</span></a>`};
+  const li=(lt,href,b,sp)=>`<a class="line-i" href="${href}"><span class="lt">${lt}</span><span><b>${b}</b><span>${sp}</span></span></a>`;
+  const asof=new Date(DATA.asof+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
   return `
-  <section class="hero"><div class="kicker" style="color:var(--ink2)">Updated ${new Date(DATA.asof+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</div>
-  <h1>Follow the money.</h1>
-  <p class="lede">Salary caps for all 30 NBA and 32 NFL teams: who has room, who's paying tax, who's in trouble next year, and the rules behind all of it. Pick a league, or search for any team or player up top.</p></section>
-  <div class="grid g2">
-    <div class="league" style="--lc:var(--nba)"><div class="kicker" style="color:var(--nba)">NBA · 2026-27 · soft cap</div><h3>Basketball</h3>
-      <div class="rowstats"><div><div class="l">Salary cap</div><div class="n">$164.961M</div></div><div><div class="l">Taxpayers</div><div class="n">${taxTeams.length} teams</div></div><div><div class="l">Est. tax bill</div><div class="n">${fm(totalTax,0)}</div></div><div><div class="l">Payroll range</div><div class="n">${fm(lowest.payroll,0)}–${fm(highest.payroll,0)}</div></div></div>
-      <a class="btn nba" href="/nba">Explore the NBA →</a></div>
-    <div class="league" style="--lc:var(--nfl)"><div class="kicker" style="color:var(--nfl)">NFL · 2026 · hard cap</div><h3>Football</h3>
-      <div class="rowstats"><div><div class="l">Salary cap</div><div class="n">$301.2M</div></div><div><div class="l">Most 2026 space</div><div class="n">${fm(mostSpace.space)} ${mostSpace.id}</div></div><div><div class="l">League dead money</div><div class="n">${fm(NFL.reduce((a,t)=>a+t.dead,0),0)}</div></div><div><div class="l">Over 2027 cap</div><div class="n">${NFL.filter(t=>t.space27<0).length} teams</div></div></div>
-      <a class="btn nfl" href="/nfl">Explore the NFL →</a></div>
+  <section class="home-h"><div><h1>Follow the money.</h1></div>
+  <div><p class="lede">The salary cap for every NBA and NFL team: who has room, who pays the tax, who's in trouble next year, and the rules behind all of it.</p>
+  <button class="bigq" type="button" onclick="scrollTo(0,0);$('#q').focus()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Find a team or player</button>
+  <div class="asof">Numbers updated ${asof}.</div></div></section>
+
+  <div class="boards">
+   <section>
+    <div class="board-h"><h2><a href="/nba">NBA</a></h2><div class="bm">2026-27 soft cap of $164.961M<br>${taxTeams.length} teams in the tax, ${fm(totalTax,0)} in bills</div></div>
+    <div class="board-k"><span>Tick marks show the cap, tax and both aprons.</span><span><i style="background:${TIER_COL.space}"></i>under cap</span><span><i style="background:${TIER_COL.over}"></i>over cap</span><span><i style="background:${TIER_COL.tax}"></i>taxpayer</span><span><i style="background:${TIER_COL.a1}"></i>1st apron</span><span><i style="background:${TIER_COL.a2}"></i>2nd apron</span></div>
+    ${NBA.slice().sort((a,b)=>b.payroll-a.payroll).map(nbaRow).join('')}
+   </section>
+   <section>
+    <div class="board-h"><h2><a href="/nfl">NFL</a></h2><div class="bm">2026 hard cap of $301.2M<br>${fm(NFL.reduce((a,t)=>a+t.dead,0),0)} in dead money league-wide</div></div>
+    <div class="board-k"><span>2026 cap space left, most to least</span></div>
+    ${NFL.slice().sort((a,b)=>b.space-a.space).map(nflRow).join('')}
+   </section>
   </div>
 
-  <h2>NBA trade deadline</h2>
-  <div class="grid g2">
-    <div class="card"><div class="kicker" style="color:var(--nba)">Feb 11, 2027 · 3:00 pm ET</div><div class="count" id="count" style="margin:10px 0"></div><p>Taxpayers have until then to shed salary, and apron teams to reshape their rosters. <a href="/deadline">Open the deadline tracker →</a></p></div>
-    <div class="card"><div class="kicker" style="color:var(--nfl)">NFL deadline · passed Nov 10</div><p style="margin-top:10px">NFL trading is closed for 2026. The next checkpoint is the 2027 league year in March, when every team must be under the projected $327M cap. ${NFL.filter(t=>t.eff27<0).length} teams are projected over once a full roster is counted.</p><a href="/deadline">See the 2027 crunch →</a></div>
+  <h2>Coming up</h2>
+  <div class="dl">
+    <div><div class="when">NBA trade deadline, Feb 11, 2027 at 3:00 pm ET</div><div class="count" id="count"></div><p>Taxpayers have until then to shed salary, and apron teams to reshape their rosters. <a href="/deadline">Open the deadline tracker</a></p></div>
+    <div><div class="when">NFL 2027 league year, March</div><p>NFL trading closed on Nov 10. The next checkpoint is March, when every team must be under the projected $327M cap. ${NFL.filter(t=>t.eff27<0).length} teams are projected over once a full roster is counted. <a href="/deadline">See the 2027 crunch</a></p></div>
   </div>
 
-  <h2>Storylines from the numbers</h2>
-  <div class="grid g3">
-    <a class="card" href="${P(`nba-${topTax.id.toLowerCase()}`)}" style="text-decoration:none;color:inherit"><div class="kicker" style="color:var(--nba)">Biggest tax bill</div><h3>${topTax.name}</h3><p>${fm(nbaTax(topTax.payroll,topTax.rep).bill)} estimated${topTax.rep?' at repeater rates':''} on a ${fm(topTax.payroll)} payroll.</p></a>
-    <a class="card" href="${P(`nba-${near2.id.toLowerCase()}`)}" style="text-decoration:none;color:inherit"><div class="kicker" style="color:var(--nba)">Closest to the second apron</div><h3>${near2.name}</h3><p>Just ${fm(NBA_T.a2-near2.payroll,2)} below the $221.686M line.</p></a>
-    <a class="card" href="${P(`nba-${highestPaid.t.id.toLowerCase()}`)}" style="text-decoration:none;color:inherit"><div class="kicker" style="color:var(--nba)">Highest NBA salary</div><h3>${highestPaid.n}</h3><p>${fm(highestPaid.s,2)} in 2026-27 (${highestPaid.t.name}), ${(highestPaid.s/NBA_T.cap*100).toFixed(0)}% of the cap.</p></a>
-    <a class="card" href="${P(`nfl-${mostDead.id.toLowerCase()}`)}" style="text-decoration:none;color:inherit"><div class="kicker" style="color:var(--nfl)">Most dead money</div><h3>${mostDead.name}</h3><p>${fm(mostDead.dead)}, ${(mostDead.dead/mostDead.adj*100).toFixed(0)}% of their 2026 cap, is for players gone from the roster.</p></a>
-    <a class="card" href="${P(`nfl-${worst27.id.toLowerCase()}`)}" style="text-decoration:none;color:inherit"><div class="kicker" style="color:var(--nfl)">Worst 2027 crunch</div><h3>${worst27.name}</h3><p>Projected ${fm(worst27.eff27)} of effective 2027 space before any moves.</p></a>
-    <a class="card" href="${P(`nfl-${best27.id.toLowerCase()}`)}" style="text-decoration:none;color:inherit"><div class="kicker" style="color:var(--nfl)">Biggest 2027 war chest</div><h3>${best27.name}</h3><p>${fm(best27.eff27)} of effective space projected for 2027.</p></a>
-  </div>
-
-  <h2>NBA teams</h2><p class="note">Color shows where each payroll sits: <span style="color:${TIER_COL.space}">■</span> under cap <span style="color:${TIER_COL.over}">■</span> over cap <span style="color:${TIER_COL.tax}">■</span> taxpayer <span style="color:${TIER_COL.a1}">■</span> above 1st apron <span style="color:${TIER_COL.a2}">■</span> above 2nd apron</p>
-  <div class="tiles">${tiles(NBA,'nba')}</div>
-  <h2>NFL teams</h2><p class="note"><span style="color:#059669">■</span> $20M+ of 2026 space <span style="color:#f59e0b">■</span> tight in 2026 <span style="color:#dc2626">■</span> projected over the 2027 cap (effective)</p>
-  <div class="tiles">${tiles(NFL,'nfl')}</div>`;}
+  <h2>What stands out</h2>
+  <div class="lines">
+    ${li('Biggest tax bill',P('nba-'+topTax.id.toLowerCase()),topTax.name,`${fm(nbaTax(topTax.payroll,topTax.rep).bill)} estimated${topTax.rep?' at repeater rates':''} on a ${fm(topTax.payroll)} payroll.`)}
+    ${near2?li('Closest to the second apron',P('nba-'+near2.id.toLowerCase()),near2.name,`Just ${fm(NBA_T.a2-near2.payroll,2)} below the $221.686M line.`):''}
+    ${li('Highest NBA salary',P('nba-'+highestPaid.t.id.toLowerCase()),highestPaid.n,`${fm(highestPaid.s,2)} in 2026-27 for the ${highestPaid.t.name}, ${(highestPaid.s/NBA_T.cap*100).toFixed(0)}% of the cap.`)}
+    ${li('Most dead money',P('nfl-'+mostDead.id.toLowerCase()),mostDead.name,`${fm(mostDead.dead)}, ${(mostDead.dead/mostDead.adj*100).toFixed(0)}% of their 2026 cap, is for players no longer on the roster.`)}
+    ${li('Worst 2027 crunch',P('nfl-'+worst27.id.toLowerCase()),worst27.name,`Projected ${fm(worst27.eff27)} of effective 2027 space before any moves.`)}
+    ${li('Most 2027 room',P('nfl-'+best27.id.toLowerCase()),best27.name,`${fm(best27.eff27)} of effective space projected for 2027.`)}
+  </div>`;}
 function mountHome(){startCountdown()}
 function startCountdown(){const el=$('#count');if(!el)return;const tick=()=>{let d=Math.max(0,NBA_DEADLINE-Date.now());const days=Math.floor(d/864e5),hrs=Math.floor(d%864e5/36e5),min=Math.floor(d%36e5/6e4),sec=Math.floor(d%6e4/1e3);el.innerHTML=[[days,'days'],[hrs,'hours'],[min,'min'],[sec,'sec']].map(([n,l])=>`<div><b>${String(n).padStart(2,'0')}</b><span>${l}</span></div>`).join('')};tick();timer=setInterval(tick,1000)}
 
 /* ================= NBA LEAGUE ================= */
 function viewNBA(){const T=NBA_T;const nTax=NBA.filter(t=>t.payroll>T.tax).length,nA1=NBA.filter(t=>t.payroll>=T.a1).length,nSp=NBA.filter(t=>t.payroll<T.cap).length;const totalTax=NBA.reduce((a,t)=>a+nbaTax(t.payroll,t.rep).bill,0);
-  return `<section class="hero"><div class="kicker">NBA · 2026-27 season · soft cap</div><h1>A cap you can blow past,<br>for a price.</h1>
+  return `<section class="hero"><h1>A cap you can blow past,<br>for a price.</h1>
   <p class="lede">The NBA has a <b>soft cap</b>: teams can exceed it to keep their own players, but every dollar above a series of lines costs more and takes away roster-building tools. Under the 2023 CBA the real ceilings are the two <b>aprons</b>.</p></section>
   ${subnav([['nba-board','League board'],['nba-learn','How it works'],['nba-tools','Tax calculator'],['nba-glossary','Glossary']])}
   <div class="grid g4">
@@ -534,16 +625,16 @@ function viewNbaTeam(t){const T=NBA_T,p=t.payroll,tr=nbaTier(p),tx=nbaTax(p,t.re
   story+=`Their top three salaries (${top.slice(0,3).map(r=>r[0]).join(', ')}) take up ${fm(big3)}, ${(big3/p*100).toFixed(0)}% of the payroll.`;
   const yrsHtml=NBA_YRS.map((y,i)=>`<th class="s" data-i="${i}">${y}</th>`).join('');
   return `<div class="crumb"><a href="/">Home</a> / <a href="/nba">NBA</a> / ${t.name}</div>
-  <div class="thead" style="${teamHead('nba',t.id)}"><div><div class="kicker">${t.conf}ern Conference · ${t.div} Division</div><div class="tn">${t.name}</div></div>
+  <div class="thead" style="${teamHead('nba',t.id)}"><div><div class="kicker">${t.conf}ern Conference, ${t.div} Division</div><div class="tn">${t.name}</div></div>
     <div class="chips"><span class="chip" style="background:${TIER_COL[tr.k]}">${tr.label}</span>${hc?`<span class="chip" style="background:#dc2626"><span>${TM('hard_cap','Hard-capped')}&nbsp;· ${hc===T.a1?'1st':'2nd'} apron</span></span>`:''}${t.rep?`<span class="chip out"><span>${TM('repeater','Repeater rates')}&nbsp;if taxed</span></span>`:''}</div></div>
-  ${tldr(t)}
-  <div class="gauge">${gaugeNba(p,hc)}</div>
+  <div class="gauge">${gaugeNba(p,hc,teamCol('nba',t.id))}</div>
   <div class="grid g4" style="margin-top:8px">
-    <div class="stat"><div class="lab">Tax payroll</div><div class="val">${fm(p)}</div><div class="sm">${ord(rank)} of 30 · ${(p/T.cap*100).toFixed(0)}% of cap</div></div>
+    <div class="stat"><div class="lab">Tax payroll</div><div class="val">${fm(p)}</div><div class="sm">${ord(rank)} of 30, ${(p/T.cap*100).toFixed(0)}% of the cap</div></div>
     <div class="stat"><div class="lab">Room to ${TM('tax','tax line')}</div><div class="val ${cls(T.tax-p)}">${fs(T.tax-p)}</div><div class="sm">Line: $200.428M</div></div>
     <div class="stat"><div class="lab">${hc?'Room to '+TM('hard_cap','hard cap'):'Room to '+TM('apron2','2nd apron')}</div><div class="val ${cls((hc||T.a2)-p)}">${fs((hc||T.a2)-p)}</div><div class="sm">Line: ${fm(hc||T.a2,3)}</div></div>
     <div class="stat"><div class="lab">Est. ${TM('tax','tax bill')}</div><div class="val">${tx.bill?fm(tx.bill):'$0'}</div><div class="sm">${tx.bill?'Total cost '+fm(p+tx.bill):'Not a taxpayer right now'}</div></div>
   </div>
+  ${tldr(t)}
   <h2>The details</h2><p class="story">${story}</p>
 
   <h2>Roster &amp; contracts</h2><p class="note">Salary by season. Blank = not under contract that season (free agent, or the deal ends). Click a column header to sort.</p>
@@ -566,7 +657,7 @@ function viewNbaTeam(t){const T=NBA_T,p=t.payroll,tr=nbaTier(p),tx=nbaTax(p,t.re
       <table class="brk"><tr><th>Player</th><th>2026-27</th><th>Can bring back*</th></tr>${exp.slice(0,6).map(r=>`<tr><td>${esc(r[0])}</td><td>${fm(r[3],2)}</td><td>${p-r[3]+matchAllowed(r[3])>T.a1?fm(r[3],2)+' (100%)':fm(matchAllowed(r[3]),2)}</td></tr>`).join('')||'<tr><td colspan="3">None</td></tr>'}</table>
       <p class="note">*For that salary alone, under 2026-27 matching rules, given the team's current payroll${hc?'; the hard cap may limit it further':''}.</p></div>
     <div class="card"><h3>What the deadline means here</h3><p>${p>T.tax?`Getting under the tax line requires shedding ${fm(p-T.tax,2)} without taking salary back, which would save about ${fm(tx.bill)} in tax and restore a share of the tax payout.`:p>T.tax-6?`They sit only ${fm(T.tax-p,2)} under the tax line, so any salary taken back in a trade could tip them into the tax.`:p<T.cap?`With ${fm(T.cap-p,2)} of cap space they can absorb a contract outright, a valuable service for taxpayers looking to dump salary.`:`They have ${fm(T.tax-p)} of room below the tax line to take on salary in trades.`}</p>
-      <a class="btn nba" href="/trade" id="toTrade">Build a trade with the ${nick(t.name)} →</a></div>
+      <a class="btn nba" href="/trade" id="toTrade">Build a trade with the ${nick(t.name)}</a></div>
   </div>`;}
 function mountNbaTeam(t){let sortI=0,dir=-1;const T=NBA_T;
   const draw=()=>{const rows=t.p.slice().sort((a,b)=>{if(sortI==='n')return dir*a[0].localeCompare(b[0]);if(sortI==='a')return dir*(a[2]-b[2]);return dir*((a[3+sortI]||0)-(b[3+sortI]||0))});
@@ -589,7 +680,7 @@ function nflRollover(){const pos=NFL.filter(t=>t.space>0),tot=pos.reduce((a,t)=>
   </div>
   <p class="note">The "2027 effective + rollover" view above adds today's leftover room to each team's 2027 number. Unspent cap isn't unspent cash: teams still must pay at least 90% of the cap in cash over each multi-year period (see the cash floor below).</p>`}
 function viewNFL(){const most=NFL.slice().sort((a,b)=>b.space-a.space)[0];const dead=NFL.reduce((a,t)=>a+t.dead,0);
-  return `<section class="hero"><div class="kicker">NFL · 2026 league year · hard cap</div><h1>Every dollar counts,<br>just not always this year.</h1>
+  return `<section class="hero"><h1>Every dollar counts,<br>just not always this year.</h1>
   <p class="lede">The NFL has a <b>hard cap</b>: no team may exceed it, ever. But because signing bonuses are spread across a contract and unused room rolls forward, the real game is <i>when</i> money hits the books.</p></section>
   ${subnav([['nfl-board','League board'],['nfl-rollover','Leftover cap'],['nfl-learn','How it works'],['nfl-tools','Restructure simulator'],['nfl-tags','Franchise tags'],['nfl-glossary','Glossary']])}
   <div class="grid g4">
@@ -673,19 +764,19 @@ function viewNflTeam(t){const rank=NFL.slice().sort((a,b)=>b.space-a.space).find
   const spikes=t.no27?[]:players.filter(r=>r[4]!=null&&r[4]-r[1]>4).sort((a,b)=>(b[4]-b[1])-(a[4]-a[1])).slice(0,6);
   const leaving=t.no27?[]:players.filter(r=>r[4]==null).sort((a,b)=>b[1]-a[1]).slice(0,6);
   const injured=players.filter(r=>r[5]!=='A');const injSum=injured.reduce((a,r)=>a+r[1],0);
-  const tag=t.eff27<0?['2027 crunch','#dc2626']:t.space>=20?['Flexible now','#059669']:['Tight now','#f59e0b'];
+  const tc=teamCol('nfl',t.id);const tag=t.eff27<0?['2027 crunch','#dc2626']:t.space>=20?['Flexible now','#059669']:['Tight now','#f59e0b'];
   const units=[['Offense',t.t.off,'#059669'],['Defense',t.t.def,'#10b981'],['Special teams',t.t.st,'#a7f3d0'],['Practice squad',t.t.ps,'#cbd5e1'],['Injured reserve',t.t.ir,'#dc2626']];const umax=Math.max(...units.map(u=>u[1]));
   return `<div class="crumb"><a href="/">Home</a> / <a href="/nfl">NFL</a> / ${t.name}</div>
   <div class="thead" style="${teamHead('nfl',t.id)}"><div><div class="kicker">${t.div}</div><div class="tn">${t.name}</div></div><div class="chips"><span class="chip" style="background:${tag[1]}">${tag[0]}</span><span class="chip out">${t.n} contracts in 2026</span></div></div>
-  ${tldr(t)}
+  <div class="gauge">${stackBar([['Active roster',t.active,tc],['Dead money',t.dead,tc,'hatch'],['Space',t.space,tc,'soft']],tot26,NFL_CAP,'Base cap $301.2M')}</div>
   <div class="grid g4">
    <div class="stat"><div class="lab">2026 ${TM('cap_space','cap space')}</div><div class="val ${cls(t.space)}">${fm(t.space)}</div><div class="sm">${ord(rank)} of 32</div></div>
    <div class="stat"><div class="lab">${TM('adjusted','Adjusted')} 2026 cap</div><div class="val">${fm(t.adj)}</div><div class="sm">${fs(t.adj-NFL_CAP)} vs $301.2M base</div></div>
    <div class="stat"><div class="lab">${TM('dead','Dead money')}</div><div class="val">${fm(t.dead)}</div><div class="sm">${(t.dead/t.adj*100).toFixed(1)}% of adjusted cap</div></div>
-   <div class="stat"><div class="lab">2027 ${TM('eff_space','effective space')}</div><div class="val ${cls(t.eff27)}">${fm(t.eff27)}</div><div class="sm">${ord(rank27)} of 32 · ${t.n27} signed</div></div>
+   <div class="stat"><div class="lab">2027 ${TM('eff_space','effective space')}</div><div class="val ${cls(t.eff27)}">${fm(t.eff27)}</div><div class="sm">${ord(rank27)} of 32, ${t.n27} signed</div></div>
   </div>
-  <h3 style="margin-top:20px">2026 books</h3><div class="gauge">${stackBar([['Active',t.active,'#059669'],['Dead',t.dead,'#a16207'],['Space',t.space,'#a7f3d0']],tot26,NFL_CAP,'Base cap $301.2M')}</div>
-  <h3>2027 books (projected, before rollover)</h3><div class="gauge">${stackBar([['Committed',t.active27,'#059669'],['Dead',t.dead27,'#a16207'],['Space',s27,'#a7f3d0']],tot27,NFL_CAP27,'Proj. cap $327M')}</div>
+  ${tldr(t)}
+  <h3 style="margin-top:34px">2027 books, projected before rollover</h3><div class="gauge">${stackBar([['Committed',t.active27,tc],['Dead money',t.dead27,tc,'hatch'],['Space',s27,tc,'soft']],tot27,NFL_CAP27,'Projected cap $327M')}</div>
   ${t.space27<0?`<p class="note">Committed 2027 money already exceeds the projected cap by ${fm(-t.space27)}.</p>`:''}
   ${capWalk27(t)}
   ${nflFuture(t)}
@@ -706,7 +797,7 @@ function viewNflTeam(t){const rank=NFL.slice().sort((a,b)=>b.space-a.space).find
    <div class="card"><h3>Money coming off the books</h3><p class="note">Players with no 2027 number: expiring deals or pending free agents.</p><table class="brk"><tr><th>Player</th><th>2026 cap hit</th></tr>${leaving.map(r=>`<tr><td>${esc(r[0])}</td><td>${fm(r[1],2)}</td></tr>`).join('')||'<tr><td colspan="2">None among top cap hits.</td></tr>'}</table></div></div>`}`;}
 
 /* ================= TRADE MACHINE ================= */
-function viewTrade(){return `<section class="hero"><div class="kicker" style="color:var(--nba)">NBA · 2026-27 rules</div><h1>Trade machine</h1>
+function viewTrade(){return `<section class="hero"><h1>Trade machine</h1>
   <p class="lede">Pick two teams and the players each sends out. The machine checks salary matching, apron restrictions and hard caps for both sides, and shows how each payroll and tax bill would change.</p></section>
   <div class="grid g2">${['A','B'].map(s=>`<div class="tool"><label>Team ${s}</label><select id="tt${s}">${NBA.map(t=>`<option value="${t.id}">${t.name}</option>`).join('')}</select><div id="info${s}" class="note" style="margin:8px 0"></div><label>Players team ${s} sends out</label><div class="pl" id="pl${s}"></div></div>`).join('')}</div>
   <div id="tradeOut" style="margin-top:16px"></div>
@@ -755,13 +846,13 @@ function viewDeadline(){const T=NBA_T;
   const hcTeams=NBA.filter(t=>hardCapLine(t)).map(t=>({...t,room:hardCapLine(t)-t.payroll})).sort((a,b)=>a.room-b.room);
   const exp=NBA.flatMap(t=>t.p.filter(r=>r[4]==null).map(r=>({n:r[0],s:r[3],t,age:r[2]}))).sort((a,b)=>b.s-a.s).slice(0,25);
   const crunch=NFL.slice().sort((a,b)=>a.eff27-b.eff27).slice(0,10);
-  return `<section class="hero"><div class="kicker" style="color:var(--nba)">NBA deadline · Thursday, Feb 11, 2027 · 3:00 pm ET</div><h1>Deadline tracker</h1>
+  return `<section class="hero"><div class="kicker">Thursday, Feb 11, 2027, at 3:00 pm ET</div><h1>Deadline tracker</h1>
   <p class="lede">What's at stake before the NBA trade deadline: who's flirting with the tax line, who's boxed in by a hard cap, and which expiring contracts are likely to move. Plus the NFL's next money deadline.</p></section>
   <div class="count" id="count"></div>
   <div class="grid g3" style="margin-top:18px">
-    <div class="card"><div class="kicker" style="color:var(--nba)">Dec 15, 2026</div><p>Most players who signed as free agents this offseason become eligible to be traded.</p></div>
-    <div class="card"><div class="kicker" style="color:var(--nba)">Jan 10, 2027</div><p>Non-guaranteed contracts become fully guaranteed for the season; teams often waive or trade them just before.</p></div>
-    <div class="card"><div class="kicker" style="color:var(--nba)">End of regular season</div><p>Tax bills are calculated on each team's payroll on the final day of the regular season.</p></div>
+    <div class="card"><div class="kicker">Dec 15, 2026</div><p>Most players who signed as free agents this offseason become eligible to be traded.</p></div>
+    <div class="card"><div class="kicker">Jan 10, 2027</div><p>Non-guaranteed contracts become fully guaranteed for the season; teams often waive or trade them just before.</p></div>
+    <div class="card"><div class="kicker">End of regular season</div><p>Tax bills are calculated on each team's payroll on the final day of the regular season.</p></div>
   </div>
   <h2>Tax line watch</h2><p class="note">Teams within $8M below the tax line up to just past the 2nd apron. Bars show distance from the $200.428M tax line. The estimated tax is what a team saves by getting under the line; the last column is how much salary it would have to shed.</p>
   <div class="tablewrap"><table class="tb"><thead><tr><th>Team</th><th>Payroll</th><th>vs tax line</th><th style="text-align:left;width:32%">Position</th><th>Est. tax</th><th>Cut needed to duck tax</th></tr></thead><tbody>
@@ -778,10 +869,10 @@ function viewDeadline(){const T=NBA_T;
 /* ================= COMPARE ================= */
 function viewGlossary(){const E=Object.entries(DATA.glossary);
   const grp=lg=>E.filter(([k,g])=>g[1]===lg||(lg==='NBA'&&g[1]==='Both')).map(([k,g])=>`<div class="card" id="${k}"><h3>${esc(g[0])}</h3><p>${esc(g[2])}</p></div>`).join('');
-  return `<section class="hero"><div class="kicker">Glossary</div><h1>Salary cap terms, in plain English</h1><p class="lede">Every cap term used on Cap Mechanics, explained without the jargon. On team pages, tap any <span class="term" data-term="cap_hit" tabindex="0" role="button">dotted term</span> to see its definition.</p></section>
+  return `<section class="hero"><h1>Salary cap terms, in plain English</h1><p class="lede">Every cap term used on Cap Mechanics, explained without the jargon. On team pages, tap any <span class="term" data-term="cap_hit" tabindex="0" role="button">dotted term</span> to see its definition.</p></section>
   <h2>NBA</h2><div class="gl-grid">${grp('NBA')}</div><h2>NFL</h2><div class="gl-grid">${grp('NFL')}</div>`}
 function viewCompare(){const rows=[['Cap type','<b>Soft cap.</b> Teams may exceed it using exceptions and Bird rights; the aprons act as practical ceilings.','<b>Hard cap.</b> No team may exceed its adjusted cap at any point in the league year.'],['Current number','$164.961M cap · $200.428M tax · $209.015M / $221.686M aprons (2026-27)','$301.2M base cap (2026); $327M projected for 2027'],['Roster size','15 standard + up to 3 two-way contracts','53-man roster + practice squad; top-51 rule in offseason'],['Cap per roster spot','≈ $11.0M per standard spot','≈ $5.7M per 53-man spot'],['Penalty for spending','Luxury tax by bracket; repeater rates; apron restrictions and frozen draft picks','None allowed; the cost is pushed into future years via proration'],['Guarantees','Contracts are generally fully guaranteed','Partial guarantees are the norm; cut players leave dead money'],['Keeping your stars','Bird rights let a team exceed the cap to re-sign its own players','Franchise / transition tags buy one year at a set price'],['Moving money in time','Little: salary counts the season it\'s paid; stretch provision spreads waived salary','Lots: bonus proration, restructures, void years, rollover, post-June 1 cuts'],['Floor','Minimum team salary $148.465M','90% cash-spending minimum over multi-year periods'],['Trade deadline','Feb 11, 2027','Nov 10, 2026 (passed)']];
-  return `<section class="hero"><div class="kicker" style="color:var(--ink2)">Side by side</div><h1>Two leagues,<br>two philosophies.</h1><p class="lede">The NBA lets teams spend past the cap and punishes them for it. The NFL forbids it, and lets teams borrow from the future instead.</p></section>
+  return `<section class="hero"><h1>Two leagues,<br>two philosophies.</h1><p class="lede">The NBA lets teams spend past the cap and punishes them for it. The NFL forbids it, and lets teams borrow from the future instead.</p></section>
   <div class="grid g2" style="margin-bottom:18px"><div class="chart">${barsSvg(NBA_HIST.map(([a,b])=>[a,b,'#ea580c']),{h:200,min:300})}<p class="note" style="margin:4px 8px">NBA salary cap ($M)</p></div><div class="chart">${barsSvg(NFL_HIST.filter(d=>d[0]>=2022).map(([a,b])=>[String(a)+(a===2027?'*':''),b,'#059669']),{h:200,min:300})}<p class="note" style="margin:4px 8px">NFL salary cap ($M), 2027 projected</p></div></div>
   <table class="cmp"><thead><tr><th></th><th style="color:var(--nba)">NBA</th><th style="color:var(--nfl)">NFL</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>`;}
 
@@ -811,7 +902,7 @@ function loadNflPlayers(ix){if(NFLPD[ix.tid]){return}fetch('/nfl/players/'+ix.ti
   const cur=NFLP_BY_SLUG[location.pathname.split('/').pop()];if(cur&&cur.tid===ix.tid)$('#app').innerHTML=viewNflPlayer(cur)}).catch(()=>{const el=$('#nflpBody');if(el)el.innerHTML='<p class="note">Couldn\'t load contract details. Refresh the page to try again.</p>'})}
 function viewNflPlayer(ix){const t=nflById[ix.tid],col=teamCol('nfl',t.id),pl=NFLPD[ix.tid]&&NFLPD[ix.tid][ix.slug];
   const head=`<div class="crumb"><a href="/">Home</a> / <a href="/nfl">NFL</a> / <a href="${P('nfl-'+t.id.toLowerCase())}">${t.name}</a> / ${esc(ix.n)}</div>
-  <div class="thead" style="${teamHead('nfl',t.id)}"><div><div class="kicker">${esc(ix.pos||'')}${pl&&pl.acc!=null?` · ${pl.acc} accrued season${pl.acc===1?'':'s'}`:''} · <a href="${P('nfl-'+t.id.toLowerCase())}" style="color:inherit">${t.name}</a></div><div class="tn">${esc(ix.n)}</div></div>
+  <div class="thead" style="${teamHead('nfl',t.id)}"><div><div class="kicker">${esc(ix.pos||'Player')} for the <a href="${P('nfl-'+t.id.toLowerCase())}">${t.name}</a>${pl&&pl.acc!=null?`, ${pl.acc} accrued season${pl.acc===1?'':'s'}`:''}</div><div class="tn">${esc(ix.n)}</div></div>
   ${pl?`<div class="chips">${pl.hdr?`<span class="chip out">${esc(pl.hdr)}</span>`:''}${pl.fa?`<span class="chip out">Free agent ${esc(pl.fa)}</span>`:''}${pl.st&&pl.st!=='A'?`<span class="chip" style="background:#dc2626">${esc(pl.st)}</span>`:''}</div>`:''}</div>`;
   if(!pl)return head+`<div id="nflpBody"><p class="note">Loading contract…</p></div>`;
   const Y=pl.yrs,cur=Y[0],real=Y.filter(y=>y[2]!=null);
@@ -868,7 +959,7 @@ function viewNbaPlayer(pl){const T=NBA_T,t=nbaById[pl.tid],S=pl.s[0];
     :`<p class="story" style="margin-top:8px">He's on an expiring deal, so waiving him now would simply leave his ${fm(S)} on this season's books. Expiring contracts can't be ${TM('stretch','stretched')} once the season starts.</p>`;
   const mates=NBAP.filter(p=>p.tid===t.id&&p!==pl).sort((a,b)=>b.s[0]-a.s[0]);
   return `<div class="crumb"><a href="/">Home</a> / <a href="/nba">NBA</a> / <a href="${P('nba-'+t.id.toLowerCase())}">${t.name}</a> / ${esc(pl.n)}</div>
-  <div class="thead" style="${teamHead('nba',t.id)}"><div><div class="kicker">${pl.pos} · Age ${pl.age} · <a href="${P('nba-'+t.id.toLowerCase())}" style="color:inherit">${t.name}</a></div><div class="tn">${esc(pl.n)}</div></div>
+  <div class="thead" style="${teamHead('nba',t.id)}"><div><div class="kicker">${pl.pos} for the <a href="${P('nba-'+t.id.toLowerCase())}">${t.name}</a>, age ${pl.age}</div><div class="tn">${esc(pl.n)}</div></div>
     <div class="chips"><span class="chip out">No. ${pl.rank} salary in the NBA</span>${yrs.length===1?`<span class="chip out">${TM('expiring','Expiring')}</span>`:''}${pl.kick?`<span class="chip out">${TM('trade_kicker','Trade kicker')}&nbsp;${pl.kick}%</span>`:''}</div></div>
   <div id="plSum">${PSUM?tldr({sum:PSUM[pl.slug]}):''}</div>
   <div class="grid g4">
