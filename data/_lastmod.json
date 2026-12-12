@@ -4,7 +4,7 @@
 "2026-12-12"
 ],
 "/about": [
-"6f5fdfe2b34e82c1",
+"464955e11597a02d",
 "2026-12-12"
 ],
 "/compare": [
@@ -2007,6 +2007,10 @@
 "3466cdf440daeb6e",
 "2026-12-11"
 ],
+"/nfl/player/aaron-banks": [
+"a90a4a95f939ea1e",
+"2026-12-12"
+],
 "/nfl/player/aaron-brewer": [
 "26bbe55d157c9dfb",
 "2026-12-11"
@@ -2095,6 +2099,14 @@
 "d648ced4e629aaf7",
 "2026-12-11"
 ],
+"/nfl/player/anthony-belton": [
+"7529d08200b525b8",
+"2026-12-12"
+],
+"/nfl/player/anthony-campbell": [
+"19c02eeabc67699e",
+"2026-12-12"
+],
 "/nfl/player/anthony-gould": [
 "5b34233c24ba14cb",
 "2026-12-11"
@@ -2135,9 +2147,17 @@
 "e99f8b1c6d83825b",
 "2026-12-11"
 ],
+"/nfl/player/barryn-sorrell": [
+"d6d5156a853884fc",
+"2026-12-12"
+],
 "/nfl/player/ben-powers": [
 "f869405a684c4eb0",
 "2026-12-11"
+],
+"/nfl/player/benjamin-st-juste": [
+"8958fb10d86a9b26",
+"2026-12-12"
 ],
 "/nfl/player/bernhard-raimann": [
 "09afd8b6d207119e",
@@ -2146,6 +2166,10 @@
 "/nfl/player/blake-miller": [
 "901de6e97cb976b1",
 "2026-12-11"
+],
+"/nfl/player/bo-melton": [
+"5115bed8bbe4f013",
+"2026-12-12"
 ],
 "/nfl/player/bo-nix": [
 "e62b8843aa0bc785",
@@ -2167,12 +2191,20 @@
 "d628f21abb213487",
 "2026-12-11"
 ],
+"/nfl/player/brandon-cisse": [
+"cd3b707325f0a34e",
+"2026-12-12"
+],
 "/nfl/player/brandon-jones": [
 "e05bfac8909db47c",
 "2026-12-11"
 ],
 "/nfl/player/brayden-willis": [
 "031c34763181fa57",
+"2026-12-12"
+],
+"/nfl/player/brenton-cox-jr": [
+"570320b44381b96a",
 "2026-12-12"
 ],
 "/nfl/player/brevyn-spann-ford": [
@@ -2255,6 +2287,10 @@
 "a4c76f7c86d36053",
 "2026-12-11"
 ],
+"/nfl/player/carrington-valentine": [
+"9c620db2dd7b359b",
+"2026-12-12"
+],
 "/nfl/player/carver-willis": [
 "0d193cc8d787b0cb",
 "2026-12-12"
@@ -2291,6 +2327,10 @@
 "712881e4b4db0273",
 "2026-12-11"
 ],
+"/nfl/player/chris-mcclellan": [
+"1c8e9d6e569ebde0",
+"2026-12-12"
+],
 "/nfl/player/christian-haynes": [
 "500bb85f03baba57",
 "2026-12-11"
@@ -2314,6 +2354,14 @@
 "/nfl/player/christian-roland-wallace": [
 "564a38cc483422f4",
 "2026-12-11"
+],
+"/nfl/player/christian-watson": [
+"418f260de7cf1dd9",
+"2026-12-12"
+],
+"/nfl/player/christopher-brooks": [
+"a0ccedbdb80c9771",
+"2026-12-12"
 ],
 "/nfl/player/chuck-clark": [
 "e888b6e9f1222c3f",
@@ -2395,6 +2443,14 @@
 "4628b84e3eb4a58e",
 "2026-12-11"
 ],
+"/nfl/player/dani-dennis-sutton": [
+"fa77c38d7926db6d",
+"2026-12-12"
+],
+"/nfl/player/daniel-whelan": [
+"624ed2ee3c3b246d",
+"2026-12-12"
+],
 "/nfl/player/dante-trader-jr": [
 "0cac0f23d14db5c6",
 "2026-12-11"
@@ -2463,6 +2519,10 @@
 "0bae75cfaef9e249",
 "2026-12-11"
 ],
+"/nfl/player/devonte-wyatt": [
+"a880898e9805b562",
+"2026-12-12"
+],
 "/nfl/player/diego-pounds": [
 "0d6391c350084792",
 "2026-12-11"
@@ -2482,6 +2542,10 @@
 "/nfl/player/donovan-ezeiruaku": [
 "fca75d27ccfeb87f",
 "2026-12-11"
+],
+"/nfl/player/donovan-jennings": [
+"afcb8b8343c8d57d",
+"2026-12-12"
 ],
 "/nfl/player/dre-greenlaw": [
 "807e90aabbf1b4fc",
@@ -2542,6 +2606,10 @@
 "/nfl/player/evan-engram": [
 "8378a2a7e780959e",
 "2026-12-11"
+],
+"/nfl/player/evan-williams": [
+"443b680a9953b3c5",
+"2026-12-12"
 ],
 "/nfl/player/felix-anudike-uzomah": [
 "09e9e9031bd6e472",
@@ -2615,9 +2683,17 @@
 "40aeeb9128bdba03",
 "2026-12-11"
 ],
+"/nfl/player/isaiah-mcduffie": [
+"b6b6ad14acbc5e7d",
+"2026-12-12"
+],
 "/nfl/player/j-l-skinner": [
 "0ab5ffacb873253a",
 "2026-12-11"
+],
+"/nfl/player/j-michael-sturdivant": [
+"2ef6647746bb1e0d",
+"2026-12-12"
 ],
 "/nfl/player/j-t-tuimoloau": [
 "778c325366dd4bd0",
@@ -2666,6 +2742,10 @@
 "/nfl/player/jadon-canady": [
 "59af8c903308a93b",
 "2026-12-11"
+],
+"/nfl/player/jager-burton": [
+"dfc31fd59d1b4228",
+"2026-12-12"
 ],
 "/nfl/player/jahdae-barron": [
 "f8d55121e43c83b9",
@@ -2767,9 +2847,21 @@
 "4a28730358fe446a",
 "2026-12-11"
 ],
+"/nfl/player/javon-bullard": [
+"172637b819f5e9b6",
+"2026-12-12"
+],
+"/nfl/player/javon-hargrave": [
+"be8877a86a6f358e",
+"2026-12-12"
+],
 "/nfl/player/javonte-williams": [
 "d6c7efbd21e6044a",
 "2026-12-11"
+],
+"/nfl/player/jayden-reed": [
+"228ca2c1d5bfba15",
+"2026-12-12"
 ],
 "/nfl/player/jaylen-waddle": [
 "7fbb40ee79accecf",
@@ -2823,6 +2915,10 @@
 "633c66cc44fc1646",
 "2026-12-11"
 ],
+"/nfl/player/john-williams": [
+"94f4bc10abcfe2e4",
+"2026-12-12"
+],
 "/nfl/player/johnathan-edwards": [
 "e807aa4c4fe32c16",
 "2026-12-11"
@@ -2871,6 +2967,10 @@
 "5906bf9388b6d579",
 "2026-12-11"
 ],
+"/nfl/player/jonnu-smith": [
+"d5017e3f3fa3aa65",
+"2026-12-12"
+],
 "/nfl/player/jordan-jackson": [
 "04aeb7eac74237b3",
 "2026-12-11"
@@ -2883,9 +2983,17 @@
 "c6495492c5844afa",
 "2026-12-11"
 ],
+"/nfl/player/jordan-love": [
+"15013c065eaf6f57",
+"2026-12-12"
+],
 "/nfl/player/jordan-mailata": [
 "f73c155bfb201418",
 "2026-12-11"
+],
+"/nfl/player/jordan-morgan": [
+"0ba7c4e06b406fbb",
+"2026-12-12"
 ],
 "/nfl/player/jordan-turner": [
 "6cdd34005fce90ee",
@@ -2902,6 +3010,10 @@
 "/nfl/player/josh-downs": [
 "1981cd8f47ff8c4b",
 "2026-12-11"
+],
+"/nfl/player/josh-jacobs": [
+"6ce8f1d4a0b46ead",
+"2026-12-12"
 ],
 "/nfl/player/josh-simmons": [
 "a3f1440b97fccbaa",
@@ -2971,6 +3083,14 @@
 "a58562832d6d25cd",
 "2026-12-11"
 ],
+"/nfl/player/kaleb-johnson": [
+"91f6ad63abc57e45",
+"2026-12-12"
+],
+"/nfl/player/kamal-hadden": [
+"2bbf7a38a1ef5964",
+"2026-12-12"
+],
 "/nfl/player/kapena-gushiken": [
 "7846d04c15b86ef1",
 "2026-12-11"
@@ -2978,6 +3098,10 @@
 "/nfl/player/karene-reid": [
 "2cda42df27932279",
 "2026-12-11"
+],
+"/nfl/player/karl-brooks": [
+"97fca04791ba1815",
+"2026-12-12"
 ],
 "/nfl/player/kavontae-turpin": [
 "2c2ad9df555ac31f",
@@ -2989,6 +3113,10 @@
 ],
 "/nfl/player/keion-white": [
 "415de067a2d501c4",
+"2026-12-12"
+],
+"/nfl/player/keisean-nixon": [
+"876832e2777d2e82",
 "2026-12-12"
 ],
 "/nfl/player/keith-abney-ii": [
@@ -3031,6 +3159,10 @@
 "4517f39ffc82c219",
 "2026-12-11"
 ],
+"/nfl/player/kevin-zeitler": [
+"bda6b046a88a7ce7",
+"2026-12-12"
+],
 "/nfl/player/khalid-kareem": [
 "bdc01ea3d2f2052d",
 "2026-12-12"
@@ -3047,6 +3179,10 @@
 "925cc9c2887b95d7",
 "2026-12-11"
 ],
+"/nfl/player/kitan-oladapo": [
+"19f5d3a2f9745090",
+"2026-12-12"
+],
 "/nfl/player/kris-abrams-draine": [
 "9e7f5c8f27515bd8",
 "2026-12-11"
@@ -3054,6 +3190,10 @@
 "/nfl/player/kristian-fulton": [
 "b5b06d3f854d82d5",
 "2026-12-11"
+],
+"/nfl/player/kristian-welch": [
+"0fcb77616f91f9c8",
+"2026-12-12"
 ],
 "/nfl/player/kurtis-rourke": [
 "3f1e2f2da2a3a248",
@@ -3070,6 +3210,10 @@
 "/nfl/player/laiatu-latu": [
 "67d9f9592bd6afa1",
 "2026-12-11"
+],
+"/nfl/player/laken-tomlinson": [
+"917973b031e87b4d",
+"2026-12-12"
 ],
 "/nfl/player/landon-dickerson": [
 "8341253f40a6f21b",
@@ -3095,12 +3239,20 @@
 "b674d468681e867b",
 "2026-12-11"
 ],
+"/nfl/player/lukas-van-ness": [
+"d850bf08da70c249",
+"2026-12-12"
+],
 "/nfl/player/luke-farrell": [
 "e6992cf183165eee",
 "2026-12-12"
 ],
 "/nfl/player/luke-gifford": [
 "9b1d68598d486701",
+"2026-12-12"
+],
+"/nfl/player/luke-musgrave": [
+"9ca94602e0ac8584",
 "2026-12-12"
 ],
 "/nfl/player/luke-rhodes": [
@@ -3171,6 +3323,10 @@
 "089489ba6c966bf1",
 "2026-12-11"
 ],
+"/nfl/player/mark-redman": [
+"129e454c2e595c44",
+"2026-12-12"
+],
 "/nfl/player/markel-bell": [
 "0435119973c46188",
 "2026-12-11"
@@ -3181,6 +3337,10 @@
 ],
 "/nfl/player/marques-sigle": [
 "00e4dbe09fc4d453",
+"2026-12-12"
+],
+"/nfl/player/marshawn-lloyd": [
+"2b3f38015d84bebc",
 "2026-12-12"
 ],
 "/nfl/player/marvin-mims": [
@@ -3195,9 +3355,21 @@
 "4066ec52c22c245e",
 "2026-12-11"
 ],
+"/nfl/player/matt-orzech": [
+"78338f12c18e9573",
+"2026-12-12"
+],
 "/nfl/player/matt-peart": [
 "df709230c5be899f",
 "2026-12-11"
+],
+"/nfl/player/matthew-golden": [
+"885d0c538870338e",
+"2026-12-12"
+],
+"/nfl/player/mekhi-becton": [
+"88b96b04cee5ca79",
+"2026-12-12"
 ],
 "/nfl/player/mekhi-wingo": [
 "fe6827183497e62c",
@@ -3210,6 +3382,10 @@
 "/nfl/player/micah-morris": [
 "5879f8d4c38cea07",
 "2026-12-11"
+],
+"/nfl/player/micah-parsons": [
+"851820342bc38fd5",
+"2026-12-12"
 ],
 "/nfl/player/michael-carter-ii": [
 "ad895234507a278a",
@@ -3261,6 +3437,10 @@
 ],
 "/nfl/player/nick-bosa": [
 "0b489bcaa1eda90c",
+"2026-12-12"
+],
+"/nfl/player/nick-niemann": [
+"9a8a70dc364ebb18",
 "2026-12-12"
 ],
 "/nfl/player/nik-bonitto": [
@@ -3415,6 +3595,14 @@
 "beae561913013750",
 "2026-12-11"
 ],
+"/nfl/player/savion-williams": [
+"b1c8e03a204e84d9",
+"2026-12-12"
+],
+"/nfl/player/sean-rhyan": [
+"6aeca6ae83e6baf7",
+"2026-12-12"
+],
 "/nfl/player/sebastian-valdez": [
 "07e228e78ed9a446",
 "2026-12-12"
@@ -3453,6 +3641,10 @@
 ],
 "/nfl/player/siran-neal": [
 "dbe7af36a50de32e",
+"2026-12-12"
+],
+"/nfl/player/skyy-moore": [
+"3bd9d118acb47b70",
 "2026-12-12"
 ],
 "/nfl/player/smael-mondon-jr": [
@@ -3507,6 +3699,10 @@
 "a32e0b36fe37deea",
 "2026-12-11"
 ],
+"/nfl/player/travis-glover": [
+"e11e42280dd22fd8",
+"2026-12-12"
+],
 "/nfl/player/travis-kelce": [
 "e35abf02675823fb",
 "2026-12-11"
@@ -3523,6 +3719,10 @@
 "1a708ef155a94832",
 "2026-12-11"
 ],
+"/nfl/player/trey-smack": [
+"84b827e0396203dd",
+"2026-12-12"
+],
 "/nfl/player/trey-smith": [
 "473cb674b19a1f34",
 "2026-12-11"
@@ -3535,9 +3735,17 @@
 "117b673ce98c6392",
 "2026-12-11"
 ],
+"/nfl/player/tucker-kraft": [
+"758acb9a8f49411f",
+"2026-12-12"
+],
 "/nfl/player/ty-robinson": [
 "0e59f30a52505814",
 "2026-12-11"
+],
+"/nfl/player/ty-ron-hopper": [
+"4744597908a7768e",
+"2026-12-12"
 ],
 "/nfl/player/tycen-anderson": [
 "479861428942e7ad",
@@ -3587,6 +3795,10 @@
 "7ae05e1c7325f732",
 "2026-12-11"
 ],
+"/nfl/player/tyrod-taylor": [
+"13da11097d2038a5",
+"2026-12-12"
+],
 "/nfl/player/tyrus-wheat": [
 "a7db49b732a8a8ef",
 "2026-12-11"
@@ -3623,6 +3835,10 @@
 "40b7630d176f10a3",
 "2026-12-11"
 ],
+"/nfl/player/xavier-mckinney": [
+"ec445b3e97d4f39f",
+"2026-12-12"
+],
 "/nfl/player/xavier-nwankpa": [
 "f8065577ee37035c",
 "2026-12-11"
@@ -3635,6 +3851,10 @@
 "cc503ec9c910525f",
 "2026-12-11"
 ],
+"/nfl/player/zach-bako-bewele": [
+"b170a35bf76de187",
+"2026-12-12"
+],
 "/nfl/player/zach-sieler": [
 "f7bfd9c0e4566e9a",
 "2026-12-11"
@@ -3642,6 +3862,10 @@
 "/nfl/player/zack-baun": [
 "232e7347fc0eadb7",
 "2026-12-11"
+],
+"/nfl/player/zaire-franklin": [
+"6860cec2dd25e501",
+"2026-12-12"
 ],
 "/nfl/player/zayne-anderson": [
 "059da89cfea89753",
