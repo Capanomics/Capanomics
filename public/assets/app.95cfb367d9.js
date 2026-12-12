@@ -123,11 +123,15 @@ function stackBar(parts,total,cap,capLabel){/* parts: [label,value,color,style] 
     body+=`<rect x="${x(acc)}" y="28" width="${Math.max(x(acc+v)-x(acc)-2,1)}" height="${sm?30:26}" fill="${fill}" ${st==='soft'?'opacity=".22"':''}/>`;
     if(x(acc+v)-x(acc)>(sm?120:130))body+=`<text x="${x(acc)}" y="20" font-size="${FS}" font-weight="600">${l} <tspan fill="#64748b" font-weight="500">${fm(v)}</tspan></text>`;acc+=v});
   s+=`</defs>${body}<line x1="${x(cap)}" x2="${x(cap)}" y1="20" y2="${sm?66:62}" stroke="#0f172a" stroke-width="2"/><text x="${x(cap)}" y="${sm?88:80}" text-anchor="${x(cap)>W-150?'end':'middle'}" font-size="${FS}" fill="#64748b">${capLabel}</text></svg>`;return s;}
-function barsSvg(data,opts){/* data: [[label,value,color,lineValue?]] */const W=opts.w||1000,H=opts.h||220,L=54,b=30,top=24;const max=Math.max(...data.map(d=>Math.max(d[1],d[3]||0)))*1.12||1;const bw=(W-L-10)/data.length;
-  let s=`<svg viewBox="0 0 ${W} ${H}" style="min-width:${opts.min||520}px">`;
-  [0.25,0.5,0.75,1].forEach(f=>{const v=max*f/1.12,y=top+(1-v/max)*(H-top-b);s+=`<line x1="${L}" x2="${W-6}" y1="${y}" y2="${y}" stroke="#eef1f5"/><text x="${L-6}" y="${y+4}" font-size="10.5" text-anchor="end" fill="#94a3b8" font-family="Hanken Grotesk,sans-serif">$${v.toFixed(0)}M</text>`});
-  data.forEach(([l,v,c,line],i)=>{const h=v/max*(H-top-b),x=L+i*bw+bw*.18,y=H-b-h,w=bw*.64;s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${c}"/><text x="${x+w/2}" y="${y-5}" font-size="11.5" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="600">${v.toFixed(1)}</text><text x="${x+w/2}" y="${H-10}" font-size="11.5" text-anchor="middle" fill="#64748b" font-family="Hanken Grotesk,sans-serif">${l}</text>`;
-    if(line){const ly=top+(1-line/max)*(H-top-b);s+=`<line x1="${x-6}" x2="${x+w+6}" y1="${ly}" y2="${ly}" stroke="#0f172a" stroke-width="2" stroke-dasharray="5 3"/>`}});
+
+/* contract money bar: one segment per season, solid = paid/listed, hatched = void or not guaranteed */
+function moneyBar(segs,col){/* segs: [[label,value,hatched]] */const tot=segs.reduce((a,x)=>a+(x[1]||0),0);if(!tot||segs.length<2)return '';
+  return `<div class="mbar" style="--team:${col}" role="img" aria-label="Contract by season: ${segs.map(x=>x[0]+' '+fm(x[1],1)).join(', ')}">${segs.map((x,i)=>`<div class="mseg${x[2]?' hatch':''}${(x[1]||0)/tot<.12?' ns':''}${(x[1]||0)/tot<.04?' nl':''}" title="${x[0]}: ${fm(x[1],2)}" style="flex:${x[1]||0} 1 0;opacity:${x[2]?1:i?.55+.45*(1-i/segs.length):1}"><span>${x[0]}</span><b>${fm(x[1],1)}</b></div>`).join('')}</div>`}
+function barsSvg(data,opts){/* data: [[label,value,color,lineValue?,opacity?]] */const sm=innerWidth<700,W=sm?420:(opts.w||1000),H=sm?240:(opts.h||220),L=sm?44:54,b=30,top=24,FS=sm?12:11.5;const max=Math.max(...data.map(d=>Math.max(d[1],d[3]||0)))*1.12||1;const bw=(W-L-10)/data.length;
+  let s=`<svg viewBox="0 0 ${W} ${H}" style="min-width:0">`;
+  [0.25,0.5,0.75,1].forEach(f=>{const v=max*f/1.12,y=top+(1-v/max)*(H-top-b);s+=`<line x1="${L}" x2="${W-6}" y1="${y}" y2="${y}" stroke="#eef1f5"/><text x="${L-6}" y="${y+4}" font-size="${sm?11:10.5}" text-anchor="end" fill="#94a3b8" font-family="Hanken Grotesk,sans-serif">$${v.toFixed(0)}M</text>`});
+  data.forEach(([l,v,c,line,op],i)=>{const h=v/max*(H-top-b),x=L+i*bw+bw*.16,y=H-b-h,w=bw*.68;s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${c}" ${op?`opacity="${op}"`:''}/><text x="${x+w/2}" y="${y-6}" font-size="${FS}" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="600">$${v.toFixed(1)}M</text><text x="${x+w/2}" y="${H-10}" font-size="${FS}" text-anchor="middle" fill="#64748b" font-family="Hanken Grotesk,sans-serif">${l}</text>`;
+    if(line){const ly=top+(1-line/max)*(H-top-b);s+=`<line x1="${x-4}" x2="${x+w+4}" y1="${ly}" y2="${ly}" stroke="#0f172a" stroke-width="2" stroke-dasharray="5 3"/>`}});
   return s+'</svg>';}
 
 /* ================= state ================= */
@@ -148,7 +152,8 @@ function viewHome(){
   const highestPaid=NBA.flatMap(t=>t.p.map(p=>({n:p[0],s:p[3],t})) ).sort((a,b)=>b.s-a.s)[0];
   const T=NBA_T,lo=140,hi=235,xn=v=>(Math.min(Math.max(v,lo),hi)-lo)/(hi-lo)*120;
   const tick=v=>`<line x1="${xn(v)}" x2="${xn(v)}" y1="0" y2="14" stroke="#94a3b8" stroke-width="1"/>`;
-  const nbaRow=t=>`<a class="brow" href="${P('nba-'+t.id.toLowerCase())}"><span class="ab">${t.id}</span><span class="nm">${t.name}</span><svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="3" width="${xn(t.payroll)}" height="8" fill="${TIER_COL[nbaTier(t.payroll).k]}"/>${[T.cap,T.tax,T.a1,T.a2].map(tick).join('')}</svg><span class="fig">${fm(t.payroll)}</span></a>`;
+  const dmx=Math.max(...NBA.map(t=>Math.abs(t.payroll-T.tax)),1);
+  const nbaRow=t=>{const d=t.payroll-T.tax,w=Math.abs(d)/dmx*58;return `<a class="brow" href="${P('nba-'+t.id.toLowerCase())}"><span class="ab">${t.id}</span><span class="nm">${t.name}</span><svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><rect x="${d<0?60-Math.max(w,1):60}" y="3" width="${Math.max(w,1)}" height="8" fill="${TIER_COL[nbaTier(t.payroll).k]}"/><line x1="60" x2="60" y1="0" y2="14" stroke="currentColor" stroke-width="1.2"/></svg><span class="fig ${d>0?'neg':''}">${d>0?'+':'−'}${fm(Math.abs(d))}</span></a>`};
   const mx=Math.max(...NFL.map(t=>Math.abs(t.space)),1);
   const nflRow=t=>{const w=Math.abs(t.space)/mx*120;return `<a class="brow" href="${P('nfl-'+t.id.toLowerCase())}"><span class="ab">${t.id}</span><span class="nm">${t.name}</span><svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="3" width="${Math.max(w,1)}" height="8" fill="${t.space<0?'#dc2626':teamCol('nfl',t.id)}"/></svg><span class="fig ${t.space<0?'neg':''}">${fm(t.space)}</span></a>`};
   const li=(lt,href,b,sp)=>`<a class="line-i" href="${href}"><span class="lt">${lt}</span><span><b>${b}</b><span>${sp}</span></span></a>`;
@@ -156,13 +161,13 @@ function viewHome(){
   return `
   <section class="home-h"><div><h1>Follow the money.</h1></div>
   <div><p class="lede">The salary cap for every NBA and NFL team: who has room, who pays the tax, who's in trouble next year, and the rules behind all of it.</p>
-  <button class="bigq" type="button" onclick="scrollTo(0,0);$('#q').focus()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Find a team or player</button>
+  <button class="bigq" type="button" onclick="if($('#qBtn').offsetParent)$('#qBtn').click();else{scrollTo(0,0);$('#q').focus()}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Find a team or player</button>
   <div class="asof">Numbers updated ${asof}.</div></div></section>
 
   <div class="boards">
    <section>
     <div class="board-h"><h2><a href="/nba">NBA</a></h2><div class="bm">2026-27 soft cap of $164.961M<br>${taxTeams.length} teams in the tax, ${fm(totalTax,0)} in bills</div></div>
-    <div class="board-k"><span>Tick marks show the cap, tax and both aprons.</span><span><i style="background:${TIER_COL.space}"></i>under cap</span><span><i style="background:${TIER_COL.over}"></i>over cap</span><span><i style="background:${TIER_COL.tax}"></i>taxpayer</span><span><i style="background:${TIER_COL.a1}"></i>1st apron</span><span><i style="background:${TIER_COL.a2}"></i>2nd apron</span></div>
+    <div class="board-k"><span>Distance from the ${TM("tax","tax line")} (${fm(T.tax,1)}): left is under, right pays tax.</span><span><i style="background:${TIER_COL.space}"></i>under cap</span><span><i style="background:${TIER_COL.over}"></i>over cap</span><span><i style="background:${TIER_COL.tax}"></i>taxpayer</span><span><i style="background:${TIER_COL.a1}"></i>1st apron</span><span><i style="background:${TIER_COL.a2}"></i>2nd apron</span></div>
     ${NBA.slice().sort((a,b)=>b.payroll-a.payroll).map(nbaRow).join('')}
    </section>
    <section>
@@ -207,7 +212,7 @@ function viewNBA(){const T=NBA_T;const nTax=NBA.filter(t=>t.payroll>T.tax).lengt
   <div class="legend">${Object.entries({space:'Under cap',over:'Over cap',tax:'Taxpayer',a1:'Above 1st apron',a2:'Above 2nd apron'}).map(([k,v])=>`<span><i style="background:${TIER_COL[k]}"></i>${v}</span>`).join('')}<span><i style="background:#dc2626"></i>Hard cap</span></div>
   <div class="tablewrap" style="margin-top:14px"><table class="tb" id="nbaTable"></table></div>
   <h2 id="nba-learn">The ladder</h2><p class="note">Every NBA payroll sits somewhere on this ladder. Each rung up adds cost and removes options.</p>
-  <div class="ladder">${[['Minimum team salary','$148.465M','Floor. A team below it at season\'s end pays the shortfall to its players.','#94a3b8'],['Salary cap','$164.961M','Below it, a team has cap space to sign anyone outright. Above it, it adds players only through exceptions, Bird rights and trades.',TIER_COL.space],['Luxury tax','$200.428M','Every dollar above is taxed at escalating rates in $6.064M brackets. Taxpayers also forfeit their share of the tax pool.',TIER_COL.tax],['First apron','$209.015M','Lose the Non-Taxpayer MLE, Bi-Annual and sign-and-trade acquisitions; trades can\'t take back more salary than sent out.',TIER_COL.a1],['Second apron','$221.686M','Lose all MLEs, salary aggregation and cash in trades; a future first-round pick can be frozen and pushed to #30.',TIER_COL.a2]].map(r=>`<div class="rung"><div class="nm"><span class="chip" style="background:${r[3]}">■</span> ${r[0]}</div><div class="amt">${r[1]}</div><div class="ds">${r[2]}</div></div>`).join('')}</div>
+  <div class="ladder">${[['Minimum team salary','$148.465M','Floor. A team below it at season\'s end pays the shortfall to its players.','#94a3b8'],['Salary cap','$164.961M','Below it, a team has cap space to sign anyone outright. Above it, it adds players only through exceptions, Bird rights and trades.',TIER_COL.space],['Luxury tax','$200.428M','Every dollar above is taxed at escalating rates in $6.064M brackets. Taxpayers also forfeit their share of the tax pool.',TIER_COL.tax],['First apron','$209.015M','Lose the Non-Taxpayer MLE, Bi-Annual and sign-and-trade acquisitions; trades can\'t take back more salary than sent out.',TIER_COL.a1],['Second apron','$221.686M','Lose all MLEs, salary aggregation and cash in trades; a future first-round pick can be frozen and pushed to #30.',TIER_COL.a2]].map(r=>`<div class="rung"><div class="nm"><span class="chip" style="--c:${r[3]}">■</span> ${r[0]}</div><div class="amt">${r[1]}</div><div class="ds">${r[2]}</div></div>`).join('')}</div>
   <div class="grid g3" style="margin-top:14px">
     <div class="card"><h3>Where the number comes from</h3><p>The cap is a share of projected Basketball Related Income. The 2023 CBA limits growth to 10% a year; 2026-27 came in at +6.7%.</p></div>
     <div class="card"><h3>Payroll ≠ roster salary</h3><p>Team salary includes cap holds, dead money from waived players and likely incentives. For tax and apron purposes, every incentive counts, likely or not.</p></div>
@@ -257,12 +262,12 @@ function drawNbaChart(){const T=NBA_T;const teams=NBA.filter(t=>state.nbaConf===
 function drawNbaTable(){const T=NBA_T;const cols=[['name','Team'],['payroll','Payroll'],['cap','vs Cap'],['tax','vs Tax'],['a1','vs Apron 1'],['a2','vs Apron 2'],['bill','Est. tax'],['tier','Status']];
   const rows=NBA.filter(t=>state.nbaConf==='All'||t.conf===state.nbaConf).map(t=>({...t,cap:T.cap-t.payroll,tax:T.tax-t.payroll,a1:T.a1-t.payroll,a2:T.a2-t.payroll,bill:nbaTax(t.payroll,t.rep).bill,tier:nbaTier(t.payroll).short}));
   const k=state.nbaSort,d=state.nbaDir;rows.sort((a,b)=>typeof a[k]==='string'?d*a[k].localeCompare(b[k]):d*(a[k]-b[k]));
-  $('#nbaTable').innerHTML=`<thead><tr>${cols.map(([c,l])=>`<th class="s ${k===c?'sorted':''}" data-k="${c}">${l}${k===c?(d>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr class="link" data-team="#nba-${r.id.toLowerCase()}"><td>${TL('nba',r)}</td><td>${fm(r.payroll)}</td><td class="${cls(r.cap)}">${fs(r.cap)}</td><td class="${cls(r.tax)}">${fs(r.tax)}</td><td class="${cls(r.a1)}">${fs(r.a1)}</td><td class="${cls(r.a2)}">${fs(r.a2)}</td><td>${r.bill?fm(r.bill)+(r.rep?'<sup>R</sup>':''):'—'}</td><td><span class="chip" style="background:${TIER_COL[nbaTier(r.payroll).k]}">${r.tier}</span></td></tr>`).join('')}</tbody>`;
+  $('#nbaTable').innerHTML=`<thead><tr>${cols.map(([c,l])=>`<th class="s ${k===c?'sorted':''}" data-k="${c}">${l}${k===c?(d>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr class="link" data-team="#nba-${r.id.toLowerCase()}"><td>${TL('nba',r)}</td><td>${fm(r.payroll)}</td><td class="${cls(r.cap)}">${fs(r.cap)}</td><td class="${cls(r.tax)}">${fs(r.tax)}</td><td class="${cls(r.a1)}">${fs(r.a1)}</td><td class="${cls(r.a2)}">${fs(r.a2)}</td><td>${r.bill?fm(r.bill)+(r.rep?'<sup>R</sup>':''):'—'}</td><td><span class="chip" style="--c:${TIER_COL[nbaTier(r.payroll).k]}">${r.tier}</span></td></tr>`).join('')}</tbody>`;
   $('#nbaTable').querySelectorAll('th').forEach(th=>th.onclick=()=>{const c=th.dataset.k;if(state.nbaSort===c)state.nbaDir*=-1;else{state.nbaSort=c;state.nbaDir=c==='name'||c==='tier'?1:-1}drawNbaTable()});
   $('#nbaTable').querySelectorAll('tbody tr').forEach(tr=>tr.onclick=e=>{if(!e.target.closest('a'))go(tr.dataset.team)});}
 function taxCalc(){const p=+$('#taxP').value,rep=$('#taxRep').checked;const r=nbaTax(p,rep),tr=nbaTier(p);
   $('#taxPv').textContent='$'+p.toFixed(1)+'M';$('#taxOut').innerHTML=r.bill?fm(r.bill)+' <span style="font-size:15px;font-weight:600">tax</span>':'No tax';
-  $('#taxSub').innerHTML=`<span class="chip" style="background:${TIER_COL[tr.k]}">${tr.label}</span> &nbsp;Total cost ${fm(p+r.bill)} · ${p>NBA_T.tax?fm(p-NBA_T.tax)+' over the line':fm(NBA_T.tax-p)+' under the line'}`;
+  $('#taxSub').innerHTML=`<span class="chip" style="--c:${TIER_COL[tr.k]}">${tr.label}</span> &nbsp;Total cost ${fm(p+r.bill)} · ${p>NBA_T.tax?fm(p-NBA_T.tax)+' over the line':fm(NBA_T.tax-p)+' under the line'}`;
   $('#taxBrk').innerHTML=`<tr><th>Bracket</th><th>Taxed $</th><th>Rate</th><th>Tax</th></tr>`+(r.rows.length?r.rows.map(x=>`<tr><td>${x[0]}</td><td>${fm(x[1],2)}</td><td>$${x[2].toFixed(2)}</td><td>${fm(x[3],2)}</td></tr>`).join('')+`<tr><td><b>Total</b></td><td></td><td></td><td><b>${fm(r.bill,2)}</b></td></tr>`:'<tr><td colspan="4">Under the tax line, no tax owed.</td></tr>');}
 
 /* ================= NBA TEAM ================= */
@@ -283,7 +288,7 @@ function viewNbaTeam(t){const T=NBA_T,p=t.payroll,tr=nbaTier(p),tx=nbaTax(p,t.re
   const yrsHtml=NBA_YRS.map((y,i)=>`<th class="s" data-i="${i}">${y}</th>`).join('');
   return `<div class="crumb"><a href="/">Home</a> / <a href="/nba">NBA</a> / ${t.name}</div>
   <div class="thead" style="${teamHead('nba',t.id)}"><div><div class="kicker">${t.conf}ern Conference, ${t.div} Division</div><h1 class="tn">${t.name}</h1></div>
-    <div class="chips"><span class="chip" style="background:${TIER_COL[tr.k]}">${tr.label}</span>${hc?`<span class="chip" style="background:#dc2626"><span>${TM('hard_cap','Hard-capped')}&nbsp;· ${hc===T.a1?'1st':'2nd'} apron</span></span>`:''}${t.rep?`<span class="chip out"><span>${TM('repeater','Repeater rates')}&nbsp;if taxed</span></span>`:''}</div></div>
+    <div class="chips"><span class="chip" style="--c:${TIER_COL[tr.k]}">${tr.label}</span>${hc?`<span class="chip" style="--c:#dc2626"><span>${TM('hard_cap','Hard-capped')}&nbsp;· ${hc===T.a1?'1st':'2nd'} apron</span></span>`:''}${t.rep?`<span class="chip out"><span>${TM('repeater','Repeater rates')}&nbsp;if taxed</span></span>`:''}</div></div>
   <div class="gauge">${gaugeNba(p,hc,teamCol('nba',t.id))}</div>
   <div class="grid g4" style="margin-top:8px">
     <div class="stat"><div class="lab">Tax payroll</div><div class="val">${fm(p)}</div><div class="sm">${ord(rank)} of 30, ${(p/T.cap*100).toFixed(0)}% of the cap</div></div>
@@ -301,7 +306,7 @@ function viewNbaTeam(t){const T=NBA_T,p=t.payroll,tr=nbaTier(p),tx=nbaTax(p,t.re
   <p class="note">Two-way contracts (don't count against the cap): ${t.tw.map(esc).join(', ')}. &nbsp;Exceptions: ${esc(t.exc)}.</p>
 
   <h2>Future commitments</h2><p class="note">Guaranteed and non-guaranteed salary already on the books for each season, against the salary cap (dashed). Caps after 2026-27 are projections.</p>
-  <div class="chart">${barsSvg(yearTot.map((v,i)=>[NBA_YRS[i]+(i?'*':''),v,i?'#fdba74':'#ea580c',NBA_CAPS[i]]),{h:230})}</div>
+  <div class="chart">${barsSvg(yearTot.map((v,i)=>[NBA_YRS[i]+(i?'*':''),v,teamCol('nba',t.id),NBA_CAPS[i],i?.45:0]),{h:230})}</div>
   <p class="note">Big drops between seasons signal future cap flexibility; big totals relative to the dashed line mean the team is locked in.</p>
 
   <h2>What they can and can't do</h2>
@@ -318,7 +323,7 @@ function viewNbaTeam(t){const T=NBA_T,p=t.payroll,tr=nbaTier(p),tx=nbaTax(p,t.re
   </div>`;}
 function mountNbaTeam(t){let sortI=0,dir=-1;const T=NBA_T;
   const draw=()=>{const rows=t.p.slice().sort((a,b)=>{if(sortI==='n')return dir*a[0].localeCompare(b[0]);if(sortI==='a')return dir*(a[2]-b[2]);return dir*((a[3+sortI]||0)-(b[3+sortI]||0))});
-    $('#roster tbody').innerHTML=rows.map(r=>`<tr><td>${PL(t.id,r[0])}${r[4]==null?' <span class="chip" style="background:#94a3b8;font-size:9.5px">expiring</span>':''}</td><td>${r[1]}</td><td>${r[2]}</td>${[0,1,2,3,4].map(i=>`<td class="${r[3+i]==null?'dim':''}">${r[3+i]==null?'—':fm(r[3+i],2)}</td>`).join('')}<td>${(r[3]/T.cap*100).toFixed(1)}%</td></tr>`).join('');};
+    $('#roster tbody').innerHTML=rows.map(r=>`<tr><td>${PL(t.id,r[0])}${r[4]==null?' <span class="chip" style="--c:#94a3b8;font-size:9.5px">expiring</span>':''}</td><td>${r[1]}</td><td>${r[2]}</td>${[0,1,2,3,4].map(i=>`<td class="${r[3+i]==null?'dim':''}">${r[3+i]==null?'—':fm(r[3+i],2)}</td>`).join('')}<td>${(r[3]/T.cap*100).toFixed(1)}%</td></tr>`).join('');};
   draw();$$('#roster th.s').forEach(th=>th.onclick=()=>{const i=th.dataset.i;const ni=isNaN(+i)?i:+i;if(sortI===ni)dir*=-1;else{sortI=ni;dir=ni==='n'?1:-1}draw()});
   $('#toTrade').onclick=()=>{state.tradeA=t.id;state.selA=new Set();if(state.tradeB===t.id)state.tradeB=t.id==='BKN'?'MEM':'BKN';state.selB=new Set()};}
 
@@ -411,7 +416,7 @@ function rsCalc(){const B=+$('#rsB').value;const K=Math.min(+$('#rsK').value,B);
 
 /* ================= NFL TEAM ================= */
 function nflFuture(t){const f=t.fut;if(!f)return '';const ys=Object.keys(f).sort();
-  const bars=barsSvg(ys.map(y=>[y+(y>'2026'?'*':''),f[y][0],y==='2026'?'#059669':'#6ee7b7',NFL_FUT_CAPS[y]]),{h:230});
+  const bars=barsSvg(ys.map(y=>[y+(y>'2026'?'*':''),f[y][0],teamCol('nfl',t.id),NFL_FUT_CAPS[y],y>'2026'?.45:0]),{h:230});
   const rows=ys.map(y=>{const c=NFL_FUT_CAPS[y],v=f[y][0];return `<tr><td>${y}${y>'2026'?'*':''}</td><td>${fm(v)}</td><td>${f[y][1]}</td><td>${c?fm(c):'<span class="dim">not projected</span>'}</td><td class="${c?cls(c-v):''}">${c?fs(c-v):'<span class="dim">n/a</span>'}</td></tr>`}).join('');
   return `<h2>Committed money by year</h2><p class="note">Every dollar already on the books for each season (signed contracts plus dead money), against the base cap (dashed). Contracts run out to ${ys[ys.length-1]}.</p>
   <div class="chart">${bars}</div>
@@ -426,7 +431,7 @@ function viewNflTeam(t){const rank=NFL.slice().sort((a,b)=>b.space-a.space).find
   const tc=teamCol('nfl',t.id);const tag=t.eff27<0?['2027 crunch','#dc2626']:t.space>=20?['Flexible now','#059669']:['Tight now','#f59e0b'];
   const units=[['Offense',t.t.off,'#059669'],['Defense',t.t.def,'#10b981'],['Special teams',t.t.st,'#a7f3d0'],['Practice squad',t.t.ps,'#cbd5e1'],['Injured reserve',t.t.ir,'#dc2626']];const umax=Math.max(...units.map(u=>u[1]));
   return `<div class="crumb"><a href="/">Home</a> / <a href="/nfl">NFL</a> / ${t.name}</div>
-  <div class="thead" style="${teamHead('nfl',t.id)}"><div><div class="kicker">${t.div}</div><h1 class="tn">${t.name}</h1></div><div class="chips"><span class="chip" style="background:${tag[1]}">${tag[0]}</span><span class="chip out">${t.n} contracts in 2026</span></div></div>
+  <div class="thead" style="${teamHead('nfl',t.id)}"><div><div class="kicker">${t.div}</div><h1 class="tn">${t.name}</h1></div><div class="chips"><span class="chip" style="--c:${tag[1]}">${tag[0]}</span><span class="chip out">${t.n} contracts in 2026</span></div></div>
   <div class="gauge">${stackBar([['Active roster',t.active,tc],['Dead money',t.dead,tc,'hatch'],['Space',t.space,tc,'soft']],tot26,NFL_CAP,'Base cap $301.2M')}</div>
   <div class="grid g4">
    <div class="stat"><div class="lab">2026 ${TM('cap_space','cap space')}</div><div class="val ${cls(t.space)}">${fm(t.space)}</div><div class="sm">${ord(rank)} of 32</div></div>
@@ -439,12 +444,12 @@ function viewNflTeam(t){const rank=NFL.slice().sort((a,b)=>b.space-a.space).find
   ${t.space27<0?`<p class="note">Committed 2027 money already exceeds the projected cap by ${fm(-t.space27)}.</p>`:''}
   ${capWalk27(t)}
   ${nflFuture(t)}
-  <div class="card" style="margin-top:12px"><h3>The details</h3>${nflRead(t).map(x=>`<p>${x}</p>`).join('')}<p>The biggest cap hit is ${esc(top[0])} at ${fm(top[1],2)} (${(top[1]/NFL_CAP*100).toFixed(1)}% of the cap)${top[5]!=='A'?', and he is currently on '+top[5]:''}.${injSum>0?` Players on IR/PUP with $2.5M+ cap hits account for ${fm(injSum)}.`:''}</p></div>
 
   <h2>Roster cap hits</h2><p class="note">Every player on the active roster by 2026 cap number, plus injured players with $2.5M+ cap hits. Prorated bonus = signing and option bonus money spread over the deal.</p>
   <div class="tablewrap"><table class="tb" id="nflRoster"><thead><tr><th>Player</th><th>Status</th><th>2026 cap hit</th><th>Base salary</th><th>Prorated bonus</th><th>% of cap</th><th>2027 cap hit</th></tr></thead><tbody>
-  ${players.map(r=>`<tr><td>${PLF(t.id,r[0])}</td><td>${r[5]==='A'?'Active':`<span class="chip" style="background:#dc2626">${r[5]}</span>`}</td><td><b>${fm(r[1],2)}</b></td><td class="${r[2]==null?'dim':''}">${fm(r[2],2)}</td><td class="${r[3]==null?'dim':''}">${fm(r[3],2)}</td><td>${(r[1]/NFL_CAP*100).toFixed(1)}%</td><td class="${r[4]==null?'dim':''}">${t.no27?'n/a':r[4]==null?'—':fm(r[4],2)}</td></tr>`).join('')}
+  ${players.map((r,i)=>`<tr${i>=15?' class="more-row" hidden':''}><td>${PLF(t.id,r[0])}</td><td>${r[5]==='A'?'Active':`<span class="chip" style="--c:#dc2626">${r[5]}</span>`}</td><td><b>${fm(r[1],2)}</b></td><td class="${r[2]==null?'dim':''}">${fm(r[2],2)}</td><td class="${r[3]==null?'dim':''}">${fm(r[3],2)}</td><td>${(r[1]/NFL_CAP*100).toFixed(1)}%</td><td class="${r[4]==null?'dim':''}">${t.no27?'n/a':r[4]==null?'—':fm(r[4],2)}</td></tr>`).join('')}
   </tbody></table></div>
+  ${players.length>15?`<button class="btn ghost show-all" type="button" onclick="this.previousElementSibling.querySelectorAll('.more-row').forEach(r=>r.hidden=false);this.remove()">Show all ${players.length} players</button>`:''}
   ${t.no27?'<p class="note">Player-level 2027 cap hits weren\'t available for this team; team-level 2027 projections above still apply.</p>':'<p class="note">"—" in 2027 means no 2027 cap number is listed: the contract ends or the player is a pending free agent.</p>'}
 
   <div class="grid g2" style="margin-top:20px">
@@ -466,10 +471,12 @@ function viewTrade(){return `<section class="hero"><h1>Trade machine</h1>
   <p><b>Hard caps</b>: teams hard-capped from earlier moves can't end up above their apron. Using expanded matching (taking back more than you send) also hard-caps a team at the 1st apron.</p>
   <p><b>Not modeled</b>: traded player exceptions, cash, draft picks, trade bonuses, players who recently signed and can't be traded yet, the two-month aggregation wait after acquiring a player, and the $250K/$100K cap-room cushion. Real deals need league approval.</p></div></details>`;}
 function mountTrade(){const sA=$('#ttA'),sB=$('#ttB');sA.value=state.tradeA;sB.value=state.tradeB;
+  if(!state.tradeSeen&&!state.selA.size&&!state.selB.size){state.tradeSeen=true;/* open with a ready-made example: each side's second-biggest salary */
+    const pick=id=>{const p=nbaById[id].p.slice().sort((a,b)=>b[3]-a[3]);return (p[1]||p[0])[0]};state.selA=new Set([pick(state.tradeA)]);state.selB=new Set([pick(state.tradeB)]);state.example=true}
   const fill=s=>{const t=nbaById[s==='A'?state.tradeA:state.tradeB],sel=s==='A'?state.selA:state.selB;
-    $('#info'+s).innerHTML=`${fm(t.payroll)} payroll · <span class="chip" style="background:${TIER_COL[nbaTier(t.payroll).k]}">${nbaTier(t.payroll).short}</span>${hardCapLine(t)?` <span class="chip" style="background:#dc2626">Hard cap ${fm(hardCapLine(t),1)}</span>`:''} · <a href="${P(`nba-${t.id.toLowerCase()}`)}">team page</a>`;
+    $('#info'+s).innerHTML=`${fm(t.payroll)} payroll · <span class="chip" style="--c:${TIER_COL[nbaTier(t.payroll).k]}">${nbaTier(t.payroll).short}</span>${hardCapLine(t)?` <span class="chip" style="--c:#dc2626">Hard cap ${fm(hardCapLine(t),1)}</span>`:''} · <a href="${P(`nba-${t.id.toLowerCase()}`)}">team page</a>`;
     $('#pl'+s).innerHTML=t.p.slice().sort((a,b)=>b[3]-a[3]).map(r=>`<label class="${sel.has(r[0])?'sel':''}"><span><input type="checkbox" data-n="${esc(r[0])}" ${sel.has(r[0])?'checked':''}> ${esc(r[0])}</span><span class="sal">${fm(r[3],2)}</span></label>`).join('');
-    $('#pl'+s).querySelectorAll('input').forEach(cb=>cb.onchange=()=>{cb.checked?sel.add(cb.dataset.n):sel.delete(cb.dataset.n);cb.closest('label').classList.toggle('sel',cb.checked);evalTrade()});};
+    $('#pl'+s).querySelectorAll('input').forEach(cb=>cb.onchange=()=>{state.example=false;cb.checked?sel.add(cb.dataset.n):sel.delete(cb.dataset.n);cb.closest('label').classList.toggle('sel',cb.checked);evalTrade()});};
   sA.onchange=()=>{if(sA.value===state.tradeB){sA.value=state.tradeA;return}state.tradeA=sA.value;state.selA=new Set();fill('A');evalTrade()};
   sB.onchange=()=>{if(sB.value===state.tradeA){sB.value=state.tradeB;return}state.tradeB=sB.value;state.selB=new Set();fill('B');evalTrade()};
   fill('A');fill('B');evalTrade();}
@@ -492,11 +499,11 @@ function evalTrade(){const A=nbaById[state.tradeA],B=nbaById[state.tradeB];
   const side=(t,r,outP,inP)=>{const trB=nbaTier(t.payroll),trA=nbaTier(r.post);return `<div class="card"><h3>${t.name}</h3>
     <table class="brk"><tr><td>Sends out</td><td>${outP.map(p=>esc(p[0])).join(', ')||'—'}</td><td>${fm(r.out,2)}</td></tr><tr><td>Takes back</td><td>${inP.map(p=>esc(p[0])).join(', ')||'—'}</td><td>${fm(r.inn,2)}</td></tr>
     <tr><td>Payroll</td><td>${fm(t.payroll,2)} → <b>${fm(r.post,2)}</b></td><td class="${cls(t.payroll-r.post)}">${fs(r.post-t.payroll,2)}</td></tr>
-    <tr><td>Status</td><td colspan="2"><span class="chip" style="background:${TIER_COL[trB.k]}">${trB.short}</span> → <span class="chip" style="background:${TIER_COL[trA.k]}">${trA.short}</span></td></tr>
+    <tr><td>Status</td><td colspan="2"><span class="chip" style="--c:${TIER_COL[trB.k]}">${trB.short}</span> → <span class="chip" style="--c:${TIER_COL[trA.k]}">${trA.short}</span></td></tr>
     <tr><td>Est. tax</td><td colspan="2">${fm(r.before)} → <b>${fm(r.after)}</b> ${r.after!==r.before?`<span class="${r.after<r.before?'pos':'neg'}">(${fs(r.after-r.before)})</span>`:''}</td></tr>
     <tr><td>Rule</td><td colspan="2">${r.rule}${r.allowed!=null?` · max incoming ${fm(r.allowed,2)}`:''}</td></tr></table>
     ${r.issues.map(i=>`<p class="neg">✕ ${i}</p>`).join('')}${r.notes.map(i=>`<p class="note">• ${i}</p>`).join('')}${!r.issues.length?'<p class="pos">✓ Works for this side</p>':''}</div>`};
-  $('#tradeOut').innerHTML=`<div class="verdict" style="--c:${ok?'#16a34a':'#dc2626'}"><h3>${ok?'This trade works under the salary rules':'This trade doesn\'t work as built'}</h3><p class="note">${ok?'Both sides satisfy matching, apron and hard-cap checks (rules not modeled are listed below).':'Fix the issues flagged below, for example by adding or removing salary on one side.'}</p></div>
+  $('#tradeOut').innerHTML=(state.example?'<p class="note" style="margin:0 0 8px">An example to show how it works: each team\'s second-biggest salary. Pick your own players above.</p>':'')+`<div class="verdict" style="--c:${ok?'#16a34a':'#dc2626'}"><h3>${ok?'This trade works under the salary rules':'This trade doesn\'t work as built'}</h3><p class="note">${ok?'Both sides satisfy matching, apron and hard-cap checks (rules not modeled are listed below).':'Fix the issues flagged below, for example by adding or removing salary on one side.'}</p></div>
   <div class="grid g2" style="margin-top:12px">${side(A,ra,aOut,bOut)}${side(B,rb,bOut,aOut)}</div>`;}
 
 /* ================= DEADLINE ================= */
@@ -519,7 +526,7 @@ function viewDeadline(){const T=NBA_T;
   <h2>Hard-cap squeeze</h2><p class="note">Teams that have triggered a hard cap this season and how much room they have under it. They can't exceed it for any reason this season.</p>
   <div class="tablewrap"><table class="tb"><thead><tr><th>Team</th><th>Hard cap</th><th>Payroll</th><th>Room</th><th style="text-align:left">Why</th></tr></thead><tbody>${hcTeams.map(t=>`<tr class="link" data-team="#nba-${t.id.toLowerCase()}"><td>${TL('nba',t)}</td><td>${t.hc.level==='a1'?'1st apron':'2nd apron'}</td><td>${fm(t.payroll)}</td><td class="${t.room<5?'neg':'pos'}">${fm(t.room,2)}</td><td style="text-align:left;white-space:normal;font-family:var(--body);font-size:12.5px;color:var(--ink2)">${esc(t.hc.why)}</td></tr>`).join('')}</tbody></table></div>
   <h2>Biggest expiring contracts</h2><p class="note">The largest 2026-27 salaries with no 2027-28 salary listed. Expiring deals are the usual currency at the deadline: they match salary now and clear books next summer.</p>
-  <div class="tablewrap"><table class="tb"><thead><tr><th>Player</th><th>Team</th><th>Age</th><th>2026-27 salary</th><th>Team status</th></tr></thead><tbody>${exp.map(e=>`<tr class="link" data-team="#nba-${e.t.id.toLowerCase()}"><td>${esc(e.n)}</td><td style="font-family:var(--body)">${TL('nba',e.t)}</td><td>${e.age}</td><td>${fm(e.s,2)}</td><td><span class="chip" style="background:${TIER_COL[nbaTier(e.t.payroll).k]}">${nbaTier(e.t.payroll).short}</span></td></tr>`).join('')}</tbody></table></div>
+  <div class="tablewrap"><table class="tb"><thead><tr><th>Player</th><th>Team</th><th>Age</th><th>2026-27 salary</th><th>Team status</th></tr></thead><tbody>${exp.map(e=>`<tr class="link" data-team="#nba-${e.t.id.toLowerCase()}"><td>${esc(e.n)}</td><td style="font-family:var(--body)">${TL('nba',e.t)}</td><td>${e.age}</td><td>${fm(e.s,2)}</td><td><span class="chip" style="--c:${TIER_COL[nbaTier(e.t.payroll).k]}">${nbaTier(e.t.payroll).short}</span></td></tr>`).join('')}</tbody></table></div>
   <h2>Exceptions available</h2><p class="note">Mid-level, bi-annual and traded player exceptions each team still holds; TPEs let a team absorb salary without matching.</p><div class="tiles">${NBA.map(t=>`<a class="tile" href="${P(`nba-${t.id.toLowerCase()}`)}" style="--c:${nbaStatusColor(t)}"><div class="ab">${t.id}</div><div class="nm" style="font-size:13px">${t.name}</div><div class="v" style="font-family:var(--body);font-size:12px;color:var(--ink2)">${esc(t.exc)}</div></a>`).join('')}</div>
   <h2 style="color:var(--nfl)">NFL: the road to March 2027</h2><p class="lede" style="font-size:15px">The NFL trade deadline passed on November 10. The next hard date is the start of the 2027 league year in March, when every team must be under the cap. These teams have the most work to do.</p>
   <div class="tablewrap"><table class="tb"><thead><tr><th>Team</th><th>2027 space</th><th>2027 effective</th><th>Signed for 2027</th><th>2026 space (rollover)</th></tr></thead><tbody>${crunch.map(t=>`<tr class="link" data-team="#nfl-${t.id.toLowerCase()}"><td>${TL('nfl',t)}</td><td class="${cls(t.space27)}">${fm(t.space27)}</td><td class="${cls(t.eff27)}">${fm(t.eff27)}</td><td>${t.n27}</td><td>${fm(t.space)}</td></tr>`).join('')}</tbody></table></div>
@@ -554,7 +561,7 @@ function viewCompare(){const rows=[['Cap type','<b>Soft cap.</b> Teams may excee
 
 /* ================= footer / sources ================= */
 const SOURCES=[['NBA career earnings (through 2025-26) — Basketball-Reference','https://www.basketball-reference.com/'],['NBA sets Salary Cap for 2026-27 — NBA Communications','https://pr.nba.com/2026-27-salary-cap/'],['NBA team cap sheets and rosters, Nov 2026 — JJNBA','https://jjnba.com/'],['NBA teams with hard caps for 2026-27 — Hoops Rumors via Yardbarker','https://www.yardbarker.com/nba/articles/nba_teams_with_hard_caps_for_202627/s1_14822_44048142'],['NBA trade rules and 2026-27 salary matching — Legion Report','https://legionreport.com/nba-trade-rules-explained/'],['2027 NBA trade deadline set for Feb 11 — Hoops Rumors via Yardbarker','https://www.yardbarker.com/nba/articles/2027_nba_trade_deadline_set_for_february_11/s1_14822_44140863'],['Tax aprons glossary — Hoops Rumors','https://www.hoopsrumors.com/2025/01/hoops-rumors-glossary-tax-aprons-2.html'],['Luxury tax penalties glossary — Hoops Rumors','https://www.hoopsrumors.com/2024/11/hoops-rumors-glossary-luxury-tax-penalties-4.html'],['NFL announces 2026 salary cap of $301.2M — NFL.com','https://amp.nfl.com/news/nfl-announces-2026-salary-cap-set-at-301-2-million-per-team'],['NFL salary cap space, 2026 & 2027 — Over The Cap','https://overthecap.com/salary-cap-space'],['NFL team salary cap pages — Over The Cap','https://overthecap.com/salary-cap/detroit-lions'],['2026-27 NFL important dates — NFL.com','https://www.nfl.com/_amp/2026-27-national-football-league-important-dates'],['2026 franchise & transition tag values — NBC Sports','https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/nfl-announces-franchise-tag-transition-tag-values-for-2026'],['NFL CBA Art. 12: minimum cash spending — Over The Cap','https://overthecap.com/collective-bargaining-agreement/article/12/section/9/(b)/']];
-$('#foot').innerHTML=`<p><b>Cap Mechanics</b> is built and updated daily by Ian Méndez. <a href="/about">About the site and how the numbers are gathered</a>.</p><p><b>About the data.</b> NBA payrolls and rosters come from JJNBA team cap sheets as of ${DATA.asof}; tax bills are estimates assuming payroll holds through season's end. Hard-cap status comes from JJNBA's tracking and a July 2026 Hoops Rumors report. NFL team figures and player cap hits come from Over The Cap as of ${DATA.asof}; 2027 figures are projections. NFL player tables show the full active roster plus injured-reserve players at $2.5M or more; practice-squad and futures deals are left out. Trackers count holds, incentives and dead money slightly differently, so small differences from other sites are normal.</p><h3 style="margin-top:16px">Sources</h3><ol>${SOURCES.map(([t,u])=>`<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ol>`;
+$('#foot').innerHTML=`<p><b>Cap Mechanics</b> is built and updated daily by Ian Méndez. <a href="/about">About the site and how the numbers are gathered</a>.</p><details><summary>About the data and sources</summary><p> NBA payrolls and rosters come from JJNBA team cap sheets as of ${DATA.asof}; tax bills are estimates assuming payroll holds through season's end. Hard-cap status comes from JJNBA's tracking and a July 2026 Hoops Rumors report. NFL team figures and player cap hits come from Over The Cap as of ${DATA.asof}; 2027 figures are projections. NFL player tables show the full active roster plus injured-reserve players at $2.5M or more; practice-squad and futures deals are left out. Trackers count holds, incentives and dead money slightly differently, so small differences from other sites are normal.</p><ol>${SOURCES.map(([t,u])=>`<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ol></details>`;
 
 /* ================= NFL 2027: cap space vs effective cap space ================= */
 function capWalk27(t){const C=NFL_CAP27,fill=t.space27-t.eff27,open=Math.max(0,51-t.n27);
@@ -575,17 +582,17 @@ const NFLPI=DATA.nflPIndex||[],NFLP_BY_SLUG=Object.fromEntries(NFLPI.map(p=>[p.s
 const PLF=(tid,name)=>{const p=NFLP_BY_KEY[tid+'|'+name];return p?`<a class="tl" href="/nfl/player/${p.slug}">${esc(name)}</a>`:esc(name)};
 const NFLPD={};
 function loadNflPlayers(ix){if(NFLPD[ix.tid]){return}fetch('/nfl/players/'+ix.tid+'.json').then(r=>r.json()).then(j=>{NFLPD[ix.tid]=j;
-  const cur=NFLP_BY_SLUG[location.pathname.split('/').pop()];if(cur&&cur.tid===ix.tid)$('#app').innerHTML=viewNflPlayer(cur)}).catch(()=>{const el=$('#nflpBody');if(el)el.innerHTML='<p class="note">Couldn\'t load contract details. Refresh the page to try again.</p>'})}
+  const cur=NFLP_BY_SLUG[location.pathname.split('/').pop().replace(/\.html$/,'')];if(cur&&cur.tid===ix.tid)$('#app').innerHTML=viewNflPlayer(cur)}).catch(()=>{const el=$('#nflpBody');if(el)el.innerHTML='<p class="note">Couldn\'t load contract details. Refresh the page to try again.</p>'})}
 function viewNflPlayer(ix){const t=nflById[ix.tid],col=teamCol('nfl',t.id),pl=NFLPD[ix.tid]&&NFLPD[ix.tid][ix.slug];
   const head=`<div class="crumb"><a href="/">Home</a> / <a href="/nfl">NFL</a> / <a href="${P('nfl-'+t.id.toLowerCase())}">${t.name}</a> / ${esc(ix.n)}</div>
   <div class="thead" style="${teamHead('nfl',t.id)}"><div><div class="kicker">${esc(ix.pos||'Player')} for the <a href="${P('nfl-'+t.id.toLowerCase())}">${t.name}</a>${pl&&pl.acc!=null?`, ${pl.acc} accrued season${pl.acc===1?'':'s'}`:''}</div><h1 class="tn">${esc(ix.n)}</h1></div>
-  ${pl?`<div class="chips">${pl.hdr?`<span class="chip out">${esc(pl.hdr)}</span>`:''}${pl.fa?`<span class="chip out">Free agent ${esc(pl.fa)}</span>`:''}${pl.st&&pl.st!=='A'?`<span class="chip" style="background:#dc2626">${esc(pl.st)}</span>`:''}</div>`:''}</div>`;
+  ${pl?`<div class="chips">${pl.hdr?`<span class="chip out">${esc(pl.hdr)}</span>`:''}${pl.fa?`<span class="chip out">Free agent ${esc(pl.fa)}</span>`:''}${pl.st&&pl.st!=='A'?`<span class="chip" style="--c:#dc2626">${esc(pl.st)}</span>`:''}</div>`:''}</div>`;
   if(!pl)return head+`<div id="nflpBody"><p class="note">Loading contract…</p></div>`;
   const Y=pl.yrs,cur=Y[0],real=Y.filter(y=>y[2]!=null);
   const f2=v=>v==null?'<span class="dim">Void</span>':fm(v,2);
   const sv=v=>`<span class="${v>0.05?'pos':v<-0.05?'neg':''}">${v<0?'−'+fm(-v,2):fm(v,2)}</span>`;
   const mates=NFLPI.filter(p=>p.tid===t.id&&p!==ix);
-  return head+`${tldr({sum:pl.sum})}
+  return head+`${moneyBar(Y.map(y=>[String(y[0]),y[6],y[2]==null]),col)}${tldr({sum:pl.sum})}
   <div class="grid g4">
     <div class="stat"><div class="lab">2026 ${TM('cap_hit','cap hit')}</div><div class="val">${fm(cur[6],2)}</div><div class="sm">${(cur[6]/NFL_CAP*100).toFixed(1)}% of the cap</div></div>
     <div class="stat"><div class="lab">Contract</div><div class="val">${fm(pl.tv,pl.tv<100?2:1)}</div><div class="sm">${fm(pl.apy,2)} a year</div></div>
@@ -593,7 +600,7 @@ function viewNflPlayer(ix){const t=nflById[ix.tid],col=teamCol('nfl',t.id),pl=NF
     <div class="stat"><div class="lab">Career earnings</div><div class="val">${pl.car!=null?fm(pl.car):'—'}</div><div class="sm">${pl.pot!=null?fm(pl.pot)+' if he plays out this deal':''}</div></div>
   </div>
   <h2>The whole contract</h2><p class="note">Every season of his current deal, including bonus money spread across the years. ${Y.some(y=>y[2]==null)?TM('void','Void years')+' exist only to spread bonus money and are never played.':''}</p>
-  <div class="chart">${barsSvg(Y.map(y=>[String(y[0]),y[6],y[2]==null?'#94a3b8':col]),{h:220,min:420})}</div>
+  <div class="chart">${barsSvg(Y.map(y=>[String(y[0]),y[6],y[2]==null?'#94a3b8':col,0,y[0]>2026&&y[2]!=null?.6:0]),{h:220,min:420})}</div>
   <div class="tablewrap" style="margin-top:12px"><table class="tb"><thead><tr><th>Season</th><th>Age</th><th>Base salary</th><th>${TM('prorated','Prorated bonus')}</th><th>Other bonuses</th><th>Guaranteed salary</th><th>Cap hit</th></tr></thead><tbody>
   ${Y.map(y=>`<tr><td>${y[0]}${y[2]==null?' <span class="dim">(void)</span>':''}</td><td>${y[1]??''}</td><td>${f2(y[2])}</td><td>${fm(y[3],2)}</td><td>${y[4]==null?'<span class="dim">—</span>':fm(y[4],2)}</td><td>${y[5]==null?'<span class="dim">—</span>':fm(y[5],2)}</td><td><b>${fm(y[6],2)}</b></td></tr>`).join('')}
   <tr class="tot"><td>Total</td><td></td><td>${fm(real.reduce((a,y)=>a+(y[2]||0),0),2)}</td><td>${fm(Y.reduce((a,y)=>a+y[3],0),2)}</td><td>${fm(Y.reduce((a,y)=>a+(y[4]||0),0),2)}</td><td>${fm(Y.reduce((a,y)=>a+(y[5]||0),0),2)}</td><td>${fm(Y.reduce((a,y)=>a+y[6],0),2)}</td></tr></tbody></table></div>
@@ -637,6 +644,7 @@ function viewNbaPlayer(pl){const T=NBA_T,t=nbaById[pl.tid],S=pl.s[0];
   return `<div class="crumb"><a href="/">Home</a> / <a href="/nba">NBA</a> / <a href="${P('nba-'+t.id.toLowerCase())}">${t.name}</a> / ${esc(pl.n)}</div>
   <div class="thead" style="${teamHead('nba',t.id)}"><div><div class="kicker">${pl.pos} for the <a href="${P('nba-'+t.id.toLowerCase())}">${t.name}</a>, age ${pl.age}</div><h1 class="tn">${esc(pl.n)}</h1></div>
     <div class="chips"><span class="chip out">No. ${pl.rank} salary in the NBA</span>${yrs.length===1?`<span class="chip out">${TM('expiring','Expiring')}</span>`:''}${pl.kick?`<span class="chip out">${TM('trade_kicker','Trade kicker')}&nbsp;${pl.kick}%</span>`:''}</div></div>
+  ${moneyBar(yrs.map(r=>[String(r[0]).slice(-5),r[1]]),col)}
   <div id="plSum">${PSUM?tldr({sum:PSUM[pl.slug]}):''}</div>
   <div class="grid g4">
     <div class="stat"><div class="lab">2026-27 ${TM('cap_hit','cap hit')}</div><div class="val">${fm(S,2)}</div><div class="sm">No. ${pl.rank} of ${NBAP.length} in the NBA</div></div>
@@ -645,7 +653,7 @@ function viewNbaPlayer(pl){const T=NBA_T,t=nbaById[pl.tid],S=pl.s[0];
     <div class="stat"><div class="lab">Free agency</div><div class="val">${faYear}</div><div class="sm">${faTxt} in summer ${faYear}</div></div>
   </div>
   <h2>Contract by season</h2><p class="note">Salary each season. Caps after 2026-27 (marked *) are league projections.</p>
-  <div class="chart">${barsSvg(yrs.map(([y,v,c])=>[y,v,col]),{h:220,min:420})}</div>
+  <div class="chart">${barsSvg(yrs.map(([y,v,c],i)=>[y,v,col,0,i?.6:0]),{h:220,min:420})}</div>
   <div class="tablewrap" style="margin-top:12px"><table class="tb"><thead><tr><th>Season</th><th>Salary</th><th>Projected cap</th><th>% of cap</th></tr></thead><tbody>${yrs.map(([y,v,c],i)=>`<tr><td>${y}</td><td>${fm(v,2)}</td><td>${fm(c,1)}${i?'*':''}</td><td>${(v/c*100).toFixed(1)}%</td></tr>`).join('')}<tr class="tot"><td>Total</td><td>${fm(total,2)}</td><td></td><td></td></tr></tbody></table></div>
   ${pl.car?(()=>{const past=pl.car,now=S,fut=total-S,all=past+total,W=1000,x=v=>v/all*W;
     return `<h2>Career earnings</h2><p class="note">NBA salary only, not endorsements. Earnings through 2025-26 are from Basketball-Reference.</p>
@@ -690,8 +698,16 @@ function qrender(){const q=qi.value;qhits=searchFor(q);qsel=0;
     :`<div class="qe">No team or player matches “${esc(q)}”.</div>`;
   qr.hidden=false;qi.setAttribute('aria-expanded','true');qi.setAttribute('aria-activedescendant',qhits.length?'qo0':'')}
 function qmove(d){if(!qhits.length)return;qsel=(qsel+d+qhits.length)%qhits.length;qr.querySelectorAll('a').forEach((a,i)=>a.classList.toggle('on',i===qsel));const el=$('#qo'+qsel);el.scrollIntoView({block:'nearest'});qi.setAttribute('aria-activedescendant','qo'+qsel)}
-function qgo(i){const e=qhits[i];if(!e)return;qi.value='';qclose();qi.blur();go(e.key)}
+function qgo(i){const e=qhits[i];if(!e)return;qi.value='';qclose();qi.blur();HDR.classList.remove('searching');go(e.key)}
 qi.addEventListener('input',qrender);
+const HDR=document.querySelector('header.top'),MENU=$('#menu'),MB=$('#menuBtn');
+function closeMenu(){MENU.hidden=true;MB.setAttribute('aria-expanded','false')}
+function closeSearch(){HDR.classList.remove('searching')}
+$('#qBtn').onclick=()=>{closeMenu();HDR.classList.add('searching');qi.focus()};
+$('#qClose').onclick=()=>{qi.value='';qclose();closeSearch()};
+MB.onclick=()=>{closeSearch();const open=MENU.hidden;MENU.hidden=!open;MB.setAttribute('aria-expanded',String(open))};
+MENU.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+$('#menuTheme').onclick=()=>{$('#themeBtn').click();$('#menuTheme').textContent=document.documentElement.dataset.theme==='dark'?'Day mode':'Night mode'};
 qi.addEventListener('focus',()=>{if(qi.value.trim())qrender()});
 qi.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();qmove(1)}else if(e.key==='ArrowUp'){e.preventDefault();qmove(-1)}
   else if(e.key==='Enter'){e.preventDefault();qgo(qsel)}else if(e.key==='Escape'){qi.value='';qclose();qi.blur()}});
@@ -702,7 +718,7 @@ document.addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea|select/
 
 const fitT=(full,short)=>full.length<=60?full:short;
 let ROUTED=false;
-function route(){if(timer){clearInterval(timer);timer=null}hideTip();closeTerm();
+function route(){if(timer){clearInterval(timer);timer=null}hideTip();closeTerm();if(typeof closeMenu==='function'){closeMenu();closeSearch()}
   const h=keyFromPath();let view='home',team=null,lg=null;
   const m=h.match(/^(nba|nfl)-([a-z]+)$/);let player=null;
   if(h.startsWith('nbap-')){player=NBAP_BY_SLUG[h.slice(5)];view=player?'nbaplayer':'nba'}
@@ -729,6 +745,7 @@ function route(){if(timer){clearInterval(timer);timer=null}hideTip();closeTerm()
   $$('#app tr[data-team]').forEach(el=>el.onclick=e=>{if(!e.target.closest('a'))go(el.dataset.team)});
   scrollTo(0,0);
   /* Google's tag counts the first page view itself; the app reports only in-site navigation after that. */
+  {const tc=(view==='nbateam'||view==='nflteam')&&team?teamCol(view.slice(0,3),team.id):player&&(view==='nbaplayer'||view==='nflplayer')?teamCol(view.slice(0,3),player.tid):'';if(tc)app.style.setProperty('--team',tc);else app.style.removeProperty('--team')}
   try{if(window.gtag&&ROUTED)gtag('event','page_view',{page_location:location.href,page_path:location.pathname,page_title:document.title})}catch(e){}
   ROUTED=true;}
 if(/^#(home|nba|nfl|trade|deadline|compare|glossary|about|(nba|nfl)-[a-z]+)$/i.test(location.hash))history.replaceState(null,'',P(location.hash.slice(1)));

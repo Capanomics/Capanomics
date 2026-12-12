@@ -336,11 +336,78 @@ svg text{font-family:'Hanken Grotesk',sans-serif}
   .grid.g4:has(>.stat)>.stat:nth-child(n+3){border-top:1px solid var(--rule)}
   .tl-row{grid-template-columns:1fr;gap:2px;font-size:16px}
   .wr{grid-template-columns:1fr 100px}.wb{display:none}
-  .brow{grid-template-columns:34px minmax(0,1fr) 52px 66px;gap:8px;font-size:14px}.brow .fig{font-size:14px;padding-right:0}.brow .ab{padding-left:0;font-size:12.5px}
+  .brow{grid-template-columns:34px minmax(0,1fr) 84px 64px;gap:8px;font-size:14px}.brow .fig{font-size:14px;padding-right:0}.brow .ab{padding-left:0;font-size:12.5px}
   .board-h h2{font-size:30px}
   .line-i{grid-template-columns:1fr;gap:2px}
   .thead::before{height:8px;box-shadow:0 4px 0 0 var(--tc2);margin-bottom:20px}
 }
+
+
+.mbar{display:flex;gap:2px;min-height:44px;margin:-4px 0 24px;border-radius:8px;overflow:hidden}
+.mseg{min-width:0;background:var(--team);color:#fff;padding:6px 8px;display:flex;flex-direction:column;gap:0;font-size:12px;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
+.mseg span{opacity:.85}.mseg b{font-weight:600}
+.mseg.hatch{background:repeating-linear-gradient(135deg,var(--team) 0 4px,transparent 4px 8px);color:var(--ink);box-shadow:inset 0 0 0 1px var(--team)}
+@media(max-width:760px){.mseg{padding:6px 6px;font-size:11px}.mseg.ns>*{visibility:hidden}}
+.mseg.nl>*{visibility:hidden}
+/* ===== Dec 12 redesign: quieter type, quiet labels, phone-first header ===== */
+.brow .ab,.brow .fig{font-weight:600}.brow .nm{font-weight:500}
+h1{font-weight:600;letter-spacing:-.035em}
+.home-h h1{font-weight:600}
+.thead .tn{font-weight:600;letter-spacing:-.04em}
+h2{font-weight:600;letter-spacing:-.02em}
+.board-h h2{font-weight:600}
+.stat .val{font-weight:600;letter-spacing:-.025em}
+.wv{font-weight:600}.wr.total .wv{font-weight:600}
+.brand{font-weight:700}
+.tool .out,div.out{font-weight:600}
+/* labels: hairline outline, primary text, a colored dot for meaning */
+.chip{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule);font-weight:500;gap:6px;padding:3px 9px 3px 8px}
+.chip[style*="--c"]::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.chip.out{color:var(--ink2)}
+table.tb .chip{font-size:12px;padding:2px 7px 2px 6px}
+/* team color for a team's own charts and bars */
+.wb i{background:var(--team,var(--accent))}
+/* header buttons (phones only) */
+.mbtn{display:none;width:40px;height:40px;border:0;background:transparent;color:var(--ink);border-radius:10px;place-items:center;cursor:pointer;padding:0;flex:none}
+.mbtn:hover{background:var(--card2)}
+.mbtn svg{width:22px;height:22px}
+.menu{display:none}
+/* footer: one quiet block */
+footer{margin-top:80px;padding:28px 0 40px}
+footer p{margin:0 0 8px;max-width:80ch}
+footer details summary{cursor:pointer;font-weight:600;color:var(--ink);margin:12px 0 4px}
+.show-all{margin-top:12px}
+@media(max-width:760px){
+  .wrap{padding:0 16px}
+  header.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+  .top .wrap{flex-wrap:nowrap;min-height:56px;gap:4px;padding-top:0;padding-bottom:0}
+  .brand{margin-right:auto;font-size:19px}
+  nav.tabs{display:none}
+  .mbtn{display:grid}
+  .jump{display:none}
+  .theme{display:none}
+  header.top.searching .jump{display:flex;position:fixed;inset:0;z-index:90;background:var(--bg);padding:8px 12px;align-items:flex-start;gap:4px;margin:0;width:auto}
+  header.top.searching .srch{flex:1;width:auto}
+  header.top.searching .srch input{font-size:16px;padding:11px 12px 11px 38px}
+  header.top.searching .srch kbd{display:none}
+  header.top.searching .qres{position:fixed;top:64px;left:0;right:0;bottom:0;border:0;border-radius:0;box-shadow:none;max-height:none;padding:4px 8px 24px}
+  .qres a{padding:12px 10px}
+  .menu:not([hidden]){display:flex;flex-direction:column;position:fixed;top:56px;left:0;right:0;bottom:0;z-index:85;background:var(--bg);padding:8px 16px 32px;border-top:1px solid var(--rule);overflow:auto}
+  .menu a,.menu button{display:block;text-align:left;font:inherit;font-size:20px;font-weight:500;color:var(--ink);text-decoration:none;padding:14px 4px;border:0;border-bottom:1px solid var(--rule2);background:transparent;cursor:pointer}
+  .menu a.on{color:var(--accent)}
+  .menu button{color:var(--ink2);border-bottom:0;margin-top:8px}
+  .hero{padding:32px 0 16px}
+  .home-h{padding-top:28px}
+  h2{font-size:24px;margin-top:48px}
+  .thead{margin:12px 0 20px}
+  .thead::before{margin-bottom:16px}
+  .sub{margin:4px 0 24px;gap:18px}
+  /* tables: only the columns that matter on a phone */
+  #nflRoster th:nth-child(2),#nflRoster td:nth-child(2),#nflRoster th:nth-child(4),#nflRoster td:nth-child(4),#nflRoster th:nth-child(5),#nflRoster td:nth-child(5),#nflRoster th:nth-child(6),#nflRoster td:nth-child(6){display:none}
+  table.tb td{padding:10px 8px}table.tb th{padding:10px 8px 8px}
+  footer{margin-top:56px}
+}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -356,12 +423,16 @@ svg text{font-family:'Hanken Grotesk',sans-serif}
     <a href="/compare" data-v="compare">Compare</a>
     <a href="/glossary" data-v="glossary">Glossary</a>
   </nav>
-  <div class="jump"><div class="srch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Find a team or player" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="qres" aria-autocomplete="list" aria-label="Find a team or player"><kbd>/</kbd><div id="qres" class="qres" role="listbox" hidden></div></div><button class="theme" id="themeBtn" type="button" aria-label="Switch to night mode" title="Night mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button></div>
-</div></header>
+  <button class="mbtn" id="qBtn" type="button" aria-label="Search teams and players"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="mbtn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="jump"><button class="mbtn qclose" id="qClose" type="button" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="srch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Find a team or player" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="qres" aria-autocomplete="list" aria-label="Find a team or player"><kbd>/</kbd><div id="qres" class="qres" role="listbox" hidden></div></div><button class="theme" id="themeBtn" type="button" aria-label="Switch to night mode" title="Night mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button></div>
+</div>
+<nav class="menu" id="menu" hidden aria-label="Site"><a href="/" data-v="home">Home</a><a href="/nba" data-v="nba">NBA salary cap</a><a href="/nfl" data-v="nfl">NFL salary cap</a><a href="/trade" data-v="trade">Trade machine</a><a href="/deadline" data-v="deadline">Trade deadline</a><a href="/compare" data-v="compare">NBA vs NFL</a><a href="/glossary" data-v="glossary">Glossary</a><a href="/about" data-v="about">About</a><button type="button" id="menuTheme">Night mode</button></nav>
+</header>
 <main class="wrap" id="app"><h1>Page not found</h1></main>
 <div class="tip" id="tip"></div>
 <footer><div class="wrap" id="foot"></div></footer>
 
-<script src="/assets/data.293c1c6cc2.js"></script><script src="/assets/app.17df424fcf.js"></script>
+<script src="/assets/data.293c1c6cc2.js"></script><script src="/assets/app.95cfb367d9.js"></script>
 </body>
 </html>
