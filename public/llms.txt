@@ -2,7 +2,7 @@
 
 > NBA and NFL salary cap tracker for every team: payrolls, cap space, luxury tax and apron status, dead money, player contracts and plain-English explanations of the rules. Updated daily. Run by Ian Méndez.
 
-Numbers below are as of 2026-12-11. Every page on the site shows its own update date.
+Numbers below are as of 2026-12-12. Every page on the site shows its own update date.
 
 ## What the site covers
 
@@ -28,9 +28,9 @@ Numbers below are as of 2026-12-11. Every page on the site shows its own update 
 - [NBA vs NFL salary cap](https://www.capmechanics.com/compare): how a soft cap and a hard cap differ.
 - [About Cap Mechanics](https://www.capmechanics.com/about): who runs the site, sources and update schedule.
 
-## Current headlines (as of 2026-12-11)
+## Current headlines (as of 2026-12-12)
 
-- Highest NBA payroll: New York Knicks, $220.9M. Lowest: Brooklyn Nets, $160.1M.
+- Highest NBA payroll: New York Knicks, $220.9M. Lowest: Memphis Grizzlies, $161.2M.
 - NBA teams over the luxury tax line: 13; above the second apron: 0.
 - Most NFL 2026 cap space: Tennessee Titans, $38.4M. Least: Kansas City Chiefs, $1.9M.
 - Most NFL dead money: Miami Dolphins, $192.5M.
@@ -44,7 +44,7 @@ Each team page answers questions like "How much cap space do the Dolphins have?"
 
 - [Atlanta Hawks salary cap](https://www.capmechanics.com/nba/atlanta-hawks): $198.4M payroll, over the cap but under the luxury tax.
 - [Boston Celtics salary cap](https://www.capmechanics.com/nba/boston-celtics): $198.7M payroll, over the cap but under the luxury tax.
-- [Brooklyn Nets salary cap](https://www.capmechanics.com/nba/brooklyn-nets): $160.1M payroll, under the salary cap.
+- [Brooklyn Nets salary cap](https://www.capmechanics.com/nba/brooklyn-nets): $164.8M payroll, under the salary cap.
 - [Charlotte Hornets salary cap](https://www.capmechanics.com/nba/charlotte-hornets): $171.0M payroll, over the cap but under the luxury tax.
 - [Chicago Bulls salary cap](https://www.capmechanics.com/nba/chicago-bulls): $164.9M payroll, under the salary cap.
 - [Cleveland Cavaliers salary cap](https://www.capmechanics.com/nba/cleveland-cavaliers): $212.6M payroll, above the first apron.
@@ -60,7 +60,7 @@ Each team page answers questions like "How much cap space do the Dolphins have?"
 - [Miami Heat salary cap](https://www.capmechanics.com/nba/miami-heat): $206.4M payroll, a luxury-tax team.
 - [Milwaukee Bucks salary cap](https://www.capmechanics.com/nba/milwaukee-bucks): $187.6M payroll, over the cap but under the luxury tax.
 - [Minnesota Timberwolves salary cap](https://www.capmechanics.com/nba/minnesota-timberwolves): $215.4M payroll, above the first apron.
-- [New Orleans Pelicans salary cap](https://www.capmechanics.com/nba/new-orleans-pelicans): $199.8M payroll, over the cap but under the luxury tax.
+- [New Orleans Pelicans salary cap](https://www.capmechanics.com/nba/new-orleans-pelicans): $195.1M payroll, over the cap but under the luxury tax.
 - [New York Knicks salary cap](https://www.capmechanics.com/nba/new-york-knicks): $220.9M payroll, above the first apron.
 - [Oklahoma City Thunder salary cap](https://www.capmechanics.com/nba/oklahoma-city-thunder): $217.7M payroll, above the first apron.
 - [Orlando Magic salary cap](https://www.capmechanics.com/nba/orlando-magic): $220.3M payroll, above the first apron.
