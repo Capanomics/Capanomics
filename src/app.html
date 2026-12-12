@@ -54,7 +54,7 @@ a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
 /* header */
 header.top{background:var(--hdr);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:20}
 .top .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap;padding-top:4px;padding-bottom:4px}
-.brand{font-weight:800;font-size:20px;letter-spacing:-.03em;white-space:nowrap;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
+.brand{font-weight:600;font-size:20px;letter-spacing:-.03em;white-space:nowrap;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
 .brand::before{content:'';width:26px;height:16px;flex:none;background:
   linear-gradient(var(--ink),var(--ink)) 17px 0/2px 16px no-repeat,
   linear-gradient(var(--nba),var(--nba)) 0 5px/14px 6px no-repeat,
@@ -97,9 +97,9 @@ nav.tabs a[data-v=nfl].on{border-bottom-color:var(--nfl)}
 /* type */
 .hero{padding:56px 0 28px}
 .kicker{font-size:14px;color:var(--ink2);font-weight:500;display:block}
-h1{font-weight:800;font-size:clamp(40px,5.8vw,72px);line-height:1;letter-spacing:-.03em;margin:8px 0 20px}
-h2{font-weight:800;font-size:29px;line-height:1.1;letter-spacing:-.025em;margin:64px 0 10px;padding-top:16px;border-top:2px solid var(--ink);scroll-margin-top:96px}
-h3{font-weight:700;font-size:17px;letter-spacing:-.005em;margin:0 0 6px}
+h1{font-weight:600;font-size:clamp(40px,5.8vw,72px);line-height:1;letter-spacing:-.03em;margin:8px 0 20px}
+h2{font-weight:600;font-size:29px;line-height:1.1;letter-spacing:-.025em;margin:64px 0 10px;padding-top:16px;border-top:2px solid var(--ink);scroll-margin-top:96px}
+h3{font-weight:600;font-size:17px;letter-spacing:-.005em;margin:0 0 6px}
 .lede{font-size:20px;color:var(--ink2);max-width:62ch;line-height:1.5}
 .note{font-size:14px;color:var(--ink3);max-width:80ch}
 h2+.note{margin-top:0}
@@ -123,14 +123,14 @@ a.card:hover h3{text-decoration:underline;text-underline-offset:3px}
 .stat{padding:16px 20px 16px 0;position:relative}
 .stat+.stat{padding-left:20px;border-left:1px solid var(--rule)}
 .stat .lab{font-size:14px;font-weight:500;color:var(--ink2)}
-.stat .val{font-weight:800;font-size:38px;letter-spacing:-.03em;margin:2px 0 0;line-height:1}
+.stat .val{font-weight:600;font-size:38px;letter-spacing:-.03em;margin:2px 0 0;line-height:1}
 .stat .sm{font-size:13px;color:var(--ink3);margin-top:6px}
 
 .ladder{border-top:1px solid var(--ink)}
 .rung{display:grid;grid-template-columns:200px 120px 1fr;gap:18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
-.rung .nm{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.rung .nm{font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
 .rung .nm .chip{width:10px;height:10px;padding:0;border-radius:2px;font-size:0}
-.rung .amt{font-weight:700;font-stretch:var(--semi);font-size:17px}
+.rung .amt{font-weight:600;font-stretch:var(--semi);font-size:17px}
 .rung .ds{color:var(--ink2);font-size:15px}
 .chip{display:inline-flex;align-items:center;font-size:13px;font-weight:600;padding:4px 9px;border-radius:4px;white-space:nowrap;color:#fff;line-height:1.3}
 .chip.out{background:transparent;color:var(--ink2);box-shadow:inset 0 0 0 1px var(--rule)}
@@ -172,7 +172,7 @@ table.tb td:first-child{font-weight:600}
 table.tb tr.link{cursor:pointer}
 a.tl{color:inherit;text-decoration:none}a.tl:hover{text-decoration:underline}
 table.tb tbody tr.link:hover{background:var(--card2)}
-table.tb tr.tot td{border-top:1px solid var(--ink);border-bottom:none;font-weight:700}
+table.tb tr.tot td{border-top:1px solid var(--ink);border-bottom:none;font-weight:600}
 table.tb th.sorted{color:var(--ink)}
 table.tb td.dim{color:var(--ink3)}
 .panel,.tool{background:var(--card2);border-radius:var(--r);padding:24px 26px;margin-top:16px}
@@ -185,14 +185,14 @@ details.more summary{cursor:pointer;color:var(--ink);font-size:14px;font-weight:
 .no::marker{content:'✕  ';color:var(--bad)}
 .tool label{display:block;font-size:14px;font-weight:600;color:var(--ink2);margin:14px 0 6px}
 .tool input[type=range]{width:100%;accent-color:var(--accent)}
-.tool .out,div.out{font-weight:800;font-size:42px;line-height:1;letter-spacing:-.03em;margin:10px 0 6px}
+.tool .out,div.out{font-weight:600;font-size:42px;line-height:1;letter-spacing:-.03em;margin:10px 0 6px}
 .brk{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
 .brk td,.brk th{padding:7px 6px;border-bottom:1px solid var(--rule);text-align:right}
 .brk th{font-size:13px;font-weight:600;color:var(--ink3)}
 .brk th:first-child,.brk td:first-child{text-align:left;white-space:nowrap;padding-left:0}
 table.cmp{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)}
 table.cmp th,table.cmp td{padding:14px 18px 14px 0;border-bottom:1px solid var(--rule);text-align:left;font-size:15px;vertical-align:top}
-table.cmp thead th{font-weight:800;font-stretch:var(--semi);font-size:19px;border-bottom:1px solid var(--ink)}
+table.cmp thead th{font-weight:600;font-stretch:var(--semi);font-size:19px;border-bottom:1px solid var(--ink)}
 table.cmp td:first-child{font-weight:600;width:18%}
 
 /* team lists: rows, not cards */
@@ -201,13 +201,13 @@ table.cmp td:first-child{font-weight:600;width:18%}
 .tile::before{content:'';grid-row:1/4;width:10px;height:10px;border-radius:2px;background:var(--c,#999);margin-top:6px}
 .tile:hover .nm{text-decoration:underline;text-underline-offset:3px}
 .tile .ab{grid-column:2;font-size:12.5px;font-weight:500;color:var(--ink3)}
-.tile .nm{grid-column:2;font-weight:700;font-size:15px;line-height:1.3}
+.tile .nm{grid-column:2;font-weight:600;font-size:15px;line-height:1.3}
 .tile .v{grid-column:2;font-size:13.5px;color:var(--ink2)}
 
 /* deadline */
 .count{display:flex;gap:10px;flex-wrap:wrap}
 .count div{background:var(--ink);color:var(--bg);padding:12px 16px;min-width:88px;text-align:center;border-radius:12px}
-.count b{display:block;font-weight:900;font-size:36px;line-height:1.05;letter-spacing:-.03em}
+.count b{display:block;font-weight:600;font-size:36px;line-height:1.05;letter-spacing:-.03em}
 .count span{font-size:11.5px;font-weight:500;opacity:.7}
 .story{font-size:18px;line-height:1.65;max-width:68ch;color:var(--ink2)}
 
@@ -215,7 +215,7 @@ table.cmp td:first-child{font-weight:600;width:18%}
 .pl{display:flex;flex-direction:column;gap:0;max-height:380px;overflow:auto;border-top:1px solid var(--ink);background:transparent}
 .pl label{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;font-weight:500;color:var(--ink);margin:0;padding:8px 6px;cursor:pointer;border-bottom:1px solid var(--rule)}
 .pl label:hover{background:var(--card)}
-.pl label.sel{background:var(--nba-soft);font-weight:700}
+.pl label.sel{background:var(--nba-soft);font-weight:600}
 .pl .sal{font-size:13.5px;color:var(--ink2)}
 .verdict{border-radius:var(--r);padding:16px 20px;background:color-mix(in srgb,var(--c) 10%,var(--card));border-left:4px solid var(--c)}
 .verdict h3{color:var(--c);font-size:18px}
@@ -230,7 +230,7 @@ footer a{color:var(--ink2)}
 .thead{--tc:var(--ink);--tc2:var(--ink3);margin:18px 0 26px;padding:0 0 0;position:relative}
 .thead::before{content:'';display:block;height:10px;background:var(--tc);box-shadow:0 5px 0 0 var(--tc2);margin-bottom:26px;border-radius:1px}
 .thead>div:first-child{min-width:0}
-.thead .tn{font-weight:800;margin:6px 0 0;font-stretch:var(--cond);font-size:clamp(44px,7.2vw,92px);line-height:.98;letter-spacing:-.035em;margin:6px 0 0;overflow-wrap:anywhere}
+.thead .tn{font-weight:600;margin:6px 0 0;font-stretch:var(--cond);font-size:clamp(44px,7.2vw,92px);line-height:.98;letter-spacing:-.035em;margin:6px 0 0;overflow-wrap:anywhere}
 .thead .kicker{color:var(--ink2);font-size:15px}
 .thead .kicker a{color:var(--ink);font-weight:600}
 .thead .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
@@ -238,10 +238,10 @@ footer a{color:var(--ink2)}
 
 /* the short version */
 .tldr{margin:4px 0 22px;border-top:2px solid var(--ink)}
-.tldr-h{font-size:19px;font-weight:800;font-stretch:var(--semi);color:var(--ink);padding:14px 0 4px}
+.tldr-h{font-size:19px;font-weight:600;font-stretch:var(--semi);color:var(--ink);padding:14px 0 4px}
 .tl-row{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:17px;line-height:1.55}
 .tl-row>div:last-child{max-width:70ch}
-.tl-lab{font-weight:700;color:var(--ink2);font-size:14.5px;padding-top:3px}
+.tl-lab{font-weight:600;color:var(--ink2);font-size:14.5px;padding-top:3px}
 .term{border-bottom:1.5px dotted currentColor;cursor:help;text-decoration:none;outline-offset:2px}
 .term:hover,.term:focus{color:var(--accent)}
 .gpop{position:absolute;z-index:60;max-width:320px;background:var(--pop);color:var(--pop-ink);border-radius:var(--r);padding:12px 14px 10px;font-size:14px;line-height:1.5;box-shadow:var(--sh-lg)}
@@ -258,9 +258,9 @@ footer a{color:var(--ink2)}
 .wl b{display:block;font-size:15.5px}.wl>span{font-size:13.5px;color:var(--ink3)}
 .wb{height:10px;background:var(--rule2);border-radius:1px;overflow:hidden}.wb i{display:block;height:100%;background:var(--accent);border-radius:1px}.wb.neg i{background:var(--bad)}
 .wr.minus .wb{background:transparent}
-.wv{text-align:right;font-weight:700;font-stretch:var(--semi);font-size:19px}
+.wv{text-align:right;font-weight:600;font-stretch:var(--semi);font-size:19px}
 .wr.total{background:var(--card2);margin:0 -14px;padding:14px}
-.wr.total .wv{font-size:23px;font-weight:800}
+.wr.total .wv{font-size:23px;font-weight:600}
 
 /* home: the league at a glance */
 .home-h{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:end;padding:60px 0 8px}
@@ -280,9 +280,9 @@ footer a{color:var(--ink2)}
 .board-k i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}
 .brow{display:grid;grid-template-columns:44px minmax(0,1fr) 112px 78px;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule2);text-decoration:none;color:var(--ink);font-size:14.5px}
 .brow:hover{background:var(--card2)}
-.brow .ab{font-weight:700;font-stretch:var(--semi);color:var(--ink2);font-size:13.5px;padding-left:4px}
+.brow .ab{font-weight:600;font-stretch:var(--semi);color:var(--ink2);font-size:13.5px;padding-left:4px}
 .brow .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brow .fig{text-align:right;font-weight:700;font-stretch:var(--semi);font-size:15.5px;padding-right:4px}
+.brow .fig{text-align:right;font-weight:600;font-stretch:var(--semi);font-size:15.5px;padding-right:4px}
 .brow svg{display:block;width:100%;height:14px}
 .lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0 40px;border-top:1px solid var(--ink)}
 .line-i{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
@@ -335,6 +335,7 @@ svg text{font-family:'Hanken Grotesk',sans-serif}
 .mseg.hatch{background:repeating-linear-gradient(135deg,var(--team) 0 4px,transparent 4px 8px);color:var(--ink);box-shadow:inset 0 0 0 1px var(--team)}
 @media(max-width:760px){.mseg{padding:6px 6px;font-size:11px}.mseg.ns>*{visibility:hidden}}
 .mseg.nl>*{visibility:hidden}
+@media(max-width:760px){.ph-hide{display:none}}
 /* ===== Dec 12 redesign: quieter type, quiet labels, phone-first header ===== */
 .brow .ab,.brow .fig{font-weight:600}.brow .nm{font-weight:500}
 h1{font-weight:600;letter-spacing:-.035em}
@@ -347,8 +348,8 @@ h2{font-weight:600;letter-spacing:-.02em}
 .brand{font-weight:700}
 .tool .out,div.out{font-weight:600}
 /* labels: hairline outline, primary text, a colored dot for meaning */
-.chip{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule);font-weight:500;gap:6px;padding:3px 9px 3px 8px}
-.chip[style*="--c"]::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.chip{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule);font-weight:500;gap:0;padding:3px 9px 3px 8px}
+.chip[style*="--c"]{gap:6px}.chip[style*="--c"]::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
 .chip.out{color:var(--ink2)}
 table.tb .chip{font-size:12px;padding:2px 7px 2px 6px}
 /* team color for a team's own charts and bars */
@@ -552,7 +553,7 @@ function moneyBar(segs,col){/* segs: [[label,value,hatched]] */const tot=segs.re
 function barsSvg(data,opts){/* data: [[label,value,color,lineValue?,opacity?]] */const sm=innerWidth<700,W=sm?420:(opts.w||1000),H=sm?240:(opts.h||220),L=sm?44:54,b=30,top=24,FS=sm?12:11.5;const max=Math.max(...data.map(d=>Math.max(d[1],d[3]||0)))*1.12||1;const bw=(W-L-10)/data.length;
   let s=`<svg viewBox="0 0 ${W} ${H}" style="min-width:0">`;
   [0.25,0.5,0.75,1].forEach(f=>{const v=max*f/1.12,y=top+(1-v/max)*(H-top-b);s+=`<line x1="${L}" x2="${W-6}" y1="${y}" y2="${y}" stroke="#eef1f5"/><text x="${L-6}" y="${y+4}" font-size="${sm?11:10.5}" text-anchor="end" fill="#94a3b8" font-family="Hanken Grotesk,sans-serif">$${v.toFixed(0)}M</text>`});
-  data.forEach(([l,v,c,line,op],i)=>{const h=v/max*(H-top-b),x=L+i*bw+bw*.16,y=H-b-h,w=bw*.68;s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${c}" ${op?`opacity="${op}"`:''}/><text x="${x+w/2}" y="${y-6}" font-size="${FS}" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="600">$${v.toFixed(1)}M</text><text x="${x+w/2}" y="${H-10}" font-size="${FS}" text-anchor="middle" fill="#64748b" font-family="Hanken Grotesk,sans-serif">${l}</text>`;
+  data.forEach(([l,v,c,line,op],i)=>{const h=v/max*(H-top-b),x=L+i*bw+bw*.16,y=H-b-h,w=bw*.68;s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${c}" ${op?`opacity="${op}"`:''}/>${v>0?`<text x="${x+w/2}" y="${y-6}" font-size="${FS}" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="600">$${v.toFixed(1)}M</text>`:''}<text x="${x+w/2}" y="${H-10}" font-size="${FS}" text-anchor="middle" fill="#64748b" font-family="Hanken Grotesk,sans-serif">${l}</text>`;
     if(line){const ly=top+(1-line/max)*(H-top-b);s+=`<line x1="${x-4}" x2="${x+w+4}" y1="${ly}" y2="${ly}" stroke="#0f172a" stroke-width="2" stroke-dasharray="5 3"/>`}});
   return s+'</svg>';}
 
@@ -655,9 +656,9 @@ function viewNBA(){const T=NBA_T;const nTax=NBA.filter(t=>t.payroll>T.tax).lengt
   <p class="note">Tier thresholds rise with the cap each year; the 2026-27 values here are approximate. Try them in the <a href="/trade">trade machine</a>.</p>
   <h3 style="margin-top:24px">Max contracts (by years of service)</h3>
   <div class="grid g3">
-    <div class="stat"><div class="lab">0–6 years · 25% of cap</div><div class="val">${fm(T.cap*.25,2)}</div></div>
-    <div class="stat"><div class="lab">7–9 years · 30% of cap</div><div class="val">${fm(T.cap*.30,2)}</div></div>
-    <div class="stat"><div class="lab">10+ years · 35% of cap</div><div class="val">${fm(T.cap*.35,2)}</div><div class="sm">Also the supermax level</div></div>
+    <div class="stat"><div class="lab">0–6 years, 25% of cap</div><div class="val">${fm(T.cap*.25)}</div></div>
+    <div class="stat"><div class="lab">7–9 years, 30% of cap</div><div class="val">${fm(T.cap*.30)}</div></div>
+    <div class="stat"><div class="lab">10+ years, 35% of cap</div><div class="val">${fm(T.cap*.35)}</div><div class="sm">Also the supermax level</div></div>
   </div>
   <h2 id="nba-tools">Luxury tax calculator</h2><p class="note">Drag the payroll or load a team. Rates are the 2023 CBA's; brackets are $6.064M wide in 2026-27.</p>
   <div class="grid g2"><div class="tool">
@@ -689,7 +690,7 @@ function drawNbaTable(){const T=NBA_T;const cols=[['name','Team'],['payroll','Pa
   $('#nbaTable').querySelectorAll('tbody tr').forEach(tr=>tr.onclick=e=>{if(!e.target.closest('a'))go(tr.dataset.team)});}
 function taxCalc(){const p=+$('#taxP').value,rep=$('#taxRep').checked;const r=nbaTax(p,rep),tr=nbaTier(p);
   $('#taxPv').textContent='$'+p.toFixed(1)+'M';$('#taxOut').innerHTML=r.bill?fm(r.bill)+' <span style="font-size:15px;font-weight:600">tax</span>':'No tax';
-  $('#taxSub').innerHTML=`<span class="chip" style="--c:${TIER_COL[tr.k]}">${tr.label}</span> &nbsp;Total cost ${fm(p+r.bill)} · ${p>NBA_T.tax?fm(p-NBA_T.tax)+' over the line':fm(NBA_T.tax-p)+' under the line'}`;
+  $('#taxSub').innerHTML=`<span class="chip" style="--c:${TIER_COL[tr.k]}">${tr.label}</span> &nbsp;Total cost ${fm(p+r.bill)}, ${p>NBA_T.tax?fm(p-NBA_T.tax)+' over the line':fm(NBA_T.tax-p)+' under the line'}`;
   $('#taxBrk').innerHTML=`<tr><th>Bracket</th><th>Taxed $</th><th>Rate</th><th>Tax</th></tr>`+(r.rows.length?r.rows.map(x=>`<tr><td>${x[0]}</td><td>${fm(x[1],2)}</td><td>$${x[2].toFixed(2)}</td><td>${fm(x[3],2)}</td></tr>`).join('')+`<tr><td><b>Total</b></td><td></td><td></td><td><b>${fm(r.bill,2)}</b></td></tr>`:'<tr><td colspan="4">Under the tax line, no tax owed.</td></tr>');}
 
 /* ================= NBA TEAM ================= */
@@ -723,7 +724,7 @@ function viewNbaTeam(t){const T=NBA_T,p=t.payroll,tr=nbaTier(p),tx=nbaTax(p,t.re
 
   <h2>Roster &amp; contracts</h2><p class="note">Salary by season. Blank = not under contract that season (free agent, or the deal ends). Click a column header to sort.</p>
   <div class="tablewrap"><table class="tb" id="roster"><thead><tr><th class="s" data-i="n">Player</th><th>Pos</th><th class="s" data-i="a">Age</th>${yrsHtml}<th>% of cap</th></tr></thead><tbody></tbody>
-  <tfoot><tr class="tot"><td>Dead money</td><td></td><td></td><td>${fm(deadSum,2)}</td><td colspan="5" class="dim">${t.dead.length?t.dead.map(d=>esc(d[0])+' '+fm(d[1],2)).join(' · '):'None'}</td></tr>
+  <tfoot><tr class="tot"><td>Dead money</td><td></td><td></td><td>${fm(deadSum,2)}</td><td colspan="5" class="dim">${t.dead.length?t.dead.map(d=>esc(d[0])+' '+fm(d[1],2)).join(', '):'None'}</td></tr>
   <tr class="tot"><td>Total committed</td><td></td><td></td>${yearTot.map((v,i)=>`<td>${fm(v)}<div class="note">${yearN[i]} player${yearN[i]===1?'':'s'}</div></td>`).join('')}<td></td></tr></tfoot></table></div>
   <p class="note">Two-way contracts (don't count against the cap): ${t.tw.map(esc).join(', ')}. &nbsp;Exceptions: ${esc(t.exc)}.</p>
 
@@ -839,11 +840,15 @@ function rsCalc(){const B=+$('#rsB').value;const K=Math.min(+$('#rsK').value,B);
 /* ================= NFL TEAM ================= */
 function nflFuture(t){const f=t.fut;if(!f)return '';const ys=Object.keys(f).sort();
   const bars=barsSvg(ys.map(y=>[y+(y>'2026'?'*':''),f[y][0],teamCol('nfl',t.id),NFL_FUT_CAPS[y],y>'2026'?.45:0]),{h:230});
-  const rows=ys.map(y=>{const c=NFL_FUT_CAPS[y],v=f[y][0];return `<tr><td>${y}${y>'2026'?'*':''}</td><td>${fm(v)}</td><td>${f[y][1]}</td><td>${c?fm(c):'<span class="dim">not projected</span>'}</td><td class="${c?cls(c-v):''}">${c?fs(c-v):'<span class="dim">n/a</span>'}</td></tr>`}).join('');
+  const C=t.cash||{};const hasC=Object.keys(C).length>0;
+  const rows=ys.map(y=>{const c=NFL_FUT_CAPS[y],v=f[y][0],k=C[y]?C[y][1]:null;return `<tr><td>${y}${y>'2026'?'*':''}</td><td>${fm(v)}</td>${hasC?`<td>${k!=null?fm(k):'<span class="dim">n/a</span>'}</td>`:''}<td class="ph-hide">${f[y][1]}</td><td class="ph-hide">${c?fm(c):'<span class="dim">not projected</span>'}</td><td class="${c?cls(c-v):''}">${c?fs(c-v):'<span class="dim">n/a</span>'}</td></tr>`}).join('');
   return `<h2>Committed money by year</h2><p class="note">Every dollar already on the books for each season (signed contracts plus dead money), against the base cap (dashed). Contracts run out to ${ys[ys.length-1]}.</p>
   <div class="chart">${bars}</div>
-  <div class="tablewrap"><table class="tb"><thead><tr><th>Season</th><th>Committed</th><th>Players signed</th><th>Base cap</th><th>Room vs base cap</th></tr></thead><tbody>${rows}</tbody></table></div>
-  <p class="note">*2027 and 2028 caps are Over The Cap projections; the league hasn't projected beyond that. Later years look roomy mostly because few players are signed that far out, not because the team has saved money. Room here is before rollover, the rookie class and filling out the roster, so it's higher than ${TM('eff_space','effective space')}.</p>`}
+  <div class="tablewrap"><table class="tb"><thead><tr><th>Season</th><th>Committed</th>${hasC?'<th>Cash due</th>':''}<th class="ph-hide">Players signed</th><th class="ph-hide">Base cap</th><th>Room vs base cap</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <p class="note">*2027 and 2028 caps are Over The Cap projections; the league hasn't projected beyond that. Later years look roomy mostly because few players are signed that far out, not because the team has saved money. Room here is before rollover, the rookie class and filling out the roster, so it's higher than ${TM('eff_space','effective space')}.</p>
+  ${hasC&&C['2026']?cashNote(t,C):''}`}
+function cashNote(t,C){const cap=t.fut&&t.fut['2026']?t.fut['2026'][0]:t.adj,k=C['2026'][1],d=k-cap;
+  return `<p class="note"><b>Cash due vs cap.</b> The cap counts a signing bonus a little each year; the player gets the cash up front. So cash due is what the team actually pays out in a season, including dead money. In 2026 the ${t.name.split(' ').pop()} pay ${fm(k)} in cash against ${fm(cap)} on the cap, ${fm(Math.abs(d))} ${d>=0?'more':'less'}${d>=0?', mostly bonuses paid now and charged to later years':', because bonuses paid in earlier years still count on this year\'s cap'}.</p>`}
 function viewNflTeam(t){const rank=NFL.slice().sort((a,b)=>b.space-a.space).findIndex(z=>z.id===t.id)+1;const rank27=NFL.slice().sort((a,b)=>b.eff27-a.eff27).findIndex(z=>z.id===t.id)+1;
   const tot26=Math.max(t.adj,NFL_CAP),s27=Math.max(t.space27,0),tot27=Math.max(t.active27+t.dead27+s27,NFL_CAP27);
   const players=t.p.slice().sort((a,b)=>b[1]-a[1]);const top=players[0];
@@ -896,7 +901,7 @@ function mountTrade(){const sA=$('#ttA'),sB=$('#ttB');sA.value=state.tradeA;sB.v
   if(!state.tradeSeen&&!state.selA.size&&!state.selB.size){state.tradeSeen=true;/* open with a ready-made example: each side's second-biggest salary */
     const pick=id=>{const p=nbaById[id].p.slice().sort((a,b)=>b[3]-a[3]);return (p[1]||p[0])[0]};state.selA=new Set([pick(state.tradeA)]);state.selB=new Set([pick(state.tradeB)]);state.example=true}
   const fill=s=>{const t=nbaById[s==='A'?state.tradeA:state.tradeB],sel=s==='A'?state.selA:state.selB;
-    $('#info'+s).innerHTML=`${fm(t.payroll)} payroll · <span class="chip" style="--c:${TIER_COL[nbaTier(t.payroll).k]}">${nbaTier(t.payroll).short}</span>${hardCapLine(t)?` <span class="chip" style="--c:#dc2626">Hard cap ${fm(hardCapLine(t),1)}</span>`:''} · <a href="${P(`nba-${t.id.toLowerCase()}`)}">team page</a>`;
+    $('#info'+s).innerHTML=`${fm(t.payroll)} payroll, <span class="chip" style="--c:${TIER_COL[nbaTier(t.payroll).k]}">${nbaTier(t.payroll).short}</span>${hardCapLine(t)?` <span class="chip" style="--c:#dc2626">Hard cap ${fm(hardCapLine(t),1)}</span>`:''}, <a href="${P(`nba-${t.id.toLowerCase()}`)}">team page</a>`;
     $('#pl'+s).innerHTML=t.p.slice().sort((a,b)=>b[3]-a[3]).map(r=>`<label class="${sel.has(r[0])?'sel':''}"><span><input type="checkbox" data-n="${esc(r[0])}" ${sel.has(r[0])?'checked':''}> ${esc(r[0])}</span><span class="sal">${fm(r[3],2)}</span></label>`).join('');
     $('#pl'+s).querySelectorAll('input').forEach(cb=>cb.onchange=()=>{state.example=false;cb.checked?sel.add(cb.dataset.n):sel.delete(cb.dataset.n);cb.closest('label').classList.toggle('sel',cb.checked);evalTrade()});};
   sA.onchange=()=>{if(sA.value===state.tradeB){sA.value=state.tradeA;return}state.tradeA=sA.value;state.selA=new Set();fill('A');evalTrade()};
@@ -923,7 +928,7 @@ function evalTrade(){const A=nbaById[state.tradeA],B=nbaById[state.tradeB];
     <tr><td>Payroll</td><td>${fm(t.payroll,2)} → <b>${fm(r.post,2)}</b></td><td class="${cls(t.payroll-r.post)}">${fs(r.post-t.payroll,2)}</td></tr>
     <tr><td>Status</td><td colspan="2"><span class="chip" style="--c:${TIER_COL[trB.k]}">${trB.short}</span> → <span class="chip" style="--c:${TIER_COL[trA.k]}">${trA.short}</span></td></tr>
     <tr><td>Est. tax</td><td colspan="2">${fm(r.before)} → <b>${fm(r.after)}</b> ${r.after!==r.before?`<span class="${r.after<r.before?'pos':'neg'}">(${fs(r.after-r.before)})</span>`:''}</td></tr>
-    <tr><td>Rule</td><td colspan="2">${r.rule}${r.allowed!=null?` · max incoming ${fm(r.allowed,2)}`:''}</td></tr></table>
+    <tr><td>Rule</td><td colspan="2">${r.rule}${r.allowed!=null?`, max incoming ${fm(r.allowed,2)}`:''}</td></tr></table>
     ${r.issues.map(i=>`<p class="neg">✕ ${i}</p>`).join('')}${r.notes.map(i=>`<p class="note">• ${i}</p>`).join('')}${!r.issues.length?'<p class="pos">✓ Works for this side</p>':''}</div>`};
   $('#tradeOut').innerHTML=(state.example?'<p class="note" style="margin:0 0 8px">An example to show how it works: each team\'s second-biggest salary. Pick your own players above.</p>':'')+`<div class="verdict" style="--c:${ok?'#16a34a':'#dc2626'}"><h3>${ok?'This trade works under the salary rules':'This trade doesn\'t work as built'}</h3><p class="note">${ok?'Both sides satisfy matching, apron and hard-cap checks (rules not modeled are listed below).':'Fix the issues flagged below, for example by adding or removing salary on one side.'}</p></div>
   <div class="grid g2" style="margin-top:12px">${side(A,ra,aOut,bOut)}${side(B,rb,bOut,aOut)}</div>`;}
@@ -976,7 +981,7 @@ function viewGlossary(){const E=Object.entries(DATA.glossary);
   const grp=lg=>E.filter(([k,g])=>g[1]===lg||(lg==='NBA'&&g[1]==='Both')).map(([k,g])=>`<div class="card" id="${k}"><h3>${esc(g[0])}</h3><p>${esc(g[2])}</p></div>`).join('');
   return `<section class="hero"><h1>Salary cap terms, in plain English</h1><p class="lede">Every cap term used on Cap Mechanics, explained without the jargon. On team pages, tap any <span class="term" data-term="cap_hit" tabindex="0" role="button">dotted term</span> to see its definition.</p></section>
   <h2>NBA</h2><div class="gl-grid">${grp('NBA')}</div><h2>NFL</h2><div class="gl-grid">${grp('NFL')}</div>`}
-function viewCompare(){const rows=[['Cap type','<b>Soft cap.</b> Teams may exceed it using exceptions and Bird rights; the aprons act as practical ceilings.','<b>Hard cap.</b> No team may exceed its adjusted cap at any point in the league year.'],['Current number','$164.961M cap · $200.428M tax · $209.015M / $221.686M aprons (2026-27)','$301.2M base cap (2026); $327M projected for 2027'],['Roster size','15 standard + up to 3 two-way contracts','53-man roster + practice squad; top-51 rule in offseason'],['Cap per roster spot','≈ $11.0M per standard spot','≈ $5.7M per 53-man spot'],['Penalty for spending','Luxury tax by bracket; repeater rates; apron restrictions and frozen draft picks','None allowed; the cost is pushed into future years via proration'],['Guarantees','Contracts are generally fully guaranteed','Partial guarantees are the norm; cut players leave dead money'],['Keeping your stars','Bird rights let a team exceed the cap to re-sign its own players','Franchise / transition tags buy one year at a set price'],['Moving money in time','Little: salary counts the season it\'s paid; stretch provision spreads waived salary','Lots: bonus proration, restructures, void years, rollover, post-June 1 cuts'],['Floor','Minimum team salary $148.465M','90% cash-spending minimum over multi-year periods'],['Trade deadline','Feb 11, 2027','Nov 10, 2026 (passed)']];
+function viewCompare(){const rows=[['Cap type','<b>Soft cap.</b> Teams may exceed it using exceptions and Bird rights; the aprons act as practical ceilings.','<b>Hard cap.</b> No team may exceed its adjusted cap at any point in the league year.'],['Current number','$164.961M cap, $200.428M tax, $209.015M / $221.686M aprons (2026-27)','$301.2M base cap (2026); $327M projected for 2027'],['Roster size','15 standard + up to 3 two-way contracts','53-man roster + practice squad; top-51 rule in offseason'],['Cap per roster spot','≈ $11.0M per standard spot','≈ $5.7M per 53-man spot'],['Penalty for spending','Luxury tax by bracket; repeater rates; apron restrictions and frozen draft picks','None allowed; the cost is pushed into future years via proration'],['Guarantees','Contracts are generally fully guaranteed','Partial guarantees are the norm; cut players leave dead money'],['Keeping your stars','Bird rights let a team exceed the cap to re-sign its own players','Franchise / transition tags buy one year at a set price'],['Moving money in time','Little: salary counts the season it\'s paid; stretch provision spreads waived salary','Lots: bonus proration, restructures, void years, rollover, post-June 1 cuts'],['Floor','Minimum team salary $148.465M','90% cash-spending minimum over multi-year periods'],['Trade deadline','Feb 11, 2027','Nov 10, 2026 (passed)']];
   return `<section class="hero"><h1>Two leagues,<br>two philosophies.</h1><p class="lede">The NBA lets teams spend past the cap and punishes them for it. The NFL forbids it, and lets teams borrow from the future instead.</p></section>
   <div class="grid g2" style="margin-bottom:18px"><div class="chart">${barsSvg(NBA_HIST.map(([a,b])=>[a,b,'#ea580c']),{h:200,min:300})}<p class="note" style="margin:4px 8px">NBA salary cap ($M)</p></div><div class="chart">${barsSvg(NFL_HIST.filter(d=>d[0]>=2022).map(([a,b])=>[String(a)+(a===2027?'*':''),b,'#059669']),{h:200,min:300})}<p class="note" style="margin:4px 8px">NFL salary cap ($M), 2027 projected</p></div></div>
   <table class="cmp"><thead><tr><th></th><th style="color:var(--nba)">NBA</th><th style="color:var(--nfl)">NFL</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>`;}
@@ -1005,27 +1010,31 @@ const PLF=(tid,name)=>{const p=NFLP_BY_KEY[tid+'|'+name];return p?`<a class="tl"
 const NFLPD={};
 function loadNflPlayers(ix){if(NFLPD[ix.tid]){return}fetch('/nfl/players/'+ix.tid+'.json').then(r=>r.json()).then(j=>{NFLPD[ix.tid]=j;
   const cur=NFLP_BY_SLUG[location.pathname.split('/').pop().replace(/\.html$/,'')];if(cur&&cur.tid===ix.tid)$('#app').innerHTML=viewNflPlayer(cur)}).catch(()=>{const el=$('#nflpBody');if(el)el.innerHTML='<p class="note">Couldn\'t load contract details. Refresh the page to try again.</p>'})}
+/* plain-English versions of Over The Cap's contract labels */
+function dealLabel(h){const m=/^(.*?),\s*signed (\d{4})$/.exec(h||'');if(!m)return h;const ty={'UFA':'Free-agent deal','Extension':'Extension','Drafted':'Rookie deal','Rookie':'Rookie deal','UDFA':'Undrafted rookie deal','SFA':'Street free-agent deal','Practice':'Practice-squad deal','Franchise':'Franchise tag','Transition':'Transition tag','RFA':'Restricted free-agent tender','ERFA':'Exclusive-rights tender','Other':'Reworked deal','Restructure':'Reworked deal','Waiver':'Waiver claim'}[m[1]]||m[1];return `${ty}, signed ${m[2]}`}
+function faLabel(f){const m=/^(\d{4})\s*(.*)$/.exec(f||'');if(!m)return 'Free agent '+f;const k=m[2].trim();return k==='Void'?`Free agent in ${m[1]} (contract voids)`:k==='RFA'?`Restricted free agent in ${m[1]}`:k==='ERFA'?`Exclusive-rights free agent in ${m[1]}`:`Free agent in ${m[1]}`}
 function viewNflPlayer(ix){const t=nflById[ix.tid],col=teamCol('nfl',t.id),pl=NFLPD[ix.tid]&&NFLPD[ix.tid][ix.slug];
   const head=`<div class="crumb"><a href="/">Home</a> / <a href="/nfl">NFL</a> / <a href="${P('nfl-'+t.id.toLowerCase())}">${t.name}</a> / ${esc(ix.n)}</div>
   <div class="thead" style="${teamHead('nfl',t.id)}"><div><div class="kicker">${esc(ix.pos||'Player')} for the <a href="${P('nfl-'+t.id.toLowerCase())}">${t.name}</a>${pl&&pl.acc!=null?`, ${pl.acc} accrued season${pl.acc===1?'':'s'}`:''}</div><h1 class="tn">${esc(ix.n)}</h1></div>
-  ${pl?`<div class="chips">${pl.hdr?`<span class="chip out">${esc(pl.hdr)}</span>`:''}${pl.fa?`<span class="chip out">Free agent ${esc(pl.fa)}</span>`:''}${pl.st&&pl.st!=='A'?`<span class="chip" style="--c:#dc2626">${esc(pl.st)}</span>`:''}</div>`:''}</div>`;
+  ${pl?`<div class="chips">${pl.hdr?`<span class="chip out">${esc(dealLabel(pl.hdr))}</span>`:''}${pl.fa?`<span class="chip out">${esc(faLabel(pl.fa))}</span>`:''}${pl.st&&pl.st!=='A'?`<span class="chip" style="--c:#dc2626">${esc(pl.st)}</span>`:''}</div>`:''}</div>`;
   if(!pl)return head+`<div id="nflpBody"><p class="note">Loading contract…</p></div>`;
-  const Y=pl.yrs,cur=Y[0],real=Y.filter(y=>y[2]!=null);
+  const Y=pl.yrs,cur=Y[0],real=Y.filter(y=>y[2]!=null),CA=pl.cash&&Object.keys(pl.cash).length?pl.cash:null;
   const f2=v=>v==null?'<span class="dim">Void</span>':fm(v,2);
   const sv=v=>`<span class="${v>0.05?'pos':v<-0.05?'neg':''}">${v<0?'−'+fm(-v,2):fm(v,2)}</span>`;
   const mates=NFLPI.filter(p=>p.tid===t.id&&p!==ix);
   return head+`${moneyBar(Y.map(y=>[String(y[0]),y[6],y[2]==null]),col)}${tldr({sum:pl.sum})}
   <div class="grid g4">
-    <div class="stat"><div class="lab">2026 ${TM('cap_hit','cap hit')}</div><div class="val">${fm(cur[6],2)}</div><div class="sm">${(cur[6]/NFL_CAP*100).toFixed(1)}% of the cap</div></div>
-    <div class="stat"><div class="lab">Contract</div><div class="val">${fm(pl.tv,pl.tv<100?2:1)}</div><div class="sm">${fm(pl.apy,2)} a year</div></div>
+    <div class="stat"><div class="lab">2026 ${TM('cap_hit','cap hit')}</div><div class="val">${fm(cur[6])}</div><div class="sm">${(cur[6]/NFL_CAP*100).toFixed(1)}% of the cap</div></div>
+    <div class="stat"><div class="lab">Contract</div><div class="val">${fm(pl.tv)}</div><div class="sm">${fm(pl.apy)} a year</div></div>
     <div class="stat"><div class="lab">Fully guaranteed</div><div class="val">${fm(pl.fg)}</div><div class="sm">${pl.tv?(pl.fg/pl.tv*100).toFixed(0):0}% of the deal</div></div>
     <div class="stat"><div class="lab">Career earnings</div><div class="val">${pl.car!=null?fm(pl.car):'—'}</div><div class="sm">${pl.pot!=null?fm(pl.pot)+' if he plays out this deal':''}</div></div>
   </div>
   <h2>The whole contract</h2><p class="note">Every season of his current deal, including bonus money spread across the years. ${Y.some(y=>y[2]==null)?TM('void','Void years')+' exist only to spread bonus money and are never played.':''}</p>
   <div class="chart">${barsSvg(Y.map(y=>[String(y[0]),y[6],y[2]==null?'#94a3b8':col,0,y[0]>2026&&y[2]!=null?.6:0]),{h:220,min:420})}</div>
-  <div class="tablewrap" style="margin-top:12px"><table class="tb"><thead><tr><th>Season</th><th>Age</th><th>Base salary</th><th>${TM('prorated','Prorated bonus')}</th><th>Other bonuses</th><th>Guaranteed salary</th><th>Cap hit</th></tr></thead><tbody>
-  ${Y.map(y=>`<tr><td>${y[0]}${y[2]==null?' <span class="dim">(void)</span>':''}</td><td>${y[1]??''}</td><td>${f2(y[2])}</td><td>${fm(y[3],2)}</td><td>${y[4]==null?'<span class="dim">—</span>':fm(y[4],2)}</td><td>${y[5]==null?'<span class="dim">—</span>':fm(y[5],2)}</td><td><b>${fm(y[6],2)}</b></td></tr>`).join('')}
-  <tr class="tot"><td>Total</td><td></td><td>${fm(real.reduce((a,y)=>a+(y[2]||0),0),2)}</td><td>${fm(Y.reduce((a,y)=>a+y[3],0),2)}</td><td>${fm(Y.reduce((a,y)=>a+(y[4]||0),0),2)}</td><td>${fm(Y.reduce((a,y)=>a+(y[5]||0),0),2)}</td><td>${fm(Y.reduce((a,y)=>a+y[6],0),2)}</td></tr></tbody></table></div>
+  <div class="tablewrap" style="margin-top:12px"><table class="tb"><thead><tr><th>Season</th><th class="ph-hide">Age</th><th class="ph-hide">Base salary</th><th class="ph-hide">${TM('prorated','Prorated bonus')}</th><th class="ph-hide">Other bonuses</th><th class="ph-hide">Guaranteed salary</th><th>Cap hit</th>${CA?'<th>Cash due</th>':''}</tr></thead><tbody>
+  ${Y.map(y=>`<tr><td>${y[0]}${y[2]==null?' <span class="dim">(void)</span>':''}</td><td class="ph-hide">${y[1]??''}</td><td class="ph-hide">${f2(y[2])}</td><td class="ph-hide">${fm(y[3],2)}</td><td class="ph-hide">${y[4]==null?'<span class="dim">—</span>':fm(y[4],2)}</td><td class="ph-hide">${y[5]==null?'<span class="dim">—</span>':fm(y[5],2)}</td><td><b>${fm(y[6],2)}</b></td>${CA?`<td>${CA[y[0]]!=null?fm(CA[y[0]],2):'<span class="dim">—</span>'}</td>`:''}</tr>`).join('')}
+  <tr class="tot"><td>Total</td><td class="ph-hide"></td><td class="ph-hide">${fm(real.reduce((a,y)=>a+(y[2]||0),0),2)}</td><td class="ph-hide">${fm(Y.reduce((a,y)=>a+y[3],0),2)}</td><td class="ph-hide">${fm(Y.reduce((a,y)=>a+(y[4]||0),0),2)}</td><td class="ph-hide">${fm(Y.reduce((a,y)=>a+(y[5]||0),0),2)}</td><td>${fm(Y.reduce((a,y)=>a+y[6],0),2)}</td>${CA?`<td>${fm(Object.values(CA).reduce((a,v)=>a+v,0),2)}</td>`:''}</tr></tbody></table></div>
+  ${CA&&CA['2026']!=null?`<p class="note"><b>Cash due vs cap hit.</b> Cash due is what he's actually paid that season. A signing bonus or restructure is paid in cash right away but spread over the cap, so the two numbers split apart. In 2026 he's paid ${fm(CA['2026'],2)} against a ${fm(Y[0][6],2)} cap hit.</p>`:''}
   <h2>If he's cut or traded</h2><p class="story" style="margin-top:4px">Releasing or trading a player speeds up his remaining bonus money as ${TM('dead','dead money')}. Before June 1 it all lands on that year's cap; after June 1 (a ${TM('june1','post-June 1')} move), only that year's share does and the rest shifts to the next year. "Cap savings" is how much room the move frees up that year; a negative number means it costs room.</p>
   <div class="tablewrap" style="margin-top:10px"><table class="tb"><thead><tr><th>League year</th><th>Cut before June 1<br><span class="dim">dead / savings</span></th><th>Cut after June 1<br><span class="dim">dead / savings</span></th><th>Trade before June 1<br><span class="dim">dead / savings</span></th><th>Trade after June 1<br><span class="dim">dead / savings</span></th></tr></thead><tbody>
   ${Y.filter(y=>y[7]).map(y=>`<tr><td>${y[0]}</td>${[0,1,2,3].map(i=>`<td>${fm(y[7][i],2)} / ${sv(y[8][i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
@@ -1069,7 +1078,7 @@ function viewNbaPlayer(pl){const T=NBA_T,t=nbaById[pl.tid],S=pl.s[0];
   ${moneyBar(yrs.map(r=>[String(r[0]).slice(-5),r[1]]),col)}
   <div id="plSum">${PSUM?tldr({sum:PSUM[pl.slug]}):''}</div>
   <div class="grid g4">
-    <div class="stat"><div class="lab">2026-27 ${TM('cap_hit','cap hit')}</div><div class="val">${fm(S,2)}</div><div class="sm">No. ${pl.rank} of ${NBAP.length} in the NBA</div></div>
+    <div class="stat"><div class="lab">2026-27 ${TM('cap_hit','cap hit')}</div><div class="val">${fm(S)}</div><div class="sm">No. ${pl.rank} of ${NBAP.length} in the NBA</div></div>
     <div class="stat"><div class="lab">Share of the cap</div><div class="val">${(S/T.cap*100).toFixed(1)}%</div><div class="sm">${(S/t.payroll*100).toFixed(1)}% of team payroll</div></div>
     <div class="stat"><div class="lab">Owed from here</div><div class="val">${fm(total)}</div><div class="sm">${yrs.length} season${yrs.length>1?'s':''}, through ${yrs[yrs.length-1][0]}</div></div>
     <div class="stat"><div class="lab">Free agency</div><div class="val">${faYear}</div><div class="sm">${faTxt} in summer ${faYear}</div></div>
@@ -1083,10 +1092,10 @@ function viewNbaPlayer(pl){const T=NBA_T,t=nbaById[pl.tid],S=pl.s[0];
     <div class="stat"><div class="lab">After this season</div><div class="val">${fm(past+now)}</div><div class="sm">+${fm(now)} in 2026-27</div></div>
     <div class="stat"><div class="lab">By the end of this deal</div><div class="val">${fm(all)}</div><div class="sm">if he plays it out through ${yrs[yrs.length-1][0]}</div></div></div>
     <div class="gauge" style="margin-top:12px"><svg viewBox="0 0 ${W} 54"><rect x="0" y="6" width="${x(past)}" height="22" rx="4" fill="${col}"/><rect x="${x(past)}" y="6" width="${x(now)}" height="22" fill="${col}" opacity=".6"/>${fut>0?`<rect x="${x(past+now)}" y="6" width="${x(fut)}" height="22" rx="4" fill="${col}" opacity=".28"/>`:''}
-      <text x="4" y="46" font-size="13" fill="#64748b" font-family="Hanken Grotesk,sans-serif">Earned ${fm(past,0)}</text><text x="${Math.min(x(past)+4,W-260)}" y="46" font-size="13" fill="#64748b" font-family="Hanken Grotesk,sans-serif">This season ${fm(now,0)}${fut>0?` · Still to come ${fm(fut,0)}`:''}</text></svg></div>`})():''}
+      <text x="4" y="46" font-size="13" fill="#64748b" font-family="Hanken Grotesk,sans-serif">Earned ${fm(past,0)}</text><text x="${Math.min(x(past)+4,W-260)}" y="46" font-size="13" fill="#64748b" font-family="Hanken Grotesk,sans-serif">This season ${fm(now,0)}${fut>0?`, Still to come ${fm(fut,0)}`:''}</text></svg></div>`})():''}
   <h2>If he's traded</h2><p class="note">What another team has to send back to take on his ${fm(S)} salary this season.</p>${trade}
   <h2>If he's waived</h2>${waive}
-  <h2>${t.name} teammates</h2><div class="tiles" style="margin-top:12px">${mates.map(p=>`<a class="tile" href="/nba/player/${p.slug}" style="--c:${col};--tc:${col}"><div class="ab">${p.pos} · No. ${p.rank} in NBA</div><div class="nm">${esc(p.n)}</div><div class="v">${fm(p.s[0],2)}${p.s[1]==null?' · expiring':''}</div></a>`).join('')}</div>`}
+  <h2>${t.name} teammates</h2><div class="tiles" style="margin-top:12px">${mates.map(p=>`<a class="tile" href="/nba/player/${p.slug}" style="--c:${col};--tc:${col}"><div class="ab">${p.pos}, No. ${p.rank} in NBA</div><div class="nm">${esc(p.n)}</div><div class="v">${fm(p.s[0],2)}${p.s[1]==null?', expiring':''}</div></a>`).join('')}</div>`}
 
 /* ================= night mode ================= */
 function syncThemeBtn(){const d=isDark(),b=$('#themeBtn');b.setAttribute('aria-label',d?'Switch to day mode':'Switch to night mode');b.title=d?'Day mode':'Night mode'}
@@ -1100,8 +1109,8 @@ const fold=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().re
 const SIDX=[
   ...NBA.map(t=>({k:'team',lg:'nba',n:t.name,meta:'NBA team',key:'nba-'+t.id.toLowerCase(),c:teamCol('nba',t.id),x:t.id})),
   ...NFL.map(t=>({k:'team',lg:'nfl',n:t.name,meta:'NFL team',key:'nfl-'+t.id.toLowerCase(),c:teamCol('nfl',t.id),x:t.id})),
-  ...NBAP.map(p=>({k:'player',lg:'nba',n:p.n,meta:`NBA · ${p.tid} · ${fm(p.s[0])}`,key:'nbap-'+p.slug,c:teamCol('nba',p.tid),v:p.s[0]})),
-  ...NFL.flatMap(t=>t.p.map(r=>({k:'player',lg:'nfl',n:r[0],meta:`NFL · ${t.id} · ${fm(r[1])}`,key:NFLP_BY_KEY[t.id+'|'+r[0]]?'nflp-'+NFLP_BY_KEY[t.id+'|'+r[0]].slug:'nfl-'+t.id.toLowerCase(),c:teamCol('nfl',t.id),v:r[1]})))
+  ...NBAP.map(p=>({k:'player',lg:'nba',n:p.n,meta:`NBA, ${p.tid}, ${fm(p.s[0])}`,key:'nbap-'+p.slug,c:teamCol('nba',p.tid),v:p.s[0]})),
+  ...NFL.flatMap(t=>t.p.map(r=>({k:'player',lg:'nfl',n:r[0],meta:`NFL, ${t.id}, ${fm(r[1])}`,key:NFLP_BY_KEY[t.id+'|'+r[0]]?'nflp-'+NFLP_BY_KEY[t.id+'|'+r[0]].slug:'nfl-'+t.id.toLowerCase(),c:teamCol('nfl',t.id),v:r[1]})))
 ].map(e=>({...e,f:fold(e.n),w:fold(e.n).split(/[\s-]+/)}));
 function searchFor(q){q=fold(q.trim());if(!q)return[];const parts=q.split(/\s+/);
   return SIDX.map(e=>{let sc=0;

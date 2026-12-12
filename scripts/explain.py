@@ -10,6 +10,7 @@ nba_summary(team, T, asof) and nfl_summary(team, asof) return a list of
 Everything is computed from the team data, so it updates with every refresh.
 """
 import html as H
+import re
 from datetime import date
 
 # key: (term, league, definition). league is "NBA", "NFL" or "Both".
@@ -385,15 +386,27 @@ def nba_players(data, T, M):
 NFL_CAP26 = 301.2
 
 
+_DEAL = {"UFA": "free-agent deal", "Extension": "extension", "Drafted": "rookie deal", "Rookie": "rookie deal",
+         "UDFA": "undrafted rookie deal", "SFA": "street free-agent deal", "Practice": "practice-squad deal",
+         "Franchise": "franchise tag", "Transition": "transition tag", "RFA": "restricted free-agent tender",
+         "ERFA": "exclusive-rights tender", "Other": "reworked deal", "Restructure": "reworked deal", "Waiver": "waiver claim"}
+
+
+def deal_label(h):
+    """Over The Cap's 'Other, signed 2026' -> 'reworked deal, signed 2026' (matches dealLabel in app.html)."""
+    mm = re.match(r"^(.*?),\s*signed (\d{4})$", h or "")
+    return f"{_DEAL.get(mm.group(1), mm.group(1))}, signed {mm.group(2)}" if mm else h
+
+
 def nfl_player_summary(p, t):
     nm = H.escape(p["n"])
     real = [y for y in p["yrs"] if y[2] is not None]
     void = [y for y in p["yrs"] if y[2] is None]
     end = real[-1][0] if real else p["yrs"][-1][0]
     n_yrs = p["hist"][-1][3] if p.get("hist") else len(real)
-    hdr = H.escape(p.get("hdr") or "")
-    deal = f"{nm} is on a {n_yrs}-year, {m(p['tv'], 2)} deal ({hdr.lower()})"
-    deal += f" with {m(p['fg'], 2)} fully guaranteed." if p.get("fg") else "."
+    hdr = H.escape(deal_label(p.get("hdr") or ""))
+    deal = f"{nm} is on a {n_yrs}-year, {m(p['tv'], 1)} deal ({hdr[:1].lower() + hdr[1:]})"
+    deal += f" with {m(p['fg'], 1)} fully guaranteed." if p.get("fg") else "."
     deal += f" It runs through the {end} season"
     deal += (f", plus {len(void)} {g('void', 'void year' + ('s' if len(void) > 1 else ''))} that "
              f"{'exist' if len(void) > 1 else 'exists'} only to spread bonus money." if void else ".")

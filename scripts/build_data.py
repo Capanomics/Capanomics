@@ -5,6 +5,7 @@ Inputs (all under data/):
   nba/<TEAM>.json         roster + tax payroll per NBA team (source: JJNBA team pages)
   nba/_hardcaps.json      hard-cap level and reason per NBA team
   nfl/<TEAM>.json         top cap hits, dead money, unit totals per NFL team (source: Over The Cap team pages)
+  nfl/_cash.json          team cash spending per season 2026-2029, [active, total] $M (Over The Cap /cash-spending)
   nfl/_future.json        committed cap liabilities + players signed per season 2026-2030 (Over The Cap team pages)
   nfl/_league.json        team-level 2026/2027 cap space numbers (source: Over The Cap cap-space page)
 """
@@ -31,6 +32,10 @@ fp = os.path.join(root, "data", "nfl", "_future.json")
 fut = json.load(open(fp))["teams"] if os.path.exists(fp) else {}
 for t in nfl:
     if t["id"] in fut: t["fut"] = fut[t["id"]]
+cfp = os.path.join(root, "data", "nfl", "_cash.json")
+cash = json.load(open(cfp))["teams"] if os.path.exists(cfp) else {}
+for t in nfl:
+    if t["id"] in cash: t["cash"] = cash[t["id"]]
 out = {"asof": meta["asof"], "nba": sorted(nba, key=lambda t: t["name"]), "nfl": sorted(nfl, key=lambda t: t["name"])}
 cp = os.path.join(root, "data", "nba", "_careers.json")
 out["careers"] = json.load(open(cp)) if os.path.exists(cp) else {}
