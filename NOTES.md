@@ -1,0 +1,31 @@
+# Cap Mechanics: project notes (handoff for new chats)
+
+Read this with CLAUDE.md before starting work. Last updated 2026-12-13.
+
+## Owner and preferences
+- Owner: Ian Méndez (About page byline). Often on his phone; his MacBook (Chrome, signed in to Google/Vercel/Namecheap) is only sometimes on.
+- Token- and cost-conscious: keep runs lean, push to main as few times as possible, start new chats for new tasks.
+- Design: keep Hanken Grotesk, "Follow the money.", the trade-deadline countdown squares, team-colored NFL league chart, the cap-line logo. Clean, phone-first, nothing that looks "AI". Ship big changes on a preview branch first (`https://capanomics-git-<branch>-capanomics.vercel.app/`) and merge only when he says "ship it".
+- Never send passwords in chat; he signs in and approves OAuth, terms and account settings himself.
+
+## Accounts and IDs
+- Domain capmechanics.com at Namecheap (contact email verified 2026-12-12 after a WHOIS-verification outage). capanomics.com 301s to it.
+- Vercel Hobby (free) team "capanomics", project "capanomics". Limit to watch: Deployment Storage 10 GB (each deploy ~90 MB). Every push to any branch = one deployment.
+- GA4: property a420151985p569371039, measurement ID G-S9N0JPRNW7 (live since 2026-12-11).
+- Search Console: sc-domain:capmechanics.com. Bing Webmaster Tools imported from it. The inspect URL 404s; use the top search box for URL inspection.
+- SEO/GEO audit doc (Claude Doc): https://claude.ai/artifact/E4m64gMVDEije7ERubFfLM
+
+## Scheduled tasks
+- "Cap Mechanics daily data refresh" (trig_01LkDQzEsuzPhorxH1g1nL78): 6:33 ET daily; full refresh Sundays. Follows REFRESH.md, writes reports/YYYY-MM-DD.md.
+- "Cap Mechanics: NFL player pages rollout" (trig_014rsDsGkL2Qcg9dBEa8oc8K): 1:17 and 13:17 ET, 2 teams per run, one push per run; turns itself off when all 32 teams are done (20 done on 12/13).
+- "Cap Mechanics: morning analytics summary" (trig_01FUJ9AXjoysJSTtXwUNggnd): turned OFF 12/13 to save tokens. It reads GA/Search Console through Chrome on the MacBook.
+
+## Recently shipped (Dec 2026)
+- Redesign (phone header with search and menu sheets, quiet labels, team-color charts, contract money bar, tax-line NBA board) + cleanup pass.
+- NFL cash due: team cash by season (data/nfl/_cash.json, from OTC /cash-spending) and per-player `cash` in data/nfl/players/*.json, filled by REFRESH 4c (up to 60 players/day, biggest first).
+- REFRESH 4c tolerances: cap differences up to $0.25M accepted and flagged; OTC tables whose components fall short of the cap hit are stored with the gap in `other` and flagged.
+
+## Ideas not started
+- Incentive Watch (NFL player incentive tracking), a cap-moves feed, a Reddit kit.
+- Team-page roster column for player cash (needs every player's `cash`).
+- Search impressions dropped ~half after Dec 3 (domain move + many new pages); watch Search Console.
