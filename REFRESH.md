@@ -70,7 +70,7 @@ From each team page fetched in section 4, also record every season table on the 
 **Parked players.** `data/nba/_careers_parked.json` maps `"Player Name|TEAM"` to `{"why", "last_line": latest year his page gives a salary for, "parked": date, "last_try": date}`. These are players whose Basketball-Reference page has no 2026 salary line (the page stops at 2024 or earlier). Spotrac and HoopsHype can't be fetched, so there is no other source. Rules:
 - The regular batch **skips parked players**, so it reaches new ones.
 - **Park a player** after his second run in a row skipped for "no 2026 figure" (track the first miss in the report; on the second, add him with `parked` and `last_try` = today). Don't park someone skipped for another reason (cut-off fetch, wrong player).
-- **Retry parked players on Sundays** (full-refresh day), in addition to the regular 30: try every parked player whose `last_try` is 7+ days old. On success, add the `_careers.json` entry and remove him from the parked file; otherwise set `last_try` to today.
+- **Retry parked players only on the first Sunday of each month** (and during the July season rollover), in addition to the regular 30: try every parked player whose `last_try` is 25+ days old. On every other run, including other Sundays, don't fetch parked players at all (Basketball-Reference adds a season's salary line about once a year, so weekly retries almost never succeed). On success, add the `_careers.json` entry and remove him from the parked file; otherwise set `last_try` to today.
 - If a parked player changes team, move his parked entry to the new `"Name|TEAM"` key.
 - Report as "Careers: +N, M remaining (P parked)".
 

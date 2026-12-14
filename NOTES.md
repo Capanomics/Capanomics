@@ -27,6 +27,9 @@ Read this with CLAUDE.md before starting work. Last updated 2026-12-14.
 - NFL cash due: team cash by season (data/nfl/_cash.json, from OTC /cash-spending) and per-player `cash` in data/nfl/players/*.json, filled by REFRESH 4c (up to 60 players/day, biggest first).
 - REFRESH 4c tolerances: cap differences up to $0.25M accepted and flagged; OTC tables whose components fall short of the cap hit are stored with the gap in `other` and flagged.
 
+## Open items
+- NBA careers: 89 players parked (Basketball-Reference has no 2025-26 salary line). As of 12/14 they are retried only on the first Sunday of each month. Ian wants another way to get their correct figures later (36 of them stop at 2024-25, one season behind).
+
 ## Ideas not started
 - Incentive Watch (NFL player incentive tracking), a cap-moves feed, a Reddit kit.
 - Team-page roster column for player cash (needs every player's `cash`).
