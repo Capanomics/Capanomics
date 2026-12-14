@@ -16,9 +16,10 @@ Read this with CLAUDE.md before starting work. Last updated 2026-12-14.
 - SEO/GEO audit doc (Claude Doc): https://claude.ai/artifact/E4m64gMVDEije7ERubFfLM
 
 ## Scheduled tasks
-- 2026-12-14: both the daily refresh and the rollout were switched to Sonnet (cost) and PAUSED by Ian; turn back on when he asks. Morning of 12/14 runs failed because GitHub had come unlinked (fixed by relinking at claude.ai connectors) and because the rollout fetched OTC player URLs taken from team pages, which raised an unanswered permission prompt; REFRESH 4c now requires a search before every player fetch.
+- 2026-12-14: both tasks switched to Sonnet (cost); paused, then turned back on by Ian the same morning. That morning's runs failed because GitHub had come unlinked (fixed by relinking at claude.ai connectors) and because the rollout fetched OTC player URLs taken from team pages, which raised an unanswered permission prompt; REFRESH 4c now requires a search before every player fetch.
+- Rollout end rule (12/14): it counts only teams with NO players file, so it turns itself off after the last new team (ARI) and writes a "rollout complete" report listing every team's missing players. Those are for Ian to handle by hand; the daily refresh keeps retrying them meanwhile.
 - "Cap Mechanics daily data refresh" (trig_01LkDQzEsuzPhorxH1g1nL78): 6:33 ET daily; full refresh Sundays. Follows REFRESH.md, writes reports/YYYY-MM-DD.md.
-- "Cap Mechanics: NFL player pages rollout" (trig_014rsDsGkL2Qcg9dBEa8oc8K): 1:17 and 13:17 ET, 2 teams per run, one push per run; turns itself off when all 32 teams are done (20 done on 12/13).
+- "Cap Mechanics: NFL player pages rollout" (trig_014rsDsGkL2Qcg9dBEa8oc8K): 1:17 and 13:17 ET, 2 teams per run, one push per run; turns itself off when all 32 teams are done (22 done on 12/14).
 - "Cap Mechanics: morning analytics summary" (trig_01FUJ9AXjoysJSTtXwUNggnd): turned OFF 12/13 to save tokens. It reads GA/Search Console through Chrome on the MacBook.
 
 ## Recently shipped (Dec 2026)
