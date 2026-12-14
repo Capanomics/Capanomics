@@ -30,6 +30,8 @@ Read this with CLAUDE.md before starting work. Last updated 2026-12-14.
 ## Open items
 - NBA careers: 89 players parked (Basketball-Reference has no 2025-26 salary line). As of 12/14 they are retried only on the first Sunday of each month. Ian wants another way to get their correct figures later (36 of them stop at 2024-25, one season behind).
 
+- NFL players that fail 4c checks are parked in data/nfl/_players_parked.json (from 12/14): retried monthly or when their cap hit changes. That file is Ian's list for manual fixes.
+
 ## Ideas not started
 - Incentive Watch (NFL player incentive tracking), a cap-moves feed, a Reddit kit.
 - Team-page roster column for player cash (needs every player's `cash`).
