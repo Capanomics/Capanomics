@@ -1,6 +1,6 @@
 # Cap Mechanics: project notes (handoff for new chats)
 
-Read this with CLAUDE.md before starting work. Last updated 2026-12-13.
+Read this with CLAUDE.md before starting work. Last updated 2026-12-14.
 
 ## Owner and preferences
 - Owner: Ian Méndez (About page byline). Often on his phone; his MacBook (Chrome, signed in to Google/Vercel/Namecheap) is only sometimes on.
@@ -16,6 +16,7 @@ Read this with CLAUDE.md before starting work. Last updated 2026-12-13.
 - SEO/GEO audit doc (Claude Doc): https://claude.ai/artifact/E4m64gMVDEije7ERubFfLM
 
 ## Scheduled tasks
+- 2026-12-14: both the daily refresh and the rollout were switched to Sonnet (cost) and PAUSED by Ian; turn back on when he asks. Morning of 12/14 runs failed because GitHub had come unlinked (fixed by relinking at claude.ai connectors) and because the rollout fetched OTC player URLs taken from team pages, which raised an unanswered permission prompt; REFRESH 4c now requires a search before every player fetch.
 - "Cap Mechanics daily data refresh" (trig_01LkDQzEsuzPhorxH1g1nL78): 6:33 ET daily; full refresh Sundays. Follows REFRESH.md, writes reports/YYYY-MM-DD.md.
 - "Cap Mechanics: NFL player pages rollout" (trig_014rsDsGkL2Qcg9dBEa8oc8K): 1:17 and 13:17 ET, 2 teams per run, one push per run; turns itself off when all 32 teams are done (20 done on 12/13).
 - "Cap Mechanics: morning analytics summary" (trig_01FUJ9AXjoysJSTtXwUNggnd): turned OFF 12/13 to save tokens. It reads GA/Search Console through Chrome on the MacBook.
