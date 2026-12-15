@@ -47,6 +47,18 @@ if old:
         if abs(d) > 60: errors.append(f"NFL {t['id']}: cap space moved {d:+.1f}M in one update; needs a human look")
         elif abs(d) > 0.05: warnings.append(f"NFL {t['id']}: cap space {d:+.2f}M")
 
+# NFL player contract files: cash can't be negative, and contract amounts must be sane
+import glob as _glob, os as _os
+for _f in sorted(_glob.glob(_os.path.join(_os.path.dirname(__file__), "..", "data", "nfl", "players", "*.json"))):
+    _t = _os.path.basename(_f)[:-5]
+    for _name, _e in json.load(open(_f)).items():
+        for _y, _v in (_e.get("cash") or {}).items():
+            if isinstance(_v, (int, float)) and _v < 0:
+                errors.append(f"NFL players {_t} {_name}: cash {_y} is {_v} (negative; store null)")
+        for _r in _e.get("yrs", []):
+            if any(isinstance(_x, (int, float)) and _x < 0 for _x in _r[2:7]):
+                errors.append(f"NFL players {_t} {_name}: negative contract amount in {_r[0]}")
+
 for w in warnings: print("note:", w)
 for e in errors: print("ERROR:", e)
 print("RESULT:", "FAIL" if errors else "PASS")
