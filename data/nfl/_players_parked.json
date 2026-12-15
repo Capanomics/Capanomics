@@ -34,5 +34,17 @@
   "p26": 1.42,
   "parked": "2026-12-15",
   "last_try": "2026-12-15"
+ },
+ "Trent Brown|HOU": {
+  "why": "OTC page shows only a 2025 deal, no 2026 contract",
+  "p26": 5.15,
+  "parked": "2026-12-15",
+  "last_try": "2026-12-15"
+ },
+ "Brevin Jordan|HOU": {
+  "why": "OTC page shows no dead money / cap savings columns",
+  "p26": 1.25,
+  "parked": "2026-12-15",
+  "last_try": "2026-12-15"
  }
 }
