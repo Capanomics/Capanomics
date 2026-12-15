@@ -16,5 +16,23 @@
   "p26": 3.9,
   "parked": "2026-12-15",
   "last_try": "2026-12-15"
+ },
+ "Malachi Corley|CLE": {
+  "why": "OTC page shows no 2026 contract (only a 2025 SFA deal); stale",
+  "p26": 1.07,
+  "parked": "2026-12-15",
+  "last_try": "2026-12-15"
+ },
+ "Dillon Bell|CLE": {
+  "why": "OTC page lists him on the Vikings (practice deal, $0.283M), not Cleveland",
+  "p26": 0.29,
+  "parked": "2026-12-15",
+  "last_try": "2026-12-15"
+ },
+ "Dillon Gabriel|CLE": {
+  "why": "OTC page shows no dead money / cap savings columns (site code needs them)",
+  "p26": 1.42,
+  "parked": "2026-12-15",
+  "last_try": "2026-12-15"
  }
 }
