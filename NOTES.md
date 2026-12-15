@@ -1,6 +1,6 @@
 # Cap Mechanics: project notes (handoff for new chats)
 
-Read this with CLAUDE.md before starting work. Last updated 2026-12-14.
+Read this with CLAUDE.md before starting work. Last updated 2026-12-15.
 
 ## Owner and preferences
 - Owner: Ian Méndez (About page byline). Often on his phone; his MacBook (Chrome, signed in to Google/Vercel/Namecheap) is only sometimes on.
@@ -28,9 +28,9 @@ Read this with CLAUDE.md before starting work. Last updated 2026-12-14.
 - REFRESH 4c tolerances: cap differences up to $0.25M accepted and flagged; OTC tables whose components fall short of the cap hit are stored with the gap in `other` and flagged.
 
 ## Open items
-- NBA careers: 89 players parked (Basketball-Reference has no 2025-26 salary line). As of 12/14 they are retried only on the first Sunday of each month. Ian wants another way to get their correct figures later (36 of them stop at 2024-25, one season behind).
+- NBA careers: 107 players parked (89 as of 12/14, +18 on 12/15) (Basketball-Reference has no 2025-26 salary line). As of 12/14 they are retried only on the first Sunday of each month. Ian wants another way to get their correct figures later (36 of them stop at 2024-25, one season behind).
 
-- NFL players that fail 4c checks are parked in data/nfl/_players_parked.json (from 12/14): retried monthly or when their cap hit changes. That file is Ian's list for manual fixes.
+- NFL players that fail 4c checks are parked in data/nfl/_players_parked.json (file first created 12/15: Bolton, McMillian, Bresee). 12/15's daily run retried only 6 of 33 outstanding players and skipped the cash backfill (~1,040 entries lack `cash`); Byron Murphy MIN is blocked by the duplicate-slug issue (needs site code). Earlier note: (from 12/14): retried monthly or when their cap hit changes. That file is Ian's list for manual fixes.
 
 ## Ideas not started
 - Incentive Watch (NFL player incentive tracking), a cap-moves feed, a Reddit kit.
