@@ -32,7 +32,5 @@ Read this with CLAUDE.md before starting work. Last updated 2026-12-15.
 
 - NFL players that fail 4c checks are parked in data/nfl/_players_parked.json (file first created 12/15: Bolton, McMillian, Bresee). 12/15's daily run retried only 6 of 33 outstanding players and skipped the cash backfill (~1,040 entries lack `cash`); Byron Murphy MIN is blocked by the duplicate-slug issue (needs site code). Earlier note: (from 12/14): retried monthly or when their cap hit changes. That file is Ian's list for manual fixes.
 
-## Ideas not started
-- Incentive Watch (NFL player incentive tracking), a cap-moves feed, a Reddit kit.
-- Team-page roster column for player cash (needs every player's `cash`).
-- Search impressions dropped ~half after Dec 3 (domain move + many new pages); watch Search Console.
+## Ideas and roadmap
+See ROADMAP.md (running list started 12/15: trades tracker, player-page detail, methodology + CBA citations, Incentive Watch, data fixes). Keep it current when Ian adds or reorders ideas.

@@ -1,6 +1,6 @@
 # Cap Mechanics
 
-Start by reading `NOTES.md` (owner preferences, accounts, scheduled tasks, recent work, open ideas) and keep it current when something important changes.
+Start by reading `NOTES.md` (owner preferences, accounts, scheduled tasks, recent work) and `ROADMAP.md` (Ian's running feature list) and keep it current when something important changes.
 
 Static NBA/NFL salary cap site deployed by Vercel from `public/`.
 
