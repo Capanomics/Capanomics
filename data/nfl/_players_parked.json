@@ -1,0 +1,20 @@
+{
+ "Nick Bolton|KC": {
+  "why": "OTC copy stale: cap $19.25M vs p $15.87M",
+  "p26": 15.87,
+  "parked": "2026-12-15",
+  "last_try": "2026-12-15"
+ },
+ "Ja'Quan McMillian|DEN": {
+  "why": "OTC copy stale: cap $5.767M vs p $5.23M",
+  "p26": 5.23,
+  "parked": "2026-12-15",
+  "last_try": "2026-12-15"
+ },
+ "Bryan Bresee|NO": {
+  "why": "OTC page cells garbled (dead money/cap savings do not map; 5th-year option shown inside a 4-year deal)",
+  "p26": 3.9,
+  "parked": "2026-12-15",
+  "last_try": "2026-12-15"
+ }
+}
