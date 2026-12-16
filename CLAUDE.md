@@ -5,6 +5,7 @@ Start by reading `NOTES.md` (owner preferences, accounts, scheduled tasks, recen
 Static NBA/NFL salary cap site deployed by Vercel from `public/`.
 
 - Site source: `src/app.html`; data in `data/`; build with `python3 scripts/build.py`.
+- Team pages (12/15): overview with tabs; sub-pages /nfl/<team>/roster and /dead-cap, /nba/<team>/contracts and /dead-money (teams with dead money only), built from `SUBPAGE` in build.py and `SUBS` in app.html; 2027 outlook / what they can do are in-page tabs (#outlook, #options). NFL text says "dead cap", NBA says "dead money". Team dropdowns in the top nav come from `teamDD()`.
 - Never edit anything in `public/` by hand; `scripts/build.py` generates it (one HTML file per page, e.g. `public/nfl/miami-dolphins.html`, plus sitemap.xml and robots.txt).
 - Data refreshes follow `REFRESH.md` exactly, and only publish when `scripts/validate.py` passes.
 - Team-page "short version" summaries and the glossary come from `scripts/explain.py` (run by build.py), so they update with every data refresh.

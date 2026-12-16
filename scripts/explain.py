@@ -85,16 +85,16 @@ GLOSSARY = {
     "rollover": ("Rollover", "NFL",
                  "Unused cap space doesn't disappear. Teams can carry it into next season, raising next year's "
                  "adjusted cap by that amount."),
-    "dead": ("Dead money", "NFL",
-             "Cap charges for players who are no longer on the team. It's mostly signing-bonus money already paid "
+    "dead": ("Dead cap", "NFL",
+             "Also called dead money. Cap charges for players who are no longer on the team. It's mostly signing-bonus money already paid "
              "out that still has to be counted on the cap after a player is released or traded."),
     "prorated": ("Prorated bonus", "NFL",
                  "A signing bonus is paid up front but counted on the cap evenly over up to five years of the contract. "
-                 "Whatever hasn't been counted yet becomes dead money if the player leaves early."),
+                 "Whatever hasn't been counted yet becomes dead cap if the player leaves early."),
     "restructure": ("Restructure", "NFL",
                     "Turning part of a player's salary into a signing bonus. It lowers this year's cap hit by "
                     "spreading the money over future years, which creates room now but pushes costs (and potential "
-                    "dead money) into later seasons."),
+                    "dead cap) into later seasons."),
     "eff_space": ("Effective cap space", "NFL",
                   "Cap space after a team signs at least 51 players and its draft class. In the offseason only the 51 "
                   "biggest cap hits count, so teams with fewer than 51 signed, or with draft picks to pay, have less "
@@ -108,7 +108,7 @@ GLOSSARY = {
               "this year's cap at once."),
     "void": ("Void year", "NFL",
              "A fake final season added to a contract only to spread signing-bonus money over more years. The "
-             "contract voids before it's played, and any bonus left becomes dead money."),
+             "contract voids before it's played, and any bonus left becomes dead cap."),
     "ir": ("Injured reserve (IR)", "NFL",
            "A list for injured players who are out for an extended period. Their contracts still count against the "
            "cap while they're on it."),
@@ -276,13 +276,13 @@ def nfl_summary(t, rank, rank27):
     dl = sorted(t.get("deadList", []), key=lambda r: -r[1])
     lead = f", led by {H.escape(dl[0][0])} ({m(dl[0][1])})" if dl and dl[0][1] >= 3 else ""
     if pct >= 20:
-        dead_txt = (f"{m(dead)}, <b>{pct:.0f}% of their cap</b>, is {g('dead', 'dead money')} for players no longer "
+        dead_txt = (f"{m(dead)}, <b>{pct:.0f}% of their cap</b>, is {g('dead', 'dead cap')} for players no longer "
                     f"on the team{lead}. That's money spent on nobody who will play for them this year.")
     elif pct >= 10:
-        dead_txt = (f"{m(dead)} ({pct:.0f}% of their cap) is {g('dead', 'dead money')} for players no longer on the "
+        dead_txt = (f"{m(dead)} ({pct:.0f}% of their cap) is {g('dead', 'dead cap')} for players no longer on the "
                     f"team{lead}. That's a noticeable drag.")
     else:
-        dead_txt = (f"Only {m(dead)} is {g('dead', 'dead money')}, so nearly all of their cap goes to players "
+        dead_txt = (f"Only {m(dead)} is {g('dead', 'dead cap')}, so nearly all of their cap goes to players "
                     f"actually on the roster.")
 
     e27 = t["eff27"]
@@ -298,7 +298,7 @@ def nfl_summary(t, rank, rank27):
     else:
         ahead = (f"They project only about {m(e27)} of {g('eff_space', 'effective cap space')} for 2027 "
                  f"({ordinal(rank27)} of 32), so they'll need to clear room to make a big free-agent splash.")
-    return [["Where they stand", stand], ["Dead money", dead_txt], ["Looking ahead", ahead]]
+    return [["Where they stand", stand], ["Dead cap", dead_txt], ["Looking ahead", ahead]]
 
 
 NBA_YRS = ["2026-27", "2027-28", "2028-29", "2029-30", "2030-31"]
@@ -424,12 +424,12 @@ def nfl_player_summary(p, t):
         s_pre, s_post = nxt[8][0], nxt[8][1]
         def sv(v):
             return f"save {m(v)}" if v > 0.05 else ("save nothing" if v > -0.05 else f"cost {m(-v)} of cap room")
-        cut = (f"Releasing him next offseason before June 1 would leave {m(d_pre)} of {g('dead', 'dead money')} on the "
+        cut = (f"Releasing him next offseason before June 1 would leave {m(d_pre)} of {g('dead', 'dead cap')} on the "
                f"2027 cap and {sv(s_pre)}. As a {g('june1', 'post-June 1')} release, 2027 would carry {m(d_post)} "
                f"(the rest moves to 2028) and {sv(s_post)}.")
     else:
         cut = (f"His contract ends after this season, so the {H.escape(nick(t['name']))} can simply let him walk: "
-               f"any bonus money left over becomes {g('dead', 'dead money')} in 2027.")
+               f"any bonus money left over becomes {g('dead', 'dead cap')} in 2027.")
     return [["The deal", deal], ["Cap impact", impact], ["If he's released", cut]]
 
 
@@ -492,8 +492,8 @@ def nfl_faq(t, rank, rank27):
           f"The {nk} have {pm(t['space'])} of 2026 cap space, {ordinal(rank)} of 32 NFL teams, on an adjusted cap of {pm(t['adj'])}.")]
     dl = sorted(t.get("deadList") or [], key=lambda r: -r[1])
     lead = f", led by {dl[0][0]} ({pm(dl[0][1])})" if dl else ""
-    q.append((f"How much dead money do the {n} have?",
-              f"The {nk} carry {pm(t['dead'])} of dead money in 2026, {t['dead'] / t['adj'] * 100:.0f}% of their adjusted cap, for players no longer on the team{lead}."))
+    q.append((f"How much dead cap do the {n} have?",
+              f"The {nk} carry {pm(t['dead'])} of dead cap in 2026, {t['dead'] / t['adj'] * 100:.0f}% of their adjusted cap, for players no longer on the team{lead}."))
     if t.get("space27") is not None and t.get("eff27") is not None:
         q.append((f"How much cap space will the {n} have in 2027?",
                   f"The {nk} project to {pm(t['space27'])} of 2027 cap space against the projected $327M cap, or {pm(t['eff27'])} of effective cap space "
