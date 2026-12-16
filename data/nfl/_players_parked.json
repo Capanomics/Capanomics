@@ -70,5 +70,95 @@
   "p26": 0.36,
   "parked": "2026-12-16",
   "last_try": "2026-12-16"
+ },
+ "Keenan Allen|SF": {
+  "why": "OTC copy stale: cap $0.92M vs p $1.92M",
+  "p26": 1.92,
+  "parked": "2026-12-16",
+  "last_try": "2026-12-16"
+ },
+ "Corey Levin|ATL": {
+  "why": "OTC page has no 2026 contract (stale 2023 copy)",
+  "p26": 1.26,
+  "parked": "2026-12-16",
+  "last_try": "2026-12-16"
+ },
+ "Jordan Magee|WAS": {
+  "why": "OTC page has no dead money/cap savings columns",
+  "p26": 1.17,
+  "parked": "2026-12-16",
+  "last_try": "2026-12-16"
+ },
+ "Zion Young|BAL": {
+  "why": "no OTC page in search",
+  "p26": 2.03,
+  "parked": "2026-12-16",
+  "last_try": "2026-12-16"
+ },
+ "Elijah Roberts|TB": {
+  "why": "no OTC page in search",
+  "p26": 1.11,
+  "parked": "2026-12-16",
+  "last_try": "2026-12-16"
+ },
+ "Keondre Jackson|BAL": {
+  "why": "no OTC page in search",
+  "p26": 1.0,
+  "parked": "2026-12-16",
+  "last_try": "2026-12-16"
+ },
+ "Jaylin Simpson|MIA": {
+  "why": "no OTC page in search",
+  "p26": 0.95,
+  "parked": "2026-12-16",
+  "last_try": "2026-12-16"
+ },
+ "Gabriel Rubio|PIT": {
+  "why": "no OTC page in search",
+  "p26": 0.95,
+  "parked": "2026-12-16",
+  "last_try": "2026-12-16"
+ },
+ "Zemaiah Vaughn|MIN": {
+  "why": "no OTC page in search",
+  "p26": 0.89,
+  "parked": "2026-12-16",
+  "last_try": "2026-12-16"
+ },
+ "Andre Cisco|DET": {
+  "why": "OTC copy stale: cap $2.23M vs p $0.75M",
+  "p26": 0.75,
+  "parked": "2026-12-16",
+  "last_try": "2026-12-16"
+ },
+ "DeeJay Dallas|MIN": {
+  "why": "OTC copy stale: cap $1.015M vs p $0.6M",
+  "p26": 0.6,
+  "parked": "2026-12-16",
+  "last_try": "2026-12-16"
+ },
+ "Jamal Hill|ATL": {
+  "why": "OTC copy stale: cap $1.015M vs p $0.3M",
+  "p26": 0.3,
+  "parked": "2026-12-16",
+  "last_try": "2026-12-16"
+ },
+ "Jacob Bayer|CIN": {
+  "why": "no OTC page in search",
+  "p26": 0.89,
+  "parked": "2026-12-16",
+  "last_try": "2026-12-16"
+ },
+ "Doneiko Slaughter|PIT": {
+  "why": "no OTC page in search",
+  "p26": 0.69,
+  "parked": "2026-12-16",
+  "last_try": "2026-12-16"
+ },
+ "Ajani Cornelius|PHI": {
+  "why": "no OTC page in search",
+  "p26": 0.45,
+  "parked": "2026-12-16",
+  "last_try": "2026-12-16"
  }
 }
