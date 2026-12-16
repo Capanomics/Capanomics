@@ -87,7 +87,7 @@ def cards(DATA, T, NFLP, cols, slug, nba_tier):
     out.append(("/nba", _page("#df4f06", INK, "<div class='in'><div class='k'>2026-27 season</div><div class='big'>NBA salary cap</div>"
                 f"<div class='sub'>All 30 payrolls against the ${T['cap']:.3f}M cap, the luxury tax and both aprons.</div></div>")))
     out.append(("/nfl", _page("#1d7a45", INK, "<div class='in'><div class='k'>2026 season</div><div class='big'>NFL salary cap</div>"
-                "<div class='sub'>Cap space, dead money and 2027 projections for all 32 teams.</div></div>")))
+                "<div class='sub'>Cap space, dead cap and 2027 projections for all 32 teams.</div></div>")))
     for p, title, sub in (("/trade", "NBA trade machine", "Check salary matching, apron limits and hard caps for any trade."),
                           ("/deadline", "NBA trade deadline", "Feb 11, 2027: who's near the tax line, who's hard-capped, what's expiring."),
                           ("/compare", "NBA vs NFL salary cap", "A soft cap with a tax against a hard cap that moves money through time."),
@@ -118,7 +118,7 @@ def cards(DATA, T, NFLP, cols, slug, nba_tier):
                f"<i style='width:{w(t['space'])}%;background:{c1};opacity:.22'></i>"
                f"<span class='tick' style='left:{w(301.2)}%'></span><span class='tl' style='left:{w(301.2)}%'>Cap $301.2M</span></div>")
         body = (f"<div class='in'><div class='k'>NFL salary cap, 2026</div><div class='n'>{H.escape(t['name'])}</div>"
-                + _figs([("2026 cap space", _m(t["space"]), "pos" if t["space"] >= 0 else "neg"), ("Dead money", _m(t["dead"]), ""),
+                + _figs([("2026 cap space", _m(t["space"]), "pos" if t["space"] >= 0 else "neg"), ("Dead cap", _m(t["dead"]), ""),
                          ("2027 effective space", _m(t["eff27"]), "pos" if t["eff27"] >= 0 else "neg")]) + "</div>" + bar)
         out.append((f"/nfl/{slug(t['name'])}", _page(c1, c2, body)))
     # Player pages reuse their team's card (thousands of player cards would bloat the site for little gain).

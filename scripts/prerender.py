@@ -21,7 +21,7 @@ class _Handler(http.server.SimpleHTTPRequestHandler):
 
     def translate_path(self, path):
         p = super().translate_path(path)
-        if not os.path.exists(p) and os.path.exists(p + ".html"):
+        if (not os.path.exists(p) or (os.path.isdir(p) and not os.path.exists(os.path.join(p, "index.html")))) and os.path.exists(p + ".html"):
             return p + ".html"
         if os.path.isdir(p) and os.path.exists(os.path.join(p, "index.html")):
             return os.path.join(p, "index.html")

@@ -102,6 +102,9 @@ ORG = {"@type": "Organization", "@id": ORG_ID, "name": "Cap Mechanics", "url": S
 PERSON = {"@type": "Person", "@id": PERSON_ID, "name": "Ian Méndez", "url": SITE + "/about", "worksFor": {"@id": ORG_ID}}
 
 
+SUBPAGE = {}  # team sub-page path -> (team page path, label)
+
+
 def page(path, title, desc, body_html):
     url = SITE + ("/" if path == "/" else path)
     t, d = H.escape(title), H.escape(desc)
@@ -159,7 +162,7 @@ pages.append(("/nba", "NBA Salary Cap 2026-27: All 30 Team Payrolls — Cap Mech
               f"2026-27 NBA payrolls for all 30 teams vs the ${T['cap']:.1f}M salary cap, ${T['tax']:.1f}M luxury tax and both aprons. Updated {asof}.",
               f"<h1>NBA salary cap 2026-27</h1>{nba_links}", "nba/index.html"))
 pages.append(("/nfl", "NFL Salary Cap 2026: All 32 Teams' Cap Space — Cap Mechanics",
-              f"2026 NFL cap space, active cap spending and dead money for all 32 teams, plus 2027 projections. Updated {asof}.",
+              f"2026 NFL cap space, active cap spending and dead cap for all 32 teams, plus 2027 projections. Updated {asof}.",
               f"<h1>NFL salary cap 2026</h1>{nfl_links}", "nfl/index.html"))
 pages.append(("/trade", "NBA Trade Machine 2026-27 — Cap Mechanics",
               "Pick two NBA teams and the players each sends out. The trade machine checks 2026-27 salary matching, apron limits and hard caps, and shows the new tax bills.",
@@ -188,9 +191,9 @@ for pl in NFLP:
     n = pl["n"]
     real = [y for y in pl["yrs"] if y[2] is not None]
     desc = clip(f"{n} contract: {pl.get('hdr', '')}, {m(pl['tv'])} total, {m(pl['fg'])} guaranteed. "
-                f"{m(pl['yrs'][0][6])} 2026 cap hit for the {nick(t['name'])}, plus dead money if cut or traded.")
+                f"{m(pl['yrs'][0][6])} 2026 cap hit for the {nick(t['name'])}, plus dead cap if cut or traded.")
     rows = "".join(f"<li>{y[0]}: cap hit ${y[6]:.2f}M" + (f", base salary ${y[2]:.2f}M" if y[2] is not None else " (void year)") +
-                   f"; dead money if cut before June 1 ${y[7][0]:.2f}M</li>" for y in pl["yrs"])
+                   f"; dead cap if cut before June 1 ${y[7][0]:.2f}M</li>" for y in pl["yrs"])
     body = (f"<h1>{H.escape(n)} contract &amp; salary cap</h1>"
             f"<p>{H.escape(pl.get('pos') or '')}, <a href=\"/nfl/{slug(t['name'])}\">{H.escape(t['name'])}</a>. "
             f"Data as of {asof}.</p>" + summary_html(pl["sum"]) + "<h2>Contract by season</h2><ul>" + rows + "</ul>")
@@ -206,6 +209,22 @@ for t in DATA["nba"]:
             f"(cap {m(T['cap'])}, tax line {m(T['tax'])}). Data as of {asof}.</p>" + summary_html(t["sum"]) +
             "<h2>Biggest contracts</h2>" + ul(f"<a href=\"/nba/player/{pslug_of[(t['id'], r[0])]}\">{H.escape(r[0])}</a> — {m(r[3])}" for r in top if (t['id'], r[0]) in pslug_of))
     pages.append((f"/nba/{s}", f"{n} Salary Cap & Payroll 2026-27", desc, body, f"nba/{s}.html"))
+    _all = sorted(t["p"], key=lambda r: -(r[3] or 0))
+    _exp = [r for r in t["p"] if r[4] is None]
+    pages.append((f"/nba/{s}/contracts", f"{n} Contracts & Salaries 2026-27",
+                  clip(f"Every {n} contract for 2026-27: {len(t['p'])} players, salaries through 2030-31, {len(_exp)} expiring deals "
+                       f"and future cap commitments. Top: {_all[0][0]} {m(_all[0][3])}. Updated {asof}."),
+                  f"<h1>{H.escape(n)} contracts</h1><p>{len(t['p'])} players under contract for 2026-27. Data as of {asof}.</p>"
+                  + ul(f"{H.escape(r[0])} — {m(r[3])}" for r in _all), f"nba/{s}/contracts.html"))
+    SUBPAGE[f"/nba/{s}/contracts"] = (f"/nba/{s}", "Contracts")
+    if t.get("dead"):
+        _ds = sum(d[1] for d in t["dead"])
+        pages.append((f"/nba/{s}/dead-money", f"{n} Dead Money 2026-27",
+                      clip(f"{n} dead money 2026-27: {m(_ds)} owed to waived players, "
+                           f"{', '.join(d[0] for d in sorted(t['dead'], key=lambda d: -d[1])[:3])}. How it counts against the cap, tax and aprons. Updated {asof}."),
+                      f"<h1>{H.escape(n)} dead money 2026-27</h1><p>{m(_ds)} in dead money. Data as of {asof}.</p>"
+                      + ul(f"{H.escape(d[0])} — {m(d[1])}" for d in sorted(t["dead"], key=lambda d: -d[1])), f"nba/{s}/dead-money.html"))
+        SUBPAGE[f"/nba/{s}/dead-money"] = (f"/nba/{s}", "Dead money")
 
 YRS = ["2026-27", "2027-28", "2028-29", "2029-30", "2030-31"]
 nba_by_id = {t["id"]: t for t in DATA["nba"]}
@@ -226,16 +245,30 @@ for pl in DATA["nbaPlayers"]:
 for t in DATA["nfl"]:
     s, n = slug(t["name"]), t["name"]
     top = [r for r in t["p"] if r[5] == "A"][:5]
-    desc = clip(f"{n} salary cap 2026: {m(t['space'])} cap space, {m(t['dead'])} dead money, "
-            f"{m(t.get('space27'))} projected 2027 space. Player cap hits and dead money. Updated {asof}.")
+    desc = clip(f"{n} salary cap 2026: {m(t['space'])} cap space, {m(t['dead'])} dead cap, "
+            f"{m(t.get('space27'))} projected 2027 space. Player cap hits and dead cap. Updated {asof}.")
     body = (f"<h1>{H.escape(n)} salary cap 2026</h1>"
             f"<p>The {H.escape(n)} have {m(t['space'])} in 2026 cap space, {m(t['active'])} in active contracts "
-            f"and {m(t['dead'])} in dead money. Projected 2027 cap space: {m(t.get('space27'))}. Data as of {asof}.</p>" + summary_html(t["sum"]) +
+            f"and {m(t['dead'])} in dead cap. Projected 2027 cap space: {m(t.get('space27'))}. Data as of {asof}.</p>" + summary_html(t["sum"]) +
             "<h2>Biggest cap hits</h2>" + ul(f"{H.escape(r[0])} — {m(r[1])}" for r in top) +
             (("<h2>Player contracts</h2>" + ul(f"<a href=\"/nfl/player/{nflp_slug[(t['id'], r[0])]}\">{H.escape(r[0])}</a> — "
                f"{m(r[1])} cap hit" for r in t["p"] if (t["id"], r[0]) in nflp_slug)) if any((t["id"], r[0]) in nflp_slug for r in t["p"]) else "") +
-            "<h2>Largest dead money</h2>" + ul(f"{H.escape(r[0])} — {m(r[1])}" for r in sorted(t.get("deadList", []), key=lambda r: -r[1])[:5]))
-    pages.append((f"/nfl/{s}", f"{n} Salary Cap 2026: Space & Dead Money", desc, body, f"nfl/{s}.html"))
+            "<h2>Largest dead cap charges</h2>" + ul(f"{H.escape(r[0])} — {m(r[1])}" for r in sorted(t.get("deadList", []), key=lambda r: -r[1])[:5]))
+    pages.append((f"/nfl/{s}", f"{n} Salary Cap 2026: Space & Dead Cap", desc, body, f"nfl/{s}.html"))
+    _pl = sorted(t["p"], key=lambda r: -r[1])
+    pages.append((f"/nfl/{s}/roster", f"{n} Roster Cap Hits 2026",
+                  clip(f"{n} 2026 roster cap hits: every player's cap number, base salary, prorated bonus and 2027 cap hit. "
+                       f"Top: {_pl[0][0]} {m(_pl[0][1])}. Updated {asof}."),
+                  f"<h1>{H.escape(n)} roster cap hits 2026</h1><p>Data as of {asof}.</p>" + ul(f"{H.escape(r[0])} — {m(r[1])}" for r in _pl),
+                  f"nfl/{s}/roster.html"))
+    SUBPAGE[f"/nfl/{s}/roster"] = (f"/nfl/{s}", "Roster")
+    _dl = sorted(t.get("deadList", []), key=lambda r: -r[1])
+    pages.append((f"/nfl/{s}/dead-cap", f"{n} Dead Cap 2026: Every Charge",
+                  clip(f"{n} dead cap 2026: {m(t['dead'])} ({t['dead'] / t['adj'] * 100:.1f}% of the adjusted cap) for players released or traded, "
+                       f"every charge listed, plus {m(t.get('dead27'))} already on the 2027 books. Updated {asof}."),
+                  f"<h1>{H.escape(n)} dead cap 2026</h1><p>{m(t['dead'])} in dead cap. Data as of {asof}.</p>" + ul(f"{H.escape(r[0])} — {m(r[1])}" for r in _dl),
+                  f"nfl/{s}/dead-cap.html"))
+    SUBPAGE[f"/nfl/{s}/dead-cap"] = (f"/nfl/{s}", "Dead cap")
 
 _tname = {f"/nba/{slug(t['name'])}": t["name"] for t in DATA["nba"]}
 _tname.update({f"/nfl/{slug(t['name'])}": t["name"] for t in DATA["nfl"]})
@@ -246,6 +279,9 @@ for _p, *_ in pages:
     base = [("Home", "/")] + ([(lg.upper(), f"/{lg}")] if lg in ("nba", "nfl") else [])
     if _p in _tname:
         CRUMBS[_p] = base + [(_tname[_p], _p)]
+    elif _p in SUBPAGE:
+        tp, lab = SUBPAGE[_p]
+        CRUMBS[_p] = base + [(_tname[tp], tp), (lab, _p)]
     elif _p in _pteam:
         tp, pn = _pteam[_p]
         CRUMBS[_p] = base + [(_tname[tp], tp), (pn, _p)]
@@ -263,7 +299,7 @@ LD["/"] = [ORG, PERSON, {"@type": "WebSite", "@id": SITE + "/#website", "name": 
 LD["/about"] = [{"@type": "AboutPage", "name": "About Cap Mechanics", "url": SITE + "/about", "mainEntity": {"@id": ORG_ID}}, ORG, PERSON]
 _lg = {"nba": ("National Basketball Association", "Basketball"), "nfl": ("National Football League", "American football")}
 for _key, _lname, _desc in (("nba", "NBA team payrolls 2026-27", "2026-27 payroll, luxury tax and apron status for all 30 NBA teams."),
-                            ("nfl", "NFL team cap space 2026", "2026 cap space, dead money and 2027 projections for all 32 NFL teams.")):
+                            ("nfl", "NFL team cap space 2026", "2026 cap space, dead cap and 2027 projections for all 32 NFL teams.")):
     LD["/" + _key] = [{"@type": "Dataset", "name": _lname, "description": _desc, "url": SITE + "/" + _key, "dateModified": asof,
                        "isAccessibleForFree": True, "creator": {"@id": ORG_ID}, "keywords": ["salary cap", _key.upper()]}, ORG]
 for _key, _teams in (("nba", DATA["nba"]), ("nfl", DATA["nfl"])):
@@ -287,6 +323,7 @@ for _pl in NFLP:
 OG = build_og(PUB, ROOT, DATA, T, NFLP, open(os.path.join(ROOT, "src", "app.html")).read(), slug, nba_tier)
 OG_ALIAS = {f"/nba/player/{p['slug']}": f"/nba/{slug(nba_by_id[p['tid']]['name'])}" for p in DATA["nbaPlayers"]}
 OG_ALIAS.update({f"/nfl/player/{p['slug']}": f"/nfl/{slug(nfl_by_id[p['tid']]['name'])}" for p in NFLP})
+OG_ALIAS.update({_p: _tp for _p, (_tp, _) in SUBPAGE.items()})
 # Player pages for players no longer in the data are removed, so old numbers are never served.
 _keep = {os.path.join(PUB, p[4]) for p in pages}
 for _d in ("nba/player", "nfl/player"):
@@ -343,7 +380,7 @@ def llms_txt():
         "",
         f"- All 30 NBA teams for the 2026-27 season: payroll against the ${T['cap']:.3f}M salary cap, the ${T['tax']:.3f}M luxury tax line, "
         f"the ${T['a1']:.3f}M first apron and the ${T['a2']:.3f}M second apron; hard caps, exceptions, tax bills and every contract.",
-        "- All 32 NFL teams for 2026: cap space against the $301.2M cap, adjusted cap, dead money, the full active roster's cap hits, "
+        "- All 32 NFL teams for 2026: cap space against the $301.2M cap, adjusted cap, dead cap, the full active roster's cap hits, "
         "2027 cap space and effective cap space, and money committed through 2030.",
         f"- {len(DATA['nbaPlayers'])} NBA player contract pages and {len(NFLP)} NFL player contract pages, with cut, trade and waiver scenarios.",
         "- Tools: an NBA trade machine that checks salary matching and apron rules, an NBA trade deadline tracker, and an NBA vs NFL cap comparison.",
@@ -358,7 +395,7 @@ def llms_txt():
         "## Key pages",
         "",
         f"- [NBA salary cap 2026-27, all 30 teams]({U('/nba')}): payrolls ranked against the cap, tax and aprons.",
-        f"- [NFL salary cap 2026, all 32 teams]({U('/nfl')}): cap space, dead money and 2027 projections.",
+        f"- [NFL salary cap 2026, all 32 teams]({U('/nfl')}): cap space, dead cap and 2027 projections.",
         f"- [Salary cap glossary]({U('/glossary')}): plain-English definitions of cap terms.",
         f"- [NBA trade machine]({U('/trade')}): checks whether a trade works under 2026-27 rules.",
         f"- [NBA trade deadline tracker]({U('/deadline')}): teams near the tax line, hard-capped teams, expiring contracts.",
@@ -370,7 +407,7 @@ def llms_txt():
         f"- Highest NBA payroll: {nba_s[0]['name']}, {m(nba_s[0]['tp'])}. Lowest: {nba_s[-1]['name']}, {m(nba_s[-1]['tp'])}.",
         f"- NBA teams over the luxury tax line: {len(taxed)}; above the second apron: {len(a2)}.",
         f"- Most NFL 2026 cap space: {nfl_s[0]['name']}, {m(nfl_s[0]['space'])}. Least: {nfl_s[-1]['name']}, {m(nfl_s[-1]['space'])}.",
-        f"- Most NFL dead money: {dead[0]['name']}, {m(dead[0]['dead'])}.",
+        f"- Most NFL dead cap: {dead[0]['name']}, {m(dead[0]['dead'])}.",
         f"- Most projected 2027 NFL effective cap space: {eff[0]['name']}, {m(eff[0]['eff27'])}.",
         "",
         "## Answers by team",
@@ -383,7 +420,7 @@ def llms_txt():
     ]
     L += [f"- [{t['name']} salary cap]({U('/nba/' + slug(t['name']))}): {m(t['tp'])} payroll, {nba_tier(t['tp'])}." for t in sorted(nba, key=lambda t: t["name"])]
     L += ["", "### NFL teams (2026 cap space)", ""]
-    L += [f"- [{t['name']} salary cap]({U('/nfl/' + slug(t['name']))}): {m(t['space'])} cap space, {m(t['dead'])} dead money." for t in sorted(nfl, key=lambda t: t["name"])]
+    L += [f"- [{t['name']} salary cap]({U('/nfl/' + slug(t['name']))}): {m(t['space'])} cap space, {m(t['dead'])} dead cap." for t in sorted(nfl, key=lambda t: t["name"])]
     return "\n".join(L) + "\n"
 
 
