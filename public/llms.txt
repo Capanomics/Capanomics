@@ -2,7 +2,7 @@
 
 > NBA and NFL salary cap tracker for every team: payrolls, cap space, luxury tax and apron status, dead money, player contracts and plain-English explanations of the rules. Updated daily. Run by Ian Méndez.
 
-Numbers below are as of 2026-12-17. Every page on the site shows its own update date.
+Numbers below are as of 2026-12-18. Every page on the site shows its own update date.
 
 ## What the site covers
 
@@ -28,7 +28,7 @@ Numbers below are as of 2026-12-17. Every page on the site shows its own update 
 - [NBA vs NFL salary cap](https://www.capmechanics.com/compare): how a soft cap and a hard cap differ.
 - [About Cap Mechanics](https://www.capmechanics.com/about): who runs the site, sources and update schedule.
 
-## Current headlines (as of 2026-12-17)
+## Current headlines (as of 2026-12-18)
 
 - Highest NBA payroll: New York Knicks, $220.9M. Lowest: Memphis Grizzlies, $161.2M.
 - NBA teams over the luxury tax line: 13; above the second apron: 0.
@@ -49,12 +49,12 @@ Each team page answers questions like "How much cap space do the Dolphins have?"
 - [Chicago Bulls salary cap](https://www.capmechanics.com/nba/chicago-bulls): $166.7M payroll, over the cap but under the luxury tax.
 - [Cleveland Cavaliers salary cap](https://www.capmechanics.com/nba/cleveland-cavaliers): $212.6M payroll, above the first apron.
 - [Dallas Mavericks salary cap](https://www.capmechanics.com/nba/dallas-mavericks): $189.3M payroll, over the cap but under the luxury tax.
-- [Denver Nuggets salary cap](https://www.capmechanics.com/nba/denver-nuggets): $219.2M payroll, above the first apron.
+- [Denver Nuggets salary cap](https://www.capmechanics.com/nba/denver-nuggets): $210.3M payroll, above the first apron.
 - [Detroit Pistons salary cap](https://www.capmechanics.com/nba/detroit-pistons): $194.5M payroll, over the cap but under the luxury tax.
 - [Golden State Warriors salary cap](https://www.capmechanics.com/nba/golden-state-warriors): $220.8M payroll, above the first apron.
 - [Houston Rockets salary cap](https://www.capmechanics.com/nba/houston-rockets): $200.3M payroll, over the cap but under the luxury tax.
 - [Indiana Pacers salary cap](https://www.capmechanics.com/nba/indiana-pacers): $206.3M payroll, a luxury-tax team.
-- [LA Clippers salary cap](https://www.capmechanics.com/nba/la-clippers): $183.2M payroll, over the cap but under the luxury tax.
+- [LA Clippers salary cap](https://www.capmechanics.com/nba/la-clippers): $193.3M payroll, over the cap but under the luxury tax.
 - [Los Angeles Lakers salary cap](https://www.capmechanics.com/nba/los-angeles-lakers): $200.9M payroll, a luxury-tax team.
 - [Memphis Grizzlies salary cap](https://www.capmechanics.com/nba/memphis-grizzlies): $161.2M payroll, under the salary cap.
 - [Miami Heat salary cap](https://www.capmechanics.com/nba/miami-heat): $206.4M payroll, a luxury-tax team.

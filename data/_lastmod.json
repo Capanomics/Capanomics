@@ -1,7 +1,7 @@
 {
 "/": [
-"e589583caa0b3373",
-"2026-12-17"
+"84950ebd96b6e734",
+"2026-12-18"
 ],
 "/about": [
 "3a2268a119cb70fc",
@@ -12,16 +12,16 @@
 "2026-12-13"
 ],
 "/deadline": [
-"3a1ae90aee075bc4",
-"2026-12-17"
+"7f051806c8026325",
+"2026-12-18"
 ],
 "/glossary": [
 "bbacc567eb65e43e",
 "2026-12-15"
 ],
 "/nba": [
-"b1d01ad8f7642dd3",
-"2026-12-16"
+"4bb3f094cdddb208",
+"2026-12-18"
 ],
 "/nba/atlanta-hawks": [
 "4fc233057512f4c2",
@@ -76,40 +76,40 @@
 "2026-12-16"
 ],
 "/nba/cleveland-cavaliers": [
-"34b75b1c2bf75679",
-"2026-12-15"
+"4b50b8c4fff49416",
+"2026-12-18"
 ],
 "/nba/cleveland-cavaliers/contracts": [
-"88dc11b81416c2f4",
-"2026-12-15"
+"9abca933c4443d81",
+"2026-12-18"
 ],
 "/nba/cleveland-cavaliers/dead-money": [
-"c312d051a7f48a09",
-"2026-12-15"
+"31e41351027b6506",
+"2026-12-18"
 ],
 "/nba/dallas-mavericks": [
-"075e3eded656d268",
-"2026-12-15"
+"546e46e631365a48",
+"2026-12-18"
 ],
 "/nba/dallas-mavericks/contracts": [
-"edf30756af4079ea",
-"2026-12-15"
+"9f014c49f091630c",
+"2026-12-18"
 ],
 "/nba/dallas-mavericks/dead-money": [
-"d5fc89af0940468d",
-"2026-12-15"
+"4b75779382bdd578",
+"2026-12-18"
 ],
 "/nba/denver-nuggets": [
-"a3eb46011c9ec199",
-"2026-12-15"
+"1b1ee81fabf173ad",
+"2026-12-18"
 ],
 "/nba/denver-nuggets/contracts": [
-"24b3e7733d2189a0",
-"2026-12-15"
+"91f00cd57573c914",
+"2026-12-18"
 ],
 "/nba/denver-nuggets/dead-money": [
-"09306966663ac561",
-"2026-12-15"
+"892a0c8e7ffe9ed5",
+"2026-12-18"
 ],
 "/nba/detroit-pistons": [
 "aecf97a0caa61b41",
@@ -148,16 +148,16 @@
 "2026-12-15"
 ],
 "/nba/la-clippers": [
-"3adeb0b7f31b6087",
-"2026-12-15"
+"ce1eb3bbe001087e",
+"2026-12-18"
 ],
 "/nba/la-clippers/contracts": [
-"8198b9d5da26acdb",
-"2026-12-15"
+"f38138e8fb720ecb",
+"2026-12-18"
 ],
 "/nba/la-clippers/dead-money": [
-"41ada83ab59fae16",
-"2026-12-15"
+"04decccff3a2a8e0",
+"2026-12-18"
 ],
 "/nba/los-angeles-lakers": [
 "2d6bdafb36f576c4",
@@ -192,28 +192,28 @@
 "2026-12-15"
 ],
 "/nba/milwaukee-bucks": [
-"e27d9e4a60c464c7",
-"2026-12-15"
+"dc3ac46768d0f154",
+"2026-12-18"
 ],
 "/nba/milwaukee-bucks/contracts": [
-"00264c3488b0b1e7",
-"2026-12-15"
+"f7446cad4745dc09",
+"2026-12-18"
 ],
 "/nba/milwaukee-bucks/dead-money": [
-"0a6167c713c522b2",
-"2026-12-15"
+"f9e393e32ccc5ec5",
+"2026-12-18"
 ],
 "/nba/minnesota-timberwolves": [
-"7f46a13ca31a39fc",
-"2026-12-15"
+"a6c3c8648e9c7314",
+"2026-12-18"
 ],
 "/nba/minnesota-timberwolves/contracts": [
-"b8c63fba51be960f",
-"2026-12-15"
+"f6edc74718e8a20a",
+"2026-12-18"
 ],
 "/nba/minnesota-timberwolves/dead-money": [
-"b2ab59d949ad2ab9",
-"2026-12-15"
+"7df29e0a35a5e275",
+"2026-12-18"
 ],
 "/nba/new-orleans-pelicans": [
 "23301ab603cc3d0b",
@@ -240,16 +240,16 @@
 "2026-12-15"
 ],
 "/nba/oklahoma-city-thunder": [
-"75db1912da05398f",
-"2026-12-15"
+"dd572bdfd54a9cce",
+"2026-12-18"
 ],
 "/nba/oklahoma-city-thunder/contracts": [
-"8853e897cbbe8123",
-"2026-12-15"
+"61d19dc8f5a8a763",
+"2026-12-18"
 ],
 "/nba/oklahoma-city-thunder/dead-money": [
-"8b78cb048c5d3fda",
-"2026-12-15"
+"66b9aaf75c96908b",
+"2026-12-18"
 ],
 "/nba/orlando-magic": [
 "be159a2641ba0bab",
@@ -272,24 +272,24 @@
 "2026-12-15"
 ],
 "/nba/phoenix-suns": [
-"97f73674ee696240",
-"2026-12-15"
+"ad0f928fc2c8338b",
+"2026-12-18"
 ],
 "/nba/phoenix-suns/contracts": [
-"4b9dd9dbaa1bdcbf",
-"2026-12-15"
+"8434d00f8b1f0fd7",
+"2026-12-18"
 ],
 "/nba/phoenix-suns/dead-money": [
-"b26e6124ef88f8b5",
-"2026-12-15"
+"acbd4d6204ee5f25",
+"2026-12-18"
 ],
 "/nba/player/a-j-johnson": [
 "1cb832413d23c537",
 "2026-12-16"
 ],
 "/nba/player/aaron-gordon": [
-"2f3a61b638a48581",
-"2026-12-16"
+"d43d8480a648471e",
+"2026-12-18"
 ],
 "/nba/player/aaron-nesmith": [
 "4656df71122b1845",
@@ -308,8 +308,8 @@
 "2026-12-16"
 ],
 "/nba/player/adem-bona": [
-"30af4fed115706c2",
-"2026-12-16"
+"1a9dc2a466d48f41",
+"2026-12-18"
 ],
 "/nba/player/adou-thiero": [
 "99f4f03ee0de6312",
@@ -328,8 +328,8 @@
 "2026-12-16"
 ],
 "/nba/player/al-horford": [
-"fed9443c1ae4c074",
-"2026-12-16"
+"2384833fd3fdff04",
+"2026-12-18"
 ],
 "/nba/player/alex-caruso": [
 "386912352725fa7d",
@@ -344,20 +344,20 @@
 "2026-12-16"
 ],
 "/nba/player/alijah-martin": [
-"75861588d00dd624",
-"2026-12-16"
+"14a2564f2f830937",
+"2026-12-18"
 ],
 "/nba/player/allen-graves": [
-"f356be9d10523e63",
-"2026-12-16"
+"61f9b8e78434d4b9",
+"2026-12-18"
 ],
 "/nba/player/alperen-sengun": [
 "0992e89594676aae",
 "2026-12-16"
 ],
 "/nba/player/alpha-diallo": [
-"049b0d24dfa69685",
-"2026-12-16"
+"8ee398285869f940",
+"2026-12-18"
 ],
 "/nba/player/amen-thompson": [
 "f19b1f7642c48765",
@@ -380,8 +380,8 @@
 "2026-12-16"
 ],
 "/nba/player/anthony-black": [
-"bbe9650209d9b598",
-"2026-12-16"
+"b2564ec68f0d7821",
+"2026-12-18"
 ],
 "/nba/player/anthony-davis": [
 "65c92c4e1a05c507",
@@ -416,8 +416,8 @@
 "2026-12-16"
 ],
 "/nba/player/baba-miller": [
-"86a315eaa3f84e1c",
-"2026-12-16"
+"54913b299b775ff1",
+"2026-12-18"
 ],
 "/nba/player/bam-adebayo": [
 "a462bedf2d1aa51d",
@@ -464,28 +464,28 @@
 "2026-12-16"
 ],
 "/nba/player/bradley-beal": [
-"9d7014cc0e614935",
-"2026-12-16"
+"34191081fd3fa4e6",
+"2026-12-18"
 ],
 "/nba/player/branden-carlson": [
 "66443fedce186aa9",
 "2026-12-16"
 ],
 "/nba/player/brandin-podziemski": [
-"a394ce6486e9a8f7",
-"2026-12-16"
+"1ddd1f17308176f5",
+"2026-12-18"
 ],
 "/nba/player/brandon-ingram": [
-"7778e55513c045ca",
-"2026-12-16"
+"642cbedeb86e0c3d",
+"2026-12-18"
 ],
 "/nba/player/brandon-miller": [
-"18038a36d8b6924e",
-"2026-12-16"
+"6f05c54a1243b3f2",
+"2026-12-18"
 ],
 "/nba/player/brandon-williams": [
-"ff985a89cacc0107",
-"2026-12-16"
+"9013f66226146fe5",
+"2026-12-18"
 ],
 "/nba/player/brayden-burries": [
 "89e56e2e66841f22",
@@ -496,12 +496,12 @@
 "2026-12-16"
 ],
 "/nba/player/bronny-james": [
-"fbbb60c770807c1d",
-"2026-12-16"
+"92a5c4fa839b0c39",
+"2026-12-18"
 ],
 "/nba/player/brook-lopez": [
-"5d727ef2ce08b47b",
-"2026-12-16"
+"5194e7b736d486d4",
+"2026-12-18"
 ],
 "/nba/player/bruce-thornton": [
 "2696ce79cb5573ce",
@@ -516,8 +516,8 @@
 "2026-12-16"
 ],
 "/nba/player/buddy-hield": [
-"7735a191d5a676fe",
-"2026-12-16"
+"be8c03bc630c17f0",
+"2026-12-18"
 ],
 "/nba/player/c-j-mccollum": [
 "0a20e5d1c1410f63",
@@ -532,16 +532,16 @@
 "2026-12-16"
 ],
 "/nba/player/caleb-wilson": [
-"64cfb07914ec187c",
-"2026-12-16"
+"04fa6781f5f054ac",
+"2026-12-18"
 ],
 "/nba/player/cam-spencer": [
 "a9dbca7c4334c01c",
 "2026-12-16"
 ],
 "/nba/player/cam-thomas": [
-"44e1fccda739ed18",
-"2026-12-16"
+"b13e6d2d6dc74033",
+"2026-12-18"
 ],
 "/nba/player/cameron-boozer": [
 "1d567289a0508129",
@@ -552,8 +552,8 @@
 "2026-12-16"
 ],
 "/nba/player/cameron-johnson": [
-"e03e80c1a886f917",
-"2026-12-16"
+"83fee95311b61d6f",
+"2026-12-18"
 ],
 "/nba/player/caris-levert": [
 "fc28688320970f00",
@@ -572,8 +572,8 @@
 "2026-12-16"
 ],
 "/nba/player/charles-bassey": [
-"d22db8b675df615b",
-"2026-12-16"
+"37963b354bd55129",
+"2026-12-18"
 ],
 "/nba/player/chaz-lanier": [
 "011b4fe464e79a44",
@@ -588,32 +588,32 @@
 "2026-12-16"
 ],
 "/nba/player/christian-anderson-jr": [
-"253e9c5a6a2c0b01",
-"2026-12-16"
+"9f3f6c773c9a221f",
+"2026-12-18"
 ],
 "/nba/player/christian-braun": [
-"c5cfe8b24f8a096f",
-"2026-12-16"
+"66d942dbf90f0609",
+"2026-12-18"
 ],
 "/nba/player/clint-capela": [
 "282c4f76fbdd135c",
 "2026-12-16"
 ],
 "/nba/player/coby-white": [
-"e0fdc5ff5f7dfd9f",
-"2026-12-16"
+"deda3e25bf6d56a1",
+"2026-12-18"
 ],
 "/nba/player/cody-williams": [
 "36548f6b154858ed",
 "2026-12-16"
 ],
 "/nba/player/collin-gillespie": [
-"877438da41427f1c",
-"2026-12-16"
+"349748eddc24cfdd",
+"2026-12-18"
 ],
 "/nba/player/collin-murray-boyles": [
-"b1f2e35d28841264",
-"2026-12-16"
+"f17dd52a82e314eb",
+"2026-12-18"
 ],
 "/nba/player/collin-sexton": [
 "1b337b93f03d411a",
@@ -636,8 +636,8 @@
 "2026-12-16"
 ],
 "/nba/player/dailyn-swain": [
-"2bb322e8776b170e",
-"2026-12-16"
+"f7ac004667d32763",
+"2026-12-18"
 ],
 "/nba/player/damian-lillard": [
 "4ee646a7d06b8a99",
@@ -660,12 +660,12 @@
 "2026-12-16"
 ],
 "/nba/player/darius-garland": [
-"c60118eb1522294c",
-"2026-12-16"
+"7a8e25dc02ab7f0d",
+"2026-12-18"
 ],
 "/nba/player/daron-holmes-ii": [
-"d9b1ae6352e0f2ce",
-"2026-12-16"
+"8403e7808ba055ea",
+"2026-12-18"
 ],
 "/nba/player/darryn-peterson": [
 "076b274444a522c2",
@@ -688,8 +688,8 @@
 "2026-12-16"
 ],
 "/nba/player/de-anthony-melton": [
-"579c1db7a38c831b",
-"2026-12-16"
+"415f851f84c17822",
+"2026-12-18"
 ],
 "/nba/player/dean-wade": [
 "227d5756986bcc49",
@@ -704,20 +704,20 @@
 "2026-12-16"
 ],
 "/nba/player/dejounte-murray": [
-"7cc43f85b99923ed",
-"2026-12-16"
+"7833c1ac0ba5b3ea",
+"2026-12-18"
 ],
 "/nba/player/demar-derozan": [
-"9f17b1d25b27ad81",
-"2026-12-16"
+"91ae9db5efc00873",
+"2026-12-18"
 ],
 "/nba/player/deni-avdija": [
 "2135acb9d184a6f0",
 "2026-12-16"
 ],
 "/nba/player/dennis-schroder": [
-"da2419a4c6bcc65d",
-"2026-12-16"
+"278cc1dbadf9f1ec",
+"2026-12-18"
 ],
 "/nba/player/dereck-lively-ii": [
 "2624be68d02e8f5f",
@@ -728,28 +728,28 @@
 "2026-12-16"
 ],
 "/nba/player/derrick-jones-jr": [
-"0076ad4da9619e63",
-"2026-12-16"
+"eba75b2553e13f76",
+"2026-12-18"
 ],
 "/nba/player/derrick-white": [
 "144df84bea178f94",
 "2026-12-16"
 ],
 "/nba/player/desmond-bane": [
-"e79da510cb7f121a",
-"2026-12-16"
+"1c47079a9a4c3924",
+"2026-12-18"
 ],
 "/nba/player/devin-booker": [
-"aeb9fc390b35f993",
-"2026-12-16"
+"9db65653ff4bd658",
+"2026-12-18"
 ],
 "/nba/player/devin-vassell": [
 "f0b3cde245daf41b",
 "2026-12-16"
 ],
 "/nba/player/dillon-brooks": [
-"b2604185df40ee13",
-"2026-12-16"
+"d1cf6be7bc90fb85",
+"2026-12-18"
 ],
 "/nba/player/domantas-sabonis": [
 "8d313eeac3962bdc",
@@ -780,12 +780,12 @@
 "2026-12-16"
 ],
 "/nba/player/draymond-green": [
-"8cd69d21fe0d8b72",
-"2026-12-16"
+"ced7af75460d0576",
+"2026-12-18"
 ],
 "/nba/player/drew-peterson": [
-"62974e6cfc5e3bb1",
-"2026-12-16"
+"d073cf38dd20fe5a",
+"2026-12-18"
 ],
 "/nba/player/dru-smith": [
 "864b6e19600da441",
@@ -824,8 +824,8 @@
 "2026-12-16"
 ],
 "/nba/player/franz-wagner": [
-"8e3ed65fd6338df6",
-"2026-12-16"
+"79e5dec9397140bf",
+"2026-12-18"
 ],
 "/nba/player/fred-vanvleet": [
 "5d1e2669ed8258e5",
@@ -840,44 +840,44 @@
 "2026-12-16"
 ],
 "/nba/player/gary-payton-ii": [
-"ff070796047156fc",
-"2026-12-16"
+"4b8c2c372a164c9a",
+"2026-12-18"
 ],
 "/nba/player/gary-trent-jr": [
 "16627f2d13f49309",
 "2026-12-16"
 ],
 "/nba/player/georges-niang": [
-"8ee9281ee5383033",
-"2026-12-16"
+"482bfba0401d99be",
+"2026-12-18"
 ],
 "/nba/player/giannis-antetokounmpo": [
 "ceaa3e47fff44def",
 "2026-12-16"
 ],
 "/nba/player/goga-bitadze": [
-"382a31e43b83194e",
-"2026-12-16"
+"383fe1a4df093553",
+"2026-12-18"
 ],
 "/nba/player/gradey-dick": [
-"63eb33f5b586dcb9",
-"2026-12-16"
+"6dc277eeb8d276da",
+"2026-12-18"
 ],
 "/nba/player/grant-williams": [
-"32dde9fcb042b895",
-"2026-12-16"
+"c0bd909578da9b45",
+"2026-12-18"
 ],
 "/nba/player/grayson-allen": [
-"39cf6a5bd328f403",
-"2026-12-16"
+"39aab7f8954fd2f5",
+"2026-12-18"
 ],
 "/nba/player/gui-santos": [
-"c70389e95b4e35d4",
-"2026-12-16"
+"5f57a399c9562ff6",
+"2026-12-18"
 ],
 "/nba/player/hannes-steinbach": [
-"c76024f836e82425",
-"2026-12-16"
+"5bae12b84a3f2997",
+"2026-12-18"
 ],
 "/nba/player/harrison-barnes": [
 "4cc4682fcbf5cae2",
@@ -896,12 +896,12 @@
 "2026-12-16"
 ],
 "/nba/player/immanuel-quickley": [
-"90a02980d115256a",
-"2026-12-16"
+"7356961cb071f4ac",
+"2026-12-18"
 ],
 "/nba/player/isaac-okoro": [
-"29263aa6fabf2719",
-"2026-12-16"
+"25268fd80a9a4abf",
+"2026-12-18"
 ],
 "/nba/player/isaiah-collier": [
 "2f47f431d6e0a98c",
@@ -920,8 +920,8 @@
 "2026-12-16"
 ],
 "/nba/player/isaiah-jackson": [
-"af0205e5ace1f3c3",
-"2026-12-16"
+"c17290cc4148fde9",
+"2026-12-18"
 ],
 "/nba/player/isaiah-joe": [
 "629cf9b2f2aa3872",
@@ -936,8 +936,8 @@
 "2026-12-16"
 ],
 "/nba/player/ja-kobe-walter": [
-"a96381d64f783ace",
-"2026-12-16"
+"f061d5e590476e7c",
+"2026-12-18"
 ],
 "/nba/player/ja-morant": [
 "fbc40e12fb1c1749",
@@ -952,8 +952,8 @@
 "2026-12-16"
 ],
 "/nba/player/jaden-bradley": [
-"f73f5dec7ffb95fc",
-"2026-12-16"
+"77fc6301470df1e2",
+"2026-12-18"
 ],
 "/nba/player/jaden-hardy": [
 "affc368ccf6c94f3",
@@ -976,8 +976,8 @@
 "2026-12-16"
 ],
 "/nba/player/jakob-poeltl": [
-"005f878fcbebf103",
-"2026-12-16"
+"ba9ed72b8d1a4cdf",
+"2026-12-18"
 ],
 "/nba/player/jalen-brunson": [
 "e412d509b71e15d5",
@@ -996,32 +996,32 @@
 "2026-12-16"
 ],
 "/nba/player/jalen-smith": [
-"6a67d5f0f8bce1a6",
-"2026-12-16"
+"675db3a796ab00d0",
+"2026-12-18"
 ],
 "/nba/player/jalen-suggs": [
-"9688b0bada2e78e8",
-"2026-12-16"
+"f12307bb5ff36acb",
+"2026-12-18"
 ],
 "/nba/player/jalen-williams": [
 "56c03832c4296a2c",
 "2026-12-16"
 ],
 "/nba/player/jamal-cain": [
-"f249c1563a77f802",
-"2026-12-16"
+"6bccd5a9bfe43a33",
+"2026-12-18"
 ],
 "/nba/player/jamal-murray": [
-"a1b7951c87ce11da",
-"2026-12-16"
+"5017a2996ed23d5c",
+"2026-12-18"
 ],
 "/nba/player/jamal-shead": [
-"5e55b660f3e6d24d",
-"2026-12-16"
+"597e840771c77651",
+"2026-12-18"
 ],
 "/nba/player/jamaree-bouyea": [
-"86ff40b483ba9945",
-"2026-12-16"
+"c7169b534d1f478b",
+"2026-12-18"
 ],
 "/nba/player/james-harden": [
 "286ce6df72079e46",
@@ -1032,8 +1032,8 @@
 "2026-12-16"
 ],
 "/nba/player/jamison-battle": [
-"06c7cb5ba350cbd6",
-"2026-12-16"
+"5fb50307dcf0765d",
+"2026-12-18"
 ],
 "/nba/player/jarace-walker": [
 "233b2bd419ea3666",
@@ -1056,8 +1056,8 @@
 "2026-12-16"
 ],
 "/nba/player/jase-richardson": [
-"3ff7d809bcd3cd29",
-"2026-12-16"
+"d1a7c6e95a42d9cd",
+"2026-12-18"
 ],
 "/nba/player/javonte-green": [
 "4f9e47eee0da187d",
@@ -1084,8 +1084,8 @@
 "2026-12-16"
 ],
 "/nba/player/jaylen-wells": [
-"1c5340ce6cb3c6c0",
-"2026-12-16"
+"d879fd95e8851fb2",
+"2026-12-18"
 ],
 "/nba/player/jaylin-williams": [
 "abcf57d63c7c2bb4",
@@ -1112,12 +1112,12 @@
 "2026-12-16"
 ],
 "/nba/player/jevon-carter": [
-"b332b5af90ce06f2",
-"2026-12-16"
+"124a052dcae02069",
+"2026-12-18"
 ],
 "/nba/player/jimmy-butler": [
-"af4d0443fca97a3e",
-"2026-12-16"
+"fac790bb203bb22d",
+"2026-12-18"
 ],
 "/nba/player/joan-beringer": [
 "70da311c2cfbdc02",
@@ -1136,12 +1136,12 @@
 "2026-12-16"
 ],
 "/nba/player/johnny-furphy": [
-"51372df806bb0036",
-"2026-12-16"
+"4277231c16ade8da",
+"2026-12-18"
 ],
 "/nba/player/jonathan-isaac": [
-"94ceefb9505f5348",
-"2026-12-16"
+"ce95b3bf336f4713",
+"2026-12-18"
 ],
 "/nba/player/jonathan-kuminga": [
 "2137c581ac39e66f",
@@ -1152,32 +1152,32 @@
 "2026-12-16"
 ],
 "/nba/player/jordan-goodwin": [
-"ef71131138694f4a",
-"2026-12-16"
+"9547963a8b803d63",
+"2026-12-18"
 ],
 "/nba/player/jordan-mclaughlin": [
 "1a625ea23f088595",
 "2026-12-16"
 ],
 "/nba/player/jordan-miller": [
-"3e203bc84f23b80c",
-"2026-12-16"
+"254f684c3c63ab04",
+"2026-12-18"
 ],
 "/nba/player/jordan-poole": [
 "8fe3d874e75c1f35",
 "2026-12-16"
 ],
 "/nba/player/jordan-walsh": [
-"c1a87f06dbda80fc",
-"2026-12-16"
+"dab4fe839717dd46",
+"2026-12-18"
 ],
 "/nba/player/jose-alvarado": [
 "eeefc871c99a1293",
 "2026-12-16"
 ],
 "/nba/player/josh-giddey": [
-"d41d1ab0969f8e9f",
-"2026-12-16"
+"ee25ae766d72ba9d",
+"2026-12-18"
 ],
 "/nba/player/josh-green": [
 "012a47d6758177aa",
@@ -1208,8 +1208,8 @@
 "2026-12-16"
 ],
 "/nba/player/julian-strawther": [
-"6fcc7b02c8ebae75",
-"2026-12-16"
+"d49af27592ce6e15",
+"2026-12-18"
 ],
 "/nba/player/julius-randle": [
 "676730722e6228cf",
@@ -1236,20 +1236,20 @@
 "2026-12-16"
 ],
 "/nba/player/karlo-matkovic": [
-"1b062a89311947a3",
-"2026-12-16"
+"bcb09917f00570b7",
+"2026-12-18"
 ],
 "/nba/player/kasparas-jakucionis": [
 "731f58589db295ab",
 "2026-12-16"
 ],
 "/nba/player/kawhi-leonard": [
-"dcb62862878c2827",
-"2026-12-16"
+"ec5415657d30f329",
+"2026-12-18"
 ],
 "/nba/player/keaton-wagler": [
-"9573336c5fb91674",
-"2026-12-16"
+"57c2e14283842dbb",
+"2026-12-18"
 ],
 "/nba/player/keegan-murray": [
 "8372d63d1256b046",
@@ -1288,8 +1288,8 @@
 "2026-12-16"
 ],
 "/nba/player/kevin-porter-jr": [
-"84068486e7d7d9e7",
-"2026-12-16"
+"f54bf2d31baf12d6",
+"2026-12-18"
 ],
 "/nba/player/kevon-looney": [
 "967b41797eb26da0",
@@ -1304,8 +1304,8 @@
 "2026-12-16"
 ],
 "/nba/player/khaman-maluach": [
-"7130374ad46c4e9b",
-"2026-12-16"
+"4d09473b5844aae5",
+"2026-12-18"
 ],
 "/nba/player/khris-middleton": [
 "cfc490ef191a9608",
@@ -1320,32 +1320,32 @@
 "2026-12-16"
 ],
 "/nba/player/koa-peat": [
-"64f7cd46c65f7896",
-"2026-12-16"
+"66b3ef1c9c610049",
+"2026-12-18"
 ],
 "/nba/player/kobe-sanders": [
-"692450479b80c1d6",
-"2026-12-16"
+"b97b311c8b044e3c",
+"2026-12-18"
 ],
 "/nba/player/kon-knueppel": [
-"5d85108841e623f9",
-"2026-12-16"
+"d960393284beb99d",
+"2026-12-18"
 ],
 "/nba/player/kris-dunn": [
-"bf6b89fa5d929f8a",
-"2026-12-16"
+"7352f97a7143a8e8",
+"2026-12-18"
 ],
 "/nba/player/kris-murray": [
 "7bf59583bdb478d8",
 "2026-12-16"
 ],
 "/nba/player/kristaps-porzingis": [
-"7b38442ed2f81cc0",
-"2026-12-16"
+"d9d1cd1ed2622187",
+"2026-12-18"
 ],
 "/nba/player/kyle-anderson": [
-"ba0c6e04315e0d22",
-"2026-12-16"
+"023d87faf8a4b562",
+"2026-12-18"
 ],
 "/nba/player/kyle-filipowski": [
 "af2414f441d25fc2",
@@ -1388,12 +1388,12 @@
 "2026-12-16"
 ],
 "/nba/player/leonard-miller": [
-"89a5f054079a8b2d",
-"2026-12-16"
+"35fe2d0531ace9d6",
+"2026-12-18"
 ],
 "/nba/player/liam-mcneeley": [
-"a16c9b29c377e652",
-"2026-12-16"
+"5b426c7bf2efdc77",
+"2026-12-18"
 ],
 "/nba/player/luguentz-dort": [
 "51fbe9ccfa818dbd",
@@ -1408,8 +1408,8 @@
 "2026-12-16"
 ],
 "/nba/player/luke-kennard": [
-"5d0496a9f21973a3",
-"2026-12-16"
+"794acbe63be7ac87",
+"2026-12-18"
 ],
 "/nba/player/luke-kornet": [
 "36b42e28eb14e9a2",
@@ -1432,16 +1432,16 @@
 "2026-12-16"
 ],
 "/nba/player/mark-williams": [
-"6307b44a63676a55",
-"2026-12-16"
+"267704ec5d90fd0d",
+"2026-12-18"
 ],
 "/nba/player/marvin-bagley": [
-"be719a7c446a2b0a",
-"2026-12-16"
+"985c8510bd25f76e",
+"2026-12-18"
 ],
 "/nba/player/matas-buzelis": [
-"72cd61cd6a104c6c",
-"2026-12-16"
+"a68de3a3b6a4e269",
+"2026-12-18"
 ],
 "/nba/player/matisse-thybulle": [
 "b3222cf8de657bde",
@@ -1452,8 +1452,8 @@
 "2026-12-16"
 ],
 "/nba/player/max-strus": [
-"93b08a9b20447261",
-"2026-12-16"
+"f54519c9bbb99d96",
+"2026-12-18"
 ],
 "/nba/player/maxime-raynaud": [
 "10003d605b910f29",
@@ -1484,8 +1484,8 @@
 "2026-12-16"
 ],
 "/nba/player/miles-bridges": [
-"ec66cd48c88981db",
-"2026-12-16"
+"a3665cea23e111b4",
+"2026-12-18"
 ],
 "/nba/player/miles-mcbride": [
 "0eabaefad85ec265",
@@ -1512,8 +1512,8 @@
 "2026-12-16"
 ],
 "/nba/player/moses-moody": [
-"34baedb91edf942b",
-"2026-12-16"
+"0369f4ba985624ad",
+"2026-12-18"
 ],
 "/nba/player/mouhamed-gueye": [
 "ff7a360f5508da91",
@@ -1524,8 +1524,8 @@
 "2026-12-16"
 ],
 "/nba/player/moussa-diabate": [
-"2d98f2f26485d537",
-"2026-12-16"
+"a8fcc484c91ecb73",
+"2026-12-18"
 ],
 "/nba/player/myles-turner": [
 "82100bf671813c1a",
@@ -1552,8 +1552,8 @@
 "2026-12-16"
 ],
 "/nba/player/naz-reid": [
-"ba0411479dc27f7a",
-"2026-12-16"
+"7e56962f2d6204fb",
+"2026-12-18"
 ],
 "/nba/player/neemias-queta": [
 "938f960cf1cea732",
@@ -1568,12 +1568,12 @@
 "2026-12-16"
 ],
 "/nba/player/nicolas-claxton": [
-"3bddf28367eb08a6",
-"2026-12-16"
+"c7db792af4f00754",
+"2026-12-18"
 ],
 "/nba/player/nikola-jokic": [
-"dccac01f548ddb78",
-"2026-12-16"
+"f94d386fdf0a5477",
+"2026-12-18"
 ],
 "/nba/player/nikola-jovic": [
 "709d14af4f0f39c2",
@@ -1584,32 +1584,32 @@
 "2026-12-16"
 ],
 "/nba/player/nikola-vucevic": [
-"199354b223348924",
-"2026-12-16"
+"eb84c3f50a66d7e2",
+"2026-12-18"
 ],
 "/nba/player/nique-clifford": [
 "b0fbc2d5f027d299",
 "2026-12-16"
 ],
 "/nba/player/noa-essengue": [
-"cae29ab02f537270",
-"2026-12-16"
+"640dff809e2a5ca3",
+"2026-12-18"
 ],
 "/nba/player/noah-clowney": [
 "a0fa59663ae5c203",
 "2026-12-16"
 ],
 "/nba/player/noah-penda": [
-"e1f89ae907d88a3a",
-"2026-12-16"
+"37417da4f974961a",
+"2026-12-18"
 ],
 "/nba/player/nolan-traore": [
 "98bf6223d1ac3517",
 "2026-12-16"
 ],
 "/nba/player/norman-powell": [
-"c543bf285c49e68b",
-"2026-12-16"
+"1caac8d6b4ffc4ac",
+"2026-12-18"
 ],
 "/nba/player/obi-toppin": [
 "f02eb20737d4bdf5",
@@ -1628,8 +1628,8 @@
 "2026-12-16"
 ],
 "/nba/player/oso-ighodaro": [
-"1894a82a504de315",
-"2026-12-16"
+"298b642bc6deda6c",
+"2026-12-18"
 ],
 "/nba/player/ousmane-dieng": [
 "0da1b6c211252a9a",
@@ -1644,16 +1644,16 @@
 "2026-12-16"
 ],
 "/nba/player/paolo-banchero": [
-"84502bdfc625a5fe",
-"2026-12-16"
+"da13cdd08dab7744",
+"2026-12-18"
 ],
 "/nba/player/pascal-siakam": [
 "810b5596db959608",
 "2026-12-16"
 ],
 "/nba/player/patrick-williams": [
-"d68a343d3696ed9d",
-"2026-12-16"
+"bc7057997444a1c1",
+"2026-12-18"
 ],
 "/nba/player/paul-george": [
 "f84ea32995ef0aae",
@@ -1668,8 +1668,8 @@
 "2026-12-16"
 ],
 "/nba/player/pelle-larsson": [
-"3ae4a819cf521ecc",
-"2026-12-16"
+"fba10f3494c27e76",
+"2026-12-18"
 ],
 "/nba/player/peyton-watson": [
 "b88a3213d281c475",
@@ -1692,16 +1692,16 @@
 "2026-12-16"
 ],
 "/nba/player/rasheer-fleming": [
-"45cd4c1a3d86b072",
-"2026-12-16"
+"6bd53efbdfd77b24",
+"2026-12-18"
 ],
 "/nba/player/reed-sheppard": [
 "10d3738a33276e2f",
 "2026-12-16"
 ],
 "/nba/player/rj-barrett": [
-"a49b9a39889c4591",
-"2026-12-16"
+"2ad46833e647c9b2",
+"2026-12-18"
 ],
 "/nba/player/robert-williams-iii": [
 "eb5909c4ea099779",
@@ -1716,28 +1716,28 @@
 "2026-12-16"
 ],
 "/nba/player/royce-o-neale": [
-"713d0623ca04a65f",
-"2026-12-16"
+"ac6bbce70db4a428",
+"2026-12-18"
 ],
 "/nba/player/rudy-gobert": [
 "7c8ebd87f924b86e",
 "2026-12-16"
 ],
 "/nba/player/rui-hachimura": [
-"0e76799984474fe3",
-"2026-12-16"
+"300bfd2aab46b3fb",
+"2026-12-18"
 ],
 "/nba/player/ryan-conwell": [
 "4d706f24d3706d47",
 "2026-12-16"
 ],
 "/nba/player/ryan-dunn": [
-"6d6cf569d1ebcdb3",
-"2026-12-16"
+"53d85f92e64b7e48",
+"2026-12-18"
 ],
 "/nba/player/ryan-kalkbrenner": [
-"51fb1b729264945b",
-"2026-12-17"
+"6bb94a4ccf2687cf",
+"2026-12-18"
 ],
 "/nba/player/ryan-rollins": [
 "fa1f4d62cb7eb17b",
@@ -1768,8 +1768,8 @@
 "2026-12-16"
 ],
 "/nba/player/scottie-barnes": [
-"f0d2f22281004356",
-"2026-12-16"
+"81bb6621f1cc3f6b",
+"2026-12-18"
 ],
 "/nba/player/scotty-pippen-jr": [
 "66b895d9570fea8d",
@@ -1796,16 +1796,16 @@
 "2026-12-16"
 ],
 "/nba/player/sion-james": [
-"1996523e50a66e9b",
-"2026-12-17"
+"bd5de95707310a66",
+"2026-12-18"
 ],
 "/nba/player/spencer-jones": [
-"d678356cfaf9acda",
-"2026-12-16"
+"9557c9e9931e3b84",
+"2026-12-18"
 ],
 "/nba/player/stephen-curry": [
-"a559938e71938b8a",
-"2026-12-16"
+"8d1983fb3d7ab110",
+"2026-12-18"
 ],
 "/nba/player/stephon-castle": [
 "aa3aec8fb566dab1",
@@ -1860,8 +1860,8 @@
 "2026-12-16"
 ],
 "/nba/player/tidjane-salaun": [
-"d5bf11d3b7719f41",
-"2026-12-16"
+"cd1a547ef1c5b379",
+"2026-12-18"
 ],
 "/nba/player/tim-hardaway-jr": [
 "fa0c7b2c42594107",
@@ -1884,16 +1884,16 @@
 "2026-12-16"
 ],
 "/nba/player/trayce-jackson-davis": [
-"d65c66fb6b231891",
-"2026-12-17"
+"74bf6211a27eec68",
+"2026-12-18"
 ],
 "/nba/player/tre-johnson": [
 "8ffd3054f32db0aa",
 "2026-12-16"
 ],
 "/nba/player/tre-jones": [
-"e3715c20274bfc43",
-"2026-12-16"
+"20ba448d748e397e",
+"2026-12-18"
 ],
 "/nba/player/tre-mann": [
 "ca4fb42164706765",
@@ -1904,8 +1904,8 @@
 "2026-12-16"
 ],
 "/nba/player/trevon-brazile": [
-"1e9e4f29089bd921",
-"2026-12-16"
+"34d03415fd81405b",
+"2026-12-18"
 ],
 "/nba/player/trey-lyles": [
 "35af463b91fd6582",
@@ -1916,8 +1916,8 @@
 "2026-12-16"
 ],
 "/nba/player/tristan-da-silva": [
-"3231b34e5e4071db",
-"2026-12-16"
+"34660c76d937c51d",
+"2026-12-18"
 ],
 "/nba/player/tristan-vukcevic": [
 "916e4640dfb7efbd",
@@ -1932,8 +1932,8 @@
 "2026-12-16"
 ],
 "/nba/player/tyler-kolek": [
-"f6855236e4e6294a",
-"2026-12-16"
+"acf97a2e2a28aae7",
+"2026-12-18"
 ],
 "/nba/player/tyrese-haliburton": [
 "605729cf4e292dfd",
@@ -1944,12 +1944,12 @@
 "2026-12-16"
 ],
 "/nba/player/tyrese-proctor": [
-"e691f0553ec95058",
-"2026-12-16"
+"e0ff4bbae7f73035",
+"2026-12-18"
 ],
 "/nba/player/tyus-jones": [
-"073864d9307ac367",
-"2026-12-16"
+"d559ec6949e7584f",
+"2026-12-18"
 ],
 "/nba/player/victor-wembanyama": [
 "f0b9fc827708e17e",
@@ -1968,12 +1968,12 @@
 "2026-12-16"
 ],
 "/nba/player/wendell-carter-jr": [
-"14f08948128e988d",
-"2026-12-16"
+"439792aa8e3e7353",
+"2026-12-18"
 ],
 "/nba/player/will-richard": [
-"b868bf34b0617db2",
-"2026-12-16"
+"7c66da34a4a5c7fc",
+"2026-12-18"
 ],
 "/nba/player/will-riley": [
 "4b060c4480afaa31",
@@ -1984,12 +1984,12 @@
 "2026-12-16"
 ],
 "/nba/player/yanic-konan-niederhauser": [
-"e3ecc19937662695",
-"2026-12-16"
+"bc17f0d98ab870aa",
+"2026-12-18"
 ],
 "/nba/player/yaxel-lendeborg": [
-"98b30c55852e3c83",
-"2026-12-16"
+"ad3ce4207dccf5bf",
+"2026-12-18"
 ],
 "/nba/player/yves-missi": [
 "cb87480af7fcfd18",
@@ -2000,8 +2000,8 @@
 "2026-12-16"
 ],
 "/nba/player/zach-collins": [
-"73a7dfb761d9e0b0",
-"2026-12-16"
+"1e985cbc445d0c3b",
+"2026-12-18"
 ],
 "/nba/player/zach-edey": [
 "a4044f8d278fc8c9",
@@ -2012,8 +2012,8 @@
 "2026-12-16"
 ],
 "/nba/player/zeke-nnaji": [
-"15bd297397e73166",
-"2026-12-16"
+"51b2760bb71a061c",
+"2026-12-18"
 ],
 "/nba/player/ziaire-williams": [
 "9539d49266ba6220",
@@ -2028,16 +2028,16 @@
 "2026-12-16"
 ],
 "/nba/portland-trail-blazers": [
-"2c58fdbde0a1aafa",
-"2026-12-15"
+"979ed59931b5b3b3",
+"2026-12-18"
 ],
 "/nba/portland-trail-blazers/contracts": [
-"ed9cc7ae3d92c5f1",
-"2026-12-15"
+"8d431511229cc8d6",
+"2026-12-18"
 ],
 "/nba/portland-trail-blazers/dead-money": [
-"e8a981c59510abaf",
-"2026-12-15"
+"f5c01e27a33ad178",
+"2026-12-18"
 ],
 "/nba/sacramento-kings": [
 "ce7dbe7d2c386d33",
@@ -2068,16 +2068,16 @@
 "2026-12-15"
 ],
 "/nba/utah-jazz": [
-"597b1e3445edac1e",
-"2026-12-15"
+"4c3e3d3cae9988cd",
+"2026-12-18"
 ],
 "/nba/utah-jazz/contracts": [
-"5de4bddc154a34d7",
-"2026-12-15"
+"ededb99d5544bdb4",
+"2026-12-18"
 ],
 "/nba/utah-jazz/dead-money": [
-"5b9785dd82fa3241",
-"2026-12-15"
+"9a860b58d6e3af18",
+"2026-12-18"
 ],
 "/nba/washington-wizards": [
 "e188f7129de94ef1",
@@ -2264,8 +2264,8 @@
 "2026-12-17"
 ],
 "/nfl/jacksonville-jaguars/dead-cap": [
-"cf2dd876b5473b4e",
-"2026-12-17"
+"f595c0feab05bd18",
+"2026-12-18"
 ],
 "/nfl/jacksonville-jaguars/roster": [
 "088ce691ba56fb40",
@@ -2464,8 +2464,8 @@
 "2026-12-15"
 ],
 "/nfl/player/abdul-carter": [
-"e2f93137712c80de",
-"2026-12-15"
+"57a4258c602abd89",
+"2026-12-18"
 ],
 "/nfl/player/abraham-lucas": [
 "0afabbf664ada788",
@@ -2504,16 +2504,16 @@
 "2026-12-17"
 ],
 "/nfl/player/ahmad-gardner": [
-"41b9932817f8afa7",
-"2026-12-15"
+"b7e8a59a8598655c",
+"2026-12-18"
 ],
 "/nfl/player/ahmed-hassanein": [
 "dafe7276e8309e1f",
 "2026-12-15"
 ],
 "/nfl/player/aidan-hutchinson": [
-"d117bcf3413e42d0",
-"2026-12-15"
+"73f8d72c3dae8757",
+"2026-12-18"
 ],
 "/nfl/player/aidan-o-connell": [
 "ef29da379dee8943",
@@ -2552,8 +2552,8 @@
 "2026-12-17"
 ],
 "/nfl/player/alec-pierce": [
-"4b336110e7d4ef16",
-"2026-12-15"
+"118a10c4e6e86719",
+"2026-12-18"
 ],
 "/nfl/player/alex-anzalone": [
 "9b57e457431c6e1a",
@@ -2776,8 +2776,8 @@
 "2026-12-17"
 ],
 "/nfl/player/arvell-reese": [
-"d95d27316beb26d2",
-"2026-12-15"
+"e9bc015531de2cfc",
+"2026-12-18"
 ],
 "/nfl/player/asante-samuel-jr": [
 "ea7fb896dffc6907",
@@ -2792,8 +2792,8 @@
 "2026-12-15"
 ],
 "/nfl/player/ashton-jeanty": [
-"70b030e6b4e12094",
-"2026-12-15"
+"c57fad4b37585536",
+"2026-12-18"
 ],
 "/nfl/player/ashtyn-davis": [
 "cf2dd9ea58b83e88",
@@ -2944,8 +2944,8 @@
 "2026-12-15"
 ],
 "/nfl/player/ben-powers": [
-"ca895b2616e2dfb9",
-"2026-12-15"
+"a522542c612db2eb",
+"2026-12-18"
 ],
 "/nfl/player/ben-sinnott": [
 "6599194ef0077f7a",
@@ -2964,8 +2964,8 @@
 "2026-12-15"
 ],
 "/nfl/player/bernhard-raimann": [
-"1444b022e17a1a7f",
-"2026-12-15"
+"cd7af939f9e3b3d4",
+"2026-12-18"
 ],
 "/nfl/player/bhayshul-tuten": [
 "422800ce4fe1265e",
@@ -3104,8 +3104,8 @@
 "2026-12-16"
 ],
 "/nfl/player/brandon-jones": [
-"e034115882f7c088",
-"2026-12-15"
+"6278232ae8178547",
+"2026-12-18"
 ],
 "/nfl/player/brandon-mcmanus": [
 "df14f47f56685620",
@@ -3216,8 +3216,8 @@
 "2026-12-15"
 ],
 "/nfl/player/bryan-cook": [
-"b399af3e4df0e495",
-"2026-12-15"
+"6213fe7429e4d392",
+"2026-12-18"
 ],
 "/nfl/player/bryan-hudson": [
 "886d26a9862d3535",
@@ -3696,8 +3696,8 @@
 "2026-12-16"
 ],
 "/nfl/player/christian-elliss": [
-"e0014e024f418a96",
-"2026-12-17"
+"2da21a2ddd502e16",
+"2026-12-18"
 ],
 "/nfl/player/christian-gonzalez": [
 "59357b6ce13f1100",
@@ -3736,8 +3736,8 @@
 "2026-12-15"
 ],
 "/nfl/player/christian-watson": [
-"479e2dde2a8c35c5",
-"2026-12-17"
+"45eca625c3bec8b9",
+"2026-12-18"
 ],
 "/nfl/player/christopher-brooks": [
 "6701f26516c878e7",
@@ -3800,8 +3800,8 @@
 "2026-12-15"
 ],
 "/nfl/player/colby-parkinson": [
-"0829fc0ef2018f39",
-"2026-12-15"
+"85b99d167fd78ad6",
+"2026-12-18"
 ],
 "/nfl/player/colby-wooden": [
 "c8a9dcb4cf95959d",
@@ -3816,8 +3816,8 @@
 "2026-12-15"
 ],
 "/nfl/player/cole-kmet": [
-"1acbd2c287a7af16",
-"2026-12-15"
+"0e445134f6be743d",
+"2026-12-18"
 ],
 "/nfl/player/cole-payton": [
 "d9cbf255daebe13d",
@@ -3836,8 +3836,8 @@
 "2026-12-17"
 ],
 "/nfl/player/coleman-shelton": [
-"955ece082ea79ee3",
-"2026-12-15"
+"80ecb056e501f90c",
+"2026-12-18"
 ],
 "/nfl/player/colson-yankoff": [
 "286a2501d1854ded",
@@ -4000,8 +4000,8 @@
 "2026-12-15"
 ],
 "/nfl/player/dallas-goedert": [
-"591f7f60c07d7c5d",
-"2026-12-17"
+"5997d78e37308066",
+"2026-12-18"
 ],
 "/nfl/player/dallas-turner": [
 "0e2473c6ab75843e",
@@ -4152,8 +4152,8 @@
 "2026-12-15"
 ],
 "/nfl/player/daron-bland": [
-"b70d38c273d8bad3",
-"2026-12-15"
+"b399acc575321734",
+"2026-12-18"
 ],
 "/nfl/player/daron-payne": [
 "ecd9e6f63adc11ca",
@@ -4184,8 +4184,8 @@
 "2026-12-15"
 ],
 "/nfl/player/david-bailey": [
-"0db8d84b05c0d81a",
-"2026-12-15"
+"bb3af1c4a66b09ab",
+"2026-12-18"
 ],
 "/nfl/player/david-edwards": [
 "3419ccdffeae9798",
@@ -4236,8 +4236,8 @@
 "2026-12-15"
 ],
 "/nfl/player/dawson-knox": [
-"39066037daf0a198",
-"2026-12-15"
+"af068a8fd2ce691f",
+"2026-12-18"
 ],
 "/nfl/player/dawuane-smoot": [
 "825528e23f36c207",
@@ -4348,8 +4348,8 @@
 "2026-12-15"
 ],
 "/nfl/player/deommodore-lenoir": [
-"cdb0c8c2b83bbba3",
-"2026-12-17"
+"8918b3f691f9d127",
+"2026-12-18"
 ],
 "/nfl/player/deone-walker": [
 "6b1c8594624ada87",
@@ -4376,8 +4376,8 @@
 "2026-12-17"
 ],
 "/nfl/player/derrick-barnes": [
-"52bced35e089d7d8",
-"2026-12-15"
+"b29bd7cec47e66a2",
+"2026-12-18"
 ],
 "/nfl/player/derrick-brown": [
 "a31b2991ac3f2370",
@@ -4456,8 +4456,8 @@
 "2026-12-17"
 ],
 "/nfl/player/devonte-wyatt": [
-"a9441da8f0dc3929",
-"2026-12-17"
+"ec765bef7d905f39",
+"2026-12-18"
 ],
 "/nfl/player/devontez-walker": [
 "ea3274aa01219a55",
@@ -4540,8 +4540,8 @@
 "2026-12-15"
 ],
 "/nfl/player/donte-jackson": [
-"771ded1f0301702e",
-"2026-12-17"
+"21ed434adfc1ebdf",
+"2026-12-18"
 ],
 "/nfl/player/dorance-armstrong-jr": [
 "2e9cdb31603e4962",
@@ -4708,8 +4708,8 @@
 "2026-12-15"
 ],
 "/nfl/player/elijah-molden": [
-"00d1a8533cd8fb55",
-"2026-12-17"
+"c84fff7a62c225f6",
+"2026-12-18"
 ],
 "/nfl/player/elijah-moore": [
 "956a5cdae73b95df",
@@ -4896,8 +4896,8 @@
 "2026-12-17"
 ],
 "/nfl/player/fernando-mendoza": [
-"b45e684260cb220a",
-"2026-12-15"
+"d06b70c038935cef",
+"2026-12-18"
 ],
 "/nfl/player/folorunso-fatukasi": [
 "d7d48b46c68cb3be",
@@ -4964,8 +4964,8 @@
 "2026-12-16"
 ],
 "/nfl/player/garrett-wilson": [
-"9918256426ea376a",
-"2026-12-15"
+"c5e7c73903e88c53",
+"2026-12-18"
 ],
 "/nfl/player/gavin-bartholomew": [
 "a27133e216d0d14f",
@@ -5044,8 +5044,8 @@
 "2026-12-15"
 ],
 "/nfl/player/greg-newsome-ii": [
-"767f6bf827294e5f",
-"2026-12-15"
+"cfda60997a0f8964",
+"2026-12-18"
 ],
 "/nfl/player/gregory-rousseau": [
 "064e0ecef19187e6",
@@ -5412,8 +5412,8 @@
 "2026-12-15"
 ],
 "/nfl/player/jahmyr-gibbs": [
-"eca245e2db2e381d",
-"2026-12-15"
+"0f57bef48a9f791d",
+"2026-12-18"
 ],
 "/nfl/player/jaishawn-barham": [
 "f339bc375049ab17",
@@ -5484,8 +5484,8 @@
 "2026-12-17"
 ],
 "/nfl/player/jalen-carter": [
-"b9d33b87bbde0d99",
-"2026-12-17"
+"4ec0273f1102c36c",
+"2026-12-18"
 ],
 "/nfl/player/jalen-coker": [
 "91ecbad36163ddf2",
@@ -5636,8 +5636,8 @@
 "2026-12-15"
 ],
 "/nfl/player/jameson-williams": [
-"462c93a1837abad0",
-"2026-12-15"
+"66f596a6c8cbbd0e",
+"2026-12-18"
 ],
 "/nfl/player/jamien-sherwood": [
 "dbdca73220c996e2",
@@ -5684,8 +5684,8 @@
 "2026-12-17"
 ],
 "/nfl/player/jarrett-stidham": [
-"4e71ab15f00730d1",
-"2026-12-15"
+"530cd29607620255",
+"2026-12-18"
 ],
 "/nfl/player/jarvis-brownlee": [
 "6a2980f1a5f5fb62",
@@ -5712,8 +5712,8 @@
 "2026-12-15"
 ],
 "/nfl/player/javon-hargrave": [
-"7e7728585c20e949",
-"2026-12-17"
+"508ce4ebe78ae762",
+"2026-12-18"
 ],
 "/nfl/player/javon-kinlaw": [
 "3aefbe6fb9b7aab6",
@@ -5860,8 +5860,8 @@
 "2026-12-16"
 ],
 "/nfl/player/jeremy-chinn": [
-"168b52d0fe58dbe1",
-"2026-12-15"
+"a37b29ecb837c335",
+"2026-12-18"
 ],
 "/nfl/player/jeremy-crawshaw": [
 "34b7f69acf71db20",
@@ -5920,8 +5920,8 @@
 "2026-12-15"
 ],
 "/nfl/player/joe-alt": [
-"ec5ddafca518060d",
-"2026-12-17"
+"24f273aec8733b76",
+"2026-12-18"
 ],
 "/nfl/player/joe-andreessen": [
 "02e0ec57dc073fb5",
@@ -6060,8 +6060,8 @@
 "2026-12-16"
 ],
 "/nfl/player/jonathan-allen": [
-"c130655511c79e2b",
-"2026-12-15"
+"0fd4799cc1d1a140",
+"2026-12-18"
 ],
 "/nfl/player/jonathan-bullard": [
 "686e8a6b66339a30",
@@ -6664,8 +6664,8 @@
 "2026-12-15"
 ],
 "/nfl/player/kevin-byard": [
-"cc163923d3b5fdeb",
-"2026-12-17"
+"d7b483b7b99ec2e8",
+"2026-12-18"
 ],
 "/nfl/player/kevin-coleman-jr": [
 "63554268dc5e5219",
@@ -6804,8 +6804,8 @@
 "2026-12-17"
 ],
 "/nfl/player/kwity-paye": [
-"a600f942c6c5f991",
-"2026-12-15"
+"971cad24c6ff7e08",
+"2026-12-18"
 ],
 "/nfl/player/kyle-allen": [
 "32ed6c4276268504",
@@ -6900,8 +6900,8 @@
 "2026-12-17"
 ],
 "/nfl/player/landon-dickerson": [
-"3dc702ea685761b5",
-"2026-12-17"
+"843bbde932d81f25",
+"2026-12-18"
 ],
 "/nfl/player/landon-jackson": [
 "3022375b81f8b046",
@@ -7140,16 +7140,16 @@
 "2026-12-15"
 ],
 "/nfl/player/malik-nabers": [
-"4275bb8017f83247",
-"2026-12-15"
+"619ba86c61db6bba",
+"2026-12-18"
 ],
 "/nfl/player/malik-willis": [
 "ac87b2c4e9d82112",
 "2026-12-15"
 ],
 "/nfl/player/mansoor-delane": [
-"d94c3a3545a645b1",
-"2026-12-15"
+"0af2b9af10376aa8",
+"2026-12-18"
 ],
 "/nfl/player/marcellas-dial": [
 "a5a8b27ae4149385",
@@ -7400,8 +7400,8 @@
 "2026-12-16"
 ],
 "/nfl/player/michael-pittman-jr": [
-"d47ca21c8b5550c3",
-"2026-12-15"
+"debb64d43c2280e1",
+"2026-12-18"
 ],
 "/nfl/player/michael-taaffe": [
 "7b784039759274f2",
@@ -7520,8 +7520,8 @@
 "2026-12-17"
 ],
 "/nfl/player/morgan-moses": [
-"01ae032d0f562133",
-"2026-12-17"
+"15a1e02ab7cc3184",
+"2026-12-18"
 ],
 "/nfl/player/moro-ojomo": [
 "0af3579f9507077b",
@@ -7552,8 +7552,8 @@
 "2026-12-15"
 ],
 "/nfl/player/nakobe-dean": [
-"707d43a66b4e1494",
-"2026-12-15"
+"2e83fd625a83aa52",
+"2026-12-18"
 ],
 "/nfl/player/namdi-obiazor": [
 "ec3142d7f3196a42",
@@ -7672,8 +7672,8 @@
 "2026-12-17"
 ],
 "/nfl/player/nik-bonitto": [
-"54b413a9d3947d3f",
-"2026-12-15"
+"328f9269620ac313",
+"2026-12-18"
 ],
 "/nfl/player/nikko-remigio": [
 "530da0e78e3bb799",
@@ -7912,8 +7912,8 @@
 "2026-12-17"
 ],
 "/nfl/player/quentin-lake": [
-"d8c5c0ebed3e3142",
-"2026-12-15"
+"685496a8c6c6d76c",
+"2026-12-18"
 ],
 "/nfl/player/quenton-nelson": [
 "01409d6daff74893",
@@ -7936,8 +7936,8 @@
 "2026-12-15"
 ],
 "/nfl/player/quinn-meinerz": [
-"9496fc00f4bad097",
-"2026-12-15"
+"2afdff68d6fbd05c",
+"2026-12-18"
 ],
 "/nfl/player/quinnen-williams": [
 "50ba1d08b6d439cb",
@@ -8148,8 +8148,8 @@
 "2026-12-17"
 ],
 "/nfl/player/romeo-doubs": [
-"0f3271cda14876c1",
-"2026-12-17"
+"ef2c90fb4caca74b",
+"2026-12-18"
 ],
 "/nfl/player/ronnie-hickman": [
 "91e408b91f174697",
@@ -8160,8 +8160,8 @@
 "2026-12-15"
 ],
 "/nfl/player/ronnie-stanley": [
-"078329c3c26b9c2d",
-"2026-12-17"
+"7860dedbe7830e50",
+"2026-12-18"
 ],
 "/nfl/player/roquan-smith": [
 "965ed1e7c9739699",
@@ -8284,8 +8284,8 @@
 "2026-12-16"
 ],
 "/nfl/player/saquon-barkley": [
-"f1624e2812e38c7b",
-"2026-12-17"
+"ca0bb481e99b5207",
+"2026-12-18"
 ],
 "/nfl/player/savion-williams": [
 "1a8332a625c8211e",
@@ -8424,8 +8424,8 @@
 "2026-12-15"
 ],
 "/nfl/player/spencer-brown": [
-"67363ff88a206a8f",
-"2026-12-15"
+"f8960eb88c78a1ba",
+"2026-12-18"
 ],
 "/nfl/player/spencer-burford": [
 "f4ea6f477c2425e1",
@@ -8524,8 +8524,8 @@
 "2026-12-16"
 ],
 "/nfl/player/talanoa-hufanga": [
-"bf778dfe9429967e",
-"2026-12-15"
+"5b5a1aa116937b65",
+"2026-12-18"
 ],
 "/nfl/player/taliese-fuaga": [
 "860305bbfa64d1b0",
@@ -8560,8 +8560,8 @@
 "2026-12-17"
 ],
 "/nfl/player/taron-johnson": [
-"b1ad02fb8dec60c7",
-"2026-12-15"
+"8f3a03ff9032d6d0",
+"2026-12-18"
 ],
 "/nfl/player/tate-ratledge": [
 "4f4c2530963fb0e3",
@@ -8608,8 +8608,8 @@
 "2026-12-15"
 ],
 "/nfl/player/tedarrell-slaton": [
-"bbb79687476cf1c4",
-"2026-12-15"
+"5f198781d97abf5e",
+"2026-12-18"
 ],
 "/nfl/player/teddye-buchanan": [
 "e04d13a66e42af91",
@@ -8624,8 +8624,8 @@
 "2026-12-16"
 ],
 "/nfl/player/terence-steele": [
-"8256f158b4d42e78",
-"2026-12-15"
+"27799ff9e6d2e1dc",
+"2026-12-18"
 ],
 "/nfl/player/terrel-bernard": [
 "ee1e7d6713cb0db1",
@@ -9060,8 +9060,8 @@
 "2026-12-16"
 ],
 "/nfl/player/tyler-smith": [
-"881df73a4fc20fa5",
-"2026-12-15"
+"bbc3848b2e9758f6",
+"2026-12-18"
 ],
 "/nfl/player/tyler-steen": [
 "0579baa7b8fbef6d",
@@ -9200,8 +9200,8 @@
 "2026-12-17"
 ],
 "/nfl/player/will-campbell": [
-"e113e126f30b6b25",
-"2026-12-17"
+"e89797ccaac080c9",
+"2026-12-18"
 ],
 "/nfl/player/will-fries": [
 "a4fee5253906b524",
@@ -9284,8 +9284,8 @@
 "2026-12-16"
 ],
 "/nfl/player/xavier-mckinney": [
-"3659d8ed30ffab2c",
-"2026-12-17"
+"74c495750dc65d11",
+"2026-12-18"
 ],
 "/nfl/player/xavier-nwankpa": [
 "6379fc18b812671b",
@@ -9392,8 +9392,8 @@
 "2026-12-15"
 ],
 "/nfl/player/zay-flowers": [
-"d91ca9ed178c7ecd",
-"2026-12-17"
+"531845ede5e833ad",
+"2026-12-18"
 ],
 "/nfl/player/zayne-anderson": [
 "144323673fafb197",
@@ -9440,8 +9440,8 @@
 "2026-12-17"
 ],
 "/nfl/tampa-bay-buccaneers/dead-cap": [
-"990ba8af00a5d9c7",
-"2026-12-17"
+"36057d174c199e77",
+"2026-12-18"
 ],
 "/nfl/tampa-bay-buccaneers/roster": [
 "b099efa908b96566",
