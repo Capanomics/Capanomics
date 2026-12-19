@@ -651,7 +651,7 @@ function incBox(tid,n){if(!INC)return '';const L=INC.items.filter(x=>x.tid===tid
   <div class="ibody">${E.map(x=>row(x,true)).join('')}${L.map(x=>row(x,false)).join('')}<a class="tmore" href="/nfl/incentives">Every incentive in play</a></div></details>`}
 function viewNflInc(){if(!INC)return '<p>No incentive data yet.</p>';
   const open=INC.items.filter(x=>x.status!=='earned'&&x.status!=='missed'),tot=open.reduce((a,x)=>a+x.amt,0),etot=INC.earned.reduce((a,x)=>a+x.amt,0);
-  const games=[...new Set(open.map(x=>x.game))];
+  const games=[...new Set(open.map(x=>x.game))].sort((a,b)=>(a.startsWith('Weeks')?1:0)-(b.startsWith('Weeks')?1:0));
   const card=x=>{const pct=incPct(x),col=teamCol('nfl',x.tid),t=nflById[x.tid];return `<div class="inc" style="--team:${col}"><div class="who">${incWho(x.tid,x.n)} <span>${t?`<a href="/nfl/${slug(t.name)}">${esc(nick(t.name))}</a>`:x.tid}</span></div>
     <div class="amt">${fk(x.amt)}</div><div class="req">for ${esc(x.req)}</div>
     ${pct!=null?`<div class="bar" role="img" aria-label="${x.cur} of ${x.thr}"><i style="width:${pct.toFixed(1)}%"></i></div><div class="meta">${x.cur.toLocaleString('en-US')} of ${x.thr.toLocaleString('en-US')} · <span class="need">${incNeed(x)}</span></div>`:''}

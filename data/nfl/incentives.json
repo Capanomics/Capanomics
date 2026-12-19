@@ -13,11 +13,11 @@
    "n": "Deebo Samuel",
    "amt": 0.5,
    "req": "803 scrimmage yards",
-   "cur": 649,
+   "cur": 700,
    "thr": 803,
-   "game": "Thu Dec 17",
-   "status": "pending",
-   "note": "Not likely to be earned: his likely incentives are already paid"
+   "game": "Weeks 16 to 18",
+   "status": "open",
+   "note": "Not likely to be earned. 4 catches for 51 yards on Dec 17 before leaving with a shoulder injury (rushing yards not yet added)"
   },
   {
    "tid": "SF",
@@ -26,9 +26,9 @@
    "req": "7 total touchdowns",
    "cur": 5,
    "thr": 7,
-   "game": "Thu Dec 17",
-   "status": "pending",
-   "note": ""
+   "game": "Weeks 16 to 18",
+   "status": "open",
+   "note": "No touchdown on Dec 17; left with a shoulder injury"
   },
   {
    "tid": "LAC",
@@ -37,9 +37,9 @@
    "req": "2 interceptions",
    "cur": 1,
    "thr": 2,
-   "game": "Thu Dec 17",
-   "status": "pending",
-   "note": ""
+   "game": "Weeks 16 to 18",
+   "status": "open",
+   "note": "No sack or interception reported on Dec 17"
   },
   {
    "tid": "LAC",
@@ -48,9 +48,9 @@
    "req": "2 sacks",
    "cur": 1,
    "thr": 2,
-   "game": "Thu Dec 17",
-   "status": "pending",
-   "note": ""
+   "game": "Weeks 16 to 18",
+   "status": "open",
+   "note": "No sack or interception reported on Dec 17"
   },
   {
    "tid": "SEA",
