@@ -9,7 +9,7 @@ Ian's running list of features and fixes. Newest decisions win; keep it short. E
    - Open question for Ian: "2027 trades" = trades in the current seasons (2026-27 NBA, 2026 NFL), or moves affecting 2027 cap numbers?
 2. **Show the detail we already store** on NFL player pages: void years, post-June 1 dead-money splits, option bonuses (REFRESH 4c rule from 12/15). Site work only, no new fetching.
 3. **Methodology page + rule citations.** One page on sources (JJNBA, Over The Cap, league memos), update timing and edge cases (negative OTC cash stored as blank, stale OTC copies, parked players). Add a one-line rule source under each explainer (CBA article/section, or the league memo with its date), every citation checked against the actual 2020 NFL / 2023 NBA CBA text, never from memory. Show Ian the explainer-to-rule list before editing the site.
-4. **Incentive Watch.** Notable contracts only (about the top 50 across both leagues): threshold, likely/unlikely label (based on the prior season, per each CBA), progress, and the cap effect if hit. NBA twist worth explaining: unlikely bonuses count toward the aprons.
+4. **Incentive Watch: SHIPPED 12/19** (/nfl/incentives; data/nfl/incentives.json, filled by hand from Over The Cap's weekly Incentives Watch, credited on the page; player pages show a dropdown box). Next: update results after each week (Thu/Sun/Mon games), widen coverage after the usage reset, NBA bonuses later. Original plan: Notable contracts only (about the top 50 across both leagues): threshold, likely/unlikely label (based on the prior season, per each CBA), progress, and the cap effect if hit. NBA twist worth explaining: unlikely bonuses count toward the aprons.
 
 ## Later
 

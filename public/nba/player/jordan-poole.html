@@ -420,6 +420,9 @@ footer details summary{cursor:pointer;font-weight:600;color:var(--ink);margin:12
 .dd:hover .ddp,.dd:focus-within .ddp{display:grid}
 .ddp.c3{grid-template-columns:repeat(3,minmax(150px,1fr))}
 .ddp.c4{grid-template-columns:repeat(4,minmax(150px,1fr))}
+.ddf{grid-column:1/-1;display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--rule);padding:2px 0 10px;margin-bottom:2px}
+.ddf span{font-size:12.5px;color:var(--ink2)}
+nav.tabs .ddp .ddf a{display:inline;font-weight:700}
 .ddg{font-size:12px;font-weight:700;color:var(--ink2);margin:8px 0 3px}
 nav.tabs .ddp a{display:block;padding:3px 0;margin:0;border:0;font-size:13.5px;font-weight:500;color:var(--ink)}
 nav.tabs .ddp a:hover{color:var(--accent)}
@@ -427,6 +430,27 @@ nav.tabs .ddp a:hover{color:var(--accent)}
 .mteams summary::-webkit-details-marker{display:none}
 .mteams .mtg{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;padding:0 4px 10px}
 .menu .mteams a{font-size:15px;padding:7px 0;border-bottom:0}
+.incg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:14px 0 8px}
+.inc{border:1px solid var(--rule);border-left:4px solid var(--team,var(--ink));border-radius:var(--r);padding:12px 14px;background:var(--card)}
+.inc .who{font-weight:700;font-size:15.5px}
+.inc .who span{font-weight:500;color:var(--ink2);font-size:13px}
+.inc .amt{font-family:var(--num,inherit);font-size:24px;font-weight:700;margin:6px 0 2px}
+.inc .req{font-size:14px}
+.inc .bar{height:8px;border-radius:4px;background:var(--rule);margin:8px 0 4px;overflow:hidden}
+.inc .bar i{display:block;height:100%;background:var(--team,var(--ink))}
+.inc .meta{font-size:12.5px;color:var(--ink2)}
+.inc .need{font-weight:700;color:var(--ink)}
+.incbox{border:1px solid var(--rule);border-left:4px solid var(--team,var(--ink));border-radius:var(--r);padding:10px 14px;margin:16px 0}
+.incbox summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:15px}
+.incbox summary::-webkit-details-marker{display:none}
+.incbox summary::after{content:'▾';margin-left:auto;color:var(--ink2);transition:transform .15s}
+.incbox[open] summary::after{transform:rotate(180deg)}
+.incbox summary span{font-size:13.5px;color:var(--ink2)}
+.incbox .ibody{margin-top:8px}
+.incbox .ibr{margin:8px 0 10px;font-size:14px}
+.incbox .ibar{height:5px;border-radius:3px;background:var(--rule);margin-top:5px;max-width:420px;overflow:hidden}
+.incbox .ibar i{display:block;height:100%;background:var(--team,var(--ink))}
+.incbox .ibar.done i{opacity:.55}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -478,6 +502,6 @@ nav.tabs .ddp a:hover{color:var(--accent)}
 <div class="tip" id="tip"></div>
 <footer><div class="wrap" id="foot"><p><b>Cap Mechanics</b> is built and updated daily by Ian Méndez. <a href="/about">About the site and how the numbers are gathered</a>.</p><details><summary>About the data and sources</summary><p> NBA payrolls and rosters come from JJNBA team cap sheets as of 2026-12-19; tax bills are estimates assuming payroll holds through season's end. Hard-cap status comes from JJNBA's tracking and a July 2026 Hoops Rumors report. NFL team figures and player cap hits come from Over The Cap as of 2026-12-19; 2027 figures are projections. NFL player tables show the full active roster plus injured-reserve players at $2.5M or more; practice-squad and futures deals are left out. Trackers count holds, incentives and dead money slightly differently, so small differences from other sites are normal.</p><ol><li><a href="https://www.basketball-reference.com/">NBA career earnings (through 2025-26) — Basketball-Reference</a></li><li><a href="https://pr.nba.com/2026-27-salary-cap/">NBA sets Salary Cap for 2026-27 — NBA Communications</a></li><li><a href="https://jjnba.com/">NBA team cap sheets and rosters, Nov 2026 — JJNBA</a></li><li><a href="https://www.yardbarker.com/nba/articles/nba_teams_with_hard_caps_for_202627/s1_14822_44048142">NBA teams with hard caps for 2026-27 — Hoops Rumors via Yardbarker</a></li><li><a href="https://legionreport.com/nba-trade-rules-explained/">NBA trade rules and 2026-27 salary matching — Legion Report</a></li><li><a href="https://www.yardbarker.com/nba/articles/2027_nba_trade_deadline_set_for_february_11/s1_14822_44140863">2027 NBA trade deadline set for Feb 11 — Hoops Rumors via Yardbarker</a></li><li><a href="https://www.hoopsrumors.com/2025/01/hoops-rumors-glossary-tax-aprons-2.html">Tax aprons glossary — Hoops Rumors</a></li><li><a href="https://www.hoopsrumors.com/2024/11/hoops-rumors-glossary-luxury-tax-penalties-4.html">Luxury tax penalties glossary — Hoops Rumors</a></li><li><a href="https://amp.nfl.com/news/nfl-announces-2026-salary-cap-set-at-301-2-million-per-team">NFL announces 2026 salary cap of $301.2M — NFL.com</a></li><li><a href="https://overthecap.com/salary-cap-space">NFL salary cap space, 2026 &amp; 2027 — Over The Cap</a></li><li><a href="https://overthecap.com/salary-cap/detroit-lions">NFL team salary cap pages — Over The Cap</a></li><li><a href="https://www.nfl.com/_amp/2026-27-national-football-league-important-dates">2026-27 NFL important dates — NFL.com</a></li><li><a href="https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/nfl-announces-franchise-tag-transition-tag-values-for-2026">2026 franchise &amp; transition tag values — NBC Sports</a></li><li><a href="https://overthecap.com/collective-bargaining-agreement/article/12/section/9/(b)/">NFL CBA Art. 12: minimum cash spending — Over The Cap</a></li></ol></details></div></footer>
 
-<script src="/assets/data.c08d561466.js"></script><script src="/assets/app.983a3a30f4.js"></script>
+<script src="/assets/data.973995a691.js"></script><script src="/assets/app.40720929aa.js"></script>
 </body>
 </html>
