@@ -420,6 +420,9 @@ footer details summary{cursor:pointer;font-weight:600;color:var(--ink);margin:12
 .dd:hover .ddp,.dd:focus-within .ddp{display:grid}
 .ddp.c3{grid-template-columns:repeat(3,minmax(150px,1fr))}
 .ddp.c4{grid-template-columns:repeat(4,minmax(150px,1fr))}
+.ddf{grid-column:1/-1;display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--rule);padding:2px 0 10px;margin-bottom:2px}
+.ddf span{font-size:12.5px;color:var(--ink2)}
+nav.tabs .ddp .ddf a{display:inline;font-weight:700}
 .ddg{font-size:12px;font-weight:700;color:var(--ink2);margin:8px 0 3px}
 nav.tabs .ddp a{display:block;padding:3px 0;margin:0;border:0;font-size:13.5px;font-weight:500;color:var(--ink)}
 nav.tabs .ddp a:hover{color:var(--accent)}
@@ -438,8 +441,16 @@ nav.tabs .ddp a:hover{color:var(--accent)}
 .inc .meta{font-size:12.5px;color:var(--ink2)}
 .inc .need{font-weight:700;color:var(--ink)}
 .incbox{border:1px solid var(--rule);border-left:4px solid var(--team,var(--ink));border-radius:var(--r);padding:10px 14px;margin:16px 0}
-.incbox h3{margin:0 0 6px;font-size:15px}
-.incbox li{margin:3px 0;font-size:14px}
+.incbox summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:15px}
+.incbox summary::-webkit-details-marker{display:none}
+.incbox summary::after{content:'▾';margin-left:auto;color:var(--ink2);transition:transform .15s}
+.incbox[open] summary::after{transform:rotate(180deg)}
+.incbox summary span{font-size:13.5px;color:var(--ink2)}
+.incbox .ibody{margin-top:8px}
+.incbox .ibr{margin:8px 0 10px;font-size:14px}
+.incbox .ibar{height:5px;border-radius:3px;background:var(--rule);margin-top:5px;max-width:420px;overflow:hidden}
+.incbox .ibar i{display:block;height:100%;background:var(--team,var(--ink))}
+.incbox .ibar.done i{opacity:.55}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -465,6 +476,6 @@ nav.tabs .ddp a:hover{color:var(--accent)}
 <div class="tip" id="tip"></div>
 <footer><div class="wrap" id="foot"></div></footer>
 
-<script src="/assets/data.973995a691.js"></script><script src="/assets/app.4b8c2adf7d.js"></script>
+<script src="/assets/data.973995a691.js"></script><script src="/assets/app.40720929aa.js"></script>
 </body>
 </html>

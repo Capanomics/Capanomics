@@ -406,6 +406,9 @@ footer details summary{cursor:pointer;font-weight:600;color:var(--ink);margin:12
 .dd:hover .ddp,.dd:focus-within .ddp{display:grid}
 .ddp.c3{grid-template-columns:repeat(3,minmax(150px,1fr))}
 .ddp.c4{grid-template-columns:repeat(4,minmax(150px,1fr))}
+.ddf{grid-column:1/-1;display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--rule);padding:2px 0 10px;margin-bottom:2px}
+.ddf span{font-size:12.5px;color:var(--ink2)}
+nav.tabs .ddp .ddf a{display:inline;font-weight:700}
 .ddg{font-size:12px;font-weight:700;color:var(--ink2);margin:8px 0 3px}
 nav.tabs .ddp a{display:block;padding:3px 0;margin:0;border:0;font-size:13.5px;font-weight:500;color:var(--ink)}
 nav.tabs .ddp a:hover{color:var(--accent)}
@@ -424,8 +427,16 @@ nav.tabs .ddp a:hover{color:var(--accent)}
 .inc .meta{font-size:12.5px;color:var(--ink2)}
 .inc .need{font-weight:700;color:var(--ink)}
 .incbox{border:1px solid var(--rule);border-left:4px solid var(--team,var(--ink));border-radius:var(--r);padding:10px 14px;margin:16px 0}
-.incbox h3{margin:0 0 6px;font-size:15px}
-.incbox li{margin:3px 0;font-size:14px}
+.incbox summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:15px}
+.incbox summary::-webkit-details-marker{display:none}
+.incbox summary::after{content:'▾';margin-left:auto;color:var(--ink2);transition:transform .15s}
+.incbox[open] summary::after{transform:rotate(180deg)}
+.incbox summary span{font-size:13.5px;color:var(--ink2)}
+.incbox .ibody{margin-top:8px}
+.incbox .ibr{margin:8px 0 10px;font-size:14px}
+.incbox .ibar{height:5px;border-radius:3px;background:var(--rule);margin-top:5px;max-width:420px;overflow:hidden}
+.incbox .ibar i{display:block;height:100%;background:var(--team,var(--ink))}
+.incbox .ibar.done i{opacity:.55}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -1099,7 +1110,10 @@ const incPct=x=>x.cur!=null&&x.thr?Math.max(0,Math.min(100,x.cur/x.thr*100)):nul
 const incNeed=x=>x.cur!=null&&x.thr?(x.thr-x.cur).toLocaleString('en-US',{maximumFractionDigits:1})+' to go':'';
 const incWho=(tid,n)=>{const p=NFLP_BY_KEY[tid+'|'+n];return p?`<a href="/nfl/player/${p.slug}">${esc(n)}</a>`:esc(n)};
 function incBox(tid,n){if(!INC)return '';const L=INC.items.filter(x=>x.tid===tid&&x.n===n),E=INC.earned.filter(x=>x.tid===tid&&x.n===n);if(!L.length&&!E.length)return '';
-  return `<div class="incbox"><h3>Incentives, 2026 season</h3><ul>${E.map(x=>`<li><b>Earned ${fk(x.amt)}</b>${x.req?': '+esc(x.req):''}</li>`).join('')}${L.map(x=>`<li><b>${fk(x.amt)}</b> for ${esc(x.req)}${x.cur!=null?`: ${x.cur.toLocaleString('en-US')} so far, ${incNeed(x)}`:''}${x.note?`. ${esc(x.note)}`:''} <span class="dim">(${esc(x.game)})</span></li>`).join('')}</ul><a class="tmore" href="/nfl/incentives">Every incentive in play</a></div>`}
+  const inPlay=L.filter(x=>x.status!=='earned'&&x.status!=='missed').reduce((a,x)=>a+x.amt,0),earned=E.reduce((a,x)=>a+x.amt,0);
+  const row=(x,done)=>{const pct=done?100:incPct(x);return `<div class="ibr"><div>${done?`<b>Earned ${fk(x.amt)}</b>${x.req?': '+esc(x.req):''}`:`<b>${fk(x.amt)}</b> for ${esc(x.req)}${x.cur!=null?`: ${x.cur.toLocaleString('en-US')} so far, ${incNeed(x)}`:''}${x.note?`. ${esc(x.note)}`:''} <span class="dim">(${esc(x.game)})</span>`}</div>${pct!=null?`<div class="ibar${done?' done':''}"><i style="width:${pct.toFixed(1)}%"></i></div>`:''}</div>`};
+  return `<details class="incbox"><summary><b>Incentives, 2026 season</b><span>${earned?`${fk(earned)} earned`:''}${earned&&inPlay?' · ':''}${inPlay?`${fk(inPlay)} still in play`:''}</span></summary>
+  <div class="ibody">${E.map(x=>row(x,true)).join('')}${L.map(x=>row(x,false)).join('')}<a class="tmore" href="/nfl/incentives">Every incentive in play</a></div></details>`}
 function viewNflInc(){if(!INC)return '<p>No incentive data yet.</p>';
   const open=INC.items.filter(x=>x.status!=='earned'&&x.status!=='missed'),tot=open.reduce((a,x)=>a+x.amt,0),etot=INC.earned.reduce((a,x)=>a+x.amt,0);
   const games=[...new Set(open.map(x=>x.game))];
@@ -1238,7 +1252,7 @@ function teamDD(){for(const lg of ['nba','nfl']){const L=(lg==='nba'?NBA:NFL).sl
     L.sort((a,b)=>key(a).localeCompare(key(b))||a.name.localeCompare(b.name));const groups=[];L.forEach(t=>{const k=key(t);if(!groups.length||groups[groups.length-1][0]!==k)groups.push([k,[]]);groups[groups.length-1][1].push(t)});
     const lab=k=>lg==='nba'?k.replace(/^(\w+) /,''):k;
     const html=groups.map(([k,ts])=>`<div><div class="ddg">${esc(lab(k))}</div>${ts.map(t=>`<a href="/${lg}/${slug(t.name)}">${esc(t.name)}</a>`).join('')}</div>`).join('');
-    const d=$('#dd'+lg);if(d)d.innerHTML=(lg==='nfl'&&DATA.nflInc?'<div><div class="ddg">Features</div><a href="/nfl/incentives">Incentive Watch</a></div>':'')+html;const m=$('#m'+lg);if(m)m.innerHTML=L.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(t=>`<a href="/${lg}/${slug(t.name)}">${esc(t.name)}</a>`).join('')}}
+    const d=$('#dd'+lg);if(d)d.innerHTML=(lg==='nfl'&&DATA.nflInc?'<div class="ddf"><a href="/nfl/incentives">Incentive Watch</a><span>Who can still cash in on contract bonuses this week</span></div>':'')+html;const m=$('#m'+lg);if(m)m.innerHTML=L.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(t=>`<a href="/${lg}/${slug(t.name)}">${esc(t.name)}</a>`).join('')}}
 teamDD();
 const HDR=document.querySelector('header.top'),MENU=$('#menu'),MB=$('#menuBtn');
 function closeMenu(){MENU.hidden=true;MB.setAttribute('aria-expanded','false')}

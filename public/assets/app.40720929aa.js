@@ -645,7 +645,10 @@ const incPct=x=>x.cur!=null&&x.thr?Math.max(0,Math.min(100,x.cur/x.thr*100)):nul
 const incNeed=x=>x.cur!=null&&x.thr?(x.thr-x.cur).toLocaleString('en-US',{maximumFractionDigits:1})+' to go':'';
 const incWho=(tid,n)=>{const p=NFLP_BY_KEY[tid+'|'+n];return p?`<a href="/nfl/player/${p.slug}">${esc(n)}</a>`:esc(n)};
 function incBox(tid,n){if(!INC)return '';const L=INC.items.filter(x=>x.tid===tid&&x.n===n),E=INC.earned.filter(x=>x.tid===tid&&x.n===n);if(!L.length&&!E.length)return '';
-  return `<div class="incbox"><h3>Incentives, 2026 season</h3><ul>${E.map(x=>`<li><b>Earned ${fk(x.amt)}</b>${x.req?': '+esc(x.req):''}</li>`).join('')}${L.map(x=>`<li><b>${fk(x.amt)}</b> for ${esc(x.req)}${x.cur!=null?`: ${x.cur.toLocaleString('en-US')} so far, ${incNeed(x)}`:''}${x.note?`. ${esc(x.note)}`:''} <span class="dim">(${esc(x.game)})</span></li>`).join('')}</ul><a class="tmore" href="/nfl/incentives">Every incentive in play</a></div>`}
+  const inPlay=L.filter(x=>x.status!=='earned'&&x.status!=='missed').reduce((a,x)=>a+x.amt,0),earned=E.reduce((a,x)=>a+x.amt,0);
+  const row=(x,done)=>{const pct=done?100:incPct(x);return `<div class="ibr"><div>${done?`<b>Earned ${fk(x.amt)}</b>${x.req?': '+esc(x.req):''}`:`<b>${fk(x.amt)}</b> for ${esc(x.req)}${x.cur!=null?`: ${x.cur.toLocaleString('en-US')} so far, ${incNeed(x)}`:''}${x.note?`. ${esc(x.note)}`:''} <span class="dim">(${esc(x.game)})</span>`}</div>${pct!=null?`<div class="ibar${done?' done':''}"><i style="width:${pct.toFixed(1)}%"></i></div>`:''}</div>`};
+  return `<details class="incbox"><summary><b>Incentives, 2026 season</b><span>${earned?`${fk(earned)} earned`:''}${earned&&inPlay?' · ':''}${inPlay?`${fk(inPlay)} still in play`:''}</span></summary>
+  <div class="ibody">${E.map(x=>row(x,true)).join('')}${L.map(x=>row(x,false)).join('')}<a class="tmore" href="/nfl/incentives">Every incentive in play</a></div></details>`}
 function viewNflInc(){if(!INC)return '<p>No incentive data yet.</p>';
   const open=INC.items.filter(x=>x.status!=='earned'&&x.status!=='missed'),tot=open.reduce((a,x)=>a+x.amt,0),etot=INC.earned.reduce((a,x)=>a+x.amt,0);
   const games=[...new Set(open.map(x=>x.game))];
@@ -784,7 +787,7 @@ function teamDD(){for(const lg of ['nba','nfl']){const L=(lg==='nba'?NBA:NFL).sl
     L.sort((a,b)=>key(a).localeCompare(key(b))||a.name.localeCompare(b.name));const groups=[];L.forEach(t=>{const k=key(t);if(!groups.length||groups[groups.length-1][0]!==k)groups.push([k,[]]);groups[groups.length-1][1].push(t)});
     const lab=k=>lg==='nba'?k.replace(/^(\w+) /,''):k;
     const html=groups.map(([k,ts])=>`<div><div class="ddg">${esc(lab(k))}</div>${ts.map(t=>`<a href="/${lg}/${slug(t.name)}">${esc(t.name)}</a>`).join('')}</div>`).join('');
-    const d=$('#dd'+lg);if(d)d.innerHTML=(lg==='nfl'&&DATA.nflInc?'<div><div class="ddg">Features</div><a href="/nfl/incentives">Incentive Watch</a></div>':'')+html;const m=$('#m'+lg);if(m)m.innerHTML=L.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(t=>`<a href="/${lg}/${slug(t.name)}">${esc(t.name)}</a>`).join('')}}
+    const d=$('#dd'+lg);if(d)d.innerHTML=(lg==='nfl'&&DATA.nflInc?'<div class="ddf"><a href="/nfl/incentives">Incentive Watch</a><span>Who can still cash in on contract bonuses this week</span></div>':'')+html;const m=$('#m'+lg);if(m)m.innerHTML=L.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(t=>`<a href="/${lg}/${slug(t.name)}">${esc(t.name)}</a>`).join('')}}
 teamDD();
 const HDR=document.querySelector('header.top'),MENU=$('#menu'),MB=$('#menuBtn');
 function closeMenu(){MENU.hidden=true;MB.setAttribute('aria-expanded','false')}
