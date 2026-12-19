@@ -1,0 +1,441 @@
+{
+ "asof": "2026-12-19",
+ "season": 2026,
+ "week": "Week 15 (Dec 17 to 21)",
+ "source": {
+  "name": "Over The Cap, 2026 Incentives Watch, Week 15",
+  "url": "https://overthecap.com/2026-incentives-watch-week-15",
+  "date": "2026-12-17"
+ },
+ "items": [
+  {
+   "tid": "SF",
+   "n": "Deebo Samuel",
+   "amt": 0.5,
+   "req": "803 scrimmage yards",
+   "cur": 649,
+   "thr": 803,
+   "game": "Thu Dec 17",
+   "status": "pending",
+   "note": "Not likely to be earned: his likely incentives are already paid"
+  },
+  {
+   "tid": "SF",
+   "n": "Deebo Samuel",
+   "amt": 0.5,
+   "req": "7 total touchdowns",
+   "cur": 5,
+   "thr": 7,
+   "game": "Thu Dec 17",
+   "status": "pending",
+   "note": ""
+  },
+  {
+   "tid": "LAC",
+   "n": "Del'Shawn Phillips",
+   "amt": 0.075,
+   "req": "2 interceptions",
+   "cur": 1,
+   "thr": 2,
+   "game": "Thu Dec 17",
+   "status": "pending",
+   "note": ""
+  },
+  {
+   "tid": "LAC",
+   "n": "Del'Shawn Phillips",
+   "amt": 0.075,
+   "req": "2 sacks",
+   "cur": 1,
+   "thr": 2,
+   "game": "Thu Dec 17",
+   "status": "pending",
+   "note": ""
+  },
+  {
+   "tid": "SEA",
+   "n": "Emanuel Wilson",
+   "amt": 0.25,
+   "req": "600 rushing yards",
+   "cur": 562,
+   "thr": 600,
+   "game": "Sat Dec 19",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "tid": "BUF",
+   "n": "Amani Hooker",
+   "amt": 0.25,
+   "req": "6 interceptions",
+   "cur": 5,
+   "thr": 6,
+   "game": "Sat Dec 19",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "tid": "BUF",
+   "n": "Ty Johnson",
+   "amt": 0.125,
+   "req": "300 receiving yards",
+   "cur": 292,
+   "thr": 300,
+   "game": "Sat Dec 19",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "tid": "BUF",
+   "n": "Tyler Bass",
+   "amt": 0.1,
+   "req": "125 points",
+   "cur": 118,
+   "thr": 125,
+   "game": "Sat Dec 19",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "tid": "IND",
+   "n": "Jonathan Taylor",
+   "amt": 0.375,
+   "req": "1,500 scrimmage yards",
+   "cur": 1320,
+   "thr": 1500,
+   "game": "Sun Dec 20, early",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "tid": "CAR",
+   "n": "Chuba Hubbard",
+   "amt": 0.25,
+   "req": "Playoff berth (yardage part already met)",
+   "cur": null,
+   "thr": null,
+   "game": "Sun Dec 20, early",
+   "status": "open",
+   "note": "Needs a Panthers win and a Buccaneers loss"
+  },
+  {
+   "tid": "CAR",
+   "n": "Tommy Tremble",
+   "amt": 0.25,
+   "req": "40 receptions",
+   "cur": 36,
+   "thr": 40,
+   "game": "Sun Dec 20, early",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "tid": "CAR",
+   "n": "Tommy Tremble",
+   "amt": 0.25,
+   "req": "400 receiving yards",
+   "cur": 377,
+   "thr": 400,
+   "game": "Sun Dec 20, early",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "tid": "BAL",
+   "n": "Justice Hill",
+   "amt": 0.25,
+   "req": "500 rushing yards",
+   "cur": 438,
+   "thr": 500,
+   "game": "Sun Dec 20, early",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "tid": "NYG",
+   "n": "Isaiah Likely",
+   "amt": 0.25,
+   "req": "80 receptions",
+   "cur": 71,
+   "thr": 80,
+   "game": "Sun Dec 20, early",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "tid": "NYG",
+   "n": "Isaiah Likely",
+   "amt": 0.25,
+   "req": "850 receiving yards",
+   "cur": 763,
+   "thr": 850,
+   "game": "Sun Dec 20, early",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "tid": "NYG",
+   "n": "Isaiah Likely",
+   "amt": 0.25,
+   "req": "10 receiving touchdowns",
+   "cur": 9,
+   "thr": 10,
+   "game": "Sun Dec 20, early",
+   "status": "open",
+   "note": "Another $150K if the Giants make the playoffs"
+  },
+  {
+   "tid": "TEN",
+   "n": "Tony Pollard",
+   "amt": 0.2,
+   "req": "1,100 rushing yards",
+   "cur": 980,
+   "thr": 1100,
+   "game": "Sun Dec 20, early",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "tid": "WAS",
+   "n": "Rasul Douglas",
+   "amt": 0.1,
+   "req": "5 interceptions",
+   "cur": 4,
+   "thr": 5,
+   "game": "Sun Dec 20, early",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "tid": "DEN",
+   "n": "Talanoa Hufanga",
+   "amt": 0.25,
+   "req": "3 interceptions",
+   "cur": 2,
+   "thr": 3,
+   "game": "Sun Dec 20, late",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "tid": "ARI",
+   "n": "Tyler Allgeier",
+   "amt": 0.25,
+   "req": "650 rushing yards",
+   "cur": 630,
+   "thr": 650,
+   "game": "Sun Dec 20, late",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "tid": "NYJ",
+   "n": "Kingsley Enagbare",
+   "amt": 0.25,
+   "req": "6 sacks",
+   "cur": 4.5,
+   "thr": 6,
+   "game": "Sun Dec 20, late",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "tid": "DET",
+   "n": "D.J. Wonnum",
+   "amt": 0.25,
+   "req": "10 sacks",
+   "cur": 9,
+   "thr": 10,
+   "game": "Sun Dec 20, night",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "tid": "DET",
+   "n": "D.J. Wonnum",
+   "amt": 0.25,
+   "req": "10 sacks and a playoff berth",
+   "cur": 9,
+   "thr": 10,
+   "game": "Sun Dec 20, night",
+   "status": "open",
+   "note": "Also needs a Lions win and a Packers loss"
+  },
+  {
+   "tid": "MIN",
+   "n": "T.J. Hockenson",
+   "amt": 0.2,
+   "req": "6 total touchdowns",
+   "cur": 4,
+   "thr": 6,
+   "game": "Sun Dec 20, night",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "tid": "MIN",
+   "n": "T.J. Hockenson",
+   "amt": 0.15,
+   "req": "600 receiving yards",
+   "cur": 572,
+   "thr": 600,
+   "game": "Sun Dec 20, night",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "tid": "MIN",
+   "n": "T.J. Hockenson",
+   "amt": 0.15,
+   "req": "60 receptions",
+   "cur": 55,
+   "thr": 60,
+   "game": "Sun Dec 20, night",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "tid": "NE",
+   "n": "Hunter Henry",
+   "amt": 0.4,
+   "req": "50 receptions",
+   "cur": 44,
+   "thr": 50,
+   "game": "Mon Dec 21",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "tid": "KC",
+   "n": "Kenneth Walker III",
+   "amt": 0.2,
+   "req": "1,350 scrimmage yards",
+   "cur": 1219,
+   "thr": 1350,
+   "game": "Mon Dec 21",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "tid": "KC",
+   "n": "Noah Gray",
+   "amt": 0.15,
+   "req": "30 receptions",
+   "cur": 26,
+   "thr": 30,
+   "game": "Mon Dec 21",
+   "status": "open",
+   "note": ""
+  }
+ ],
+ "earned": [
+  {
+   "tid": "MIN",
+   "n": "T.J. Hockenson",
+   "amt": 1.5,
+   "req": "Beat his 2025 marks of 51 catches, 438 yards and 3 TDs"
+  },
+  {
+   "tid": "NYG",
+   "n": "Isaiah Likely",
+   "amt": 1.5,
+   "req": "70 catches, 750 yards and 8 TDs"
+  },
+  {
+   "tid": "BUF",
+   "n": "Gregory Rousseau",
+   "amt": 1.0,
+   "req": ""
+  },
+  {
+   "tid": "BAL",
+   "n": "Jacoby Brissett",
+   "amt": 0.855,
+   "req": ""
+  },
+  {
+   "tid": "SF",
+   "n": "Deebo Samuel",
+   "amt": 0.8,
+   "req": "600 scrimmage yards, 5 TDs and an NFC West title (likely to be earned)"
+  },
+  {
+   "tid": "SF",
+   "n": "Keenan Allen",
+   "amt": 0.5,
+   "req": ""
+  },
+  {
+   "tid": "NE",
+   "n": "Mack Hollins",
+   "amt": 0.3,
+   "req": ""
+  },
+  {
+   "tid": "MIN",
+   "n": "Carson Wentz",
+   "amt": 0.3,
+   "req": ""
+  },
+  {
+   "tid": "ARI",
+   "n": "Tyler Allgeier",
+   "amt": 0.25,
+   "req": ""
+  },
+  {
+   "tid": "BUF",
+   "n": "Tyler Bass",
+   "amt": 0.25,
+   "req": ""
+  },
+  {
+   "tid": "MIN",
+   "n": "Blake Cashman",
+   "amt": 0.25,
+   "req": ""
+  },
+  {
+   "tid": "NE",
+   "n": "Stefon Diggs",
+   "amt": 0.25,
+   "req": ""
+  },
+  {
+   "tid": "NYJ",
+   "n": "Kingsley Enagbare",
+   "amt": 0.25,
+   "req": ""
+  },
+  {
+   "tid": "CAR",
+   "n": "Chuba Hubbard",
+   "amt": 0.25,
+   "req": ""
+  },
+  {
+   "tid": "TEN",
+   "n": "Tony Pollard",
+   "amt": 0.2,
+   "req": ""
+  },
+  {
+   "tid": "MIN",
+   "n": "Kyle Van Noy",
+   "amt": 0.125,
+   "req": ""
+  },
+  {
+   "tid": "NE",
+   "n": "Tommy DeVito",
+   "amt": 0.1,
+   "req": ""
+  },
+  {
+   "tid": "WAS",
+   "n": "Rasul Douglas",
+   "amt": 0.1,
+   "req": ""
+  }
+ ]
+}

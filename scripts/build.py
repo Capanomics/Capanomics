@@ -39,6 +39,9 @@ T = dict(re.findall(r"(\w+):([\d.]+)", re.search(r"const NBA_T = \{([^}]*)\}", a
 T = {k: float(v) for k, v in T.items()}
 M = {k: float(v) for k, v in re.findall(r"(t\d):([\d.]+)", re.search(r"const MATCH = \{([^}]*)\}", app).group(1))}
 DATA = add_explainers(json.load(open(os.path.join(ROOT, "data.json"))), T, M)
+_incp = os.path.join(ROOT, "data", "nfl", "incentives.json")
+if os.path.exists(_incp):
+    DATA["nflInc"] = json.load(open(_incp))
 # Player summaries are big; keep them out of the inlined data and serve them as a separate file.
 PSUM = {p["slug"]: p.pop("sum") for p in DATA["nbaPlayers"]}
 # NFL player details are served per team (loaded on demand); the inlined data keeps only an index.
@@ -167,6 +170,14 @@ pages.append(("/nfl", "NFL Salary Cap 2026: All 32 Teams' Cap Space — Cap Mech
 pages.append(("/trade", "NBA Trade Machine 2026-27 — Cap Mechanics",
               "Pick two NBA teams and the players each sends out. The trade machine checks 2026-27 salary matching, apron limits and hard caps, and shows the new tax bills.",
               "<h1>NBA trade machine</h1>", "trade.html"))
+if DATA.get("nflInc"):
+    _inc = DATA["nflInc"]
+    _open = [x for x in _inc["items"] if x["status"] not in ("earned", "missed")]
+    pages.append(("/nfl/incentives", "NFL Contract Incentives 2026: Who Can Cash In",
+                  clip(f"NFL incentive watch: ${sum(x['amt'] for x in _open):.1f}M in contract bonuses still in play in {_inc['week']}, "
+                       f"with how close each player is and what he needs. Updated {_inc['asof']}."),
+                  "<h1>NFL incentive watch</h1>" + ul(f"{H.escape(x['n'])}: {m(x['amt'])} for {H.escape(x['req'])}" for x in _open),
+                  "nfl/incentives.html"))
 pages.append(("/deadline", "NBA Trade Deadline Tracker 2027 — Cap Mechanics",
               "Countdown to the Feb 11, 2027 NBA trade deadline, with every team near the luxury tax line, hard-capped teams and the biggest expiring contracts.",
               "<h1>NBA trade deadline tracker</h1>", "deadline.html"))

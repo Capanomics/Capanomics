@@ -413,6 +413,19 @@ nav.tabs .ddp a:hover{color:var(--accent)}
 .mteams summary::-webkit-details-marker{display:none}
 .mteams .mtg{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;padding:0 4px 10px}
 .menu .mteams a{font-size:15px;padding:7px 0;border-bottom:0}
+.incg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:14px 0 8px}
+.inc{border:1px solid var(--rule);border-left:4px solid var(--team,var(--ink));border-radius:var(--r);padding:12px 14px;background:var(--card)}
+.inc .who{font-weight:700;font-size:15.5px}
+.inc .who span{font-weight:500;color:var(--ink2);font-size:13px}
+.inc .amt{font-family:var(--num,inherit);font-size:24px;font-weight:700;margin:6px 0 2px}
+.inc .req{font-size:14px}
+.inc .bar{height:8px;border-radius:4px;background:var(--rule);margin:8px 0 4px;overflow:hidden}
+.inc .bar i{display:block;height:100%;background:var(--team,var(--ink))}
+.inc .meta{font-size:12.5px;color:var(--ink2)}
+.inc .need{font-weight:700;color:var(--ink)}
+.incbox{border:1px solid var(--rule);border-left:4px solid var(--team,var(--ink));border-radius:var(--r);padding:10px 14px;margin:16px 0}
+.incbox h3{margin:0 0 6px;font-size:15px}
+.incbox li{margin:3px 0;font-size:14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -485,6 +498,7 @@ const P=h=>{h=String(h).toLowerCase().replace(/^#/,'');if(h.startsWith('nbap-'))
 const SUBS={nfl:['roster','dead-cap'],nba:['contracts','dead-money']};
 const keyFromPath=()=>{const seg=location.pathname.toLowerCase().replace(/\.html$/,'').replace(/\/index$/,'').split('/').filter(Boolean);
   if(seg.length===3&&(seg[0]==='nba'||seg[0]==='nfl')&&SUBS[seg[0]].includes(seg[2])){const t=(seg[0]==='nba'?NBA:NFL).find(x=>slug(x.name)===seg[1]);return t?seg[0]+'-'+t.id.toLowerCase()+'~'+seg[2]:seg[0]}
+  if(seg.length===2&&seg[0]==='nfl'&&seg[1]==='incentives')return 'nflinc';
   if(seg.length===3&&seg[0]==='nba'&&seg[1]==='player')return NBAP_BY_SLUG[seg[2]]?'nbap-'+seg[2]:'nba';
   if(seg.length===3&&seg[0]==='nfl'&&seg[1]==='player')return NFLP_BY_SLUG[seg[2]]?'nflp-'+seg[2]:'nfl';
   if(seg.length===2&&(seg[0]==='nba'||seg[0]==='nfl')){const t=(seg[0]==='nba'?NBA:NFL).find(x=>slug(x.name)===seg[1]||x.id.toLowerCase()===seg[1]);return t?seg[0]+'-'+t.id.toLowerCase():'home'}
@@ -1079,16 +1093,39 @@ function loadNflPlayers(ix){if(NFLPD[ix.tid]){return}fetch('/nfl/players/'+ix.ti
 /* plain-English versions of Over The Cap's contract labels */
 function dealLabel(h){const m=/^(.*?),\s*signed (\d{4})$/.exec(h||'');if(!m)return h;const ty={'UFA':'Free-agent deal','Extension':'Extension','Drafted':'Rookie deal','Rookie':'Rookie deal','UDFA':'Undrafted rookie deal','SFA':'Street free-agent deal','Practice':'Practice-squad deal','Franchise':'Franchise tag','Transition':'Transition tag','RFA':'Restricted free-agent tender','ERFA':'Exclusive-rights tender','Other':'Reworked deal','Restructure':'Reworked deal','Waiver':'Waiver claim'}[m[1]]||m[1];return `${ty}, signed ${m[2]}`}
 function faLabel(f){const m=/^(\d{4})\s*(.*)$/.exec(f||'');if(!m)return 'Free agent '+f;const k=m[2].trim();return k==='Void'?`Free agent in ${m[1]} (contract voids)`:k==='RFA'?`Restricted free agent in ${m[1]}`:k==='ERFA'?`Exclusive-rights free agent in ${m[1]}`:`Free agent in ${m[1]}`}
+const INC=DATA.nflInc||null;
+const fk=v=>v<1?'$'+Math.round(v*1000)+'K':fm(v,2);
+const incPct=x=>x.cur!=null&&x.thr?Math.max(0,Math.min(100,x.cur/x.thr*100)):null;
+const incNeed=x=>x.cur!=null&&x.thr?(x.thr-x.cur).toLocaleString('en-US',{maximumFractionDigits:1})+' to go':'';
+const incWho=(tid,n)=>{const p=NFLP_BY_KEY[tid+'|'+n];return p?`<a href="/nfl/player/${p.slug}">${esc(n)}</a>`:esc(n)};
+function incBox(tid,n){if(!INC)return '';const L=INC.items.filter(x=>x.tid===tid&&x.n===n),E=INC.earned.filter(x=>x.tid===tid&&x.n===n);if(!L.length&&!E.length)return '';
+  return `<div class="incbox"><h3>Incentives, 2026 season</h3><ul>${E.map(x=>`<li><b>Earned ${fk(x.amt)}</b>${x.req?': '+esc(x.req):''}</li>`).join('')}${L.map(x=>`<li><b>${fk(x.amt)}</b> for ${esc(x.req)}${x.cur!=null?`: ${x.cur.toLocaleString('en-US')} so far, ${incNeed(x)}`:''}${x.note?`. ${esc(x.note)}`:''} <span class="dim">(${esc(x.game)})</span></li>`).join('')}</ul><a class="tmore" href="/nfl/incentives">Every incentive in play</a></div>`}
+function viewNflInc(){if(!INC)return '<p>No incentive data yet.</p>';
+  const open=INC.items.filter(x=>x.status!=='earned'&&x.status!=='missed'),tot=open.reduce((a,x)=>a+x.amt,0),etot=INC.earned.reduce((a,x)=>a+x.amt,0);
+  const games=[...new Set(open.map(x=>x.game))];
+  const card=x=>{const pct=incPct(x),col=teamCol('nfl',x.tid),t=nflById[x.tid];return `<div class="inc" style="--team:${col}"><div class="who">${incWho(x.tid,x.n)} <span>${t?`<a href="/nfl/${slug(t.name)}">${esc(nick(t.name))}</a>`:x.tid}</span></div>
+    <div class="amt">${fk(x.amt)}</div><div class="req">for ${esc(x.req)}</div>
+    ${pct!=null?`<div class="bar" role="img" aria-label="${x.cur} of ${x.thr}"><i style="width:${pct.toFixed(1)}%"></i></div><div class="meta">${x.cur.toLocaleString('en-US')} of ${x.thr.toLocaleString('en-US')} · <span class="need">${incNeed(x)}</span></div>`:''}
+    ${x.note?`<div class="meta" style="margin-top:4px">${esc(x.note)}</div>`:''}${x.status==='pending'?'<div class="meta" style="margin-top:4px">Game played; result being checked</div>':''}</div>`};
+  return `<div class="crumb"><a href="/">Home</a> / <a href="/nfl">NFL</a> / Incentive Watch</div>
+  <h1>NFL incentive watch</h1>
+  <p class="story"><b>${fm(tot,2)}</b> in contract incentives is still in play for ${new Set(open.map(x=>x.tid+x.n)).size} players in ${INC.week}, and ${fm(etot,2)} has already been earned this season. Each card shows how close a player is and what he still needs.</p>
+  ${games.map(g=>`<h2>${esc(g)}</h2><div class="incg">${open.filter(x=>x.game===g).map(card).join('')}</div>`).join('')}
+  <h2>Already earned in 2026</h2>
+  <div class="tablewrap"><table class="tb"><thead><tr><th>Player</th><th>Team</th><th>Earned</th><th>For</th></tr></thead><tbody>${INC.earned.slice().sort((a,b)=>b.amt-a.amt).map(x=>`<tr><td>${incWho(x.tid,x.n)}</td><td>${esc(nick((nflById[x.tid]||{name:x.tid}).name))}</td><td>${fk(x.amt)}</td><td>${esc(x.req)||'<span class="dim">Not reported</span>'}</td></tr>`).join('')}</tbody></table></div>
+  <h2>How incentives hit the cap</h2><p class="story">Every incentive is labeled likely or not likely to be earned, based on whether the player reached the mark last season. Likely ones already count on this year's cap. If a not-likely incentive is earned, it's paid now and charged to the team's 2027 cap; if a likely one is missed, the team gets that money back as 2027 cap space.</p>
+  <p class="note">Incentive details from <a href="${INC.source.url}" rel="noopener">${esc(INC.source.name)}</a> (${INC.source.date}); stats as of ${INC.asof}. Only incentives reported publicly are listed.</p>`}
 function viewNflPlayer(ix){const t=nflById[ix.tid],col=teamCol('nfl',t.id),pl=NFLPD[ix.tid]&&NFLPD[ix.tid][ix.slug];
   const head=`<div class="crumb"><a href="/">Home</a> / <a href="/nfl">NFL</a> / <a href="${P('nfl-'+t.id.toLowerCase())}">${t.name}</a> / ${esc(ix.n)}</div>
   <div class="thead" style="${teamHead('nfl',t.id)}"><div><div class="kicker">${esc(ix.pos||'Player')} for the <a href="${P('nfl-'+t.id.toLowerCase())}">${t.name}</a>${pl&&pl.acc!=null?`, ${pl.acc} accrued season${pl.acc===1?'':'s'}`:''}</div><h1 class="tn">${esc(ix.n)}</h1></div>
   ${pl?`<div class="chips">${pl.hdr?`<span class="chip out">${esc(dealLabel(pl.hdr))}</span>`:''}${pl.fa?`<span class="chip out">${esc(faLabel(pl.fa))}</span>`:''}${pl.st&&pl.st!=='A'?`<span class="chip" style="--c:#dc2626">${esc(pl.st)}</span>`:''}</div>`:''}</div>`;
-  if(!pl)return head+`<div id="nflpBody"><p class="note">Loading contract…</p></div>`;
+  const incB=incBox(t.id,ix.n);
+  if(!pl)return head+incB+`<div id="nflpBody"><p class="note">Loading contract…</p></div>`;
   const Y=pl.yrs,cur=Y[0],real=Y.filter(y=>y[2]!=null),CA=pl.cash&&Object.keys(pl.cash).length?pl.cash:null;
   const f2=v=>v==null?'<span class="dim">Void</span>':fm(v,2);
   const sv=v=>`<span class="${v>0.05?'pos':v<-0.05?'neg':''}">${v<0?'−'+fm(-v,2):fm(v,2)}</span>`;
   const mates=NFLPI.filter(p=>p.tid===t.id&&p!==ix);
-  return head+`${moneyBar(Y.map(y=>[String(y[0]),y[6],y[2]==null]),col)}${tldr({sum:pl.sum})}
+  return head+incB+`${moneyBar(Y.map(y=>[String(y[0]),y[6],y[2]==null]),col)}${tldr({sum:pl.sum})}
   <div class="grid g4">
     <div class="stat"><div class="lab">2026 ${TM('cap_hit','cap hit')}</div><div class="val">${fm(cur[6])}</div><div class="sm">${(cur[6]/NFL_CAP*100).toFixed(1)}% of the cap</div></div>
     <div class="stat"><div class="lab">Contract</div><div class="val">${fm(pl.tv)}</div><div class="sm">${fm(pl.apy)} a year</div></div>
@@ -1201,7 +1238,7 @@ function teamDD(){for(const lg of ['nba','nfl']){const L=(lg==='nba'?NBA:NFL).sl
     L.sort((a,b)=>key(a).localeCompare(key(b))||a.name.localeCompare(b.name));const groups=[];L.forEach(t=>{const k=key(t);if(!groups.length||groups[groups.length-1][0]!==k)groups.push([k,[]]);groups[groups.length-1][1].push(t)});
     const lab=k=>lg==='nba'?k.replace(/^(\w+) /,''):k;
     const html=groups.map(([k,ts])=>`<div><div class="ddg">${esc(lab(k))}</div>${ts.map(t=>`<a href="/${lg}/${slug(t.name)}">${esc(t.name)}</a>`).join('')}</div>`).join('');
-    const d=$('#dd'+lg);if(d)d.innerHTML=html;const m=$('#m'+lg);if(m)m.innerHTML=L.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(t=>`<a href="/${lg}/${slug(t.name)}">${esc(t.name)}</a>`).join('')}}
+    const d=$('#dd'+lg);if(d)d.innerHTML=(lg==='nfl'&&DATA.nflInc?'<div><div class="ddg">Features</div><a href="/nfl/incentives">Incentive Watch</a></div>':'')+html;const m=$('#m'+lg);if(m)m.innerHTML=L.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(t=>`<a href="/${lg}/${slug(t.name)}">${esc(t.name)}</a>`).join('')}}
 teamDD();
 const HDR=document.querySelector('header.top'),MENU=$('#menu'),MB=$('#menuBtn');
 function closeMenu(){MENU.hidden=true;MB.setAttribute('aria-expanded','false')}
@@ -1227,9 +1264,9 @@ function route(){if(timer){clearInterval(timer);timer=null}{const ae=document.ac
   if(h.startsWith('nbap-')){player=NBAP_BY_SLUG[h.slice(5)];view=player?'nbaplayer':'nba'}
   else if(h.startsWith('nflp-')){player=NFLP_BY_SLUG[h.slice(5)];view=player?'nflplayer':'nfl'}
   else if(m){lg=m[1];team=(lg==='nba'?nbaById:nflById)[m[2].toUpperCase()];sub=m[3]||'';if(team&&sub==='dead-money'&&!team.dead.length)sub='';view=team?lg+'team':'home'}
-  else if(['nba','nfl','trade','deadline','compare','glossary','about','home'].includes(h))view=h;
+  else if(['nba','nfl','trade','deadline','compare','glossary','about','home','nflinc'].includes(h))view=h;
   document.body.className=view.startsWith('nba')||view==='trade'?'nba':view.startsWith('nfl')?'nfl':'';
-  const navKey=view==='nflplayer'?'nfl':view==='nbateam'||view==='nbaplayer'?'nba':view==='nflteam'?'nfl':view;$$('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===navKey));
+  const navKey=view==='nflplayer'||view==='nflinc'?'nfl':view==='nbateam'||view==='nbaplayer'?'nba':view==='nflteam'?'nfl':view;$$('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===navKey));
 
   const app=$('#app');
   if(view==='home'){app.innerHTML=viewHome();mountHome()}
@@ -1244,7 +1281,8 @@ function route(){if(timer){clearInterval(timer);timer=null}{const ae=document.ac
   else if(view==='compare'){app.innerHTML=viewCompare()}
   else if(view==='glossary'){app.innerHTML=viewGlossary()}
   else if(view==='about'){app.innerHTML=viewAbout()}
-  if(!team&&!player)document.title=({nba:'NBA Salary Cap 2026-27: All 30 Team Payrolls — Cap Mechanics',nfl:"NFL Salary Cap 2026: All 32 Teams' Cap Space — Cap Mechanics",trade:'NBA Trade Machine 2026-27 — Cap Mechanics',deadline:'NBA Trade Deadline Tracker 2027 — Cap Mechanics',compare:'NBA vs NFL Salary Cap Compared — Cap Mechanics',glossary:'Salary Cap Glossary: NBA & NFL Terms | Cap Mechanics',about:'About Cap Mechanics: Who Runs It and Our Sources'})[view]||'Cap Mechanics — NBA & NFL Salary Cap Explorer';
+  else if(view==='nflinc'){app.innerHTML=viewNflInc()}
+  if(!team&&!player)document.title=({nba:'NBA Salary Cap 2026-27: All 30 Team Payrolls — Cap Mechanics',nfl:"NFL Salary Cap 2026: All 32 Teams' Cap Space — Cap Mechanics",trade:'NBA Trade Machine 2026-27 — Cap Mechanics',deadline:'NBA Trade Deadline Tracker 2027 — Cap Mechanics',nflinc:'NFL Contract Incentives 2026: Who Can Cash In',compare:'NBA vs NFL Salary Cap Compared — Cap Mechanics',glossary:'Salary Cap Glossary: NBA & NFL Terms | Cap Mechanics',about:'About Cap Mechanics: Who Runs It and Our Sources'})[view]||'Cap Mechanics — NBA & NFL Salary Cap Explorer';
   $$('#app tr[data-team]').forEach(el=>el.onclick=e=>{if(!e.target.closest('a'))go(el.dataset.team)});
   scrollTo(0,0);
   /* Google's tag counts the first page view itself; the app reports only in-site navigation after that. */
