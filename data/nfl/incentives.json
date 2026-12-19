@@ -5,7 +5,8 @@
  "source": {
   "name": "Over The Cap, 2026 Incentives Watch, Week 15",
   "url": "https://overthecap.com/2026-incentives-watch-week-15",
-  "date": "2026-12-17"
+  "date": "2026-12-17",
+  "stats": "Game stats from ESPN box scores"
  },
  "items": [
   {
@@ -13,11 +14,11 @@
    "n": "Deebo Samuel",
    "amt": 0.5,
    "req": "803 scrimmage yards",
-   "cur": 700,
+   "cur": 704,
    "thr": 803,
    "game": "Weeks 16 to 18",
    "status": "open",
-   "note": "Not likely to be earned. 4 catches for 51 yards on Dec 17 before leaving with a shoulder injury (rushing yards not yet added)"
+   "note": "Not likely to be earned. 55 scrimmage yards on Dec 17 (4 for 51 receiving, 1 carry for 4) before leaving with a shoulder injury"
   },
   {
    "tid": "SF",
@@ -39,7 +40,7 @@
    "thr": 2,
    "game": "Weeks 16 to 18",
    "status": "open",
-   "note": "No sack or interception reported on Dec 17"
+   "note": "8 tackles, no sack or interception on Dec 17"
   },
   {
    "tid": "LAC",
@@ -50,7 +51,7 @@
    "thr": 2,
    "game": "Weeks 16 to 18",
    "status": "open",
-   "note": "No sack or interception reported on Dec 17"
+   "note": "8 tackles, no sack or interception on Dec 17"
   },
   {
    "tid": "SEA",
