@@ -14,7 +14,7 @@ Goal: keep `data/` current, publish only when `scripts/validate.py` passes.
 
 ## 2. Reach the sources
 WebFetch only opens URLs that appeared in a search result in the same session. Search first:
-- NBA: WebSearch `jjnba NBA salary cap sheets 2026-27 all 30 teams payroll` → use the `https://jjnba.com/` and `https://jjnba.com/trade/` results. After one jjnba.com page is fetched, team pages like `https://jjnba.com/team/chicago-bulls/` open too.
+- NBA: WebSearch (standard, `allowed_domains: ["jjnba.com"]`) `jjnba.com NBA salary cap sheets payroll all 30 teams luxury tax` → this returns `https://jjnba.com/`, `/trade/`, `/cba/`, `/repeater/` and `/frozen-picks/` (the older query returned only team pages, so fetching `/trade/` raised an unanswered permission prompt). Fetch only URLs that appeared in a search result; if `/trade/` is missing, search again before fetching it. After one jjnba.com page is fetched, team pages like `https://jjnba.com/team/chicago-bulls/` open too.
 - NFL: WebSearch `"overthecap.com/salary-cap-space"` → fetch the result URL (it may be `https://overthecap.com:443/salary-cap-space/`). Team pages `https://overthecap.com/salary-cap/<team-slug>` then open.
 If a source can't be reached, do not guess: skip that league, note it in the summary, and still publish the other league if it passes.
 
