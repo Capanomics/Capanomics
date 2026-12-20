@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-19",
+ "asof": "2026-12-20",
  "season": 2026,
  "week": "Week 15 (Dec 17 to 21)",
  "source": {
@@ -54,48 +54,15 @@
    "note": "8 tackles, no sack or interception on Dec 17"
   },
   {
-   "tid": "SEA",
-   "n": "Emanuel Wilson",
-   "amt": 0.25,
-   "req": "600 rushing yards",
-   "cur": 562,
-   "thr": 600,
-   "game": "Sat Dec 19",
-   "status": "open",
-   "note": ""
-  },
-  {
    "tid": "BUF",
    "n": "Amani Hooker",
    "amt": 0.25,
    "req": "6 interceptions",
    "cur": 5,
    "thr": 6,
-   "game": "Sat Dec 19",
+   "game": "Weeks 16 to 18",
    "status": "open",
-   "note": ""
-  },
-  {
-   "tid": "BUF",
-   "n": "Ty Johnson",
-   "amt": 0.125,
-   "req": "300 receiving yards",
-   "cur": 292,
-   "thr": 300,
-   "game": "Sat Dec 19",
-   "status": "open",
-   "note": ""
-  },
-  {
-   "tid": "BUF",
-   "n": "Tyler Bass",
-   "amt": 0.1,
-   "req": "125 points",
-   "cur": 118,
-   "thr": 125,
-   "game": "Sat Dec 19",
-   "status": "open",
-   "note": ""
+   "note": "No interception on Dec 19 vs Chicago"
   },
   {
    "tid": "IND",
@@ -330,6 +297,24 @@
   }
  ],
  "earned": [
+  {
+   "tid": "BUF",
+   "n": "Tyler Bass",
+   "amt": 0.1,
+   "req": "125 points: hit it Dec 19 with 8 points vs Chicago (126)"
+  },
+  {
+   "tid": "BUF",
+   "n": "Ty Johnson",
+   "amt": 0.125,
+   "req": "300 receiving yards: hit it Dec 19 with 24 yards vs Chicago (316)"
+  },
+  {
+   "tid": "SEA",
+   "n": "Emanuel Wilson",
+   "amt": 0.25,
+   "req": "600 rushing yards: hit it Dec 19 with 49 yards at Philadelphia (611)"
+  },
   {
    "tid": "MIN",
    "n": "T.J. Hockenson",
