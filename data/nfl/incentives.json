@@ -69,11 +69,11 @@
    "n": "Jonathan Taylor",
    "amt": 0.375,
    "req": "1,500 scrimmage yards",
-   "cur": 1320,
+   "cur": 1366,
    "thr": 1500,
-   "game": "Sun Dec 20, early",
+   "game": "Weeks 16 to 18",
    "status": "open",
-   "note": ""
+   "note": "46 scrimmage yards at Tennessee on Dec 20"
   },
   {
    "tid": "CAR",
@@ -84,62 +84,40 @@
    "thr": null,
    "game": "Sun Dec 20, early",
    "status": "open",
-   "note": "Needs a Panthers win and a Buccaneers loss"
-  },
-  {
-   "tid": "CAR",
-   "n": "Tommy Tremble",
-   "amt": 0.25,
-   "req": "40 receptions",
-   "cur": 36,
-   "thr": 40,
-   "game": "Sun Dec 20, early",
-   "status": "open",
-   "note": ""
-  },
-  {
-   "tid": "CAR",
-   "n": "Tommy Tremble",
-   "amt": 0.25,
-   "req": "400 receiving yards",
-   "cur": 377,
-   "thr": 400,
-   "game": "Sun Dec 20, early",
-   "status": "open",
-   "note": ""
+   "note": "Panthers beat Cincinnati 45-20; now needs a Buccaneers loss (Saints led 32-20 late, game in progress)"
   },
   {
    "tid": "BAL",
    "n": "Justice Hill",
    "amt": 0.25,
    "req": "500 rushing yards",
-   "cur": 438,
+   "cur": 469,
    "thr": 500,
    "game": "Sun Dec 20, early",
    "status": "open",
-   "note": ""
+   "note": "Game in progress (Ravens-Steelers in overtime): 31 rushing yards so far"
   },
   {
    "tid": "NYG",
    "n": "Isaiah Likely",
    "amt": 0.25,
    "req": "80 receptions",
-   "cur": 71,
+   "cur": 73,
    "thr": 80,
-   "game": "Sun Dec 20, early",
+   "game": "Weeks 16 to 18",
    "status": "open",
-   "note": ""
+   "note": "2 catches for 20 yards vs Cleveland on Dec 20"
   },
   {
    "tid": "NYG",
    "n": "Isaiah Likely",
    "amt": 0.25,
    "req": "850 receiving yards",
-   "cur": 763,
+   "cur": 783,
    "thr": 850,
-   "game": "Sun Dec 20, early",
+   "game": "Weeks 16 to 18",
    "status": "open",
-   "note": ""
+   "note": "2 catches for 20 yards vs Cleveland on Dec 20"
   },
   {
    "tid": "NYG",
@@ -148,20 +126,9 @@
    "req": "10 receiving touchdowns",
    "cur": 9,
    "thr": 10,
-   "game": "Sun Dec 20, early",
+   "game": "Weeks 16 to 18",
    "status": "open",
-   "note": "Another $150K if the Giants make the playoffs"
-  },
-  {
-   "tid": "TEN",
-   "n": "Tony Pollard",
-   "amt": 0.2,
-   "req": "1,100 rushing yards",
-   "cur": 980,
-   "thr": 1100,
-   "game": "Sun Dec 20, early",
-   "status": "open",
-   "note": ""
+   "note": "2 catches for 20 yards vs Cleveland on Dec 20. Another $150K if the Giants make the playoffs"
   },
   {
    "tid": "WAS",
@@ -170,9 +137,9 @@
    "req": "5 interceptions",
    "cur": 4,
    "thr": 5,
-   "game": "Sun Dec 20, early",
+   "game": "Weeks 16 to 18",
    "status": "open",
-   "note": ""
+   "note": "No interception vs Atlanta on Dec 20"
   },
   {
    "tid": "DEN",
@@ -297,6 +264,24 @@
   }
  ],
  "earned": [
+  {
+   "tid": "CAR",
+   "n": "Tommy Tremble",
+   "amt": 0.25,
+   "req": "40 receptions: hit it Dec 20 with 6 catches vs Cincinnati (42)"
+  },
+  {
+   "tid": "CAR",
+   "n": "Tommy Tremble",
+   "amt": 0.25,
+   "req": "400 receiving yards: hit it Dec 20 with 50 yards vs Cincinnati (427)"
+  },
+  {
+   "tid": "TEN",
+   "n": "Tony Pollard",
+   "amt": 0.2,
+   "req": "1,100 rushing yards: hit it Dec 20 with 143 yards vs Indianapolis (1,123)"
+  },
   {
    "tid": "BUF",
    "n": "Tyler Bass",
