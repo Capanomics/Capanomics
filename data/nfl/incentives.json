@@ -76,26 +76,15 @@
    "note": "46 scrimmage yards at Tennessee on Dec 20"
   },
   {
-   "tid": "CAR",
-   "n": "Chuba Hubbard",
-   "amt": 0.25,
-   "req": "Playoff berth (yardage part already met)",
-   "cur": null,
-   "thr": null,
-   "game": "Sun Dec 20, early",
-   "status": "open",
-   "note": "Panthers beat Cincinnati 45-20; now needs a Buccaneers loss (Saints led 32-20 late, game in progress)"
-  },
-  {
    "tid": "BAL",
    "n": "Justice Hill",
    "amt": 0.25,
    "req": "500 rushing yards",
    "cur": 469,
    "thr": 500,
-   "game": "Sun Dec 20, early",
+   "game": "Weeks 16 to 18",
    "status": "open",
-   "note": "Game in progress (Ravens-Steelers in overtime): 31 rushing yards so far"
+   "note": "31 rushing yards in the 13-13 tie at Pittsburgh on Dec 20"
   },
   {
    "tid": "NYG",
@@ -264,6 +253,12 @@
   }
  ],
  "earned": [
+  {
+   "tid": "CAR",
+   "n": "Chuba Hubbard",
+   "amt": 0.25,
+   "req": "Playoff bonus: Panthers beat Cincinnati 45-20 and the Buccaneers lost to New Orleans 32-20 on Dec 20, meeting the playoff condition"
+  },
   {
    "tid": "CAR",
    "n": "Tommy Tremble",
