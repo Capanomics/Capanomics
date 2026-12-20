@@ -2,7 +2,7 @@
 
 > NBA and NFL salary cap tracker for every team: payrolls, cap space, luxury tax and apron status, dead money, player contracts and plain-English explanations of the rules. Updated daily. Run by Ian Méndez.
 
-Numbers below are as of 2026-12-19. Every page on the site shows its own update date.
+Numbers below are as of 2026-12-20. Every page on the site shows its own update date.
 
 ## What the site covers
 
@@ -28,7 +28,7 @@ Numbers below are as of 2026-12-19. Every page on the site shows its own update 
 - [NBA vs NFL salary cap](https://www.capmechanics.com/compare): how a soft cap and a hard cap differ.
 - [About Cap Mechanics](https://www.capmechanics.com/about): who runs the site, sources and update schedule.
 
-## Current headlines (as of 2026-12-19)
+## Current headlines (as of 2026-12-20)
 
 - Highest NBA payroll: New York Knicks, $220.9M. Lowest: Memphis Grizzlies, $161.2M.
 - NBA teams over the luxury tax line: 13; above the second apron: 0.
