@@ -137,20 +137,9 @@
    "req": "3 interceptions",
    "cur": 2,
    "thr": 3,
-   "game": "Sun Dec 20, late",
+   "game": "Weeks 16 to 18",
    "status": "open",
-   "note": ""
-  },
-  {
-   "tid": "ARI",
-   "n": "Tyler Allgeier",
-   "amt": 0.25,
-   "req": "650 rushing yards",
-   "cur": 630,
-   "thr": 650,
-   "game": "Sun Dec 20, late",
-   "status": "open",
-   "note": ""
+   "note": "No interception at Las Vegas on Dec 20"
   },
   {
    "tid": "NYJ",
@@ -159,9 +148,9 @@
    "req": "6 sacks",
    "cur": 4.5,
    "thr": 6,
-   "game": "Sun Dec 20, late",
+   "game": "Weeks 16 to 18",
    "status": "open",
-   "note": ""
+   "note": "4 QB hits but no sack at Arizona on Dec 20"
   },
   {
    "tid": "DET",
@@ -170,9 +159,9 @@
    "req": "10 sacks",
    "cur": 9,
    "thr": 10,
-   "game": "Sun Dec 20, night",
+   "game": "Weeks 16 to 18",
    "status": "open",
-   "note": ""
+   "note": "No sack vs Minnesota on Dec 20"
   },
   {
    "tid": "DET",
@@ -190,33 +179,11 @@
    "n": "T.J. Hockenson",
    "amt": 0.2,
    "req": "6 total touchdowns",
-   "cur": 4,
+   "cur": 5,
    "thr": 6,
-   "game": "Sun Dec 20, night",
+   "game": "Weeks 16 to 18",
    "status": "open",
-   "note": ""
-  },
-  {
-   "tid": "MIN",
-   "n": "T.J. Hockenson",
-   "amt": 0.15,
-   "req": "600 receiving yards",
-   "cur": 572,
-   "thr": 600,
-   "game": "Sun Dec 20, night",
-   "status": "open",
-   "note": ""
-  },
-  {
-   "tid": "MIN",
-   "n": "T.J. Hockenson",
-   "amt": 0.15,
-   "req": "60 receptions",
-   "cur": 55,
-   "thr": 60,
-   "game": "Sun Dec 20, night",
-   "status": "open",
-   "note": ""
+   "note": "Scored vs Detroit on Dec 20, one more to go"
   },
   {
    "tid": "NE",
@@ -253,6 +220,24 @@
   }
  ],
  "earned": [
+  {
+   "tid": "ARI",
+   "n": "Tyler Allgeier",
+   "amt": 0.25,
+   "req": "650 rushing yards: 48 vs the Jets on Dec 20 took him to 678"
+  },
+  {
+   "tid": "MIN",
+   "n": "T.J. Hockenson",
+   "amt": 0.15,
+   "req": "600 receiving yards: 32 vs Detroit on Dec 20 took him to 604"
+  },
+  {
+   "tid": "MIN",
+   "n": "T.J. Hockenson",
+   "amt": 0.15,
+   "req": "60 receptions: 6 catches vs Detroit on Dec 20 took him to 61"
+  },
   {
    "tid": "CAR",
    "n": "Chuba Hubbard",
