@@ -2,13 +2,13 @@
 
 > NBA and NFL salary cap tracker for every team: payrolls, cap space, luxury tax and apron status, dead money, player contracts and plain-English explanations of the rules. Updated daily. Run by Ian Méndez.
 
-Numbers below are as of 2026-12-20. Every page on the site shows its own update date.
+Numbers below are as of 2026-12-21. Every page on the site shows its own update date.
 
 ## What the site covers
 
 - All 30 NBA teams for the 2026-27 season: payroll against the $164.961M salary cap, the $200.428M luxury tax line, the $209.015M first apron and the $221.686M second apron; hard caps, exceptions, tax bills and every contract.
 - All 32 NFL teams for 2026: cap space against the $301.2M cap, adjusted cap, dead cap, the full active roster's cap hits, 2027 cap space and effective cap space, and money committed through 2030.
-- 436 NBA player contract pages and 1752 NFL player contract pages, with cut, trade and waiver scenarios.
+- 436 NBA player contract pages and 1743 NFL player contract pages, with cut, trade and waiver scenarios.
 - Tools: an NBA trade machine that checks salary matching and apron rules, an NBA trade deadline tracker, and an NBA vs NFL cap comparison.
 
 ## Sources and updates
@@ -28,13 +28,13 @@ Numbers below are as of 2026-12-20. Every page on the site shows its own update 
 - [NBA vs NFL salary cap](https://www.capmechanics.com/compare): how a soft cap and a hard cap differ.
 - [About Cap Mechanics](https://www.capmechanics.com/about): who runs the site, sources and update schedule.
 
-## Current headlines (as of 2026-12-20)
+## Current headlines (as of 2026-12-21)
 
 - Highest NBA payroll: New York Knicks, $220.9M. Lowest: Memphis Grizzlies, $161.2M.
 - NBA teams over the luxury tax line: 13; above the second apron: 0.
-- Most NFL 2026 cap space: Tennessee Titans, $38.3M. Least: Kansas City Chiefs, $1.9M.
-- Most NFL dead cap: Miami Dolphins, $192.8M.
-- Most projected 2027 NFL effective cap space: Atlanta Falcons, $106.5M.
+- Most NFL 2026 cap space: Tennessee Titans, $38.4M. Least: Kansas City Chiefs, $1.7M.
+- Most NFL dead cap: Miami Dolphins, $193.5M.
+- Most projected 2027 NFL effective cap space: Atlanta Falcons, $106.2M.
 
 ## Answers by team
 
@@ -75,35 +75,35 @@ Each team page answers questions like "How much cap space do the Dolphins have?"
 
 ### NFL teams (2026 cap space)
 
-- [Arizona Cardinals salary cap](https://www.capmechanics.com/nfl/arizona-cardinals): $6.0M cap space, $110.0M dead cap.
-- [Atlanta Falcons salary cap](https://www.capmechanics.com/nfl/atlanta-falcons): $30.7M cap space, $81.4M dead cap.
-- [Baltimore Ravens salary cap](https://www.capmechanics.com/nfl/baltimore-ravens): $4.1M cap space, $23.8M dead cap.
-- [Buffalo Bills salary cap](https://www.capmechanics.com/nfl/buffalo-bills): $4.7M cap space, $52.2M dead cap.
-- [Carolina Panthers salary cap](https://www.capmechanics.com/nfl/carolina-panthers): $3.8M cap space, $30.3M dead cap.
-- [Chicago Bears salary cap](https://www.capmechanics.com/nfl/chicago-bears): $2.1M cap space, $30.4M dead cap.
+- [Arizona Cardinals salary cap](https://www.capmechanics.com/nfl/arizona-cardinals): $5.9M cap space, $110.0M dead cap.
+- [Atlanta Falcons salary cap](https://www.capmechanics.com/nfl/atlanta-falcons): $30.7M cap space, $82.0M dead cap.
+- [Baltimore Ravens salary cap](https://www.capmechanics.com/nfl/baltimore-ravens): $4.0M cap space, $23.8M dead cap.
+- [Buffalo Bills salary cap](https://www.capmechanics.com/nfl/buffalo-bills): $4.5M cap space, $52.3M dead cap.
+- [Carolina Panthers salary cap](https://www.capmechanics.com/nfl/carolina-panthers): $3.8M cap space, $30.5M dead cap.
+- [Chicago Bears salary cap](https://www.capmechanics.com/nfl/chicago-bears): $1.9M cap space, $31.0M dead cap.
 - [Cincinnati Bengals salary cap](https://www.capmechanics.com/nfl/cincinnati-bengals): $7.7M cap space, $14.5M dead cap.
-- [Cleveland Browns salary cap](https://www.capmechanics.com/nfl/cleveland-browns): $11.2M cap space, $123.0M dead cap.
+- [Cleveland Browns salary cap](https://www.capmechanics.com/nfl/cleveland-browns): $11.1M cap space, $123.0M dead cap.
 - [Dallas Cowboys salary cap](https://www.capmechanics.com/nfl/dallas-cowboys): $17.3M cap space, $53.1M dead cap.
-- [Denver Broncos salary cap](https://www.capmechanics.com/nfl/denver-broncos): $8.0M cap space, $15.3M dead cap.
-- [Detroit Lions salary cap](https://www.capmechanics.com/nfl/detroit-lions): $33.0M cap space, $35.1M dead cap.
-- [Green Bay Packers salary cap](https://www.capmechanics.com/nfl/green-bay-packers): $7.0M cap space, $51.3M dead cap.
+- [Denver Broncos salary cap](https://www.capmechanics.com/nfl/denver-broncos): $8.0M cap space, $15.4M dead cap.
+- [Detroit Lions salary cap](https://www.capmechanics.com/nfl/detroit-lions): $32.4M cap space, $35.3M dead cap.
+- [Green Bay Packers salary cap](https://www.capmechanics.com/nfl/green-bay-packers): $6.8M cap space, $51.4M dead cap.
 - [Houston Texans salary cap](https://www.capmechanics.com/nfl/houston-texans): $3.7M cap space, $77.8M dead cap.
-- [Indianapolis Colts salary cap](https://www.capmechanics.com/nfl/indianapolis-colts): $36.4M cap space, $76.4M dead cap.
-- [Jacksonville Jaguars salary cap](https://www.capmechanics.com/nfl/jacksonville-jaguars): $6.2M cap space, $63.3M dead cap.
-- [Kansas City Chiefs salary cap](https://www.capmechanics.com/nfl/kansas-city-chiefs): $1.9M cap space, $17.9M dead cap.
-- [Las Vegas Raiders salary cap](https://www.capmechanics.com/nfl/las-vegas-raiders): $8.8M cap space, $62.1M dead cap.
-- [Los Angeles Chargers salary cap](https://www.capmechanics.com/nfl/los-angeles-chargers): $24.9M cap space, $14.7M dead cap.
-- [Los Angeles Rams salary cap](https://www.capmechanics.com/nfl/los-angeles-rams): $2.4M cap space, $15.4M dead cap.
-- [Miami Dolphins salary cap](https://www.capmechanics.com/nfl/miami-dolphins): $2.3M cap space, $192.8M dead cap.
-- [Minnesota Vikings salary cap](https://www.capmechanics.com/nfl/minnesota-vikings): $6.6M cap space, $64.9M dead cap.
-- [New England Patriots salary cap](https://www.capmechanics.com/nfl/new-england-patriots): $10.8M cap space, $64.1M dead cap.
-- [New Orleans Saints salary cap](https://www.capmechanics.com/nfl/new-orleans-saints): $6.9M cap space, $129.5M dead cap.
-- [New York Giants salary cap](https://www.capmechanics.com/nfl/new-york-giants): $4.8M cap space, $50.2M dead cap.
-- [New York Jets salary cap](https://www.capmechanics.com/nfl/new-york-jets): $10.4M cap space, $120.2M dead cap.
-- [Philadelphia Eagles salary cap](https://www.capmechanics.com/nfl/philadelphia-eagles): $6.4M cap space, $95.2M dead cap.
-- [Pittsburgh Steelers salary cap](https://www.capmechanics.com/nfl/pittsburgh-steelers): $8.8M cap space, $48.3M dead cap.
+- [Indianapolis Colts salary cap](https://www.capmechanics.com/nfl/indianapolis-colts): $36.0M cap space, $76.8M dead cap.
+- [Jacksonville Jaguars salary cap](https://www.capmechanics.com/nfl/jacksonville-jaguars): $6.1M cap space, $63.3M dead cap.
+- [Kansas City Chiefs salary cap](https://www.capmechanics.com/nfl/kansas-city-chiefs): $1.7M cap space, $18.2M dead cap.
+- [Las Vegas Raiders salary cap](https://www.capmechanics.com/nfl/las-vegas-raiders): $8.7M cap space, $62.1M dead cap.
+- [Los Angeles Chargers salary cap](https://www.capmechanics.com/nfl/los-angeles-chargers): $25.1M cap space, $14.9M dead cap.
+- [Los Angeles Rams salary cap](https://www.capmechanics.com/nfl/los-angeles-rams): $2.0M cap space, $15.7M dead cap.
+- [Miami Dolphins salary cap](https://www.capmechanics.com/nfl/miami-dolphins): $2.5M cap space, $193.5M dead cap.
+- [Minnesota Vikings salary cap](https://www.capmechanics.com/nfl/minnesota-vikings): $6.2M cap space, $65.0M dead cap.
+- [New England Patriots salary cap](https://www.capmechanics.com/nfl/new-england-patriots): $10.6M cap space, $65.0M dead cap.
+- [New Orleans Saints salary cap](https://www.capmechanics.com/nfl/new-orleans-saints): $6.8M cap space, $129.6M dead cap.
+- [New York Giants salary cap](https://www.capmechanics.com/nfl/new-york-giants): $4.7M cap space, $50.4M dead cap.
+- [New York Jets salary cap](https://www.capmechanics.com/nfl/new-york-jets): $10.8M cap space, $121.0M dead cap.
+- [Philadelphia Eagles salary cap](https://www.capmechanics.com/nfl/philadelphia-eagles): $6.3M cap space, $95.0M dead cap.
+- [Pittsburgh Steelers salary cap](https://www.capmechanics.com/nfl/pittsburgh-steelers): $8.6M cap space, $48.6M dead cap.
 - [San Francisco 49ers salary cap](https://www.capmechanics.com/nfl/san-francisco-49ers): $30.2M cap space, $61.4M dead cap.
-- [Seattle Seahawks salary cap](https://www.capmechanics.com/nfl/seattle-seahawks): $11.6M cap space, $8.8M dead cap.
-- [Tampa Bay Buccaneers salary cap](https://www.capmechanics.com/nfl/tampa-bay-buccaneers): $15.5M cap space, $21.4M dead cap.
-- [Tennessee Titans salary cap](https://www.capmechanics.com/nfl/tennessee-titans): $38.3M cap space, $65.8M dead cap.
-- [Washington Commanders salary cap](https://www.capmechanics.com/nfl/washington-commanders): $22.8M cap space, $29.5M dead cap.
+- [Seattle Seahawks salary cap](https://www.capmechanics.com/nfl/seattle-seahawks): $11.5M cap space, $8.8M dead cap.
+- [Tampa Bay Buccaneers salary cap](https://www.capmechanics.com/nfl/tampa-bay-buccaneers): $15.3M cap space, $21.5M dead cap.
+- [Tennessee Titans salary cap](https://www.capmechanics.com/nfl/tennessee-titans): $38.4M cap space, $67.1M dead cap.
+- [Washington Commanders salary cap](https://www.capmechanics.com/nfl/washington-commanders): $22.6M cap space, $29.5M dead cap.
