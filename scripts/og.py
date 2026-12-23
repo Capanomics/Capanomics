@@ -89,6 +89,7 @@ def cards(DATA, T, NFLP, cols, slug, nba_tier):
     out.append(("/nfl", _page("#1d7a45", INK, "<div class='in'><div class='k'>2026 season</div><div class='big'>NFL salary cap</div>"
                 "<div class='sub'>Cap space, dead cap and 2027 projections for all 32 teams.</div></div>")))
     for p, title, sub in (("/trade", "NBA trade machine", "Check salary matching, apron limits and hard caps for any trade."),
+                          ("/nba/trades", "NBA trade tracker", "Every 2026-27 trade and what it did to both teams' payrolls and tax bills."),
                           ("/nfl/2027-cap-space", "NFL cap space 2027", "Every team's projected room, plus the cuts, restructures and free agents that change it."),
                           ("/nfl/incentives", "NFL incentive watch", "Who can still cash in on contract bonuses this week, and how close they are."),
                           ("/deadline", "NBA trade deadline", "Feb 11, 2027: who's near the tax line, who's hard-capped, what's expiring."),

@@ -1,0 +1,19 @@
+{
+ "season": "2026-27",
+ "asof": "2026-12-23",
+ "source": {"name": "NBA.com, 2026-27 NBA trade tracker", "url": "https://www.nba.com/news/2026-27-nba-trade-tracker"},
+ "trades": [
+  {"date": "2026-12-16", "title": "Nuggets trade Aaron Gordon to the Clippers",
+   "teams": [{"id": "DEN", "in": ["Rui Hachimura", "Derrick Jones Jr.", "Kris Dunn"], "other": []},
+             {"id": "LAC", "in": ["Aaron Gordon", "Zeke Nnaji"], "other": ["2031 first-round pick (via Cleveland)", "2032 second-round pick (via Sacramento)"]}]},
+  {"date": "2026-12-11", "title": "Nets send Michael Porter Jr. to the Pelicans",
+   "teams": [{"id": "NOP", "in": ["Michael Porter Jr.", "Terance Mann"], "other": ["2027 first-round pick (top-16 protected)", "2029 first-round pick", "2027 second-round pick", "2028 second-round pick"]},
+             {"id": "BKN", "in": ["Trey Murphy III", "Jordan Poole"], "other": []}]},
+  {"date": "2026-12-03", "title": "Suns trade Jalen Green to the Pelicans for Dejounte Murray",
+   "teams": [{"id": "PHX", "in": ["Dejounte Murray"], "other": ["Future second-round pick", "Future second-round pick swap"]},
+             {"id": "NOP", "in": ["Jalen Green"], "other": []}]},
+  {"date": "2026-11-08", "title": "Thunder get Nique Clifford from the Kings",
+   "teams": [{"id": "OKC", "in": ["Nique Clifford"], "other": []},
+             {"id": "SAC", "in": [], "other": ["2028 second-round pick (via Utah)", "2030 second-round pick (via Minnesota)"]}]}
+ ]
+}

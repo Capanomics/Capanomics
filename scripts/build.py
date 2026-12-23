@@ -42,6 +42,9 @@ DATA = add_explainers(json.load(open(os.path.join(ROOT, "data.json"))), T, M)
 _incp = os.path.join(ROOT, "data", "nfl", "incentives.json")
 if os.path.exists(_incp):
     DATA["nflInc"] = json.load(open(_incp))
+_trp = os.path.join(ROOT, "data", "nba", "trades.json")
+if os.path.exists(_trp):
+    DATA["nbaTrades"] = json.load(open(_trp))
 # Player summaries are big; keep them out of the inlined data and serve them as a separate file.
 PSUM = {p["slug"]: p.pop("sum") for p in DATA["nbaPlayers"]}
 # NFL player details are served per team (loaded on demand); the inlined data keeps only an index.
@@ -209,7 +212,7 @@ if DATA.get("nflInc"):
     _inc = DATA["nflInc"]
     _open = [x for x in _inc["items"] if x["status"] not in ("earned", "missed")]
     pages.append(("/nfl/incentives", "NFL Contract Incentives 2026: Who Can Cash In",
-                  clip(f"NFL incentive watch: ${sum(x['amt'] for x in _open):.1f}M in contract bonuses still in play heading into {_inc['week']}, "
+                  clip(f"NFL incentive watch: ${sum(x['amt'] for x in _open if not x.get('esc')):.1f}M in contract bonuses still in play heading into {_inc['week']}, "
                        f"with how close each player is and what he needs. Updated {_inc['asof']}."),
                   "<h1>NFL incentive watch</h1>" + ul(f"{H.escape(x['n'])}: {m(x['amt'])} for {H.escape(x['req'])}" for x in _open),
                   "nfl/incentives.html"))
@@ -225,6 +228,13 @@ LD["/nfl/2027-cap-space"] = [{"@type": "FAQPage", "mainEntity": [{"@type": "Ques
     ("What is the NFL salary cap for 2027?", "It's projected at $327M per team, up from $301.2M in 2026. The league sets the official number shortly before the league year starts in March."),
     ("Which NFL team has the most cap space in 2027?", f"The {_r27[0]['name']}, with {m(_r27[0]['eff27'])} of effective space projected, followed by the {_r27[1]['name']} ({m(_r27[1]['eff27'])}) and {_r27[2]['name']} ({m(_r27[2]['eff27'])})."),
     ("What is effective cap space?", "Cap space minus the cost of filling out a 51-man offseason roster and signing the draft class. It's what a team can actually spend in free agency.")]]}, ORG]
+if DATA.get("nbaTrades"):
+    _tr = DATA["nbaTrades"]
+    pages.append(("/nba/trades", "NBA Trade Tracker 2026-27: Every Trade's Cap Impact",
+                  clip(f"Every official 2026-27 NBA trade ({len(_tr['trades'])} so far) and what it did to each team's payroll, "
+                       f"luxury tax and apron status before the Feb 11, 2027 deadline. Updated {_tr['asof']}."),
+                  "<h1>NBA trade tracker 2026-27</h1>" + ul(f"{H.escape(x['title'])} ({x['date']})" for x in _tr["trades"]),
+                  "nba/trades.html"))
 pages.append(("/deadline", "NBA Trade Deadline Tracker 2027 — Cap Mechanics",
               "Countdown to the Feb 11, 2027 NBA trade deadline, with every team near the luxury tax line, hard-capped teams and the biggest expiring contracts.",
               "<h1>NBA trade deadline tracker</h1>", "deadline.html"))
