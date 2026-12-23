@@ -50,7 +50,7 @@ if os.path.exists(_trp):
 PSUM = {p["slug"]: p.pop("sum") for p in DATA["nbaPlayers"]}
 # NFL player details are served per team (loaded on demand); the inlined data keeps only an index.
 NFLP = DATA.pop("nflPlayers", [])
-DATA["nflPIndex"] = [{"n": p["n"], "slug": p["slug"], "tid": p["tid"], "pos": p.get("pos")} for p in NFLP]
+DATA["nflPIndex"] = [dict({"n": p["n"], "slug": p["slug"], "tid": p["tid"], "pos": p.get("pos")}, **({"same": p["same"]} if p.get("same") else {})) for p in NFLP]
 
 
 def _nfl27():

@@ -11,6 +11,12 @@ Ian's running list of features and fixes. Newest decisions win; keep it short. E
 3. **Methodology page + rule citations.** One page on sources (JJNBA, Over The Cap, league memos), update timing and edge cases (negative OTC cash stored as blank, stale OTC copies, parked players). Add a one-line rule source under each explainer (CBA article/section, or the league memo with its date), every citation checked against the actual 2020 NFL / 2023 NBA CBA text, never from memory. Show Ian the explainer-to-rule list before editing the site.
 4. **Incentive Watch: SHIPPED 12/19** (/nfl/incentives; data/nfl/incentives.json, filled by hand from Over The Cap's weekly Incentives Watch, credited on the page; player pages show a dropdown box). Next: update results after each week (Thu/Sun/Mon games), widen coverage after the usage reset, NBA bonuses later. Original plan: Notable contracts only (about the top 50 across both leagues): threshold, likely/unlikely label (based on the prior season, per each CBA), progress, and the cap effect if hit. NBA twist worth explaining: unlikely bonuses count toward the aprons.
 
+## Proposed 12/23 (Ian to confirm order)
+1. 2027 NFL free agents by position (league page plus one per position).
+2. "Fix your team's cap" simulator: cut / restructure to get under the 2027 cap, shareable link.
+3. Embeddable team cap charts that link back (search ranking needs links from other sites).
+4. Highest-paid players by position, both leagues.
+
 ## Later
 
 - NBA offseason detail (July): cap holds by Bird status, incomplete roster charges, base year compensation, stretch-provision schedules, poison pill.
@@ -23,9 +29,8 @@ Ian's running list of features and fixes. Newest decisions win; keep it short. E
 ## Data fixes
 
 - Existing entries with the option bonus payment stored in "other" (TB Luke Goedeke, Cade Otton; maybe more on WAS / TB / ATL / NO). Fix by hand at a usage reset.
-- Byron Murphy (MIN) blocked by a duplicate player slug with SEA's Byron Murphy; needs site code.
 - NBA careers parked (Basketball-Reference has no 2025-26 line): find another source; 36 of them are only one season behind.
-- NFL parked players (data/nfl/_players_parked.json): Ian's list for manual fixes after the rollout.
+- NFL: missing players, shared names and the cash backfill were done 12/23 from OTC's live pages in Chrome; 6 players still lack cash (contracts changed that day; the daily run picks them up).
 
 ## Watch
 

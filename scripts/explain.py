@@ -447,6 +447,17 @@ def nfl_players(data):
             rec = dict(p, n=row[0], tid=tid, slug=pslug(row[0]), st=row[5])
             rec["sum"] = nfl_player_summary(rec, t)
             out.append(rec)
+    # Players who share a name: the biggest 2026 cap hit keeps the plain address, the others get the team added.
+    same = {}
+    for rec in out:
+        same.setdefault(rec["slug"], []).append(rec)
+    for sl, grp in same.items():
+        if len(grp) > 1:
+            grp.sort(key=lambda r: -(next((y[6] for y in r["yrs"] if y[0] == 2026), 0) or 0))
+            for r in grp[1:]:
+                r["slug"] = f"{sl}-{r['tid'].lower()}"
+            for r in grp:
+                r["same"] = [[o["slug"], o["tid"], o.get("pos")] for o in grp if o is not r]
     return out
 
 

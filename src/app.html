@@ -1232,7 +1232,7 @@ function viewNflPlayer(ix){const t=nflById[ix.tid],col=teamCol('nfl',t.id),pl=NF
   const head=`<div class="crumb"><a href="/">Home</a> / <a href="/nfl">NFL</a> / <a href="${P('nfl-'+t.id.toLowerCase())}">${t.name}</a> / ${esc(ix.n)}</div>
   <div class="thead" style="${teamHead('nfl',t.id)}"><div><div class="kicker">${esc(ix.pos||'Player')} for the <a href="${P('nfl-'+t.id.toLowerCase())}">${t.name}</a>${pl&&pl.acc!=null?`, ${pl.acc} accrued season${pl.acc===1?'':'s'}`:''}</div><h1 class="tn">${esc(ix.n)}</h1></div>
   ${pl?`<div class="chips">${pl.hdr?`<span class="chip out">${esc(dealLabel(pl.hdr))}</span>`:''}${pl.fa?`<span class="chip out">${esc(faLabel(pl.fa))}</span>`:''}${pl.st&&pl.st!=='A'?`<span class="chip" style="--c:#dc2626">${esc(pl.st)}</span>`:''}</div>`:''}</div>`;
-  const incB=incBox(t.id,ix.n);
+  const incB=(ix.same?`<p class="note">Looking for a different ${esc(ix.n)}? See ${ix.same.map(([sl,tid,pos])=>`<a href="/nfl/player/${sl}">${esc(ix.n)}, ${esc(nick(nflById[tid].name))}${pos?' '+esc(pos):''}</a>`).join(' or ')}.</p>`:'')+incBox(t.id,ix.n);
   if(!pl)return head+incB+`<div id="nflpBody"><p class="note">Loading contract…</p></div>`;
   const Y=pl.yrs,cur=Y[0],real=Y.filter(y=>y[2]!=null),CA=pl.cash&&Object.keys(pl.cash).length?pl.cash:null;
   const f2=v=>v==null?'<span class="dim">Void</span>':fm(v,2);
