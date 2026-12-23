@@ -86,6 +86,34 @@ def _nfl27():
 
 
 DATA["nfl27"] = _nfl27()
+# 2027 NFL free agents: [slug, plural, OTC position codes]
+FA_POS = [["quarterbacks", "Quarterbacks", ["QB"]], ["running-backs", "Running backs", ["RB", "FB"]], ["wide-receivers", "Wide receivers", ["WR"]],
+          ["tight-ends", "Tight ends", ["TE"]], ["offensive-linemen", "Offensive linemen", ["LT", "LG", "C", "RG", "RT", "T", "G", "OL"]],
+          ["edge-rushers", "Edge rushers", ["EDGE", "ED"]], ["defensive-tackles", "Defensive tackles", ["IDL", "DT", "DL"]],
+          ["linebackers", "Linebackers", ["LB"]], ["cornerbacks", "Cornerbacks", ["CB"]], ["safeties", "Safeties", ["S"]],
+          ["specialists", "Kickers and punters", ["K", "P", "LS"]]]
+
+
+def _nfl_fa():
+    """Every tracked contract that ends after 2026: [name, team, pos, age in 2027, APY, 2026 cap hit, type, void dead cap]."""
+    out, seen = [], set()
+    for p in NFLP:
+        fa = p.get("fa") or ""
+        if not fa.startswith("2027") or p.get("url") in seen:
+            continue
+        seen.add(p.get("url"))
+        y26 = next((y for y in p["yrs"] if y[0] == 2026), None)
+        y27 = next((y for y in p["yrs"] if y[0] == 2027), None)
+        kind = "ERFA" if "ERFA" in fa else "RFA" if "RFA" in fa else "UFA"
+        vd = round(y27[6], 2) if y27 and y27[2] is None and (y27[6] or 0) > 0.05 else 0
+        out.append([p["n"], p["tid"], p.get("pos") or "", (y26[1] + 1) if y26 and y26[1] else None, p.get("apy") or 0,
+                    round(y26[6], 2) if y26 else None, kind, vd])
+    out.sort(key=lambda r: (-r[4], -(r[5] or 0)))
+    return out
+
+
+DATA["nflFA"], DATA["faPos"] = _nfl_fa(), FA_POS
+assert all(any(r[2] in c for _, _, c in FA_POS) for r in DATA["nflFA"]), [r for r in DATA["nflFA"] if not any(r[2] in c for _, _, c in FA_POS)][:5]
 attach_writeups(DATA, T, NFLP, ROOT)
 data_txt = json.dumps(DATA, separators=(",", ":"), ensure_ascii=False)
 # The league data and the app code are shared by every page, so they live in two files the
@@ -223,6 +251,25 @@ if DATA.get("nflInc"):
                        f"with how close each player is and what he needs. Updated {_inc['asof']}."),
                   "<h1>NFL incentive watch</h1>" + ul(f"{H.escape(x['n'])}: {m(x['amt'])} for {H.escape(x['req'])}" for x in _open),
                   "nfl/incentives.html"))
+_nm = {t["id"]: t["name"] for t in DATA["nfl"]}
+_fali = lambda rows: ul(f"{H.escape(r[0])}, {r[2]}, {H.escape(_nm[r[1]])} — {m(r[4])} a year on his current deal" for r in rows)
+_FA = DATA["nflFA"]
+pages.append(("/nfl/free-agents", "2027 NFL Free Agents: Full List by Position",
+              clip(f"All {len(_FA)} NFL players we track with contracts ending after the 2026 season, by position and team, with age, average pay and "
+                   f"free agent type. Updated {asof}."),
+              "<h1>2027 NFL free agents</h1>" + ul(f'<a href="/nfl/free-agents/{sl}">{lab}</a>' for sl, lab, _ in FA_POS) + _fali(_FA[:50]),
+              "nfl/free-agents.html"))
+for _sl, _lab, _cs in FA_POS:
+    _rows = [r for r in _FA if r[2] in _cs]
+    pages.append((f"/nfl/free-agents/{_sl}", f"2027 NFL Free Agent {_lab if _sl != 'specialists' else 'Kickers & Punters'}: Full List",
+                  clip(f"{len(_rows)} {_lab.lower()} set for 2027 NFL free agency, led by {', '.join(r[0] for r in _rows[:3])}. Age, average pay, "
+                       f"cap hit and free agent type. Updated {asof}."),
+                  f"<h1>2027 NFL free agent {_lab.lower()}</h1>" + _fali(_rows), f"nfl/free-agents/{_sl}.html"))
+pages.append(("/nfl/cap-mechanic", "Be a Cap Mechanic: Fix Your NFL Team's 2027 Cap",
+              clip("Free NFL salary cap simulator. Pick a team, cut, trade, restructure and re-sign players, see 2027 cap space change live, and share your plan."),
+              "<h1>Be a Cap Mechanic</h1><p>Pick a team and fix its 2027 salary cap: cut, trade, restructure and re-sign players, then share your plan.</p>"
+              + ul(f"{H.escape(t['name'])} — {m(t['eff27'])} effective 2027 cap space" for t in sorted(DATA["nfl"], key=lambda t: t["eff27"])),
+              "nfl/cap-mechanic.html"))
 _r27 = sorted(DATA["nfl"], key=lambda t: -t["eff27"])
 _over27 = [t for t in _r27 if t["eff27"] < 0]
 pages.append(("/nfl/2027-cap-space", "NFL Cap Space 2027: All 32 Teams Ranked — Cap Mechanics",
@@ -408,6 +455,7 @@ OG = build_og(PUB, ROOT, DATA, T, NFLP, open(os.path.join(ROOT, "src", "app.html
 OG_ALIAS = {f"/nba/player/{p['slug']}": f"/nba/{slug(nba_by_id[p['tid']]['name'])}" for p in DATA["nbaPlayers"]}
 OG_ALIAS.update({f"/nfl/player/{p['slug']}": f"/nfl/{slug(nfl_by_id[p['tid']]['name'])}" for p in NFLP})
 OG_ALIAS.update({_p: _tp for _p, (_tp, _) in SUBPAGE.items()})
+OG_ALIAS.update({f"/nfl/free-agents/{x[0]}": "/nfl/free-agents" for x in FA_POS})
 # Player pages for players no longer in the data are removed, so old numbers are never served.
 _keep = {os.path.join(PUB, p[4]) for p in pages}
 for _d in ("nba/player", "nfl/player"):

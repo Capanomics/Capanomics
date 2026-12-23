@@ -12,8 +12,8 @@ Ian's running list of features and fixes. Newest decisions win; keep it short. E
 4. **Incentive Watch: SHIPPED 12/19** (/nfl/incentives; data/nfl/incentives.json, filled by hand from Over The Cap's weekly Incentives Watch, credited on the page; player pages show a dropdown box). Next: update results after each week (Thu/Sun/Mon games), widen coverage after the usage reset, NBA bonuses later. Original plan: Notable contracts only (about the top 50 across both leagues): threshold, likely/unlikely label (based on the prior season, per each CBA), progress, and the cap effect if hit. NBA twist worth explaining: unlikely bonuses count toward the aprons.
 
 ## Proposed 12/23 (Ian to confirm order)
-1. 2027 NFL free agents by position (league page plus one per position).
-2. "Fix your team's cap" simulator: cut / restructure to get under the 2027 cap, shareable link.
+1. 2027 NFL free agents by position: built 12/23.
+2. Be a Cap Mechanic simulator: built 12/23. Later ideas: extensions, void years, signing other teams' free agents, a share image per plan.
 3. Embeddable team cap charts that link back (search ranking needs links from other sites).
 4. Highest-paid players by position, both leagues.
 
