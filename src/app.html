@@ -1111,7 +1111,7 @@ const incNeed=x=>x.cur!=null&&x.thr?(x.thr-x.cur).toLocaleString('en-US',{maximu
 const incWho=(tid,n)=>{const p=NFLP_BY_KEY[tid+'|'+n];return p?`<a href="/nfl/player/${p.slug}">${esc(n)}</a>`:esc(n)};
 function incBox(tid,n){if(!INC)return '';const L=INC.items.filter(x=>x.tid===tid&&x.n===n),E=INC.earned.filter(x=>x.tid===tid&&x.n===n);if(!L.length&&!E.length)return '';
   const inPlay=L.filter(x=>x.status!=='earned'&&x.status!=='missed').reduce((a,x)=>a+x.amt,0),earned=E.reduce((a,x)=>a+x.amt,0);
-  const row=(x,done)=>{const pct=done?100:incPct(x);return `<div class="ibr"><div>${done?`<b>Earned ${fk(x.amt)}</b>${x.req?': '+esc(x.req):''}`:`<b>${fk(x.amt)}</b> for ${esc(x.req)}${x.cur!=null?`: ${x.cur.toLocaleString('en-US')} so far, ${incNeed(x)}`:''}${x.note?`. ${esc(x.note)}`:''} <span class="dim">(${esc(x.game)})</span>`}</div>${pct!=null?`<div class="ibar${done?' done':''}"><i style="width:${pct.toFixed(1)}%"></i></div>`:''}</div>`};
+  const row=(x,done)=>{const pct=done?100:incPct(x);return `<div class="ibr"><div>${done?`<b>Earned ${fk(x.amt)}</b>${x.req?': '+esc(x.req):''}`:`<b>${fk(x.amt)}</b> for ${esc(x.req)}${x.cur!=null?`: ${x.cur.toLocaleString('en-US')} so far, ${incNeed(x)}`:''}${x.note?`. ${esc(x.note)}`:''} <span class="dim">(next chance: ${esc(x.game)})</span>`}</div>${pct!=null?`<div class="ibar${done?' done':''}"><i style="width:${pct.toFixed(1)}%"></i></div>`:''}</div>`};
   return `<details class="incbox"><summary><b>Incentives, 2026 season</b><span>${earned?`${fk(earned)} earned`:''}${earned&&inPlay?' · ':''}${inPlay?`${fk(inPlay)} still in play`:''}</span></summary>
   <div class="ibody">${E.map(x=>row(x,true)).join('')}${L.map(x=>row(x,false)).join('')}<a class="tmore" href="/nfl/incentives">Every incentive in play</a></div></details>`}
 function viewNflInc(){if(!INC)return '<p>No incentive data yet.</p>';
@@ -1123,8 +1123,9 @@ function viewNflInc(){if(!INC)return '<p>No incentive data yet.</p>';
     ${x.note?`<div class="meta" style="margin-top:4px">${esc(x.note)}</div>`:''}${x.status==='pending'?'<div class="meta" style="margin-top:4px">Game played; result being checked</div>':''}</div>`};
   return `<div class="crumb"><a href="/">Home</a> / <a href="/nfl">NFL</a> / Incentive Watch</div>
   <h1>NFL incentive watch</h1>
-  <p class="story"><b>${fm(tot,2)}</b> in contract incentives is still in play for ${new Set(open.map(x=>x.tid+x.n)).size} players in ${INC.week}, and ${fm(etot,2)} has already been earned this season. Each card shows how close a player is and what he still needs.</p>
-  ${games.map(g=>`<h2>${esc(g)}</h2><div class="incg">${open.filter(x=>x.game===g).map(card).join('')}</div>`).join('')}
+  <p class="story"><b>${fm(tot,2)}</b> in contract incentives is still in play for ${new Set(open.map(x=>x.tid+x.n)).size} players heading into ${INC.week}, and ${fm(etot,2)} has already been earned this season. Each card shows how close a player is and what he still needs.</p>
+  <p class="note">Most incentives are season totals: anything not reached in one game carries over to the next, through the end of the regular season. The heading shows each player's next chance.</p>
+  ${games.map(g=>`<h2>Next chance: ${esc(g)}</h2><div class="incg">${open.filter(x=>x.game===g).map(card).join('')}</div>`).join('')}
   <h2>Already earned in 2026</h2>
   <div class="tablewrap"><table class="tb"><thead><tr><th>Player</th><th>Team</th><th>Earned</th><th>For</th></tr></thead><tbody>${INC.earned.slice().sort((a,b)=>b.amt-a.amt).map(x=>`<tr><td>${incWho(x.tid,x.n)}</td><td>${esc(nick((nflById[x.tid]||{name:x.tid}).name))}</td><td>${fk(x.amt)}</td><td>${esc(x.req)||'<span class="dim">Not reported</span>'}</td></tr>`).join('')}</tbody></table></div>
   <h2>How incentives hit the cap</h2><p class="story">Every incentive is labeled likely or not likely to be earned, based on whether the player reached the mark last season. Likely ones already count on this year's cap. If a not-likely incentive is earned, it's paid now and charged to the team's 2027 cap; if a likely one is missed, the team gets that money back as 2027 cap space.</p>

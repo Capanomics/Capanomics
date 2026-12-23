@@ -174,7 +174,7 @@ if DATA.get("nflInc"):
     _inc = DATA["nflInc"]
     _open = [x for x in _inc["items"] if x["status"] not in ("earned", "missed")]
     pages.append(("/nfl/incentives", "NFL Contract Incentives 2026: Who Can Cash In",
-                  clip(f"NFL incentive watch: ${sum(x['amt'] for x in _open):.1f}M in contract bonuses still in play in {_inc['week']}, "
+                  clip(f"NFL incentive watch: ${sum(x['amt'] for x in _open):.1f}M in contract bonuses still in play heading into {_inc['week']}, "
                        f"with how close each player is and what he needs. Updated {_inc['asof']}."),
                   "<h1>NFL incentive watch</h1>" + ul(f"{H.escape(x['n'])}: {m(x['amt'])} for {H.escape(x['req'])}" for x in _open),
                   "nfl/incentives.html"))

@@ -1,7 +1,7 @@
 {
- "asof": "2026-12-20",
+ "asof": "2026-12-23",
  "season": 2026,
- "week": "Week 15 (Dec 17 to 21)",
+ "week": "Week 16",
  "source": {
   "name": "Over The Cap, 2026 Incentives Watch, Week 15",
   "url": "https://overthecap.com/2026-incentives-watch-week-15",
@@ -16,7 +16,7 @@
    "req": "803 scrimmage yards",
    "cur": 704,
    "thr": 803,
-   "game": "Weeks 16 to 18",
+   "game": "Week 16",
    "status": "open",
    "note": "Not likely to be earned. 55 scrimmage yards on Dec 17 (4 for 51 receiving, 1 carry for 4) before leaving with a shoulder injury"
   },
@@ -27,7 +27,7 @@
    "req": "7 total touchdowns",
    "cur": 5,
    "thr": 7,
-   "game": "Weeks 16 to 18",
+   "game": "Week 16",
    "status": "open",
    "note": "No touchdown on Dec 17; left with a shoulder injury"
   },
@@ -38,7 +38,7 @@
    "req": "2 interceptions",
    "cur": 1,
    "thr": 2,
-   "game": "Weeks 16 to 18",
+   "game": "Week 16",
    "status": "open",
    "note": "8 tackles, no sack or interception on Dec 17"
   },
@@ -49,7 +49,7 @@
    "req": "2 sacks",
    "cur": 1,
    "thr": 2,
-   "game": "Weeks 16 to 18",
+   "game": "Week 16",
    "status": "open",
    "note": "8 tackles, no sack or interception on Dec 17"
   },
@@ -60,7 +60,7 @@
    "req": "6 interceptions",
    "cur": 5,
    "thr": 6,
-   "game": "Weeks 16 to 18",
+   "game": "Week 16",
    "status": "open",
    "note": "No interception on Dec 19 vs Chicago"
   },
@@ -71,7 +71,7 @@
    "req": "1,500 scrimmage yards",
    "cur": 1366,
    "thr": 1500,
-   "game": "Weeks 16 to 18",
+   "game": "Week 16",
    "status": "open",
    "note": "46 scrimmage yards at Tennessee on Dec 20"
   },
@@ -82,7 +82,7 @@
    "req": "500 rushing yards",
    "cur": 469,
    "thr": 500,
-   "game": "Weeks 16 to 18",
+   "game": "Week 16",
    "status": "open",
    "note": "31 rushing yards in the 13-13 tie at Pittsburgh on Dec 20"
   },
@@ -93,7 +93,7 @@
    "req": "80 receptions",
    "cur": 73,
    "thr": 80,
-   "game": "Weeks 16 to 18",
+   "game": "Week 16",
    "status": "open",
    "note": "2 catches for 20 yards vs Cleveland on Dec 20"
   },
@@ -104,7 +104,7 @@
    "req": "850 receiving yards",
    "cur": 783,
    "thr": 850,
-   "game": "Weeks 16 to 18",
+   "game": "Week 16",
    "status": "open",
    "note": "2 catches for 20 yards vs Cleveland on Dec 20"
   },
@@ -115,7 +115,7 @@
    "req": "10 receiving touchdowns",
    "cur": 9,
    "thr": 10,
-   "game": "Weeks 16 to 18",
+   "game": "Week 16",
    "status": "open",
    "note": "2 catches for 20 yards vs Cleveland on Dec 20. Another $150K if the Giants make the playoffs"
   },
@@ -126,7 +126,7 @@
    "req": "5 interceptions",
    "cur": 4,
    "thr": 5,
-   "game": "Weeks 16 to 18",
+   "game": "Week 16",
    "status": "open",
    "note": "No interception vs Atlanta on Dec 20"
   },
@@ -137,7 +137,7 @@
    "req": "3 interceptions",
    "cur": 2,
    "thr": 3,
-   "game": "Weeks 16 to 18",
+   "game": "Week 16",
    "status": "open",
    "note": "No interception at Las Vegas on Dec 20"
   },
@@ -148,7 +148,7 @@
    "req": "6 sacks",
    "cur": 4.5,
    "thr": 6,
-   "game": "Weeks 16 to 18",
+   "game": "Week 16",
    "status": "open",
    "note": "4 QB hits but no sack at Arizona on Dec 20"
   },
@@ -159,7 +159,7 @@
    "req": "10 sacks",
    "cur": 9,
    "thr": 10,
-   "game": "Weeks 16 to 18",
+   "game": "Week 16",
    "status": "open",
    "note": "No sack vs Minnesota on Dec 20"
   },
@@ -170,7 +170,7 @@
    "req": "10 sacks and a playoff berth",
    "cur": 9,
    "thr": 10,
-   "game": "Weeks 16 to 18",
+   "game": "Week 16",
    "status": "open",
    "note": "Packers won Dec 20, so the playoff berth can't clinch this week. Needs his 10th sack and a Lions playoff spot"
   },
@@ -181,7 +181,7 @@
    "req": "6 total touchdowns",
    "cur": 5,
    "thr": 6,
-   "game": "Weeks 16 to 18",
+   "game": "Week 16",
    "status": "open",
    "note": "Scored vs Detroit on Dec 20, one more to go"
   },
@@ -190,33 +190,33 @@
    "n": "Hunter Henry",
    "amt": 0.4,
    "req": "50 receptions",
-   "cur": 44,
+   "cur": 49,
    "thr": 50,
-   "game": "Mon Dec 21",
+   "game": "Week 16",
    "status": "open",
-   "note": ""
+   "note": "5 catches and a TD vs Kansas City on Dec 21; one more catch does it"
   },
   {
    "tid": "KC",
    "n": "Kenneth Walker III",
    "amt": 0.2,
    "req": "1,350 scrimmage yards",
-   "cur": 1219,
+   "cur": 1337,
    "thr": 1350,
-   "game": "Mon Dec 21",
+   "game": "Week 16",
    "status": "open",
-   "note": ""
+   "note": "118 scrimmage yards and 2 TDs at New England on Dec 21; 13 yards to go"
   },
   {
    "tid": "KC",
    "n": "Noah Gray",
    "amt": 0.15,
    "req": "30 receptions",
-   "cur": 26,
+   "cur": 28,
    "thr": 30,
-   "game": "Mon Dec 21",
+   "game": "Week 16",
    "status": "open",
-   "note": ""
+   "note": "2 catches at New England on Dec 21"
   }
  ],
  "earned": [
