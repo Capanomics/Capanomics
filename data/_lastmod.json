@@ -1,6 +1,6 @@
 {
 "/": [
-"7462251f8d670bfd",
+"f97ecf6ee439496e",
 "2026-12-23"
 ],
 "/about": [
@@ -2088,163 +2088,219 @@
 "2026-12-20"
 ],
 "/nfl": [
-"3612e8c5b0ad4e30",
+"eaedffe35673983f",
+"2026-12-23"
+],
+"/nfl/2027-cap-space": [
+"c5f1fe2115457bd3",
 "2026-12-23"
 ],
 "/nfl/arizona-cardinals": [
-"b7f51f6a74725511",
-"2026-12-22"
+"ac730e9f0b0b4a78",
+"2026-12-23"
+],
+"/nfl/arizona-cardinals/2027": [
+"c6531f1e53682d65",
+"2026-12-23"
 ],
 "/nfl/arizona-cardinals/dead-cap": [
-"3b77b36b9d019b24",
-"2026-12-22"
+"cd80d440f3e79545",
+"2026-12-23"
 ],
 "/nfl/arizona-cardinals/roster": [
-"745c85c375c2717f",
-"2026-12-22"
+"4ae17e4f99c1d264",
+"2026-12-23"
 ],
 "/nfl/atlanta-falcons": [
-"c2caaf7f9eec543e",
-"2026-12-22"
+"6e7919b4c360dead",
+"2026-12-23"
+],
+"/nfl/atlanta-falcons/2027": [
+"14de80b667804dec",
+"2026-12-23"
 ],
 "/nfl/atlanta-falcons/dead-cap": [
-"315eb3166db11f14",
-"2026-12-22"
+"d9f31d98c7b88197",
+"2026-12-23"
 ],
 "/nfl/atlanta-falcons/roster": [
-"0d5d6c3cc36ac5d2",
-"2026-12-22"
+"ac96a359a4b4e49b",
+"2026-12-23"
 ],
 "/nfl/baltimore-ravens": [
-"1479ea16a6866e6b",
-"2026-12-22"
+"d475657416ace731",
+"2026-12-23"
+],
+"/nfl/baltimore-ravens/2027": [
+"eb7da84c815cde07",
+"2026-12-23"
 ],
 "/nfl/baltimore-ravens/dead-cap": [
-"d5df75c3fa062739",
-"2026-12-22"
+"ab7904108982aeb6",
+"2026-12-23"
 ],
 "/nfl/baltimore-ravens/roster": [
-"a74e1cb6637088e5",
-"2026-12-22"
+"94b587f17aa4ed88",
+"2026-12-23"
 ],
 "/nfl/buffalo-bills": [
-"5a40ca38276757fe",
-"2026-12-22"
+"87b02754e51408d1",
+"2026-12-23"
+],
+"/nfl/buffalo-bills/2027": [
+"371071beb36f9e36",
+"2026-12-23"
 ],
 "/nfl/buffalo-bills/dead-cap": [
-"cb6738993ad4cafe",
-"2026-12-21"
+"7d56c7f9617567c1",
+"2026-12-23"
 ],
 "/nfl/buffalo-bills/roster": [
-"4ddb33b4531379b3",
-"2026-12-21"
+"b70542aa73cd5606",
+"2026-12-23"
 ],
 "/nfl/carolina-panthers": [
-"914b1f7a01fbce31",
+"4c860213af81fdbc",
+"2026-12-23"
+],
+"/nfl/carolina-panthers/2027": [
+"ddeb56b82d156c59",
 "2026-12-23"
 ],
 "/nfl/carolina-panthers/dead-cap": [
-"9187fb241daece3c",
+"55eef1c50961b985",
 "2026-12-23"
 ],
 "/nfl/carolina-panthers/roster": [
-"4e2280f1669e1a2d",
+"972c02dffda4904c",
 "2026-12-23"
 ],
 "/nfl/chicago-bears": [
-"c8aa6a446fdad228",
-"2026-12-21"
+"c3ea72b52733c0ab",
+"2026-12-23"
+],
+"/nfl/chicago-bears/2027": [
+"559232777178a89f",
+"2026-12-23"
 ],
 "/nfl/chicago-bears/dead-cap": [
-"ba9e2ec1d40bc99f",
-"2026-12-21"
+"3036c0e170cb47ab",
+"2026-12-23"
 ],
 "/nfl/chicago-bears/roster": [
-"e89d8037187dee35",
-"2026-12-21"
+"ff99e4c53d13292b",
+"2026-12-23"
 ],
 "/nfl/cincinnati-bengals": [
-"3f9eb6af015cca77",
-"2026-12-22"
+"169af9970336de25",
+"2026-12-23"
+],
+"/nfl/cincinnati-bengals/2027": [
+"b5c34c9abaeda8e8",
+"2026-12-23"
 ],
 "/nfl/cincinnati-bengals/dead-cap": [
-"8481734cee667209",
-"2026-12-22"
+"9d0b02c6f23557ee",
+"2026-12-23"
 ],
 "/nfl/cincinnati-bengals/roster": [
-"42de6658808fa050",
-"2026-12-22"
+"ea52e893093c52e1",
+"2026-12-23"
 ],
 "/nfl/cleveland-browns": [
-"98961673aad280c8",
+"096c97926b2afea3",
+"2026-12-23"
+],
+"/nfl/cleveland-browns/2027": [
+"d2d380978ae2aa6d",
 "2026-12-23"
 ],
 "/nfl/cleveland-browns/dead-cap": [
-"9330f71fb1d8e68f",
+"317044339e5e3639",
 "2026-12-23"
 ],
 "/nfl/cleveland-browns/roster": [
-"ec32ba805f84a260",
+"6bc484ef54e2e0ae",
 "2026-12-23"
 ],
 "/nfl/dallas-cowboys": [
-"a352202cc6a14659",
+"33f61322b74b43e3",
+"2026-12-23"
+],
+"/nfl/dallas-cowboys/2027": [
+"df22d053c965552c",
 "2026-12-23"
 ],
 "/nfl/dallas-cowboys/dead-cap": [
-"284e7b3aa50a4224",
+"f7e831d8bbdca075",
 "2026-12-23"
 ],
 "/nfl/dallas-cowboys/roster": [
-"364edcb2af7115ec",
+"f237cc3c3ec3adfa",
 "2026-12-23"
 ],
 "/nfl/denver-broncos": [
-"6b214c879a63d2ff",
-"2026-12-22"
+"eb873f437a74285f",
+"2026-12-23"
+],
+"/nfl/denver-broncos/2027": [
+"61719f2099a357b1",
+"2026-12-23"
 ],
 "/nfl/denver-broncos/dead-cap": [
-"6d6af4d3950bb10d",
-"2026-12-22"
+"808e76f31c27ff19",
+"2026-12-23"
 ],
 "/nfl/denver-broncos/roster": [
-"8634a6242c965d4d",
-"2026-12-22"
+"4706d43997e25041",
+"2026-12-23"
 ],
 "/nfl/detroit-lions": [
-"ae3ca513f1402ebe",
-"2026-12-22"
+"22797d09ae07b8d8",
+"2026-12-23"
+],
+"/nfl/detroit-lions/2027": [
+"b52155ba468ed9a3",
+"2026-12-23"
 ],
 "/nfl/detroit-lions/dead-cap": [
-"50a455e3363e0c66",
-"2026-12-22"
+"b91879c3a2532fb5",
+"2026-12-23"
 ],
 "/nfl/detroit-lions/roster": [
-"bfec67260c53c6ef",
-"2026-12-22"
+"c79fa48f63cbacd5",
+"2026-12-23"
 ],
 "/nfl/green-bay-packers": [
-"82eb2a0a6c716375",
+"3372285808fadf7c",
+"2026-12-23"
+],
+"/nfl/green-bay-packers/2027": [
+"19864173ceef287b",
 "2026-12-23"
 ],
 "/nfl/green-bay-packers/dead-cap": [
-"6444b2cf591c95f5",
+"0bcb30fc5f8b5993",
 "2026-12-23"
 ],
 "/nfl/green-bay-packers/roster": [
-"b067f9593e83e409",
+"da6bb82e390cdb52",
 "2026-12-23"
 ],
 "/nfl/houston-texans": [
-"0c6d78313aeb5180",
+"26f04479ff9496cc",
+"2026-12-23"
+],
+"/nfl/houston-texans/2027": [
+"9cb244a7aec4d463",
 "2026-12-23"
 ],
 "/nfl/houston-texans/dead-cap": [
-"9af8be7b54cd6d4b",
+"4b3d53417e867f59",
 "2026-12-23"
 ],
 "/nfl/houston-texans/roster": [
-"93d16d24f8a28de4",
+"b17132576b36ef04",
 "2026-12-23"
 ],
 "/nfl/incentives": [
@@ -2252,172 +2308,228 @@
 "2026-12-23"
 ],
 "/nfl/indianapolis-colts": [
-"3b6f38c094572054",
+"90b65bdf4d6d65ee",
+"2026-12-23"
+],
+"/nfl/indianapolis-colts/2027": [
+"c0a5e3de1e3238ce",
 "2026-12-23"
 ],
 "/nfl/indianapolis-colts/dead-cap": [
-"a51d1e951b669cc7",
+"47f197f63e41912f",
 "2026-12-23"
 ],
 "/nfl/indianapolis-colts/roster": [
-"83829d5273268b36",
+"1291e5675b1de946",
 "2026-12-23"
 ],
 "/nfl/jacksonville-jaguars": [
-"0cb991b6cb56bba6",
-"2026-12-21"
+"bc84284e5e4a7c86",
+"2026-12-23"
+],
+"/nfl/jacksonville-jaguars/2027": [
+"2da67d0ea947fd83",
+"2026-12-23"
 ],
 "/nfl/jacksonville-jaguars/dead-cap": [
-"46028ea52db27b86",
-"2026-12-21"
+"e8a6fd1c3c39f686",
+"2026-12-23"
 ],
 "/nfl/jacksonville-jaguars/roster": [
-"b823030956b88a66",
-"2026-12-21"
+"0a8577c86333f6e0",
+"2026-12-23"
 ],
 "/nfl/kansas-city-chiefs": [
-"886ca2658048e57d",
+"3324ed0a345465ad",
+"2026-12-23"
+],
+"/nfl/kansas-city-chiefs/2027": [
+"4c5f03fe34abce7d",
 "2026-12-23"
 ],
 "/nfl/kansas-city-chiefs/dead-cap": [
-"58e1bc676c4f039d",
+"129ce0c482c42e4a",
 "2026-12-23"
 ],
 "/nfl/kansas-city-chiefs/roster": [
-"af0918a214f51c66",
+"7ead6d1b3d95f252",
 "2026-12-23"
 ],
 "/nfl/las-vegas-raiders": [
-"8f6619abed1d9184",
-"2026-12-22"
+"48238e182c3a0c5d",
+"2026-12-23"
+],
+"/nfl/las-vegas-raiders/2027": [
+"f405e9be4285bcc1",
+"2026-12-23"
 ],
 "/nfl/las-vegas-raiders/dead-cap": [
-"149de618eaad34f0",
-"2026-12-22"
+"4c6e85ee5cd6b139",
+"2026-12-23"
 ],
 "/nfl/las-vegas-raiders/roster": [
-"8094e8a4fe0f490d",
-"2026-12-22"
+"9bf2f7a5b543517f",
+"2026-12-23"
 ],
 "/nfl/los-angeles-chargers": [
-"fbfadc4131b90312",
-"2026-12-21"
+"959a7df1ea162621",
+"2026-12-23"
+],
+"/nfl/los-angeles-chargers/2027": [
+"e7f35c7d30f45adc",
+"2026-12-23"
 ],
 "/nfl/los-angeles-chargers/dead-cap": [
-"ff5ddb7e69f2daf9",
-"2026-12-21"
+"980e52ea46d39799",
+"2026-12-23"
 ],
 "/nfl/los-angeles-chargers/roster": [
-"66828dd6a734a825",
-"2026-12-21"
+"26ea5d808a08f98e",
+"2026-12-23"
 ],
 "/nfl/los-angeles-rams": [
-"c8fcf46b1098ac27",
-"2026-12-21"
+"8453494b1aa48845",
+"2026-12-23"
+],
+"/nfl/los-angeles-rams/2027": [
+"a05e60977af4f725",
+"2026-12-23"
 ],
 "/nfl/los-angeles-rams/dead-cap": [
-"939ddfb913f4baff",
-"2026-12-21"
+"52889a32e50e1554",
+"2026-12-23"
 ],
 "/nfl/los-angeles-rams/roster": [
-"09bccfd1a95710f1",
-"2026-12-21"
+"ba016ac181771467",
+"2026-12-23"
 ],
 "/nfl/miami-dolphins": [
-"b2bfecd91b9639f4",
-"2026-12-21"
+"de50e171d1d4eb62",
+"2026-12-23"
+],
+"/nfl/miami-dolphins/2027": [
+"db46e3a234dbc11d",
+"2026-12-23"
 ],
 "/nfl/miami-dolphins/dead-cap": [
-"6f59b6c0e96ba043",
-"2026-12-21"
+"0a1456ac953d4221",
+"2026-12-23"
 ],
 "/nfl/miami-dolphins/roster": [
-"5f9ac9e2efb46bad",
-"2026-12-21"
+"ae4864d4234e6052",
+"2026-12-23"
 ],
 "/nfl/minnesota-vikings": [
-"32ffb8dbb2a9ccef",
-"2026-12-22"
+"58e9cb86232b1860",
+"2026-12-23"
+],
+"/nfl/minnesota-vikings/2027": [
+"4ff579ba9fe1daeb",
+"2026-12-23"
 ],
 "/nfl/minnesota-vikings/dead-cap": [
-"897d1d7d20f70fa5",
-"2026-12-22"
+"e9893e53e8944323",
+"2026-12-23"
 ],
 "/nfl/minnesota-vikings/roster": [
-"0d5336245b634610",
-"2026-12-22"
+"a2e8f277b82233c3",
+"2026-12-23"
 ],
 "/nfl/new-england-patriots": [
-"c847c4f0625b2936",
+"ae7d6e1642fe5bd6",
+"2026-12-23"
+],
+"/nfl/new-england-patriots/2027": [
+"764fc5f8dfbea6d8",
 "2026-12-23"
 ],
 "/nfl/new-england-patriots/dead-cap": [
-"790f5b4a0f946b93",
+"ec7d983f4bc2ce2c",
 "2026-12-23"
 ],
 "/nfl/new-england-patriots/roster": [
-"d19687a8851b7031",
+"ad2502d37634ee18",
 "2026-12-23"
 ],
 "/nfl/new-orleans-saints": [
-"79d59af2292d5f69",
+"cad5c22ffc668c9e",
+"2026-12-23"
+],
+"/nfl/new-orleans-saints/2027": [
+"98a1e1dda218f797",
 "2026-12-23"
 ],
 "/nfl/new-orleans-saints/dead-cap": [
-"7984a5c5a5312897",
+"4acbd2dd40e387b8",
 "2026-12-23"
 ],
 "/nfl/new-orleans-saints/roster": [
-"a59f0a32f65b9922",
+"42e8d9b5ec49c6e2",
 "2026-12-23"
 ],
 "/nfl/new-york-giants": [
-"5044ac35459b9173",
-"2026-12-22"
+"2296cbd79c837ba2",
+"2026-12-23"
+],
+"/nfl/new-york-giants/2027": [
+"74a5c070875b2f9a",
+"2026-12-23"
 ],
 "/nfl/new-york-giants/dead-cap": [
-"6fe1d454d2084c4c",
-"2026-12-22"
+"4a0887f0d1502d5e",
+"2026-12-23"
 ],
 "/nfl/new-york-giants/roster": [
-"086ec386f06ea157",
-"2026-12-22"
+"222a5a30c47b8da4",
+"2026-12-23"
 ],
 "/nfl/new-york-jets": [
-"b7d2c2a3800b076a",
-"2026-12-22"
+"cad737a27b855a65",
+"2026-12-23"
+],
+"/nfl/new-york-jets/2027": [
+"52258fdf606bd685",
+"2026-12-23"
 ],
 "/nfl/new-york-jets/dead-cap": [
-"2b2ac98a7a23dfc7",
-"2026-12-22"
+"5c53cfda9fe0671c",
+"2026-12-23"
 ],
 "/nfl/new-york-jets/roster": [
-"12fcbac1682548fc",
-"2026-12-22"
+"e5cdda35d91e09cd",
+"2026-12-23"
 ],
 "/nfl/philadelphia-eagles": [
-"5cbe67f91ae08f75",
-"2026-12-22"
+"714efa485e07e1f4",
+"2026-12-23"
+],
+"/nfl/philadelphia-eagles/2027": [
+"5570cee26a7522d0",
+"2026-12-23"
 ],
 "/nfl/philadelphia-eagles/dead-cap": [
-"054ff82b9395128d",
-"2026-12-22"
+"e79f6bc0b18e9b85",
+"2026-12-23"
 ],
 "/nfl/philadelphia-eagles/roster": [
-"84427c73be3e2a75",
-"2026-12-22"
+"5faf567032b791c1",
+"2026-12-23"
 ],
 "/nfl/pittsburgh-steelers": [
-"40224a5273f042a2",
-"2026-12-21"
+"70d9e5e5de23f33c",
+"2026-12-23"
+],
+"/nfl/pittsburgh-steelers/2027": [
+"923e5124bd588845",
+"2026-12-23"
 ],
 "/nfl/pittsburgh-steelers/dead-cap": [
-"73977753048aac6e",
-"2026-12-22"
+"98c71578cb825338",
+"2026-12-23"
 ],
 "/nfl/pittsburgh-steelers/roster": [
-"31db4e47fe2790ba",
-"2026-12-21"
+"bdd9998a5b0e53de",
+"2026-12-23"
 ],
 "/nfl/player/a-j-barner": [
 "2b15c6becb4912e7",
@@ -9380,63 +9492,83 @@
 "2026-12-15"
 ],
 "/nfl/san-francisco-49ers": [
-"f4fb114eca9802f5",
-"2026-12-17"
+"a56c1bbcb7977433",
+"2026-12-23"
+],
+"/nfl/san-francisco-49ers/2027": [
+"142eed9b9338542e",
+"2026-12-23"
 ],
 "/nfl/san-francisco-49ers/dead-cap": [
-"c8eac21e419e35c4",
-"2026-12-17"
+"4662f70cce22ab91",
+"2026-12-23"
 ],
 "/nfl/san-francisco-49ers/roster": [
-"0dd62e814e9b3e67",
-"2026-12-17"
+"43f1699b370428b8",
+"2026-12-23"
 ],
 "/nfl/seattle-seahawks": [
-"62a0e2de8b860054",
+"b13dadb4f08e6cfa",
+"2026-12-23"
+],
+"/nfl/seattle-seahawks/2027": [
+"5e86bcf017eefc8b",
 "2026-12-23"
 ],
 "/nfl/seattle-seahawks/dead-cap": [
-"bf45a0a0aa1d077a",
-"2026-12-22"
+"5112d0c96160f78e",
+"2026-12-23"
 ],
 "/nfl/seattle-seahawks/roster": [
-"2d056bc91dbe00d7",
-"2026-12-22"
+"c4ab1f0d48bdf6ca",
+"2026-12-23"
 ],
 "/nfl/tampa-bay-buccaneers": [
-"21fb7ff9caa8fa85",
-"2026-12-22"
+"33252b22dcafab10",
+"2026-12-23"
+],
+"/nfl/tampa-bay-buccaneers/2027": [
+"5afb869eb6e89408",
+"2026-12-23"
 ],
 "/nfl/tampa-bay-buccaneers/dead-cap": [
-"fa358f4db4641862",
-"2026-12-22"
+"5ffb2ece9bc9c2fb",
+"2026-12-23"
 ],
 "/nfl/tampa-bay-buccaneers/roster": [
-"7cf3db93f90a9b7f",
-"2026-12-22"
+"1be0513c3ccfc2f8",
+"2026-12-23"
 ],
 "/nfl/tennessee-titans": [
-"8dd8d61614311794",
+"34964289b548ce0d",
+"2026-12-23"
+],
+"/nfl/tennessee-titans/2027": [
+"726aa00a6e9f1eeb",
 "2026-12-23"
 ],
 "/nfl/tennessee-titans/dead-cap": [
-"bea61c22ce046d9b",
+"ab989e9f70357bc2",
 "2026-12-23"
 ],
 "/nfl/tennessee-titans/roster": [
-"b8c7c9b84ed72d76",
+"3e65f4deaa70bead",
 "2026-12-23"
 ],
 "/nfl/washington-commanders": [
-"7bb8a269ca243f24",
+"e90f179c4a8fd3e8",
+"2026-12-23"
+],
+"/nfl/washington-commanders/2027": [
+"c01e29802582649d",
 "2026-12-23"
 ],
 "/nfl/washington-commanders/dead-cap": [
-"13aec75062c31902",
+"0f63105225e84961",
 "2026-12-23"
 ],
 "/nfl/washington-commanders/roster": [
-"7ca66d357dd9be4e",
+"1b2f502f637ca7f5",
 "2026-12-23"
 ],
 "/trade": [

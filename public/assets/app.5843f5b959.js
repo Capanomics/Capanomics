@@ -41,10 +41,11 @@ function showTip(e,html){tip.innerHTML=html;tip.style.display='block';tip.style.
 function hideTip(){tip.style.display='none'}
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const P=h=>{h=String(h).toLowerCase().replace(/^#/,'');if(h.startsWith('nbap-'))return '/nba/player/'+h.slice(5);if(h.startsWith('nflp-'))return '/nfl/player/'+h.slice(5);const m=h.match(/^(nba|nfl)-([a-z]+)$/);if(m){const t=(m[1]==='nba'?NBA:NFL).find(x=>x.id.toLowerCase()===m[2]);return t?`/${m[1]}/${slug(t.name)}`:'/'}return h==='home'||!h?'/':'/'+h};
-const SUBS={nfl:['roster','dead-cap'],nba:['contracts','dead-money']};
+const SUBS={nfl:['roster','dead-cap','2027'],nba:['contracts','dead-money']};
 const keyFromPath=()=>{const seg=location.pathname.toLowerCase().replace(/\.html$/,'').replace(/\/index$/,'').split('/').filter(Boolean);
   if(seg.length===3&&(seg[0]==='nba'||seg[0]==='nfl')&&SUBS[seg[0]].includes(seg[2])){const t=(seg[0]==='nba'?NBA:NFL).find(x=>slug(x.name)===seg[1]);return t?seg[0]+'-'+t.id.toLowerCase()+'~'+seg[2]:seg[0]}
   if(seg.length===2&&seg[0]==='nfl'&&seg[1]==='incentives')return 'nflinc';
+  if(seg.length===2&&seg[0]==='nfl'&&seg[1]==='2027-cap-space')return 'nfl27';
   if(seg.length===3&&seg[0]==='nba'&&seg[1]==='player')return NBAP_BY_SLUG[seg[2]]?'nbap-'+seg[2]:'nba';
   if(seg.length===3&&seg[0]==='nfl'&&seg[1]==='player')return NFLP_BY_SLUG[seg[2]]?'nflp-'+seg[2]:'nfl';
   if(seg.length===2&&(seg[0]==='nba'||seg[0]==='nfl')){const t=(seg[0]==='nba'?NBA:NFL).find(x=>slug(x.name)===seg[1]||x.id.toLowerCase()===seg[1]);return t?seg[0]+'-'+t.id.toLowerCase():'home'}
@@ -183,7 +184,7 @@ function viewHome(){
   <h2>Coming up</h2>
   <div class="dl">
     <div><div class="when">NBA trade deadline, Feb 11, 2027 at 3:00 pm ET</div><div class="count" id="count"></div><p>Taxpayers have until then to shed salary, and apron teams to reshape their rosters. <a href="/deadline">Open the deadline tracker</a></p></div>
-    <div><div class="when">NFL 2027 league year, March</div><p>NFL trading closed on Nov 10. The next checkpoint is March, when every team must be under the projected $327M cap. ${NFL.filter(t=>t.eff27<0).length} teams are projected over once a full roster is counted. <a href="/deadline">See the 2027 crunch</a></p></div>
+    <div><div class="when">NFL 2027 league year, March</div><p>NFL trading closed on Nov 10. The next checkpoint is March, when every team must be under the projected $327M cap. ${NFL.filter(t=>t.eff27<0).length} teams are projected over once a full roster is counted. <a href="/nfl/2027-cap-space">See 2027 cap space for every team</a></p></div>
   </div>
 
   <h2>What stands out</h2>
@@ -374,7 +375,7 @@ function viewNFL(){const most=NFL.slice().sort((a,b)=>b.space-a.space)[0];const 
   <div class="toolbar"><div class="seg" id="nflView">${[['2026','2026 space'],['2027','2027 effective'],['2027r','2027 + rollover'],['dead','Dead cap']].map(([v,l])=>`<button data-v="${v}" class="${state.nflView===v?'on':''}">${l}</button>`).join('')}</div><div class="seg" id="nflConf">${['All','AFC','NFC'].map(c=>`<button data-v="${c}" class="${state.nflConf===c?'on':''}">${c}</button>`).join('')}</div></div>
   <div class="chart" id="nflChart"></div>
   <div class="tablewrap" style="margin-top:14px"><table class="tb" id="nflTable"></table></div>
-  <p class="note">"Effective" 2027 space assumes a full 51-man roster plus the projected rookie class, on a $327M projected base. "Effective + rollover" also adds each team's unused 2026 room as of ${DATA.asof}, as if the season ended today. The real carryover is set the day after a team's last regular-season game and is usually a bit smaller, since injury signings use some room first. ${TM('rollover','How rollover works')}.</p>
+  <p class="note"><b><a href="/nfl/2027-cap-space">2027 cap space for all 32 teams</a></b>, with cut candidates, restructures and pending free agents.</p><p class="note">"Effective" 2027 space assumes a full 51-man roster plus the projected rookie class, on a $327M projected base. "Effective + rollover" also adds each team's unused 2026 room as of ${DATA.asof}, as if the season ended today. The real carryover is set the day after a team's last regular-season game and is usually a bit smaller, since injury signings use some room first. ${TM('rollover','How rollover works')}.</p>
   ${nflRollover()}
   <h2 id="nfl-learn">How it works</h2>
   <div class="grid g3">
@@ -445,11 +446,11 @@ function nflFuture(t){const f=t.fut;if(!f)return '';const ys=Object.keys(f).sort
   ${hasC&&C['2026']?cashNote(t,C):''}`}
 function cashNote(t,C){const cap=t.fut&&t.fut['2026']?t.fut['2026'][0]:t.adj,k=C['2026'][1],d=k-cap;
   return `<p class="note"><b>Cash due vs cap.</b> The cap counts a signing bonus a little each year; the player gets the cash up front. So cash due is what the team actually pays out in a season, including dead cap. In 2026 the ${t.name.split(' ').pop()} pay ${fm(k)} in cash against ${fm(cap)} on the cap, ${fm(Math.abs(d))} ${d>=0?'more':'less'}${d>=0?', mostly bonuses paid now and charged to later years':', because bonuses paid in earlier years still count on this year\'s cap'}.</p>`}
-const SUBLAB={'':'Overview',roster:'Roster','dead-cap':'Dead cap',contracts:'Contracts','dead-money':'Dead cap'};
-function teamTitle(lg,t,sub){const n=t.name;if(lg==='nfl')return sub==='roster'?n+' Roster Cap Hits 2026':sub==='dead-cap'?n+' Dead Cap 2026: Every Charge':n+' Salary Cap 2026: Space & Dead Cap';
+const SUBLAB={'':'Overview',roster:'Roster','dead-cap':'Dead cap','2027':'2027 cap',contracts:'Contracts','dead-money':'Dead cap'};
+function teamTitle(lg,t,sub){const n=t.name;if(lg==='nfl')return sub==='2027'?n+' 2027 Cap Space, Cuts & Free Agents':sub==='roster'?n+' Roster Cap Hits 2026':sub==='dead-cap'?n+' Dead Cap 2026: Every Charge':n+' Salary Cap 2026: Space & Dead Cap';
   return sub==='contracts'?n+' Contracts & Salaries 2026-27':sub==='dead-money'?n+' Dead Money 2026-27':n+' Salary Cap & Payroll 2026-27'}
 function teamTabs(lg,t,cur){const base='/'+lg+'/'+slug(t.name);
-  const T=lg==='nfl'?[['','Overview'],['roster','Roster'],['dead-cap','Dead cap'],['#outlook','2027 outlook']]
+  const T=lg==='nfl'?[['','Overview'],['roster','Roster'],['dead-cap','Dead cap'],['2027','2027 cap']]
     :[['','Overview'],['contracts','Contracts'],...(t.dead.length?[['dead-money','Dead money']]:[]),['#options','What they can do']];
   return `<nav class="ttabs" aria-label="${esc(t.name)} sections">${T.map(([k,l])=>{const href=k.startsWith('#')?base+k:k?base+'/'+k:base;return `<a href="${href}" data-tab="${k}"${!k.startsWith('#')&&k===cur?' class="on"':''}>${l}</a>`}).join('')}</nav>`}
 function teamCrumb(lg,t,sub){const base='/'+lg+'/'+slug(t.name);return `<div class="crumb"><a href="/">Home</a> / <a href="/${lg}">${lg.toUpperCase()}</a> / ${sub?`<a href="${base}">${t.name}</a> / ${SUBLAB[sub]}`:t.name}</div>`}
@@ -485,6 +486,31 @@ function viewNflTeam(t,sub=''){const rank=NFL.slice().sort((a,b)=>b.space-a.spac
   `+faqList([top&&[`Who has the biggest cap hit on the ${t.name}?`,`${esc(top[0])}, at ${fm(top[1],2)} in 2026 (${(top[1]/NFL_CAP*100).toFixed(1)}% of the $301.2M base cap).`],
     [`How much of the ${t.name}' cap goes to injured players?`,injured.length?`${injured.length} player${injured.length===1?'':'s'} not on the active list count ${fm(injSum)} against the 2026 cap.`:`None right now: every player listed is on the active roster.`],
     spikes.length&&[`Whose cap hit jumps the most in 2027?`,`${esc(spikes[0][0])}: from ${fm(spikes[0][1],2)} in 2026 to ${fm(spikes[0][4],2)} in 2027.`]]);
+  if(sub==='2027'){const L=(DATA.nfl27||{})[t.id]||{cut:[],rs:[],fa:[],big:[]};const roll=Math.max(0,t.space);
+  const overBy=-t.eff27,c3=L.cut.slice(0,3).reduce((a,r)=>a+r[4],0),faVoid=L.fa.filter(r=>r[4]>0),bigFa=L.fa[0];
+  const yn=(v,d=1)=>v<0?'−'+fm(-v,d):fm(v,d);
+  return head+`<p class="story">The ${nk} project to have <b>${yn(t.space27)}</b> in 2027 cap space against the projected $327M cap, with ${t.n27} players already signed. Once a full roster and the draft class are counted, that's <b>${yn(t.eff27)}</b> of ${TM('eff_space','effective space')}, ${ord(rank27)} in the NFL.${roll>0.5?` If today's unused ${fm(roll)} rolls over, it's closer to ${yn(t.eff27r)}.`:''}${t.eff27<0?` That means they have to clear about ${fm(overBy)} before the new league year starts in March.`:''}</p>
+  <div class="gauge">${stackBar([['Committed',t.active27,tc],['Dead cap',t.dead27,tc,'hatch'],['Space',s27,tc,'soft']],tot27,NFL_CAP27,'Projected cap $327M')}</div>
+  ${t.space27<0?`<p class="note">Committed 2027 money already exceeds the projected cap by ${fm(-t.space27)}.</p>`:''}
+  ${capWalk27(t)}
+  ${t.no27?'':`<h2>Where the ${esc(nk)} could find room</h2>
+  <p class="story" style="margin-top:4px">${L.cut.length?`Releasing their top three cut candidates would free about <b>${fm(c3)}</b> before June 1. `:''}${L.rs.length?`Restructuring ${esc(L.rs[0][0])} could create roughly ${fm(L.rs[0][5])} on its own. `:''}${bigFa?`${esc(bigFa[0])} heads the list of pending free agents${bigFa[2]!=null?` (a ${fm(bigFa[2],1)} cap hit this season)`:''}.`:''}</p>
+  <div class="card" style="margin-top:12px"><h3>Cut candidates</h3><p class="note">Players whose release would save the most 2027 cap. A post-June 1 release saves more now but pushes dead cap into 2028. Not predictions, just the math.</p>
+  <div class="tablewrap"><table class="tb"><thead><tr><th>Player</th><th>2027 cap hit</th><th>Dead cap if cut</th><th>Savings</th><th class="ph-hide">Savings after June 1</th></tr></thead><tbody>
+  ${L.cut.map(r=>`<tr><td>${PLF(t.id,r[0])} <span class="dim">${esc(r[1]||'')}</span></td><td>${fm(r[2],2)}</td><td>${fm(r[3],2)}</td><td class="pos"><b>${fm(r[4],2)}</b></td><td class="ph-hide">${fm(r[6],2)}</td></tr>`).join('')||'<tr><td colspan="5">No release saves $1M or more.</td></tr>'}</tbody></table></div></div>
+  <div class="card" style="margin-top:12px"><h3>Restructure candidates</h3><p class="note">Big 2027 base salaries that could be turned into a bonus and spread over the rest of the deal. "Rough room" assumes everything above about $1.3M converts, spread over up to five years; it pushes that money into later years.</p>
+  <div class="tablewrap"><table class="tb"><thead><tr><th>Player</th><th>2027 base salary</th><th class="ph-hide">2027 cap hit</th><th class="ph-hide">Years left</th><th>Rough room</th></tr></thead><tbody>
+  ${L.rs.map(r=>`<tr><td>${PLF(t.id,r[0])} <span class="dim">${esc(r[1]||'')}</span></td><td>${fm(r[2],2)}</td><td class="ph-hide">${fm(r[3],2)}</td><td class="ph-hide">${r[4]}</td><td class="pos"><b>~${fm(r[5])}</b></td></tr>`).join('')||'<tr><td colspan="5">No base salary big enough to matter.</td></tr>'}</tbody></table></div></div>
+  <div class="card" style="margin-top:12px"><h3>Pending free agents</h3><p class="note">Contracts that end after this season. ${faVoid.length?'Some deals have void years: if the player leaves, his leftover bonus money lands on the 2027 cap as dead cap.':''}</p>
+  <div class="tablewrap"><table class="tb"><thead><tr><th>Player</th><th>2026 cap hit</th><th>Type</th>${faVoid.length?'<th>Dead cap if he leaves</th>':''}</tr></thead><tbody>
+  ${L.fa.map(r=>`<tr><td>${PLF(t.id,r[0])} <span class="dim">${esc(r[1]||'')}</span></td><td>${r[2]!=null?fm(r[2],2):'—'}</td><td>${r[3]}</td>${faVoid.length?`<td>${r[4]?fm(r[4],2):'<span class="dim">—</span>'}</td>`:''}</tr>`).join('')||'<tr><td colspan="4">None among tracked contracts.</td></tr>'}</tbody></table></div></div>
+  <div class="card" style="margin-top:12px"><h3>Biggest 2027 cap hits</h3><table class="brk"><tr><th>Player</th><th>2026</th><th>2027</th><th>Change</th></tr>${L.big.slice(0,8).map(r=>`<tr><td>${PLF(t.id,r[0])}</td><td>${r[3]!=null?fm(r[3],1):'—'}</td><td>${fm(r[2],1)}</td><td class="${r[3]!=null&&r[2]>r[3]?'neg':''}">${r[3]!=null?(r[2]>=r[3]?'+':'−')+fm(Math.abs(r[2]-r[3]),1).slice(1):''}</td></tr>`).join('')}</table></div>`}
+  ${nflFuture(t)}
+  <p class="note">2027 cap ($327M) and team projections from Over The Cap; contract math from each player's Over The Cap contract page, as of ${DATA.asof}. <a href="/nfl/2027-cap-space">See all 32 teams' 2027 cap space</a>.</p>
+  `+faqList([[`How much cap space do the ${t.name} have in 2027?`,`${yn(t.space27)} projected against a $327M cap, or ${yn(t.eff27)} of effective space once a full roster and draft class are counted (${ord(rank27)} in the NFL).`],
+    L.cut[0]&&[`Who could the ${t.name} cut to save cap space in 2027?`,`The biggest savings: ${L.cut.slice(0,3).map(r=>`${esc(r[0])} (${fm(r[4],1)})`).join(', ')}, each before June 1.`],
+    bigFa&&[`Who are the ${t.name}' biggest pending free agents?`,`${L.fa.slice(0,3).map(r=>esc(r[0])).join(', ')}${L.fa.length>3?`, among ${L.fa.length} tracked`:''}.`],
+    [`When does the 2027 NFL league year start?`,`In March 2027. Every team must be under the cap when it begins, which is why releases and restructures pile up in February and early March.`]]);}
   if(sub==='dead-cap')return head+`<p class="story">The ${nk} carry <b>${fm(t.dead,2)}</b> of ${TM('dead','dead cap')} in 2026, ${(t.dead/t.adj*100).toFixed(1)}% of their ${fm(t.adj)} adjusted cap and ${drank===1?'the most':'the '+ord(drank)+' most'} in the NFL. Another ${fm(t.dead27)} is already on the 2027 books.</p>
   <h2>Every 2026 dead cap charge</h2>
   <div class="tablewrap"><table class="tb"><thead><tr><th>Player</th><th>2026 dead cap</th><th>% of adjusted cap</th></tr></thead><tbody>
@@ -502,16 +528,9 @@ function viewNflTeam(t,sub=''){const rank=NFL.slice().sort((a,b)=>b.space-a.spac
    <div class="card"><h3>Biggest cap hits</h3><table class="brk">${players.slice(0,5).map(r=>`<tr><td>${PLF(t.id,r[0])}</td><td>${fm(r[1],2)}</td></tr>`).join('')}</table><a class="tmore" href="${base}/roster">Full roster</a></div>
   </div>
   <div class="card" style="margin-top:12px"><h3>Dead cap</h3><p>${fm(t.dead)} in 2026 (${(t.dead/t.adj*100).toFixed(1)}% of the adjusted cap)${dl[0]?`, led by ${esc(dl[0][0])} at ${fm(dl[0][1],2)}`:''}.</p><a class="tmore" href="${base}/dead-cap">Every charge</a></div>
+  <div class="card" style="margin-top:12px"><h3>2027 outlook</h3><p>${t.space27<0?'−'+fm(-t.space27):fm(t.space27)} of projected 2027 cap space, ${t.eff27<0?'−'+fm(-t.eff27):fm(t.eff27)} effective (${ord(rank27)} in the NFL), with ${t.n27} players signed.</p><a class="tmore" href="${base}/2027">Cut candidates, restructures and free agents</a></div>
   </section>
-  <section class="tpanel" data-panel="#outlook" hidden>
-  <h3 style="margin-top:34px">2027 books, projected before rollover</h3><div class="gauge">${stackBar([['Committed',t.active27,tc],['Dead cap',t.dead27,tc,'hatch'],['Space',s27,tc,'soft']],tot27,NFL_CAP27,'Projected cap $327M')}</div>
-  ${t.space27<0?`<p class="note">Committed 2027 money already exceeds the projected cap by ${fm(-t.space27)}.</p>`:''}
-  ${capWalk27(t)}
-  ${nflFuture(t)}
-  ${t.no27?'':`<h2>2027 pressure points</h2><div class="grid g2">
-   <div class="card"><h3>Biggest cap-hit jumps into 2027</h3><p class="note">Deals that get more expensive next year; prime restructure or extension candidates.</p><table class="brk"><tr><th>Player</th><th>2026</th><th>2027</th><th>Change</th></tr>${spikes.map(r=>`<tr><td>${esc(r[0])}</td><td>${fm(r[1],1)}</td><td>${fm(r[4],1)}</td><td class="neg">+${fm(r[4]-r[1],1).slice(1)}</td></tr>`).join('')||'<tr><td colspan="4">No big jumps among top cap hits.</td></tr>'}</table></div>
-   <div class="card"><h3>Money coming off the books</h3><p class="note">Players with no 2027 number: expiring deals or pending free agents.</p><table class="brk"><tr><th>Player</th><th>2026 cap hit</th></tr>${leaving.map(r=>`<tr><td>${esc(r[0])}</td><td>${fm(r[1],2)}</td></tr>`).join('')||'<tr><td colspan="2">None among top cap hits.</td></tr>'}</table></div></div>`}
-  </section>`;}
+`;}
 
 /* ================= TRADE MACHINE ================= */
 function viewTrade(){return `<section class="hero"><h1>Trade machine</h1>
@@ -649,6 +668,38 @@ function incBox(tid,n){if(!INC)return '';const L=INC.items.filter(x=>x.tid===tid
   const row=(x,done)=>{const pct=done?100:incPct(x);return `<div class="ibr"><div>${done?`<b>Earned ${fk(x.amt)}</b>${x.req?': '+esc(x.req):''}`:`<b>${fk(x.amt)}</b> for ${esc(x.req)}${x.cur!=null?`: ${x.cur.toLocaleString('en-US')} so far, ${incNeed(x)}`:''}${x.note?`. ${esc(x.note)}`:''} <span class="dim">(next chance: ${esc(x.game)})</span>`}</div>${pct!=null?`<div class="ibar${done?' done':''}"><i style="width:${pct.toFixed(1)}%"></i></div>`:''}</div>`};
   return `<details class="incbox"><summary><b>Incentives, 2026 season</b><span>${earned?`${fk(earned)} earned`:''}${earned&&inPlay?' · ':''}${inPlay?`${fk(inPlay)} still in play`:''}</span></summary>
   <div class="ibody">${E.map(x=>row(x,true)).join('')}${L.map(x=>row(x,false)).join('')}<a class="tmore" href="/nfl/incentives">Every incentive in play</a></div></details>`}
+function viewNfl27(){const Z=DATA.nfl27||{},yn=(v,d=1)=>v<0?'−'+fm(-v,d):fm(v,d);
+  const R=NFL.slice().sort((a,b)=>b.eff27-a.eff27),over=R.filter(t=>t.eff27<0),mx=Math.max(...R.map(t=>Math.abs(t.eff27)));
+  const pool=k=>{const o=[];for(const t of NFL)((Z[t.id]||{})[k]||[]).forEach(r=>o.push([t,...r]));return o};
+  const cuts=pool('cut').sort((a,b)=>b[5]-a[5]).slice(0,15),fas=pool('fa').sort((a,b)=>(b[3]||0)-(a[3]||0)).slice(0,20),rss=pool('rs').sort((a,b)=>b[6]-a[6]).slice(0,12);
+  const tl=t=>`<a href="/nfl/${slug(t.name)}/2027">${esc(nick(t.name))}</a>`;
+  return `<div class="crumb"><a href="/">Home</a> / <a href="/nfl">NFL</a> / 2027 cap space</div>
+  <h1>NFL cap space 2027</h1>
+  <p class="story">The 2027 salary cap is projected at <b>$327M</b>, up from $301.2M. The ${esc(R[0].name)} lead the league with <b>${yn(R[0].eff27)}</b> of ${TM('eff_space','effective space')}, while the ${esc(R[31].name)} sit at <b>${yn(R[31].eff27)}</b>. ${over.length} teams are projected over once a full roster and draft class are counted, and every one of them must get under before the league year starts in March.</p>
+  <div class="grid g4">
+   <div class="stat"><div class="lab">Projected 2027 cap</div><div class="val">$327M</div><div class="sm">Over The Cap projection</div></div>
+   <div class="stat"><div class="lab">Most effective space</div><div class="val pos">${yn(R[0].eff27)}</div><div class="sm">${esc(R[0].name)}</div></div>
+   <div class="stat"><div class="lab">Least</div><div class="val ${cls(R[31].eff27)}">${yn(R[31].eff27)}</div><div class="sm">${esc(R[31].name)}</div></div>
+   <div class="stat"><div class="lab">Projected over</div><div class="val">${over.length} teams</div><div class="sm">before rollover and cuts</div></div>
+  </div>
+  <h2>All 32 teams, ranked</h2><p class="note">Effective space counts a full 51-man offseason roster and the draft class. "With rollover" adds each team's unused 2026 room as of ${DATA.asof}. Tap a team for its cut candidates and free agents.</p>
+  <div class="tablewrap"><table class="tb"><thead><tr><th>#</th><th>Team</th><th>Effective space</th><th class="ph-hide"></th><th>Cap space</th><th class="ph-hide">With rollover</th><th class="ph-hide">Signed</th><th class="ph-hide">2027 dead cap</th></tr></thead><tbody>
+  ${R.map((t,i)=>`<tr><td>${i+1}</td><td>${tl(t)}</td><td class="${cls(t.eff27)}"><b>${yn(t.eff27)}</b></td><td class="ph-hide" style="width:22%"><div class="bar" style="--c:${t.eff27<0?'#dc2626':'#059669'}"><i style="width:${(Math.abs(t.eff27)/mx*100).toFixed(1)}%"></i></div></td><td>${yn(t.space27)}</td><td class="ph-hide">${yn(t.eff27r)}</td><td class="ph-hide">${t.n27}</td><td class="ph-hide">${fm(t.dead27)}</td></tr>`).join('')}</tbody></table></div>
+  <h2>Biggest cut savings around the league</h2><p class="note">The releases that would free the most 2027 cap before June 1, after dead cap. The math, not predictions.</p>
+  <div class="tablewrap"><table class="tb"><thead><tr><th>Player</th><th>Team</th><th>2027 cap hit</th><th class="ph-hide">Dead cap</th><th>Savings</th></tr></thead><tbody>
+  ${cuts.map(r=>`<tr><td>${PLF(r[0].id,r[1])} <span class="dim">${esc(r[2]||'')}</span></td><td>${tl(r[0])}</td><td>${fm(r[3],1)}</td><td class="ph-hide">${fm(r[4],1)}</td><td class="pos"><b>${fm(r[5],1)}</b></td></tr>`).join('')}</tbody></table></div>
+  <h2>Biggest restructure room</h2><p class="note">Large 2027 base salaries that could be converted to a bonus and spread out. Rough estimate: everything above about $1.3M converts, spread over up to five years.</p>
+  <div class="tablewrap"><table class="tb"><thead><tr><th>Player</th><th>Team</th><th>2027 base</th><th>Rough room</th></tr></thead><tbody>
+  ${rss.map(r=>`<tr><td>${PLF(r[0].id,r[1])} <span class="dim">${esc(r[2]||'')}</span></td><td>${tl(r[0])}</td><td>${fm(r[3],1)}</td><td class="pos"><b>~${fm(r[6])}</b></td></tr>`).join('')}</tbody></table></div>
+  <h2>Top pending free agents</h2><p class="note">The biggest 2026 cap hits on contracts that end after this season.</p>
+  <div class="tablewrap"><table class="tb"><thead><tr><th>Player</th><th>Team</th><th>2026 cap hit</th><th class="ph-hide">Type</th><th class="ph-hide">Dead cap if he leaves</th></tr></thead><tbody>
+  ${fas.map(r=>`<tr><td>${PLF(r[0].id,r[1])} <span class="dim">${esc(r[2]||'')}</span></td><td>${tl(r[0])}</td><td>${r[3]!=null?fm(r[3],1):'—'}</td><td class="ph-hide">${r[4]}</td><td class="ph-hide">${r[5]?fm(r[5],1):'<span class="dim">—</span>'}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">Cap and team projections from Over The Cap; player contract math from Over The Cap contract pages, as of ${DATA.asof}. Player lists cover the contracts tracked on this site.</p>
+  `+faqList([[`What is the NFL salary cap for 2027?`,`It's projected at $327M per team, up from $301.2M in 2026. The league sets the official number shortly before the league year starts in March.`],
+    [`Which NFL team has the most cap space in 2027?`,`The ${esc(R[0].name)}, with ${yn(R[0].eff27)} of effective space projected, followed by the ${esc(R[1].name)} (${yn(R[1].eff27)}) and ${esc(R[2].name)} (${yn(R[2].eff27)}).`],
+    [`Which NFL teams are over the 2027 cap?`,over.length?`${over.length} teams project below zero effective space: ${over.slice().reverse().slice(0,6).map(t=>esc(nick(t.name))).join(', ')}${over.length>6?' and more':''}. They'll clear room with releases, restructures and extensions.`:'None right now.'],
+    [`What is effective cap space?`,`Cap space minus the cost of filling out a 51-man offseason roster and signing the draft class. It's what a team can actually spend in free agency.`],
+    [`Does unused 2026 cap space carry over?`,`Yes. Any 2026 room a team doesn't use rolls over to 2027, dollar for dollar. The real figure is set after the regular season.`]]);}
 function viewNflInc(){if(!INC)return '<p>No incentive data yet.</p>';
   const open=INC.items.filter(x=>x.status!=='earned'&&x.status!=='missed'),tot=open.reduce((a,x)=>a+x.amt,0),etot=INC.earned.reduce((a,x)=>a+x.amt,0);
   const games=[...new Set(open.map(x=>x.game))].sort((a,b)=>(a.startsWith('Weeks')?1:0)-(b.startsWith('Weeks')?1:0));
@@ -788,7 +839,7 @@ function teamDD(){for(const lg of ['nba','nfl']){const L=(lg==='nba'?NBA:NFL).sl
     L.sort((a,b)=>key(a).localeCompare(key(b))||a.name.localeCompare(b.name));const groups=[];L.forEach(t=>{const k=key(t);if(!groups.length||groups[groups.length-1][0]!==k)groups.push([k,[]]);groups[groups.length-1][1].push(t)});
     const lab=k=>lg==='nba'?k.replace(/^(\w+) /,''):k;
     const html=groups.map(([k,ts])=>`<div><div class="ddg">${esc(lab(k))}</div>${ts.map(t=>`<a href="/${lg}/${slug(t.name)}">${esc(t.name)}</a>`).join('')}</div>`).join('');
-    const d=$('#dd'+lg);if(d)d.innerHTML=(lg==='nfl'&&DATA.nflInc?'<div class="ddf"><a href="/nfl/incentives">Incentive Watch</a><span>Who can still cash in on contract bonuses this week</span></div>':'')+html;const m=$('#m'+lg);if(m)m.innerHTML=L.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(t=>`<a href="/${lg}/${slug(t.name)}">${esc(t.name)}</a>`).join('')}}
+    const d=$('#dd'+lg);if(d)d.innerHTML=(lg==='nfl'&&DATA.nflInc?'<div class="ddf"><a href="/nfl/incentives">Incentive Watch</a><span>Who can still cash in on contract bonuses this week</span></div><div class="ddf"><a href="/nfl/2027-cap-space">2027 cap space</a><span>Every team ranked, plus cut candidates and free agents</span></div>':'')+html;const m=$('#m'+lg);if(m)m.innerHTML=L.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(t=>`<a href="/${lg}/${slug(t.name)}">${esc(t.name)}</a>`).join('')}}
 teamDD();
 const HDR=document.querySelector('header.top'),MENU=$('#menu'),MB=$('#menuBtn');
 function closeMenu(){MENU.hidden=true;MB.setAttribute('aria-expanded','false')}
@@ -810,13 +861,13 @@ const fitT=(full,short)=>full.length<=60?full:short;
 let ROUTED=false;
 function route(){if(timer){clearInterval(timer);timer=null}{const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('.ddp'))ae.blur()}hideTip();closeTerm();if(typeof closeMenu==='function'){closeMenu();closeSearch()}
   const h=keyFromPath();let view='home',team=null,lg=null;
-  const m=h.match(/^(nba|nfl)-([a-z]+)(?:~([a-z-]+))?$/);let player=null,sub='';
+  const m=h.match(/^(nba|nfl)-([a-z]+)(?:~([a-z0-9-]+))?$/);let player=null,sub='';
   if(h.startsWith('nbap-')){player=NBAP_BY_SLUG[h.slice(5)];view=player?'nbaplayer':'nba'}
   else if(h.startsWith('nflp-')){player=NFLP_BY_SLUG[h.slice(5)];view=player?'nflplayer':'nfl'}
-  else if(m){lg=m[1];team=(lg==='nba'?nbaById:nflById)[m[2].toUpperCase()];sub=m[3]||'';if(team&&sub==='dead-money'&&!team.dead.length)sub='';view=team?lg+'team':'home'}
-  else if(['nba','nfl','trade','deadline','compare','glossary','about','home','nflinc'].includes(h))view=h;
+  else if(m){lg=m[1];team=(lg==='nba'?nbaById:nflById)[m[2].toUpperCase()];sub=m[3]||'';if(team&&sub==='dead-money'&&!team.dead.length)sub='';if(team&&lg==='nfl'&&!sub&&location.hash==='#outlook'){sub='2027';history.replaceState(null,'','/nfl/'+slug(team.name)+'/2027')}view=team?lg+'team':'home'}
+  else if(['nba','nfl','trade','deadline','compare','glossary','about','home','nflinc','nfl27'].includes(h))view=h;
   document.body.className=view.startsWith('nba')||view==='trade'?'nba':view.startsWith('nfl')?'nfl':'';
-  const navKey=view==='nflplayer'||view==='nflinc'?'nfl':view==='nbateam'||view==='nbaplayer'?'nba':view==='nflteam'?'nfl':view;$$('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===navKey));
+  const navKey=view==='nflplayer'||view==='nflinc'||view==='nfl27'?'nfl':view==='nbateam'||view==='nbaplayer'?'nba':view==='nflteam'?'nfl':view;$$('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===navKey));
 
   const app=$('#app');
   if(view==='home'){app.innerHTML=viewHome();mountHome()}
@@ -832,7 +883,8 @@ function route(){if(timer){clearInterval(timer);timer=null}{const ae=document.ac
   else if(view==='glossary'){app.innerHTML=viewGlossary()}
   else if(view==='about'){app.innerHTML=viewAbout()}
   else if(view==='nflinc'){app.innerHTML=viewNflInc()}
-  if(!team&&!player)document.title=({nba:'NBA Salary Cap 2026-27: All 30 Team Payrolls — Cap Mechanics',nfl:"NFL Salary Cap 2026: All 32 Teams' Cap Space — Cap Mechanics",trade:'NBA Trade Machine 2026-27 — Cap Mechanics',deadline:'NBA Trade Deadline Tracker 2027 — Cap Mechanics',nflinc:'NFL Contract Incentives 2026: Who Can Cash In',compare:'NBA vs NFL Salary Cap Compared — Cap Mechanics',glossary:'Salary Cap Glossary: NBA & NFL Terms | Cap Mechanics',about:'About Cap Mechanics: Who Runs It and Our Sources'})[view]||'Cap Mechanics — NBA & NFL Salary Cap Explorer';
+  else if(view==='nfl27'){app.innerHTML=viewNfl27()}
+  if(!team&&!player)document.title=({nba:'NBA Salary Cap 2026-27: All 30 Team Payrolls — Cap Mechanics',nfl:"NFL Salary Cap 2026: All 32 Teams' Cap Space — Cap Mechanics",trade:'NBA Trade Machine 2026-27 — Cap Mechanics',deadline:'NBA Trade Deadline Tracker 2027 — Cap Mechanics',nflinc:'NFL Contract Incentives 2026: Who Can Cash In',nfl27:'NFL Cap Space 2027: All 32 Teams Ranked — Cap Mechanics',compare:'NBA vs NFL Salary Cap Compared — Cap Mechanics',glossary:'Salary Cap Glossary: NBA & NFL Terms | Cap Mechanics',about:'About Cap Mechanics: Who Runs It and Our Sources'})[view]||'Cap Mechanics — NBA & NFL Salary Cap Explorer';
   $$('#app tr[data-team]').forEach(el=>el.onclick=e=>{if(!e.target.closest('a'))go(el.dataset.team)});
   scrollTo(0,0);
   /* Google's tag counts the first page view itself; the app reports only in-site navigation after that. */

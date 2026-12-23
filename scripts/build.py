@@ -47,6 +47,41 @@ PSUM = {p["slug"]: p.pop("sum") for p in DATA["nbaPlayers"]}
 # NFL player details are served per team (loaded on demand); the inlined data keeps only an index.
 NFLP = DATA.pop("nflPlayers", [])
 DATA["nflPIndex"] = [{"n": p["n"], "slug": p["slug"], "tid": p["tid"], "pos": p.get("pos")} for p in NFLP]
+
+
+def _nfl27():
+    """2027 offseason levers per team, from the player contracts: cut savings, restructure room, pending free agents."""
+    out = {}
+    for p in NFLP:
+        T27 = out.setdefault(p["tid"], {"cut": [], "rs": [], "fa": [], "big": []})
+        y26 = next((y for y in p["yrs"] if y[0] == 2026), None)
+        y27 = next((y for y in p["yrs"] if y[0] == 2027), None)
+        fa = (p.get("fa") or "")
+        if fa.startswith("2027"):
+            kind = "RFA" if "RFA" in fa and "ERFA" not in fa else "ERFA" if "ERFA" in fa else "UFA"
+            vd = round(y27[6], 2) if y27 and y27[2] is None and (y27[6] or 0) > 0.05 else 0
+            T27["fa"].append([p["n"], p.get("pos"), round(y26[6], 2) if y26 else None, kind, vd])
+            continue
+        if not y27 or y27[2] is None or not y27[6]:
+            continue
+        T27["big"].append([p["n"], p.get("pos"), round(y27[6], 2), round(y26[6], 2) if y26 else None])
+        if y27[8] and y27[8][0] >= 1.0:
+            T27["cut"].append([p["n"], p.get("pos"), round(y27[6], 2), round(y27[7][0], 2), round(y27[8][0], 2),
+                               round(y27[7][1], 2), round(y27[8][1], 2)])
+        left = len([y for y in p["yrs"] if y[0] >= 2027 and y[6]])
+        if y27[2] >= 5 and left >= 2:
+            n = min(left, 5)
+            T27["rs"].append([p["n"], p.get("pos"), round(y27[2], 2), round(y27[6], 2), left,
+                              round((y27[2] - 1.3) * (1 - 1 / n), 1)])
+    for T27 in out.values():
+        T27["cut"].sort(key=lambda r: -r[4]); T27["cut"] = T27["cut"][:10]
+        T27["rs"].sort(key=lambda r: -r[5]); T27["rs"] = T27["rs"][:8]
+        T27["fa"].sort(key=lambda r: -(r[2] or 0)); T27["fa"] = T27["fa"][:15]
+        T27["big"].sort(key=lambda r: -r[2]); T27["big"] = T27["big"][:10]
+    return out
+
+
+DATA["nfl27"] = _nfl27()
 data_txt = json.dumps(DATA, separators=(",", ":"), ensure_ascii=False)
 # The league data and the app code are shared by every page, so they live in two files the
 # browser caches once (hashed names, so a new build never serves stale copies), not in each page.
@@ -178,6 +213,18 @@ if DATA.get("nflInc"):
                        f"with how close each player is and what he needs. Updated {_inc['asof']}."),
                   "<h1>NFL incentive watch</h1>" + ul(f"{H.escape(x['n'])}: {m(x['amt'])} for {H.escape(x['req'])}" for x in _open),
                   "nfl/incentives.html"))
+_r27 = sorted(DATA["nfl"], key=lambda t: -t["eff27"])
+_over27 = [t for t in _r27 if t["eff27"] < 0]
+pages.append(("/nfl/2027-cap-space", "NFL Cap Space 2027: All 32 Teams Ranked — Cap Mechanics",
+              clip(f"2027 NFL cap space for all 32 teams against the projected $327M cap: {_r27[0]['name']} lead with "
+                   f"{m(_r27[0]['eff27'])} effective, {len(_over27)} teams projected over. Cut candidates, restructures and free agents."),
+              "<h1>NFL cap space 2027</h1>" + ul(f"<a href=\"/nfl/{slug(t['name'])}/2027\">{H.escape(t['name'])} 2027 cap space</a> — "
+                                                 f"{m(t['space27'])} cap space, {m(t['eff27'])} effective" for t in _r27),
+              "nfl/2027-cap-space.html"))
+LD["/nfl/2027-cap-space"] = [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in [
+    ("What is the NFL salary cap for 2027?", "It's projected at $327M per team, up from $301.2M in 2026. The league sets the official number shortly before the league year starts in March."),
+    ("Which NFL team has the most cap space in 2027?", f"The {_r27[0]['name']}, with {m(_r27[0]['eff27'])} of effective space projected, followed by the {_r27[1]['name']} ({m(_r27[1]['eff27'])}) and {_r27[2]['name']} ({m(_r27[2]['eff27'])})."),
+    ("What is effective cap space?", "Cap space minus the cost of filling out a 51-man offseason roster and signing the draft class. It's what a team can actually spend in free agency.")]]}, ORG]
 pages.append(("/deadline", "NBA Trade Deadline Tracker 2027 — Cap Mechanics",
               "Countdown to the Feb 11, 2027 NBA trade deadline, with every team near the luxury tax line, hard-capped teams and the biggest expiring contracts.",
               "<h1>NBA trade deadline tracker</h1>", "deadline.html"))
@@ -280,6 +327,15 @@ for t in DATA["nfl"]:
                   f"<h1>{H.escape(n)} dead cap 2026</h1><p>{m(t['dead'])} in dead cap. Data as of {asof}.</p>" + ul(f"{H.escape(r[0])} — {m(r[1])}" for r in _dl),
                   f"nfl/{s}/dead-cap.html"))
     SUBPAGE[f"/nfl/{s}/dead-cap"] = (f"/nfl/{s}", "Dead cap")
+    _L = DATA["nfl27"].get(t["id"], {})
+    pages.append((f"/nfl/{s}/2027", fit(f"{n} 2027 Cap Space, Cuts & Free Agents", f"{n} 2027 Cap Space"),
+                  clip(f"{n} 2027 salary cap: {m(t['space27'])} projected cap space, {m(t['eff27'])} effective, {t['n27']} players signed. "
+                       f"Cut candidates, restructures and pending free agents. Updated {asof}."),
+                  f"<h1>{H.escape(n)} 2027 cap space</h1><p>{m(t['space27'])} projected 2027 cap space, {m(t['eff27'])} effective. Data as of {asof}.</p>"
+                  + "<h2>Cut candidates</h2>" + ul(f"{H.escape(r[0])} — saves {m(r[4])}" for r in _L.get("cut", []))
+                  + "<h2>Pending free agents</h2>" + ul(f"{H.escape(r[0])} — {m(r[2])} 2026 cap hit" for r in _L.get("fa", [])),
+                  f"nfl/{s}/2027.html"))
+    SUBPAGE[f"/nfl/{s}/2027"] = (f"/nfl/{s}", "2027 cap")
 
 _tname = {f"/nba/{slug(t['name'])}": t["name"] for t in DATA["nba"]}
 _tname.update({f"/nfl/{slug(t['name'])}": t["name"] for t in DATA["nfl"]})
