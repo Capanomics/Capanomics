@@ -97,7 +97,22 @@ def prerender(pub, pages):
     try:
         base = f"http://127.0.0.1:{srv.server_address[1]}"
         try:
-            res, errs = asyncio.run(_render_all(base, [p for p, _ in pages]))
+            # A fresh browser every few hundred pages keeps memory flat; anything missed (e.g. a crashed tab) gets two more tries.
+            res, todo = {}, [p for p, _ in pages]
+            for attempt in range(3):
+                errs = []
+                for i in range(0, len(todo), 300):
+                    try:
+                        got, er = asyncio.run(_render_all(base, todo[i:i + 300], 4 if attempt == 0 else 2))
+                    except Exception as e:
+                        if not res:
+                            raise
+                        got, er = {}, [f"batch {i}: {str(e).splitlines()[0][:160]}"]
+                    res.update(got)
+                    errs += er
+                todo = [p for p in todo if p not in res]
+                if not todo:
+                    break
         except Exception as e:
             print(f"prerender: skipped (browser unavailable: {str(e).splitlines()[0][:160]})")
             return None
@@ -119,7 +134,7 @@ def prerender(pub, pages):
             s = s.replace(f'data-v="{r["nav"]}">', f'data-v="{r["nav"]}" class="on">', 1)
         open(f, "w").write(s)
         fps[path] = hashlib.sha256(DATE_RE.sub("", r["text"]).encode()).hexdigest()[:16]
-    print(f"prerender: {len(fps)} of {len(pages)} pages rendered" + (f"; {len(errs)} kept their summaries" if errs else ""))
+    print(f"prerender: {len(fps)} of {len(pages)} pages rendered" + (f"; {len(pages) - len(fps)} kept their summaries" if len(fps) < len(pages) else ""))
     for e in errs[:10]:
         print("  prerender:", e)
     return fps

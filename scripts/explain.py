@@ -508,7 +508,7 @@ def nfl_faq(t, rank, rank27):
     if t.get("space27") is not None and t.get("eff27") is not None:
         q.append((f"How much cap space will the {n} have in 2027?",
                   f"The {nk} project to {pm(t['space27'])} of 2027 cap space against the projected $327M cap, or {pm(t['eff27'])} of effective cap space "
-                  f"({ordinal(rank27)} of 32) once the roster is filled and draft picks are signed. Any 2026 room they roll over adds to both."))
+                  f"({ordinal(rank27)} of 32) once the roster is filled and draft picks are signed. Both already include the 2026 room they're expected to carry over."))
     act = [r for r in t["p"] if r[5] == "A"] or t["p"]
     top = max(act, key=lambda r: r[1])
     q.append((f"Who has the biggest cap hit on the {n}?",
