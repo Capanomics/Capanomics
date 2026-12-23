@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from explain import add_explainers, GLOSSARY, nick  # noqa: E402
 from prerender import prerender  # noqa: E402
 from og import build_og, og_rel  # noqa: E402
+from writeups import attach as attach_writeups  # noqa: E402
 
 app = open(os.path.join(ROOT, "src", "app.html")).read()
 # Google Analytics: set "ga_measurement_id" (G-XXXXXXX) in site.json; blank = no analytics tag.
@@ -85,6 +86,7 @@ def _nfl27():
 
 
 DATA["nfl27"] = _nfl27()
+attach_writeups(DATA, T, NFLP, ROOT)
 data_txt = json.dumps(DATA, separators=(",", ":"), ensure_ascii=False)
 # The league data and the app code are shared by every page, so they live in two files the
 # browser caches once (hashed names, so a new build never serves stale copies), not in each page.
@@ -186,6 +188,11 @@ def summary_html(rows):
     return "<h2>The short version</h2>" + "".join(f"<p><b>{lab}:</b> {txt}</p>" for lab, txt in rows)
 
 
+def writeup_html(t):
+    w = t.get("w")
+    return f"<h2>{H.escape(w['h'])}</h2><p>{w['p']}</p>" if w else ""
+
+
 def ul(rows):
     return "<ul>" + "".join(f"<li>{r}</li>" for r in rows) + "</ul>"
 
@@ -274,7 +281,7 @@ for t in DATA["nba"]:
             f"Contracts, luxury tax, apron and hard-cap status. Updated {asof}.")
     body = (f"<h1>{H.escape(n)} salary cap 2026-27</h1>"
             f"<p>The {H.escape(n)} have a 2026-27 payroll of {m(t['tp'])}, {nba_tier(t['tp'])} "
-            f"(cap {m(T['cap'])}, tax line {m(T['tax'])}). Data as of {asof}.</p>" + summary_html(t["sum"]) +
+            f"(cap {m(T['cap'])}, tax line {m(T['tax'])}). Data as of {asof}.</p>" + summary_html(t["sum"]) + writeup_html(t) +
             "<h2>Biggest contracts</h2>" + ul(f"<a href=\"/nba/player/{pslug_of[(t['id'], r[0])]}\">{H.escape(r[0])}</a> — {m(r[3])}" for r in top if (t['id'], r[0]) in pslug_of))
     pages.append((f"/nba/{s}", f"{n} Salary Cap & Payroll 2026-27", desc, body, f"nba/{s}.html"))
     _all = sorted(t["p"], key=lambda r: -(r[3] or 0))
@@ -317,7 +324,7 @@ for t in DATA["nfl"]:
             f"{m(t.get('space27'))} projected 2027 space. Player cap hits and dead cap. Updated {asof}.")
     body = (f"<h1>{H.escape(n)} salary cap 2026</h1>"
             f"<p>The {H.escape(n)} have {m(t['space'])} in 2026 cap space, {m(t['active'])} in active contracts "
-            f"and {m(t['dead'])} in dead cap. Projected 2027 cap space: {m(t.get('space27'))}. Data as of {asof}.</p>" + summary_html(t["sum"]) +
+            f"and {m(t['dead'])} in dead cap. Projected 2027 cap space: {m(t.get('space27'))}. Data as of {asof}.</p>" + summary_html(t["sum"]) + writeup_html(t) +
             "<h2>Biggest cap hits</h2>" + ul(f"{H.escape(r[0])} — {m(r[1])}" for r in top) +
             (("<h2>Player contracts</h2>" + ul(f"<a href=\"/nfl/player/{nflp_slug[(t['id'], r[0])]}\">{H.escape(r[0])}</a> — "
                f"{m(r[1])} cap hit" for r in t["p"] if (t["id"], r[0]) in nflp_slug)) if any((t["id"], r[0]) in nflp_slug for r in t["p"]) else "") +

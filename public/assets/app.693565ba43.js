@@ -53,6 +53,7 @@ const keyFromPath=()=>{const seg=location.pathname.toLowerCase().replace(/\.html
   return seg[0]||'home'};
 const TM=(k,txt)=>DATA.glossary[k]?`<span class="term" data-term="${k}" tabindex="0" role="button">${txt}</span>`:txt;
 const tldr=t=>`<div class="tldr"><div class="tldr-h">The short version</div>${t.sum.map(([l,h])=>`<div class="tl-row"><div class="tl-lab">${l}</div><div>${h}</div></div>`).join('')}</div>`;
+const writeup=t=>t.w?`<h2>${esc(t.w.h)}</h2><p class="story">${t.w.p}</p><p class="note">Written ${new Date(t.w.d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}; dollar figures update daily.</p>`:'';
 let gpop=null;
 function closeTerm(){if(gpop){gpop.remove();gpop=null}}
 function openTerm(el){closeTerm();const g=DATA.glossary[el.dataset.term];if(!g)return;
@@ -324,6 +325,7 @@ function viewNbaTeam(t,sub=''){const T=NBA_T,p=t.payroll,tr=nbaTier(p),tx=nbaTax
     [`What is dead money in the NBA?`,`Salary still owed to players a team has waived. It counts against the cap, the luxury tax and the aprons until it's paid off.`]])
   :`<section class="tpanel" data-panel="">
   ${tldr(t)}
+  ${writeup(t)}
   <h2>The details</h2><p class="story">${story}</p>
 
   <a class="tmore" href="/nba/${slug(t.name)}/contracts">Every contract</a>
@@ -530,6 +532,7 @@ function viewNflTeam(t,sub=''){const rank=NFL.slice().sort((a,b)=>b.space-a.spac
     [`What is dead cap?`,`Cap charges for players no longer on the team, mostly signing-bonus money that was being spread over future years and lands on the cap early when a player is cut or traded. It's also called dead cap.`]]);
   return head+`<section class="tpanel" data-panel="">
   ${tldr(t)}
+  ${writeup(t)}
   <div class="grid g2" style="margin-top:20px">
    <div class="card"><h3>Where the money goes (2026)</h3>${units.map(u=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:13.5px"><span>${u[0]}</span><span class="mono">${fm(u[1])}</span></div><div class="bar" style="--c:${u[2]}"><i style="width:${u[1]/umax*100}%"></i></div></div>`).join('')}</div>
    <div class="card"><h3>Biggest cap hits</h3><table class="brk">${players.slice(0,5).map(r=>`<tr><td>${PLF(t.id,r[0])}</td><td>${fm(r[1],2)}</td></tr>`).join('')}</table><a class="tmore" href="${base}/roster">Full roster</a></div>

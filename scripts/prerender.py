@@ -45,7 +45,7 @@ GRAB = """() => {
 }"""
 
 
-async def _render_all(base, jobs, conc=8):
+async def _render_all(base, jobs, conc=4):
     from playwright.async_api import async_playwright
     out, errs = {}, []
     async with async_playwright() as p:

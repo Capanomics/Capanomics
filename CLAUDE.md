@@ -10,6 +10,7 @@ Static NBA/NFL salary cap site deployed by Vercel from `public/`.
 - 2027 NFL cap (12/23): `/nfl/2027-cap-space` and `/nfl/<team>/2027`, computed in build.py (`_nfl27`) from the player contract files, so they refresh with the daily data. In-page tabs use `spTabs`/`setSp` in app.html (open tab kept in the URL hash).
 - NBA trade tracker (12/23): `data/nba/trades.json` feeds `/nba/trades`. Added by hand from NBA.com's tracker, only after our cap sheets show the players on their new teams; salaries are looked up there, so check a trade again if one of its players is moved or waived later.
 - Incentive amounts from Spotrac's tracker are running totals per category: subtract what's already earned to get the next tier. Items marked `esc` are escalators (future salary, not a bonus) and stay out of the bonus total.
+- Team write-ups (12/23): `data/writeups.txt`, filled with live numbers by `scripts/writeups.py`. The build prints any sentence it drops because a player or value is gone; when a team loses two or more, rewrite that team and update the WRITTEN date.
 - Never edit anything in `public/` by hand; `scripts/build.py` generates it (one HTML file per page, e.g. `public/nfl/miami-dolphins.html`, plus sitemap.xml and robots.txt).
 - Data refreshes follow `REFRESH.md` exactly, and only publish when `scripts/validate.py` passes.
 - Team-page "short version" summaries and the glossary come from `scripts/explain.py` (run by build.py), so they update with every data refresh.
