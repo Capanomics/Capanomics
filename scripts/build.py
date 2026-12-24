@@ -87,6 +87,9 @@ def _nfl27():
 
 _pf = os.path.join(ROOT, "data", "nfl", "_pos_fix.json")
 _POSFIX = json.load(open(_pf)) if os.path.exists(_pf) else {}
+for _p in NFLP:  # a projection below what he's already earned is wrong, so don't show it
+    if _p.get("pot") is not None and _p.get("car") is not None and _p["pot"] < _p["car"]:
+        _p["pot"] = None
 for _p in NFLP:  # {OTC id: position} where OTC's label doesn't match where he plays
     _p["pos"] = _POSFIX.get((_p.get("url") or "").split("/")[-1], _p.get("pos"))
 _sf = os.path.join(ROOT, "data", "nfl", "_snaps.json")
@@ -144,7 +147,11 @@ def clip(text, n=158):
     """Trim a description to n characters at a word boundary."""
     if len(text) <= n:
         return text
-    return text[:n].rsplit(" ", 1)[0].rstrip(",;:") + "."
+    cut = text[:n]
+    end = max(cut.rfind(x) for x in (". ", "? ", "! "))
+    if end >= 90:  # end on a full sentence when enough of the text fits
+        return cut[:end + 1]
+    return cut.rsplit(" ", 1)[0].rstrip(",;:.") + "."
 
 
 def slug(name):
@@ -392,7 +399,7 @@ for t in DATA["nfl"]:
     SUBPAGE[f"/nfl/{s}/roster"] = (f"/nfl/{s}", "Roster")
     _dl = sorted(t.get("deadList", []), key=lambda r: -r[1])
     pages.append((f"/nfl/{s}/dead-cap", f"{n} Dead Cap 2026: Every Charge",
-                  clip(f"{n} dead cap 2026: {m(t['dead'])} ({t['dead'] / t['adj'] * 100:.1f}% of the adjusted cap) for players released or traded, "
+                  clip(f"{n} dead cap 2026: {m(t['dead'])} ({t['dead'] / t['adj'] * 100:.1f}% of the adjusted cap) for players no longer on the team, "
                        f"every charge listed, plus {m(t.get('dead27'))} already on the 2027 books. Updated {asof}."),
                   f"<h1>{H.escape(n)} dead cap 2026</h1><p>{m(t['dead'])} in dead cap. Data as of {asof}.</p>" + ul(f"{H.escape(r[0])} — {m(r[1])}" for r in _dl),
                   f"nfl/{s}/dead-cap.html"))

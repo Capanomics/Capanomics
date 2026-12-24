@@ -124,7 +124,7 @@ def g(key, text=None):
 
 
 def m(v, d=1):
-    return ("−$" if v < 0 else "$") + f"{abs(v):.{d}f}M"
+    return ("−$" if v < 0 else "$") + f"{abs(v) + 1e-9:.{d}f}M"
 
 
 def ordinal(n):
@@ -336,10 +336,10 @@ def nba_player_summary(pl, t, T, M, n_players):
         deal = (f"{nm} is on an {g('expiring', 'expiring contract')}: {m(s[0])} this season, then he becomes "
                 f"{fa_t} in summer {fa_year}.")
     else:
-        deal = (f"{nm} is owed {m(total)} over {n_yrs} seasons, running through {end}. He becomes {fa_t} in "
+        deal = (f"{nm} has {m(total)} on the books over {n_yrs} seasons through {end}, counting any option years and money that isn't fully guaranteed. If it all runs its course, he becomes {fa_t} in "
                 f"summer {fa_year}.")
     if pl.get("car"):
-        deal += (f" He'd earned {m(pl['car'])} in his career through last season, so he's on track for "
+        deal += (f" He'd earned {m(pl['car'])} in his career through last season, which would come to "
                  f"{m(pl['car'] + total)} by the end of this deal.")
     if pl.get("kick"):
         deal += f" His deal includes a {pl['kick']:g}% {g('trade_kicker', 'trade kicker')}."
@@ -388,7 +388,7 @@ NFL_CAP26 = 301.2
 
 _DEAL = {"UFA": "free-agent deal", "Extension": "extension", "Drafted": "rookie deal", "Rookie": "rookie deal",
          "UDFA": "undrafted rookie deal", "SFA": "street free-agent deal", "Practice": "practice-squad deal",
-         "Franchise": "franchise tag", "Transition": "transition tag", "RFA": "restricted free-agent tender",
+         "Franchise": "deal after a franchise tag", "Transition": "transition tag", "RFA": "restricted free-agent tender",
          "ERFA": "exclusive-rights tender", "Other": "reworked deal", "Restructure": "reworked deal", "Waiver": "waiver claim"}
 
 
@@ -462,7 +462,7 @@ def nfl_players(data):
 
 
 def _plain_m(v, d=1):
-    return ("-$" if v < 0 else "$") + f"{abs(v):.{d}f}M"
+    return ("-$" if v < 0 else "$") + f"{abs(v) + 1e-9:.{d}f}M"
 
 
 def nba_faq(t, T, rank):
