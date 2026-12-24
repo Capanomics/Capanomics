@@ -419,7 +419,7 @@ footer details summary{cursor:pointer;font-weight:600;color:var(--ink);margin:12
 .sptabs button:hover{color:var(--ink)}
 .sptabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .spanel>h2:first-child{margin-top:8px}
-.mstat{position:sticky;top:56px;z-index:20;background:var(--bg);border:1px solid var(--rule);border-radius:var(--r);padding:10px 14px;margin:14px 0;box-shadow:0 4px 14px rgba(15,23,42,.08)}
+.mstat{position:sticky;top:56px;z-index:5;background:var(--bg);border:1px solid var(--rule);border-radius:var(--r);padding:10px 14px;margin:14px 0;box-shadow:0 4px 14px rgba(15,23,42,.08)}
 .mstat .mv{font:700 28px/1.1 var(--body);font-variant-numeric:tabular-nums;white-space:nowrap}
 .mstat .mk{font-size:13px;line-height:1.4;color:var(--ink2)}.mstat .mk b{white-space:nowrap}
 .mstat .mrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -434,6 +434,15 @@ footer details summary{cursor:pointer;font-weight:600;color:var(--ink);margin:12
 .mp input{width:84px;font:600 16px var(--body);padding:8px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink)}
 .mteam{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 22px}
 .mteam a{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font-weight:600}
+.fasort{display:none;align-items:center;gap:8px;margin:10px 0;font-size:14px;color:var(--ink2)}
+.fasort select{font:600 16px var(--body);padding:9px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink)}
+@media(max-width:720px){.fasort{display:flex}}
+table.tb th button.so{all:unset;cursor:pointer;font:inherit;color:inherit;white-space:nowrap}table.tb th button.so:hover{color:var(--ink)}table.tb th button.so:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+table.tb th[aria-sort] button.so{color:var(--ink);font-weight:700}
+.mx2{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px;color:var(--ink2)}
+.mx2[hidden]{display:none}
+.madd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px}.madd input[list]{flex:1 1 220px;min-width:0;font:500 16px var(--body);padding:9px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink)}
+.madd input[type=number]{width:84px;font:600 16px var(--body);padding:9px 8px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink)}
 .ttabs a.on{color:var(--ink);border-bottom-color:var(--team,var(--ink))}
 .tmore{display:inline-block;margin-top:10px;font-weight:600;font-size:14px}
 .dd{position:relative;display:flex}
@@ -497,6 +506,6 @@ nav.tabs .ddp a:hover{color:var(--accent)}
 <div class="tip" id="tip"></div>
 <footer><div class="wrap" id="foot"></div></footer>
 
-<script src="/assets/data.78c00fce75.js"></script><script src="/assets/app.7ad0bcc228.js"></script>
+<script src="/assets/data.3c6f8f8c81.js"></script><script src="/assets/app.5fe92e510d.js"></script>
 </body>
 </html>

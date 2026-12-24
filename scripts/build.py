@@ -85,6 +85,12 @@ def _nfl27():
     return out
 
 
+_pf = os.path.join(ROOT, "data", "nfl", "_pos_fix.json")
+_POSFIX = json.load(open(_pf)) if os.path.exists(_pf) else {}
+for _p in NFLP:  # {OTC id: position} where OTC's label doesn't match where he plays
+    _p["pos"] = _POSFIX.get((_p.get("url") or "").split("/")[-1], _p.get("pos"))
+_sf = os.path.join(ROOT, "data", "nfl", "_snaps.json")
+_SNAPS = json.load(open(_sf)) if os.path.exists(_sf) else {"asof": "", "snaps": {}}
 DATA["nfl27"] = _nfl27()
 # 2027 NFL free agents: [slug, plural, OTC position codes]
 FA_POS = [["quarterbacks", "Quarterbacks", ["QB"]], ["running-backs", "Running backs", ["RB", "FB"]], ["wide-receivers", "Wide receivers", ["WR"]],
@@ -95,7 +101,7 @@ FA_POS = [["quarterbacks", "Quarterbacks", ["QB"]], ["running-backs", "Running b
 
 
 def _nfl_fa():
-    """Every tracked contract that ends after 2026: [name, team, pos, age in 2027, APY, 2026 cap hit, type, void dead cap]."""
+    """Every tracked contract that ends after 2026: [name, team, pos, age in 2027, APY, 2026 cap hit, type, void dead cap, OTC id, % of snaps]."""
     out, seen = [], set()
     for p in NFLP:
         fa = p.get("fa") or ""
@@ -107,12 +113,12 @@ def _nfl_fa():
         kind = "ERFA" if "ERFA" in fa else "RFA" if "RFA" in fa else "UFA"
         vd = round(y27[6], 2) if y27 and y27[2] is None and (y27[6] or 0) > 0.05 else 0
         out.append([p["n"], p["tid"], p.get("pos") or "", (y26[1] + 1) if y26 and y26[1] else None, p.get("apy") or 0,
-                    round(y26[6], 2) if y26 else None, kind, vd])
+                    round(y26[6], 2) if y26 else None, kind, vd, int(p["url"].split("/")[-1]), _SNAPS["snaps"].get(p["url"].split("/")[-1])])
     out.sort(key=lambda r: (-r[4], -(r[5] or 0)))
     return out
 
 
-DATA["nflFA"], DATA["faPos"] = _nfl_fa(), FA_POS
+DATA["nflFA"], DATA["faPos"], DATA["snapsAsof"] = _nfl_fa(), FA_POS, _SNAPS["asof"]
 assert all(any(r[2] in c for _, _, c in FA_POS) for r in DATA["nflFA"]), [r for r in DATA["nflFA"] if not any(r[2] in c for _, _, c in FA_POS)][:5]
 attach_writeups(DATA, T, NFLP, ROOT)
 data_txt = json.dumps(DATA, separators=(",", ":"), ensure_ascii=False)
@@ -255,7 +261,7 @@ _nm = {t["id"]: t["name"] for t in DATA["nfl"]}
 _fali = lambda rows: ul(f"{H.escape(r[0])}, {r[2]}, {H.escape(_nm[r[1]])} — {m(r[4])} a year on his current deal" for r in rows)
 _FA = DATA["nflFA"]
 pages.append(("/nfl/free-agents", "2027 NFL Free Agents: Full List by Position",
-              clip(f"All {len(_FA)} NFL players we track with contracts ending after the 2026 season, by position and team, with age, average pay and "
+              clip(f"All {len(_FA)} NFL players we track with contracts ending after the 2026 season, by position and team, with age, snaps, average pay and "
                    f"free agent type. Updated {asof}."),
               "<h1>2027 NFL free agents</h1>" + ul(f'<a href="/nfl/free-agents/{sl}">{lab}</a>' for sl, lab, _ in FA_POS) + _fali(_FA[:50]),
               "nfl/free-agents.html"))

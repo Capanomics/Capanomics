@@ -97,7 +97,7 @@ If WebSearch doesn't surface a player's OTC page, try one reworded search (e.g. 
 
 **Team cash (`data/nfl/_cash.json`), full mode only:** WebFetch `https://overthecap.com/cash-spending` asking for every season tab (2026 to 2029) as `year,team,active cash,total cash`. The page has no year headings; tabs come in order. Check each year: total cash ÷ cash-to-cap ratio should be within $1M of that team's cap liabilities in `_future.json`. Store `{"asof","src","teams":{"KC":{"2026":[active $M, total $M], ...}}}`. If the check fails for a year, keep that year's old values and note it.
 
-**Browser read (by hand, in a session with Ian's Chrome).** OTC's live pages opened in Chrome are current, unlike WebFetch's copies, which caused most of the "stale" skips. Read the pages with in-page JavaScript, about one per second, save `{"TEAM|Name": record}` and import with `scripts/import_otc.py` (it applies step 3's checks). Watch for two-part bonus headers (e.g. "Roster Bonus: Regular / Per Game"): both parts count in `other`.
+**Browser read (by hand, in a session with Ian's Chrome).** OTC's live pages opened in Chrome are current, unlike WebFetch's copies, which caused most of the "stale" skips. Read the pages with `scripts/otc_read.js`, about one per second, save `{"TEAM|Name": record}` and import with `scripts/import_otc.py` (it applies step 3's checks). Watch for two-part bonus headers (e.g. "Roster Bonus: Regular / Per Game"): both parts count in `other`.
 
 **Players who share a name** (e.g. Justin Jefferson, MIN and CLE): `explain.py` gives the bigger cap hit the plain address and adds the team to the others (`/nfl/player/justin-jefferson-cle`). Two entries with the same OTC `url` on two teams are one player: keep him only on his current team.
 
