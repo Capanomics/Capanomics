@@ -24,6 +24,10 @@ GLOSSARY = {
             "A penalty on payrolls above $200.4M in 2026-27. Teams over the line at the end of the regular season pay "
             "a tax on every dollar above it, and the rate climbs the further over they are. The money goes to teams "
             "that stayed under."),
+    "apron_salary": ("Apron salary", "NBA",
+                     "The payroll figure the aprons and hard caps are measured on. It can be higher than the payroll used "
+                     "for the luxury tax, because some money counts toward the aprons before it counts toward the tax. "
+                     "Figures here come from JJNBA."),
     "apron1": ("First apron", "NBA",
                "A spending line at $209.0M in 2026-27, above the tax. Teams over it lose tools: they can't take back "
                "more salary than they send out in trades, can't acquire players in sign-and-trades, and get a smaller "
@@ -140,33 +144,19 @@ def poss(name):
     return H.escape(name) + ("'" if name.endswith("s") else "'s")
 
 
-def _nba_tool(exc, room=None):
+def _nba_tool(t, room=None):
     """Plain-English version of the team's biggest available exception, or None."""
-    import re
-    if not exc:
+    if not t.get("best") or t["best"][1] < 3:
         return None
-    mm = re.search(r"largest an? \$([\d.]+)M (.+)$", exc)
-    if mm:
-        amt, kind = float(mm.group(1)), mm.group(2)
-    else:
-        mm = re.match(r"(.+?), \$([\d.]+)M?$", exc)
-        if not mm:
-            return None
-        kind, amt = mm.group(1), float(mm.group(2))
-    if amt < 3:
-        return None
-    cav = (f" (though the hard cap lets them use only about {m(room)} of it)"
-           if room is not None and amt > room + 0.5 else "")
-    tpe = re.search(r"TPE(?: \((.+)\))?", kind)
-    if tpe:
-        src = f" from the {H.escape(tpe.group(1))} trade" if tpe.group(1) else ""
+    kind, amt, who = t["best"]
+    cav = (f" (though the hard cap leaves only {m(room, 2)} of room to use it)" if room is not None and amt > room else "")
+    if kind == "tpe":
+        src = f" from the {H.escape(who)} trade" if who else ""
         return (f"Their biggest tool for adding talent is a {m(amt)} {g('tpe', 'trade exception')}{src}{cav}, which lets "
                 "them take in a player's salary without sending any back.")
-    if "Bi-Annual" in kind:
+    if kind == "bae":
         return f"They still have a {m(amt)} {g('bae', 'bi-annual exception')}{cav} to sign a free agent."
-    if "Mid-Level" in kind or "MLE" in kind:
-        return f"They still have {m(amt)} of {g('mle', 'mid-level exception')} money{cav} to sign a free agent."
-    return None
+    return f"They still have {m(amt)} of {g('mle', 'mid-level exception')} money{cav} to sign a free agent."
 
 
 def _nba_tax(p, T, rep):
@@ -184,6 +174,7 @@ def _nba_tax(p, T, rep):
 def nba_summary(t, T, asof, rank):
     """rank: payroll rank, 1 = highest."""
     p, nm, rep = t["tp"], H.escape(nick(t["name"])), t.get("rep")
+    q = p + t.get("ax", 0)  # apron salary: what the aprons and hard caps are measured on
     hc = {"a1": T["a1"], "a2": T["a2"]}.get((t.get("hc") or {}).get("level"))
     rank_txt = "the biggest payroll in the NBA" if rank == 1 else (
         "the smallest payroll in the NBA" if rank == 30 else f"the {ordinal(rank)}-biggest payroll of 30 teams")
@@ -195,27 +186,27 @@ def nba_summary(t, T, asof, rank):
     elif p < T["tax"]:
         stand = (f"The {nm} are over the {g('nba_cap', 'salary cap')} but {m(T['tax'] - p)} under the "
                  f"{g('tax', 'luxury tax')}, the comfortable middle where they pay no penalty. It's {rank_txt}.")
-    elif p < T["a1"]:
-        stand = (f"The {nm} are {m(p - T['tax'])} into the {g('tax', 'luxury tax')} and {m(T['a1'] - p)} below the "
+    elif q < T["a1"]:
+        stand = (f"The {nm} are {m(p - T['tax'])} into the {g('tax', 'luxury tax')} and {m(T['a1'] - q, 2)} below the "
                  f"{g('apron1', 'first apron')}. It's {rank_txt}.")
-    elif p < T["a2"]:
-        stand = (f"The {nm} are {m(p - T['a1'])} over the {g('apron1', 'first apron')} and {m(T['a2'] - p)} below the "
+    elif q < T["a2"]:
+        stand = (f"The {nm} are {m(q - T['a1'], 2)} over the {g('apron1', 'first apron')} and {m(T['a2'] - q, 2)} below the "
                  f"{g('apron2', 'second apron')}. It's {rank_txt}.")
     else:
-        stand = (f"The {nm} are {m(p - T['a2'])} over the {g('apron2', 'second apron')}, the most restrictive "
+        stand = (f"The {nm} are {m(q - T['a2'], 2)} over the {g('apron2', 'second apron')}, the most restrictive "
                  f"spending tier in the league. It's {rank_txt}.")
 
     # 2. What it means
     means = []
     if hc:
-        room = hc - p
+        room = hc - q
         which = "first" if hc == T["a1"] else "second"
         if room < 1.3:
             tail = f"leaving just {m(room, 2)}: not enough to add even a minimum contract without sending salary out"
         elif room < 4:
-            tail = f"leaving just {m(room)} of room, enough for little more than minimum contracts"
+            tail = f"leaving just {m(room, 2)} of room, enough for little more than minimum contracts"
         else:
-            tail = f"which leaves {m(room)} of room for the rest of the season"
+            tail = f"which leaves {m(room, 2)} of room for the rest of the season"
         means.append(f"They're {g('hard_cap', 'hard-capped')} at the {which} apron ({m(hc)}), {tail}.")
     bill = _nba_tax(p, T, rep) if p > T["tax"] else 0
     if bill:
@@ -225,16 +216,16 @@ def nba_summary(t, T, asof, rank):
         means.append("They can sign free agents outright or absorb a contract in a trade without sending salary back.")
     elif p < T["tax"]:
         means.append("Staying under the tax means no penalty, plus a share of the tax money other teams pay.")
-    elif p < T["a1"]:
+    elif q < T["a1"]:
         means.append("Every dollar they add now costs extra in tax, so even small signings get expensive.")
-    elif p < T["a2"]:
+    elif q < T["a2"]:
         means.append(f"Above the first apron, {g('salary_match', 'trades')} are tighter: they can't take back more "
                      "salary than they send out.")
     else:
         means.append(f"They can't combine salaries in trades or use any {g('mle', 'mid-level exception')}, and a "
                      "future first-round pick gets frozen if they're still here at season's end.")
 
-    tool = _nba_tool(t.get("exc"), (hc - p) if hc else None)
+    tool = _nba_tool(t, (hc - q) if hc else None)
     if tool and p >= T["cap"] and len(means) < 3:
         means.append(tool)
 
@@ -263,7 +254,10 @@ def nfl_summary(t, rank, rank27):
     nm = H.escape(nick(t["name"]))
     sp, dead, adj = t["space"], t["dead"], t["adj"]
 
-    if sp < 8:
+    if 1.5 <= sp < 8:
+        feel = (f"That's enough for a minimum deal or two. Anything bigger means releasing or {g('restructure', 'restructuring')} "
+                "someone first.")
+    elif sp < 1.5:
         feel = (f"That's tight: adding anyone now means releasing or {g('restructure', 'restructuring')} "
                 "someone first.")
     elif sp < 25:
@@ -277,7 +271,7 @@ def nfl_summary(t, rank, rank27):
     lead = f", led by {H.escape(dl[0][0])} ({m(dl[0][1])})" if dl and dl[0][1] >= 3 else ""
     if pct >= 20:
         dead_txt = (f"{m(dead)}, <b>{pct:.0f}% of their cap</b>, is {g('dead', 'dead cap')} for players no longer "
-                    f"on the team{lead}. That's money spent on nobody who will play for them this year.")
+                    f"on the team{lead}.")
     elif pct >= 10:
         dead_txt = (f"{m(dead)} ({pct:.0f}% of their cap) is {g('dead', 'dead cap')} for players no longer on the "
                     f"team{lead}. That's a noticeable drag.")
@@ -490,7 +484,7 @@ def nba_faq(t, T, rank):
         line = T[lvl]
         q.append((f"Are the {n} hard-capped?",
                   f"Yes. The {nk} are hard-capped at the {'first' if lvl == 'a1' else 'second'} apron of {pm(line, 3)} for the rest of 2026-27, "
-                  f"which leaves {pm(line - p)} of room."))
+                  f"which leaves {pm(line - p - t.get('ax', 0), 2)} of room."))
     top = sorted(t["p"], key=lambda r: -(r[3] or 0))[0]
     q.append((f"Who has the biggest contract on the {n}?",
               f"{top[0]} has the largest 2026-27 salary on the {nk} at {pm(top[3], 2)}, {top[3] / p * 100:.0f}% of the team's payroll."))
@@ -509,10 +503,10 @@ def nfl_faq(t, rank, rank27):
         q.append((f"How much cap space will the {n} have in 2027?",
                   f"The {nk} project to {pm(t['space27'])} of 2027 cap space against the projected $327M cap, or {pm(t['eff27'])} of effective cap space "
                   f"({ordinal(rank27)} of 32) once the roster is filled and draft picks are signed. Both already include the 2026 room they're expected to carry over."))
-    act = [r for r in t["p"] if r[5] == "A"] or t["p"]
-    top = max(act, key=lambda r: r[1])
+    top = max(t["p"], key=lambda r: r[1])  # everyone counts, injured players included; same rule as the roster page
+    hurt = "" if top[5] == "A" else " He's on injured reserve, which still counts." if top[5] == "IR" else f" He's on the {top[5]} list, which still counts."
     q.append((f"Who has the biggest cap hit on the {n}?",
-              f"{top[0]} has the largest 2026 cap hit on the {nk}{chr(39) if nk.endswith('s') else chr(39) + 's'} active roster at {pm(top[1], 2)}, {top[1] / 301.2 * 100:.1f}% of the $301.2M cap."))
+              f"{top[0]} has the largest 2026 cap hit on the {nk}{chr(39) if nk.endswith('s') else chr(39) + 's'} books at {pm(top[1], 2)}, {top[1] / 301.2 * 100:.1f}% of the $301.2M cap.{hurt}"))
     return q
 
 

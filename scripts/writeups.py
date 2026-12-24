@@ -78,7 +78,7 @@ def attach(DATA, T, NFLP, root):
         pay = t["tp"]
         if "|" not in k:
             if k in ("a1room", "a2room"):
-                v = T[k[:2]] - pay
+                v = T[k[:2]] - pay - t.get("ax", 0)
                 return _m(v, 1 if v >= 1 else 2) if v > 0 else None
             if k == "taxgap":
                 v = abs(T["tax"] - pay)
@@ -87,8 +87,7 @@ def attach(DATA, T, NFLP, root):
                 v = _tax(pay, T, t.get("rep"))
                 return _m(v) if v > 0 else None
             if k == "tool":
-                mt = re.search(r"\$([\d.]+)M TPE", t.get("exc") or "")
-                return f"${mt.group(1)}M" if mt else None
+                return _m(t["tpeTop"]) if t.get("tpeTop") else None
             return {"pay": _m(pay), "prankmost": _most(rp[t["id"]], 30), "c28": _m(sum(r[4] or 0 for r in t["p"])),
                     "c29": _m(sum(r[5] or 0 for r in t["p"])), "a1line": _m(T["a1"]), "taxline": _m(T["tax"]), "capline": _m(T["cap"])}[k]
         n, f = k.split("|")

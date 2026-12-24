@@ -20,8 +20,8 @@
   "why": "Used a prior-season trade exception (Coby White) to acquire Kam Jones"
  },
  "CLE": {
-  "level": "a2",
-  "why": "Hard-capped at the second apron per JJNBA's hard-cap tracking"
+  "level": "a1",
+  "why": "Hard-capped at the first apron per JJNBA's hard-cap tracking"
  },
  "DAL": {
   "level": "a1",
@@ -72,8 +72,8 @@
   "why": "Hard-capped at the second apron per JJNBA's hard-cap tracking"
  },
  "NOP": {
-  "level": "none",
-  "why": "Not hard-capped"
+  "level": "a1",
+  "why": "Hard-capped at the first apron per JJNBA's hard-cap tracking"
  },
  "NYK": {
   "level": "none",

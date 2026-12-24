@@ -47,6 +47,54 @@ if old:
         if abs(d) > 60: errors.append(f"NFL {t['id']}: cap space moved {d:+.1f}M in one update; needs a human look")
         elif abs(d) > 0.05: warnings.append(f"NFL {t['id']}: cap space {d:+.2f}M")
 
+# Apron salary, hard caps and exceptions (data/nba/_apron.json)
+_L = {"a1": 209.015, "a2": 221.686}
+for t in new["nba"]:
+    if not -0.02 <= t.get("ax", -1) <= 12: errors.append(f"NBA {t['id']}: apron salary is {t.get('ax')}M away from payroll")
+    if t["hc"]["level"] in _L and _L[t["hc"]["level"]] - t["tp"] - t["ax"] < -0.01:
+        errors.append(f"NBA {t['id']}: apron salary is over its own hard cap; check payroll and data/nba/_apron.json")
+
+# The same figure has to match everywhere it appears. Reads the finished pages, not the data.
+import re as _re, html as _html
+_pub = os.path.join(root, "public")
+def _text(rel):
+    p = os.path.join(_pub, rel + ".html")
+    if not os.path.exists(p): return None
+    s = _re.sub(r"<script.*?</script>|<style.*?</style>", " ", open(p).read(), flags=_re.S)
+    return " ".join(_html.unescape(_re.sub(r"<[^>]+>", " ", s)).split())
+_slug = lambda n: _re.sub(r"[^a-z0-9]+", "-", n.lower()).strip("-")
+def _one(rel, txt, pat, what):
+    m = _re.search(pat, txt or "")
+    if not m: errors.append(f"consistency: can't find {what} on /{rel}"); return None
+    return m.groups()
+_dl, _n = _text("deadline"), 0
+if _dl:
+    _hc = _dl[_dl.index("Hard-cap squeeze"):_dl.index("Biggest expiring contracts")]
+    for t in new["nba"]:
+        rel = "nba/" + _slug(t["name"]); tx = _text(rel); nm = _re.escape(t["name"])
+        if t["hc"]["level"] in _L:
+            a = _one("deadline", _hc, nm + r" (?:1st|2nd) apron \$[\d.]+M \$([\d.]+)M", t["id"] + " hard-cap room")
+            b = _one(rel, tx, r"Room to hard cap \$([\d.]+)M", "hard-cap room")
+            c = _one(rel, tx, r"hard-capped at the (?:first|second) apron of \$[\d.]+M for the rest of 2026-27, which leaves \$([\d.]+)M", "hard-cap room in the Q&A")
+            d = _re.search(r"The hard cap leaves \$([\d.]+)M", t["exc"])
+            got = {x[0] for x in (a, b, c) if x} | ({d.group(1)} if d else set())
+            if len(got) > 1: errors.append(f"consistency: NBA {t['id']} hard-cap room differs between pages: {sorted(got)}")
+        elif t["name"] + " 1st apron" in _hc or t["name"] + " 2nd apron" in _hc:
+            errors.append(f"consistency: NBA {t['id']} is in the hard-cap table but isn't hard-capped")
+        _n += 1
+    for t in new["nfl"]:
+        rel = "nfl/" + _slug(t["name"]); nm = _re.escape(t["name"])
+        a = _one(rel, _text(rel), r"Who has the biggest cap hit on the " + nm + r"\? (.+?) has the largest 2026 cap hit .+? at \$([\d.]+)M", "biggest cap hit")
+        ro = _text(rel + "/roster")
+        b = _one(rel + "/roster", ro, r"The biggest cap hit is (.+?) at \$([\d.]+)M", "biggest cap hit")
+        if a and b and a != b: errors.append(f"consistency: NFL {t['id']} biggest cap hit: {a} vs {b}")
+        if t["t"]["ir"]:
+            a = _one(rel, _text(rel), r"Injured reserve \$([\d.]+)M", "injured reserve total")
+            b = _one(rel + "/roster", ro, r"Injured reserve counts \$([\d.]+)M", "injured reserve total")
+            if a and b and abs(float(a[0]) - float(b[0])) > 0.06: errors.append(f"consistency: NFL {t['id']} injured reserve: {a[0]} vs {b[0]}")
+        _n += 1
+    print(f"consistency: {_n} teams compared across pages")
+
 # NFL player contract files: cash can't be negative, and contract amounts must be sane
 import glob as _glob, os as _os
 for _f in sorted(_glob.glob(_os.path.join(_os.path.dirname(__file__), "..", "data", "nfl", "players", "*.json"))):

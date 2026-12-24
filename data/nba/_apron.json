@@ -1,0 +1,606 @@
+{
+ "asof": "2026-12-21",
+ "teams": {
+  "ATL": {
+   "apron": 199.648,
+   "extra": 1.198,
+   "mle": [
+    "Non-taxpayer",
+    0.94
+   ],
+   "bae": 5.48,
+   "tpe": [
+    [
+     "Vit Krejci",
+     2.35,
+     "2027-02-01"
+    ],
+    [
+     "Luke Kennard",
+     2.168,
+     "2027-02-05"
+    ],
+    [
+     "Trae Young",
+     1.358,
+     "2027-01-09"
+    ]
+   ]
+  },
+  "BKN": {
+   "apron": 169.045,
+   "extra": 4.255,
+   "mle": [
+    "Room",
+    9.37
+   ],
+   "bae": null,
+   "tpe": []
+  },
+  "BOS": {
+   "apron": 198.722,
+   "extra": 0.002,
+   "mle": null,
+   "bae": 5.48,
+   "tpe": [
+    [
+     "Anfernee Simons",
+     27.679,
+     "2027-02-05"
+    ],
+    [
+     "Jaylen Brown",
+     2.952,
+     "2027-07-06"
+    ],
+    [
+     "Xavier Tillman",
+     2.547,
+     "2027-02-05"
+    ],
+    [
+     "Josh Minott",
+     2.379,
+     "2027-02-05"
+    ],
+    [
+     "Chris Boucher",
+     2.296,
+     "2027-02-05"
+    ]
+   ]
+  },
+  "CHA": {
+   "apron": 171.492,
+   "extra": 0.502,
+   "mle": [
+    "Non-taxpayer",
+    0.85
+   ],
+   "bae": null,
+   "tpe": [
+    [
+     "LaMelo Ball",
+     40.771,
+     "2027-07-06"
+    ],
+    [
+     "Buddy Hield",
+     9.659,
+     "2027-09-26"
+    ],
+    [
+     "Collin Sexton",
+     8.201,
+     "2027-02-04"
+    ],
+    [
+     "Dorian Finney-Smith",
+     4.538,
+     "2027-09-22"
+    ],
+    [
+     "Mason Plumlee",
+     2.296,
+     "2027-02-04"
+    ],
+    [
+     "Tyus Jones",
+     0.111,
+     "2027-02-05"
+    ]
+   ]
+  },
+  "CHI": {
+   "apron": 168.986,
+   "extra": 2.316,
+   "mle": [
+    "Room",
+    9.37
+   ],
+   "bae": null,
+   "tpe": []
+  },
+  "CLE": {
+   "apron": 208.97,
+   "extra": 0.0,
+   "mle": [
+    "Taxpayer",
+    6.04
+   ],
+   "bae": null,
+   "tpe": [
+    [
+     "Max Strus",
+     16.661,
+     "2027-08-20"
+    ],
+    [
+     "Lonzo Ball",
+     10.0,
+     "2027-02-05"
+    ],
+    [
+     "De'Andre Hunter",
+     1.44,
+     "2027-02-01"
+    ]
+   ]
+  },
+  "DAL": {
+   "apron": 190.675,
+   "extra": 1.345,
+   "mle": [
+    "Non-taxpayer",
+    12.04
+   ],
+   "bae": 0.28,
+   "tpe": [
+    [
+     "Anthony Davis",
+     7.004,
+     "2027-02-05"
+    ],
+    [
+     "Jaden Hardy",
+     2.91,
+     "2027-02-05"
+    ]
+   ]
+  },
+  "DEN": {
+   "apron": 213.662,
+   "extra": 3.372,
+   "mle": [
+    "Taxpayer",
+    6.04
+   ],
+   "bae": null,
+   "tpe": [
+    [
+     "Peyton Watson",
+     10.233,
+     "2027-08-20"
+    ],
+    [
+     "Aaron Gordon",
+     7.502,
+     "2027-12-17"
+    ],
+    [
+     "Hunter Tyson",
+     2.222,
+     "2027-02-05"
+    ]
+   ]
+  },
+  "DET": {
+   "apron": 194.498,
+   "extra": -0.002,
+   "mle": [
+    "Non-taxpayer",
+    3.72
+   ],
+   "bae": null,
+   "tpe": [
+    [
+     "Isaiah Stewart",
+     15.0,
+     "2027-07-08"
+    ],
+    [
+     "Marcus Sasser",
+     5.199,
+     "2027-07-08"
+    ]
+   ]
+  },
+  "GSW": {
+   "apron": 221.338,
+   "extra": 0.498,
+   "mle": null,
+   "bae": null,
+   "tpe": [
+    [
+     "Trayce Jackson-Davis",
+     2.222,
+     "2027-02-05"
+    ]
+   ]
+  },
+  "HOU": {
+   "apron": 200.351,
+   "extra": 0.001,
+   "mle": [
+    "Non-taxpayer",
+    8.98
+   ],
+   "bae": 5.48,
+   "tpe": [
+    [
+     "Dorian Finney-Smith",
+     13.335,
+     "2027-07-06"
+    ]
+   ]
+  },
+  "IND": {
+   "apron": 208.385,
+   "extra": 0.485,
+   "mle": [
+    "Non-taxpayer",
+    6.99
+   ],
+   "bae": 5.48,
+   "tpe": [
+    [
+     "Kam Jones",
+     1.075,
+     "2027-07-06"
+    ]
+   ]
+  },
+  "LAC": {
+   "apron": 195.012,
+   "extra": 1.682,
+   "mle": [
+    "Non-taxpayer",
+    1.04
+   ],
+   "bae": 5.48,
+   "tpe": [
+    [
+     "Kobe Brown",
+     2.655,
+     "2027-02-05"
+    ],
+    [
+     "Ivica Zubac",
+     1.314,
+     "2027-02-05"
+    ],
+    [
+     "John Collins",
+     0.339,
+     "2027-07-06"
+    ],
+    [
+     "Chris Paul",
+     0.145,
+     "2027-02-05"
+    ]
+   ]
+  },
+  "LAL": {
+   "apron": 200.897,
+   "extra": -0.003,
+   "mle": null,
+   "bae": null,
+   "tpe": []
+  },
+  "MEM": {
+   "apron": 163.589,
+   "extra": 2.349,
+   "mle": [
+    "Non-taxpayer",
+    4.69
+   ],
+   "bae": 5.48,
+   "tpe": [
+    [
+     "Jaren Jackson Jr.",
+     28.873,
+     "2027-02-03"
+    ],
+    [
+     "Ja Morant",
+     2.163,
+     "2027-07-06"
+    ]
+   ]
+  },
+  "MIA": {
+   "apron": 206.449,
+   "extra": -0.001,
+   "mle": [
+    "Non-taxpayer",
+    3.38
+   ],
+   "bae": 5.48,
+   "tpe": []
+  },
+  "MIL": {
+   "apron": 192.412,
+   "extra": 4.772,
+   "mle": [
+    "Non-taxpayer",
+    15.04
+   ],
+   "bae": 5.48,
+   "tpe": [
+    [
+     "Giannis Antetokounmpo",
+     25.457,
+     "2027-07-06"
+    ],
+    [
+     "Bobby Portis",
+     0.086,
+     "2027-07-06"
+    ]
+   ]
+  },
+  "MIN": {
+   "apron": 217.151,
+   "extra": 1.751,
+   "mle": null,
+   "bae": null,
+   "tpe": [
+    [
+     "Mike Conley Jr.",
+     10.774,
+     "2027-02-03"
+    ],
+    [
+     "Rob Dillingham",
+     6.576,
+     "2027-02-05"
+    ]
+   ]
+  },
+  "NOP": {
+   "apron": 195.33,
+   "extra": 0.23,
+   "mle": [
+    "Non-taxpayer",
+    7.04
+   ],
+   "bae": 5.48,
+   "tpe": [
+    [
+     "Jose Alvarado",
+     4.5,
+     "2027-02-05"
+    ]
+   ]
+  },
+  "NYK": {
+   "apron": 220.877,
+   "extra": -0.003,
+   "mle": [
+    "Taxpayer",
+    6.06
+   ],
+   "bae": null,
+   "tpe": [
+    [
+     "Dalen Terry",
+     0.899,
+     "2027-02-05"
+    ],
+    [
+     "Guerschon Yabusele",
+     0.101,
+     "2027-02-05"
+    ]
+   ]
+  },
+  "OKC": {
+   "apron": 217.649,
+   "extra": -0.001,
+   "mle": [
+    "Taxpayer",
+    0.21
+   ],
+   "bae": null,
+   "tpe": [
+    [
+     "Luguentz Dort",
+     17.722,
+     "2027-07-19"
+    ],
+    [
+     "Isaiah Joe",
+     11.323,
+     "2027-07-06"
+    ],
+    [
+     "Ousmane Dieng",
+     6.671,
+     "2027-02-04"
+    ],
+    [
+     "Aaron Wiggins",
+     5.765,
+     "2027-07-06"
+    ]
+   ]
+  },
+  "ORL": {
+   "apron": 221.622,
+   "extra": 1.322,
+   "mle": [
+    "Taxpayer",
+    6.06
+   ],
+   "bae": null,
+   "tpe": [
+    [
+     "Tyus Jones",
+     7.0,
+     "2027-02-04"
+    ]
+   ]
+  },
+  "PHI": {
+   "apron": 207.186,
+   "extra": -0.004,
+   "mle": [
+    "Non-taxpayer",
+    0.04
+   ],
+   "bae": 2.08,
+   "tpe": [
+    [
+     "Jared McCain",
+     4.221,
+     "2027-02-04"
+    ],
+    [
+     "Eric Gordon",
+     2.296,
+     "2027-02-05"
+    ],
+    [
+     "Johni Broome",
+     2.151,
+     "2027-07-28"
+    ],
+    [
+     "",
+     1.699,
+     "2027-12-01"
+    ]
+   ]
+  },
+  "PHX": {
+   "apron": 212.746,
+   "extra": 2.436,
+   "mle": null,
+   "bae": null,
+   "tpe": [
+    [
+     "Nick Richards",
+     5.0,
+     "2027-02-05"
+    ],
+    [
+     "Nigel Hayes-Davis",
+     2.048,
+     "2027-02-05"
+    ]
+   ]
+  },
+  "POR": {
+   "apron": 192.093,
+   "extra": 0.003,
+   "mle": [
+    "Non-taxpayer",
+    15.04
+   ],
+   "bae": 5.48,
+   "tpe": []
+  },
+  "SAC": {
+   "apron": 200.744,
+   "extra": 3.854,
+   "mle": [
+    "Non-taxpayer",
+    15.04
+   ],
+   "bae": null,
+   "tpe": [
+    [
+     "Dario Saric",
+     5.426,
+     "2027-02-01"
+    ],
+    [
+     "Devin Carter",
+     5.158,
+     "2027-07-06"
+    ],
+    [
+     "Nique Clifford",
+     3.263,
+     "2027-11-08"
+    ]
+   ]
+  },
+  "SAS": {
+   "apron": 200.98,
+   "extra": 2.7,
+   "mle": null,
+   "bae": 5.48,
+   "tpe": []
+  },
+  "TOR": {
+   "apron": 208.051,
+   "extra": 6.601,
+   "mle": [
+    "Non-taxpayer",
+    15.04
+   ],
+   "bae": 5.48,
+   "tpe": [
+    [
+     "Ochai Agbaji",
+     6.384,
+     "2027-02-05"
+    ]
+   ]
+  },
+  "UTA": {
+   "apron": 190.142,
+   "extra": 6.562,
+   "mle": [
+    "Non-taxpayer",
+    3.04
+   ],
+   "bae": null,
+   "tpe": [
+    [
+     "Walker Kessler",
+     15.056,
+     "2027-07-07"
+    ],
+    [
+     "Jock Landale",
+     2.296,
+     "2027-02-05"
+    ]
+   ]
+  },
+  "WAS": {
+   "apron": 194.463,
+   "extra": 0.003,
+   "mle": [
+    "Non-taxpayer",
+    15.04
+   ],
+   "bae": null,
+   "tpe": [
+    [
+     "Jaden Hardy",
+     6.0,
+     "2027-07-07"
+    ],
+    [
+     "D'Angelo Russell",
+     5.969,
+     "2027-07-08"
+    ]
+   ]
+  }
+ }
+}

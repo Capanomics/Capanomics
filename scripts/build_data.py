@@ -21,7 +21,7 @@ meta = load("meta.json"); hc = load("nba", "_hardcaps.json"); lg = load("nfl", "
 nba = []
 for id, name, conf, div, rep in NBA_META:
     d = load("nba", id + ".json")
-    nba.append({"id": id, "name": name, "conf": conf, "div": div, "rep": bool(rep), "tp": d["tp"], "p": d["p"], "tw": d["tw"], "exc": d["exc"], "dead": d["dead"], "hc": hc[id], "fa": d.get("fa", {}), "kick": d.get("kick", {})})
+    nba.append({"id": id, "name": name, "conf": conf, "div": div, "rep": bool(rep), "tp": d["tp"], "p": d["p"], "tw": d["tw"], "dead": d["dead"], "hc": hc[id], "fa": d.get("fa", {}), "kick": d.get("kick", {})})
 nfl = []
 for id, name, conf, div in NFL_META:
     d = load("nfl", id + ".json"); L = lg[id]
@@ -36,6 +36,9 @@ cfp = os.path.join(root, "data", "nfl", "_cash.json")
 cash = json.load(open(cfp))["teams"] if os.path.exists(cfp) else {}
 for t in nfl:
     if t["id"] in cash: t["cash"] = cash[t["id"]]
+import exceptions as _ex
+_ap = load("nba", "_apron.json")["teams"]
+for t in nba: _ex.apply(t, _ap[t["id"]], {"a1": 209.015, "a2": 221.686}, meta["asof"])
 out = {"asof": meta["asof"], "nba": sorted(nba, key=lambda t: t["name"]), "nfl": sorted(nfl, key=lambda t: t["name"])}
 cp = os.path.join(root, "data", "nba", "_careers.json")
 out["careers"] = json.load(open(cp)) if os.path.exists(cp) else {}

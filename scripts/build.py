@@ -164,14 +164,14 @@ def m(v):
     return ("−$" if v < 0 else "$") + f"{abs(v):.1f}M"
 
 
-def nba_tier(p):
+def nba_tier(p, x=0):
     if p < T["cap"]:
         return "under the salary cap"
     if p < T["tax"]:
         return "over the cap but under the luxury tax"
-    if p < T["a1"]:
+    if p + x < T["a1"]:
         return "a luxury-tax team"
-    if p < T["a2"]:
+    if p + x < T["a2"]:
         return "above the first apron"
     return "above the second apron"
 
@@ -337,10 +337,10 @@ for pl in NFLP:
 for t in DATA["nba"]:
     s, n = slug(t["name"]), t["name"]
     top = sorted(t["p"], key=lambda r: -(r[3] or 0))[:5]
-    desc = clip(f"{n} salary cap 2026-27: {m(t['tp'])} payroll, {nba_tier(t['tp'])}. "
+    desc = clip(f"{n} salary cap 2026-27: {m(t['tp'])} payroll, {nba_tier(t['tp'], t['ax'])}. "
             f"Contracts, luxury tax, apron and hard-cap status. Updated {asof}.")
     body = (f"<h1>{H.escape(n)} salary cap 2026-27</h1>"
-            f"<p>The {H.escape(n)} have a 2026-27 payroll of {m(t['tp'])}, {nba_tier(t['tp'])} "
+            f"<p>The {H.escape(n)} have a 2026-27 payroll of {m(t['tp'])}, {nba_tier(t['tp'], t['ax'])} "
             f"(cap {m(T['cap'])}, tax line {m(T['tax'])}). Data as of {asof}.</p>" + summary_html(t["sum"]) + writeup_html(t) +
             "<h2>Biggest contracts</h2>" + ul(f"<a href=\"/nba/player/{pslug_of[(t['id'], r[0])]}\">{H.escape(r[0])}</a> — {m(r[3])}" for r in top if (t['id'], r[0]) in pslug_of))
     pages.append((f"/nba/{s}", f"{n} Salary Cap & Payroll 2026-27", desc, body, f"nba/{s}.html"))
@@ -509,7 +509,7 @@ def llms_txt():
     nba_s = sorted(nba, key=lambda t: -t["tp"])
     nfl_s = sorted(nfl, key=lambda t: -t["space"])
     taxed = [t for t in nba if t["tp"] > T["tax"]]
-    a2 = [t for t in nba if t["tp"] >= T["a2"]]
+    a2 = [t for t in nba if t["tp"] + t["ax"] >= T["a2"]]
     dead = sorted(nfl, key=lambda t: -t["dead"])
     eff = sorted(nfl, key=lambda t: -t["eff27"])
     U = lambda p: SITE + p
@@ -563,7 +563,7 @@ def llms_txt():
         "### NBA teams (2026-27 payroll)",
         "",
     ]
-    L += [f"- [{t['name']} salary cap]({U('/nba/' + slug(t['name']))}): {m(t['tp'])} payroll, {nba_tier(t['tp'])}." for t in sorted(nba, key=lambda t: t["name"])]
+    L += [f"- [{t['name']} salary cap]({U('/nba/' + slug(t['name']))}): {m(t['tp'])} payroll, {nba_tier(t['tp'], t['ax'])}." for t in sorted(nba, key=lambda t: t["name"])]
     L += ["", "### NFL teams (2026 cap space)", ""]
     L += [f"- [{t['name']} salary cap]({U('/nfl/' + slug(t['name']))}): {m(t['space'])} cap space, {m(t['dead'])} dead cap." for t in sorted(nfl, key=lambda t: t["name"])]
     return "\n".join(L) + "\n"

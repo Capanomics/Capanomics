@@ -35,3 +35,10 @@ Read this with CLAUDE.md before starting work. Last updated 2026-12-15.
 
 ## Ideas and roadmap
 See ROADMAP.md (running list started 12/15: trades tracker, player-page detail, methodology + CBA citations, Incentive Watch, data fixes). Keep it current when Ian adds or reorders ideas.
+
+## Dec 24, 2026: one source for aprons, hard caps and exceptions
+- Aprons and hard caps are measured on JJNBA's **apron salary**, not the tax payroll (up to $6.6M apart). `data/nba/_apron.json` holds it, `scripts/import_apron.py` saves it, `scripts/exceptions.py` writes the exception text. In the app use `apSal(t)`; in Python `t["tp"] + t["ax"]`.
+- JJNBA's "usable" exception totals use other rules (they printed $0 for the Bulls), so we don't copy them.
+- "Biggest cap hit" counts injured players everywhere. NFL off/def/special teams totals already include IR and the practice squad.
+- `scripts/validate.py` reads the finished pages and fails the build if hard-cap room, the biggest cap hit or the IR total differs between pages.
+- `"Franchise"` in the contract data means the deal followed a tag, not that he's playing on one.
