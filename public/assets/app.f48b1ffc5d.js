@@ -976,7 +976,7 @@ function bioB(b,lg){if(!b)return '';const out=[],c=(l,v)=>out.push(`<div><dt>${l
   if(b.dob){const d=new Date(b.dob+'T12:00:00'),n=new Date(DATA.asof+'T12:00:00');let a=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;c('Age',`${a} (${d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})})`)}
   if(lg==='nba'&&b.first)c('First season',`${b.first}-${String(b.first+1).slice(-2)}`);
   const ht=typeof b.ht==='number'?`${Math.floor(b.ht/12)}'${b.ht%12}"`:b.ht?b.ht.replace('-',"'")+'"':'';if(ht)c('Size',ht+(b.wt?`, ${b.wt} lb`:''));
-  return `<h2 class="bioh">Bio</h2><dl class="bio">${out.join('')}</dl>`}
+  return `<section class="biob"><h2 class="bioh">Bio</h2><dl class="bio">${out.join('')}</dl></section>`}
 function clsB(c,pl,lg){if(!c)return '';const [yr,g,rk,n,top]=c,per=lg==='nba'?'2026-27 salary':'yearly pay',me=top.some(r=>r[1]===pl.slug);
   const row=(r,i)=>`<tr${r[1]===pl.slug?' class="tot"':''}><td>${i}</td><td>${r[1]===pl.slug?`<b>${esc(r[0])}</b>`:`<a class="tl" href="/${lg}/player/${r[1]}">${esc(r[0])}</a>`} <span class="dim">${r[2]}</span></td><td>${fm(r[3])}</td></tr>`;
   return `<h2>How his pay compares with his class</h2><p class="story">${esc(pl.n)} ranks <b>${ord(rk)} of ${n}</b> ${g} from the ${yr} class in ${per}. That counts everyone on a current roster who entered the ${lg==='nba'?'NBA':'NFL'} that year, drafted or not.</p>

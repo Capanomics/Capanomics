@@ -295,7 +295,7 @@ a.line-i:hover b{text-decoration:underline;text-underline-offset:3px}
 .faq{border-top:1px solid var(--ink)}
 .qa{padding:16px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px}
 .qa h3{font-size:17px;margin:0}.qa p{margin:0;color:var(--ink2);font-size:16.5px;max-width:64ch}
-h2.bioh{border:0;margin:14px 0 2px;padding:0;font-size:15px;letter-spacing:0}.bio{margin:0 0 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 28px;max-width:720px;font-size:14.5px;line-height:1.5}.bio div{display:flex;gap:10px}.bio dt{flex:none;width:86px;color:var(--ink2)}.bio dd{margin:0}#plBio{min-height:92px}@media(max-width:640px){.bio{grid-template-columns:1fr}#plBio{min-height:140px}}
+.biob{background:var(--card2);border-radius:var(--r);padding:12px 16px 14px;margin:16px 0}h2.bioh{border:0;margin:0 0 4px;padding:0;font-size:15px;letter-spacing:0}.bio{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 28px;max-width:720px;font-size:14.5px;line-height:1.5}.bio div{display:flex;gap:10px}.bio dt{flex:none;width:86px;color:var(--ink2)}.bio dd{margin:0}#plBio{min-height:126px}@media(max-width:640px){.bio{grid-template-columns:1fr}#plBio{min-height:172px}}
 .brk.exc td,.brk.exc th{white-space:normal}.stat .val small{font-size:.62em;font-weight:600}
 .mdlg{border:1px solid var(--rule);border-radius:var(--r);background:var(--card);color:var(--ink);padding:16px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}.mdlg::backdrop{background:rgba(15,23,42,.6)}.mdlg img{display:block;width:auto;max-width:100%;height:auto;max-height:58dvh;margin:0 auto 14px;border:1px solid var(--rule);border-radius:8px}.mdb{display:flex;flex-wrap:wrap;gap:8px}
 .mechcta{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:32px;padding:16px 18px;border:1px solid var(--rule);border-left:4px solid var(--nfl);border-radius:var(--r);background:var(--card);color:var(--ink);text-decoration:none}
@@ -1487,7 +1487,7 @@ function bioB(b,lg){if(!b)return '';const out=[],c=(l,v)=>out.push(`<div><dt>${l
   if(b.dob){const d=new Date(b.dob+'T12:00:00'),n=new Date(DATA.asof+'T12:00:00');let a=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;c('Age',`${a} (${d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})})`)}
   if(lg==='nba'&&b.first)c('First season',`${b.first}-${String(b.first+1).slice(-2)}`);
   const ht=typeof b.ht==='number'?`${Math.floor(b.ht/12)}'${b.ht%12}"`:b.ht?b.ht.replace('-',"'")+'"':'';if(ht)c('Size',ht+(b.wt?`, ${b.wt} lb`:''));
-  return `<h2 class="bioh">Bio</h2><dl class="bio">${out.join('')}</dl>`}
+  return `<section class="biob"><h2 class="bioh">Bio</h2><dl class="bio">${out.join('')}</dl></section>`}
 function clsB(c,pl,lg){if(!c)return '';const [yr,g,rk,n,top]=c,per=lg==='nba'?'2026-27 salary':'yearly pay',me=top.some(r=>r[1]===pl.slug);
   const row=(r,i)=>`<tr${r[1]===pl.slug?' class="tot"':''}><td>${i}</td><td>${r[1]===pl.slug?`<b>${esc(r[0])}</b>`:`<a class="tl" href="/${lg}/player/${r[1]}">${esc(r[0])}</a>`} <span class="dim">${r[2]}</span></td><td>${fm(r[3])}</td></tr>`;
   return `<h2>How his pay compares with his class</h2><p class="story">${esc(pl.n)} ranks <b>${ord(rk)} of ${n}</b> ${g} from the ${yr} class in ${per}. That counts everyone on a current roster who entered the ${lg==='nba'?'NBA':'NFL'} that year, drafted or not.</p>
