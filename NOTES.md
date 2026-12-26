@@ -47,3 +47,7 @@ See ROADMAP.md (running list started 12/15: trades tracker, player-page detail, 
 - `/nba/<team>/trade-deadline` (30 pages, `deadlineTeam` in app.html): most salary each contract can bring back (`maxBack`, same rules as the trade machine's `sideCheck`), usable exceptions (`t.tpes` from `scripts/exceptions.py`), tax math. Everything recalculates with the daily data. `/trade#NYK` opens the trade machine on that team with its limits explained (`tradeLimits`); "Pick a team" on /deadline links there.
 - Be a Cap Mechanic: `mechCard` draws the share image in the browser, `mechShare` is the dialog, and a link that already has moves shows "Try to beat it" (`MECH.goal`).
 - `FAST=1 python3 scripts/build.py` skips the slow page rendering for local checks. Never publish a FAST build.
+
+## Dec 26, 2026: player backgrounds
+- Every player page has a Background section (draft, college, age, size) and "How his pay compares with his class" (same league entry year and position in the NFL, whole class in the NBA). Code: `scripts/bios.py`, `scripts/import_bio.py`; `bioB`/`clsB` in app.html. NBA bios ship in `player-summaries.json`, not the main data file.
+- Hand-written NFL notes started with 8 players ranking 8-11 in Google (Dortch, Bishop, Purdy, Barkley, Kincaid, Coleman, Jacobs, Caleb Williams). Keep notes about the contract, not in-season stats, so they don't go stale.

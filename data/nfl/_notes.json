@@ -1,0 +1,66 @@
+{
+ "8297": {
+  "n": "Greg Dortch",
+  "tv": 1.215,
+  "h": "Seven teams, no draft pick, still earning",
+  "p": "Dortch has made {car} the hard way. Nobody drafted him out of Wake Forest in 2019, and he spent time with the Jets, Panthers, Rams and Falcons, mostly on practice squads, before sticking with the Cardinals for five seasons. || His best payday was the {best} Arizona gave him for 2025. The Lions signed him in March 2026, then let him go before the season, and he worked his way up from the Bills' practice squad. || His deal ends after this season, so he'll be free to sign anywhere in 2027. At {hit26} on Buffalo's 2026 cap, he costs them almost nothing.",
+  "d": "2026-12-26",
+  "tid": "BUF"
+ },
+ "11668": {
+  "n": "Cole Bishop",
+  "tv": 6.548,
+  "h": "A cheap starter with a raise coming into view",
+  "p": "Buffalo took Bishop 60th overall in 2024, and his whole rookie deal is worth {tv} over four years. That makes him one of the better bargains on the Bills' defense: {hit26} against the cap this year and {hit27} in 2027. || As a second-round pick he has no fifth-year option, so 2027 is the last year Buffalo controls. He can sign an extension once this season ends, and that's usually when teams start talking to starters they want to keep. || Cutting him isn't a real question, but it would leave only {dead27} behind.",
+  "d": "2026-12-26",
+  "tid": "BUF"
+ },
+ "10307": {
+  "n": "Brock Purdy",
+  "tv": 265.0,
+  "h": "From last pick to $53 million a year",
+  "p": "Purdy was the final pick of the 2022 draft, and his first contract paid {first} over four years. His next one is worth {tv}, or {apy} a year. || The 49ers kept the early cap hits low. He counts {hit26} in 2026 and {hit27} in 2027, then {hit28} in 2028 and {hit29} in 2029, when the bill really arrives. || That shape usually ends in a restructure, which would lower those years and push money further out. Moving on isn't realistic soon: releasing him in 2027 would leave {dead27} of dead cap, more than his cap hit.",
+  "d": "2026-12-26",
+  "tid": "SF"
+ },
+ "6887": {
+  "n": "Saquon Barkley",
+  "tv": 41.2,
+  "h": "Why the Eagles are tied to him through 2027",
+  "p": "The Giants took Barkley second overall in 2018 and later used the franchise tag on him. He left for Philadelphia in 2024, and a year later the Eagles gave him a two-year extension worth {tv}, with {fg} guaranteed. || His 2026 cap hit is only {hit26} because the Eagles spread his bonus money over years he may never play. The cost shows up if they move on: releasing him before June 1, 2027, would leave {dead27} of dead cap and cost {cost27} more than keeping him. || For a running back who turns 30 in February 2027, that's a big commitment. The numbers say he's staying at least one more season.",
+  "d": "2026-12-26",
+  "tid": "PHI"
+ },
+ "10849": {
+  "n": "Dalton Kincaid",
+  "tv": 13.427,
+  "h": "The option buys Buffalo a year",
+  "p": "The Bills drafted Kincaid 25th overall in 2023 and picked up his fifth-year option last spring. That's why his cap hit goes from {hit26} this year to {hit27} in 2027. || The option is fully guaranteed, so cutting him next year would save nothing. What it really does is buy time: Buffalo can wait and see, or trade that one-year number for a longer deal. || If nothing gets done, he becomes a free agent in 2028, when he'll be 28.",
+  "d": "2026-12-26",
+  "tid": "BUF"
+ },
+ "11641": {
+  "n": "Keon Coleman",
+  "tv": 10.074,
+  "h": "A decision year is coming",
+  "p": "Coleman was the first pick of the second round in 2024, 33rd overall. That one spot matters: first-round picks come with a fifth-year option and he doesn't have one, so 2027 is the last year of his deal. || He's cheap until then, at {hit26} this year and {hit27} in 2027. Releasing him next year would save only {save27}, so there's little reason to do it for cap space. || The question is whether he earns a second contract in Buffalo. He can sign an extension once this season is over.",
+  "d": "2026-12-26",
+  "tid": "BUF"
+ },
+ "7815": {
+  "n": "Josh Jacobs",
+  "tv": 48.0,
+  "h": "The guarantees are gone",
+  "p": "Jacobs signed with Green Bay in 2024 for {tv} over four years, but only {fg} was guaranteed. That was his signing bonus, and most of it has already counted. || It gives the Packers an easy way out. He's due to count {hit27} in 2027, and releasing him would save {save27} and leave just {dead27} of dead cap. || Running backs with that much savings and almost no penalty often get asked to take a new deal. Jacobs turns 29 in February 2027, so expect this to come up when the new league year starts in March.",
+  "d": "2026-12-26",
+  "tid": "GB"
+ },
+ "11609": {
+  "n": "Caleb Williams",
+  "tv": 39.486,
+  "h": "The clock on a cheap quarterback",
+  "p": "As the first pick in 2024, Williams signed for {tv} over four years, all of it guaranteed. He counts {hit26} this year and {hit27} in 2027. || For a starting quarterback, that's a huge bargain, and it leaves Chicago room to spend elsewhere. || Two dates matter next. He can sign an extension once this season ends, and the Bears have until spring 2027 to decide on his fifth-year option for 2028. For scale, Brock Purdy's deal pays $53M a year.",
+  "d": "2026-12-26",
+  "tid": "CHI"
+ }
+}

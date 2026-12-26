@@ -295,6 +295,7 @@ a.line-i:hover b{text-decoration:underline;text-underline-offset:3px}
 .faq{border-top:1px solid var(--ink)}
 .qa{padding:16px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px}
 .qa h3{font-size:17px;margin:0}.qa p{margin:0;color:var(--ink2);font-size:16.5px;max-width:64ch}
+.stat.bio .val{font-size:22px;line-height:1.2;letter-spacing:-.01em}
 .brk.exc td,.brk.exc th{white-space:normal}.stat .val small{font-size:.62em;font-weight:600}
 .mdlg{border:1px solid var(--rule);border-radius:var(--r);background:var(--card);color:var(--ink);padding:16px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}.mdlg::backdrop{background:rgba(15,23,42,.6)}.mdlg img{display:block;width:auto;max-width:100%;height:auto;max-height:58dvh;margin:0 auto 14px;border:1px solid var(--rule);border-radius:8px}.mdb{display:flex;flex-wrap:wrap;gap:8px}
 .mechcta{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:32px;padding:16px 18px;border:1px solid var(--rule);border-left:4px solid var(--nfl);border-radius:var(--r);background:var(--card);color:var(--ink);text-decoration:none}
@@ -1179,7 +1180,7 @@ function viewAbout(){const nP=DATA.nbaPlayers.length,fP=DATA.nflPIndex.length,ad
     <div class="card"><h3>Tools</h3><p>An NBA trade machine that checks salary matching and apron rules, a <a href="/nba/trades">trade tracker</a>, an <a href="/nfl/cap-mechanic">NFL cap simulator</a> and a <a href="/glossary">glossary</a> of cap terms.</p></div>
   </div>
   <h2>How the numbers are gathered</h2>
-  <p class="story">Every morning, US Eastern time, the site re-reads team cap sheets from <a href="https://jjnba.com/">JJNBA</a> for the NBA and <a href="https://overthecap.com/">Over The Cap</a> for the NFL, plus career earnings from <a href="https://www.basketball-reference.com/">Basketball-Reference</a>. League rules come from each league's collective bargaining agreement and official announcements.</p>
+  <p class="story">Every morning, US Eastern time, the site re-reads team cap sheets from <a href="https://jjnba.com/">JJNBA</a> for the NBA and <a href="https://overthecap.com/">Over The Cap</a> for the NFL, plus career earnings from <a href="https://www.basketball-reference.com/">Basketball-Reference</a>. Player backgrounds come from <a href="https://github.com/nflverse">nflverse</a> (NFL) and NBA.com. League rules come from each league's collective bargaining agreement and official announcements.</p>
   <p class="story">Before anything goes live, automated checks compare the new numbers with the last published ones and hold the update if something moves in a way that doesn't add up, such as a payroll jumping $40M overnight. Every page shows the date its numbers are from. The current data is from ${ad}.</p>
   <h2>What's an estimate</h2><ul class="story">
     <li>NBA tax bills assume each payroll holds through the end of the regular season, when the tax is actually calculated.</li>
@@ -1455,6 +1456,8 @@ function viewNflPlayer(ix){const t=nflById[ix.tid],col=teamCol('nfl',t.id),pl=NF
     <div class="stat"><div class="lab">Fully guaranteed</div><div class="val">${fm(pl.fg)}</div><div class="sm">${pl.tv?(pl.fg/pl.tv*100).toFixed(0):0}% of the deal</div></div>
     <div class="stat"><div class="lab">Career earnings</div><div class="val">${pl.car!=null?fm(pl.car):'—'}</div><div class="sm">${pl.pot!=null?fm(pl.pot)+' if he plays out this deal':''}</div></div>
   </div>
+  ${pl.note?`<h2>${esc(pl.note[0])}</h2>${pl.note[1].map(x=>`<p class="story">${esc(x)}</p>`).join('')}<p class="note">Written ${new Date(pl.note[2]+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}; dollar figures update daily.</p>`:''}
+  ${bioB(pl.bio,'nfl')}
   <h2>The whole contract</h2><p class="note">Every season of his current deal, including bonus money spread across the years. ${Y.some(y=>y[2]==null)?TM('void','Void years')+' exist only to spread bonus money and are never played.':''}</p>
   <div class="chart">${barsSvg(Y.map(y=>[String(y[0]),y[6],y[2]==null?'#94a3b8':col,0,y[0]>2026&&y[2]!=null?.6:0]),{h:220,min:420})}</div>
   <div class="tablewrap" style="margin-top:12px"><table class="tb"><thead><tr><th>Season</th><th class="ph-hide">Age</th><th class="ph-hide">Base salary</th><th class="ph-hide">${TM('prorated','Prorated bonus')}</th><th class="ph-hide">Other bonuses</th><th class="ph-hide">Guaranteed salary</th><th>Cap hit</th>${CA?'<th>Cash due</th>':''}</tr></thead><tbody>
@@ -1466,14 +1469,33 @@ function viewNflPlayer(ix){const t=nflById[ix.tid],col=teamCol('nfl',t.id),pl=NF
   ${Y.filter(y=>y[7]).map(y=>`<tr><td>${y[0]}</td>${[0,1,2,3].map(i=>`<td>${fm(y[7][i],2)} / ${sv(y[8][i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
   <p class="note">The 2026 row assumes a move during the 2026 league year, which ends in March; most real decisions happen at the start of the 2027 league year.</p>
   ${pl.hist&&pl.hist.length?`<h2>Contract history</h2><div class="tablewrap" style="margin-top:10px"><table class="tb"><thead><tr><th>Team</th><th>Type</th><th>Signed</th><th>Years</th><th>Total value</th><th>Per year</th><th>Guarantees</th></tr></thead><tbody>${pl.hist.slice().reverse().map(h=>`<tr><td>${esc(h[0])}</td><td>${esc(h[1])}</td><td>${h[2]}</td><td>${h[3]}</td><td>${fm(h[4],2)}</td><td>${fm(h[5],2)}</td><td>${fm(h[6],2)}</td></tr>`).join('')}</tbody></table></div>`:''}
-  <p class="note" style="margin-top:12px">Contract data from <a href="${pl.url}" rel="nofollow noopener" target="_blank">Over The Cap</a>.</p>
+  ${clsB(pl.cls,{...ix,v:pl.apy},'nfl')}
+  <p class="note" style="margin-top:12px">Contract data from <a href="${pl.url}" rel="nofollow noopener" target="_blank">Over The Cap</a>.${pl.bio?' Background from <a href="https://github.com/nflverse" rel="noopener" target="_blank">nflverse</a>.':''}</p>
   ${mates.length?`<h2>${t.name} teammates</h2><div class="tiles" style="margin-top:12px">${mates.map(p=>`<a class="tile" href="/nfl/player/${p.slug}" style="--c:${col};--tc:${col}"><div class="ab">${esc(p.pos||'')}</div><div class="nm">${esc(p.n)}</div></a>`).join('')}</div>`:''}`}
 
 /* ================= NBA player pages ================= */
 const NBAP=DATA.nbaPlayers,NBAP_BY_SLUG=Object.fromEntries(NBAP.map(p=>[p.slug,p])),NBAP_BY_KEY=Object.fromEntries(NBAP.map(p=>[p.tid+'|'+p.n,p]));
 const PL=(tid,name)=>{const p=NBAP_BY_KEY[tid+'|'+name];return p?`<a class="tl" href="/nba/player/${p.slug}">${esc(name)}</a>`:esc(name)};
 let PSUM=null;
-function loadPlayerSummaries(slug){if(PSUM)return;fetch('/nba/player-summaries.json').then(r=>r.json()).then(j=>{PSUM=j;const el=$('#plSum');if(el&&j[slug])el.innerHTML=tldr({sum:j[slug]})}).catch(()=>{})}
+/* Player background: draft, college, age, size, and where his pay ranks in his draft class */
+const DTEAM=(id,yr)=>id==='LA'?(yr<2016?'St. Louis Rams':'Los Angeles Rams'):id==='LV'&&yr<2020?'Oakland Raiders':id==='LAC'&&yr<2017?'San Diego Chargers':id==='WAS'&&yr<2022?'Washington':(nflById[id==='LA'?'LAR':id]||{name:id}).name;
+function bioB(b,lg){if(!b)return '';const c=(l,v,s)=>`<div class="stat bio"><div class="lab">${l}</div><div class="val">${v}</div><div class="sm">${s||''}</div></div>`,out=[];
+  const by=b.by?nick(DTEAM(b.by,b.yr)):'';
+  if(b.yr)out.push(c('Drafted',`${ord(b.pk)} in ${b.yr}`,`Round ${b.rd}${by?', '+esc(b.by==='WAS'&&b.yr<2022?'Washington':by):''}`));
+  else if(b.first)out.push(c('Drafted','Undrafted',`Entered the ${lg==='nba'?'NBA':'NFL'} in ${b.first}`));
+  if(lg==='nfl')out.push(c('College',esc(b.col[0]||'None listed'),b.col.length>1?'Also '+esc(b.col.slice(1).join(', ')):''));
+  else if(b.from)out.push(c(b.kind==='hs'?'High school':b.kind==='pro'?'Came from':'College',esc(b.from.replace(/ HS$/,'')),b.ctry&&b.ctry!=='USA'?esc(b.ctry==='DRC'?'DR Congo':b.ctry):''));
+  else if(b.ctry)out.push(c('Country',esc(b.ctry),''));
+  if(b.dob){const d=new Date(b.dob+'T12:00:00'),n=new Date(DATA.asof+'T12:00:00');let a=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;out.push(c('Age',a,'Born '+d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})))}
+  const ht=typeof b.ht==='number'?`${Math.floor(b.ht/12)}'${b.ht%12}"`:b.ht?b.ht.replace('-',"'")+'"':'';if(ht)out.push(c('Size',ht,b.wt?b.wt+' lb':''));
+  if(lg==='nba'&&b.first)out.push(c('Experience',b.first===2026?'Rookie':`Since ${b.first}`,b.first===2026?'First NBA season':'First NBA season: '+b.first+'-'+String(b.first+1).slice(-2)));
+  return out.length?`<h2>Background</h2><div class="grid g4" style="margin-top:8px">${out.join('')}</div>`:''}
+function clsB(c,pl,lg){if(!c)return '';const [yr,g,rk,n,top]=c,per=lg==='nba'?'2026-27 salary':'yearly pay',me=top.some(r=>r[1]===pl.slug);
+  const row=(r,i)=>`<tr${r[1]===pl.slug?' class="tot"':''}><td>${i}</td><td>${r[1]===pl.slug?`<b>${esc(r[0])}</b>`:`<a class="tl" href="/${lg}/player/${r[1]}">${esc(r[0])}</a>`} <span class="dim">${r[2]}</span></td><td>${fm(r[3])}</td></tr>`;
+  return `<h2>How his pay compares with his class</h2><p class="story">${esc(pl.n)} ranks <b>${ord(rk)} of ${n}</b> ${g} from the ${yr} class in ${per}. That counts everyone on a current roster who entered the ${lg==='nba'?'NBA':'NFL'} that year, drafted or not.</p>
+  <table class="brk"><tr><th>Rank</th><th>Player</th><th>${lg==='nba'?'Salary':'Per year'}</th></tr>${top.map((r,i)=>row(r,top.filter(z=>z[3]>r[3]).length+1)).join('')}${me?'':row([pl.n,pl.slug,pl.tid,pl.v],rk)}</table>`}
+function nbaBio(slug){const x=PSUM&&PSUM[slug],pl=NBAP_BY_SLUG[slug];if(!x||!pl||!$('#plBio'))return;$('#plBio').innerHTML=bioB(x.bio,'nba');$('#plCls').innerHTML=clsB(x.cls,{...pl,v:pl.s[0]},'nba')}
+function loadPlayerSummaries(slug){if(PSUM)nbaBio(slug);if(PSUM)return;fetch('/nba/player-summaries.json').then(r=>r.json()).then(j=>{PSUM=j;const el=$('#plSum');if(el&&j[slug])el.innerHTML=tldr(j[slug]);nbaBio(slug)}).catch(()=>{})}
 function minOut(S){let lo=0,hi=S;for(let i=0;i<60;i++){const m=(lo+hi)/2;if(matchAllowed(m)>=S)hi=m;else lo=m}return hi}
 function viewNbaPlayer(pl){const T=NBA_T,t=nbaById[pl.tid],S=pl.s[0];
   const yrs=pl.s.map((v,i)=>[NBA_YRS[i],v,NBA_CAPS[i]]).filter(r=>r[1]!=null);
@@ -1502,13 +1524,14 @@ function viewNbaPlayer(pl){const T=NBA_T,t=nbaById[pl.tid],S=pl.s[0];
   <div class="thead" style="${teamHead('nba',t.id)}"><div><div class="kicker">${pl.pos} for the <a href="${P('nba-'+t.id.toLowerCase())}">${t.name}</a>, age ${pl.age}</div><h1 class="tn">${esc(pl.n)}</h1></div>
     <div class="chips"><span class="chip out">No. ${pl.rank} salary in the NBA</span>${yrs.length===1?`<span class="chip out">${TM('expiring','Expiring')}</span>`:''}${pl.kick?`<span class="chip out">${TM('trade_kicker','Trade kicker')}&nbsp;${pl.kick}%</span>`:''}</div></div>
   ${moneyBar(yrs.map(r=>[String(r[0]).slice(-5),r[1]]),col)}
-  <div id="plSum">${PSUM?tldr({sum:PSUM[pl.slug]}):''}</div>
+  <div id="plSum">${PSUM&&PSUM[pl.slug]?tldr(PSUM[pl.slug]):''}</div>
   <div class="grid g4">
     <div class="stat"><div class="lab">2026-27 ${TM('cap_hit','cap hit')}</div><div class="val">${fm(S)}</div><div class="sm">No. ${pl.rank} of ${NBAP.length} in the NBA</div></div>
     <div class="stat"><div class="lab">Share of the cap</div><div class="val">${(S/T.cap*100).toFixed(1)}%</div><div class="sm">${(S/t.payroll*100).toFixed(1)}% of team payroll</div></div>
     <div class="stat"><div class="lab">Owed from here</div><div class="val">${fm(total)}</div><div class="sm">${yrs.length} season${yrs.length>1?'s':''}, through ${yrs[yrs.length-1][0]}</div></div>
     <div class="stat"><div class="lab">Free agency</div><div class="val">${faYear}</div><div class="sm">${faTxt} in summer ${faYear}</div></div>
   </div>
+  <div id="plBio"></div>
   <h2>Contract by season</h2><p class="note">Salary each season. Caps after 2026-27 (marked *) are league projections.</p>
   <div class="chart">${barsSvg(yrs.map(([y,v,c],i)=>[y,v,col,0,i?.6:0]),{h:220,min:420})}</div>
   <div class="tablewrap" style="margin-top:12px"><table class="tb"><thead><tr><th>Season</th><th>Salary</th><th>Projected cap</th><th>% of cap</th></tr></thead><tbody>${yrs.map(([y,v,c],i)=>`<tr><td>${y}</td><td>${fm(v,2)}</td><td>${fm(c,1)}${i?'*':''}</td><td>${(v/c*100).toFixed(1)}%</td></tr>`).join('')}<tr class="tot"><td>Total</td><td>${fm(total,2)}</td><td></td><td></td></tr></tbody></table></div>
@@ -1521,6 +1544,7 @@ function viewNbaPlayer(pl){const T=NBA_T,t=nbaById[pl.tid],S=pl.s[0];
       <text x="4" y="46" font-size="13" fill="#64748b" font-family="Hanken Grotesk,sans-serif">Earned ${fm(past,0)}</text><text x="${Math.min(x(past)+4,W-260)}" y="46" font-size="13" fill="#64748b" font-family="Hanken Grotesk,sans-serif">This season ${fm(now,0)}${fut>0?`, Still to come ${fm(fut,0)}`:''}</text></svg></div>`})():''}
   <h2>If he's traded</h2><p class="note">What another team has to send back to take on his ${fm(S)} salary this season.</p>${trade}
   <h2>If he's waived</h2>${waive}
+  <div id="plCls"></div>
   <h2>${t.name} teammates</h2><div class="tiles" style="margin-top:12px">${mates.map(p=>`<a class="tile" href="/nba/player/${p.slug}" style="--c:${col};--tc:${col}"><div class="ab">${p.pos}, No. ${p.rank} in NBA</div><div class="nm">${esc(p.n)}</div><div class="v">${fm(p.s[0],2)}${p.s[1]==null?', expiring':''}</div></a>`).join('')}</div>`}
 
 /* ================= night mode ================= */

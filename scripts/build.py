@@ -94,6 +94,9 @@ for _p in NFLP:  # {OTC id: position} where OTC's label doesn't match where he p
     _p["pos"] = _POSFIX.get((_p.get("url") or "").split("/")[-1], _p.get("pos"))
 _sf = os.path.join(ROOT, "data", "nfl", "_snaps.json")
 _SNAPS = json.load(open(_sf)) if os.path.exists(_sf) else {"asof": "", "snaps": {}}
+import bios as _bios
+_bios.attach_nfl(NFLP, ROOT)
+NBABIO = _bios.attach_nba(DATA["nbaPlayers"], ROOT)
 DATA["nfl27"] = _nfl27()
 # 2027 NFL free agents: [slug, plural, OTC position codes]
 FA_POS = [["quarterbacks", "Quarterbacks", ["QB"]], ["running-backs", "Running backs", ["RB", "FB"]], ["wide-receivers", "Wide receivers", ["WR"]],
@@ -461,14 +464,23 @@ for _key, _teams in (("nba", DATA["nba"]), ("nfl", DATA["nfl"])):
                   {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
                                                      for q, a in _t.get("faq", [])]},
                   ORG, PERSON]
+def _person(b):
+    if not b: return {}
+    r = {}
+    if b.get("dob"): r["birthDate"] = b["dob"]
+    col = (b.get("col") or [None])[0] or (b.get("from") if b.get("kind") == "col" else None)
+    if col: r["alumniOf"] = {"@type": "CollegeOrUniversity", "name": col}
+    return r
+
+
 for _pl in DATA["nbaPlayers"]:
     LD[f"/nba/player/{_pl['slug']}"] = [{"@type": "WebPage", "url": f"{SITE}/nba/player/{_pl['slug']}", "dateModified": asof,
         "author": {"@id": PERSON_ID}, "publisher": {"@id": ORG_ID},
-        "about": {"@type": "Person", "name": _pl["n"], "memberOf": {"@type": "SportsTeam", "name": nba_by_id[_pl["tid"]]["name"]}}}, ORG, PERSON]
+        "about": {"@type": "Person", "name": _pl["n"], **_person(NBABIO.get(_pl["slug"], {}).get("bio")), "memberOf": {"@type": "SportsTeam", "name": nba_by_id[_pl["tid"]]["name"]}}}, ORG, PERSON]
 for _pl in NFLP:
     LD[f"/nfl/player/{_pl['slug']}"] = [{"@type": "WebPage", "url": f"{SITE}/nfl/player/{_pl['slug']}", "dateModified": asof,
         "author": {"@id": PERSON_ID}, "publisher": {"@id": ORG_ID},
-        "about": {"@type": "Person", "name": _pl["n"], "memberOf": {"@type": "SportsTeam", "name": nfl_by_id[_pl["tid"]]["name"]}}}, ORG, PERSON]
+        "about": {"@type": "Person", "name": _pl["n"], **_person(_pl.get("bio")), "memberOf": {"@type": "SportsTeam", "name": nfl_by_id[_pl["tid"]]["name"]}}}, ORG, PERSON]
 # Share images (redrawn only when a card's content changes).
 OG = build_og(PUB, ROOT, DATA, T, NFLP, open(os.path.join(ROOT, "src", "app.html")).read(), slug, nba_tier)
 OG_ALIAS = {f"/nba/player/{p['slug']}": f"/nba/{slug(nba_by_id[p['tid']]['name'])}" for p in DATA["nbaPlayers"]}
@@ -491,7 +503,7 @@ write("404.html", p404)
 for _tid in sorted({p["tid"] for p in NFLP}):
     write(f"nfl/players/{_tid}.json", json.dumps({p["slug"]: p for p in NFLP if p["tid"] == _tid},
                                                   separators=(",", ":"), ensure_ascii=False))
-write("nba/player-summaries.json", json.dumps(PSUM, separators=(",", ":"), ensure_ascii=False))
+write("nba/player-summaries.json", json.dumps({k: dict(NBABIO.get(k, {}), sum=v) for k, v in PSUM.items()}, separators=(",", ":"), ensure_ascii=False))
 # Render every page in a headless browser so crawlers get the full content (falls back to summaries).
 FPS = None if os.environ.get("FAST") else prerender(PUB, [(p[0], p[4]) for p in pages])  # FAST=1: quick local look, never publish it
 # Sitemap lastmod = the date a page's content last changed, not today's date for every page.

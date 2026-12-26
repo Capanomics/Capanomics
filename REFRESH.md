@@ -127,3 +127,8 @@ Set `data/meta.json` `asof` to today's date (America/New_York) before building.
 End with a short summary: mode, teams refreshed, notable changes (e.g. a team crossing the tax line or an apron, a big release creating dead money), and PASS/FAIL. Notable changes are content ideas.
 
 **Also save the report in the repo** so later sessions can read it: write it to `reports/YYYY-MM-DD.md` (append a `## <time> run` section if the file already exists), and include it in the same commit and push as the data, whether that goes to main or to a `data-held-*` branch. Include: mode, teams refreshed, careers added/remaining, dead-money backfill counts, anything skipped and why, any step that failed with its exact error, and PASS/FAIL.
+
+
+## Player bios and notes
+- **Bios** (`data/nfl/_bio.json`, `data/nba/_bio.json`): on full (Sunday) runs, if any NFL player on the site has no bio, download the nflverse players file and run `python3 scripts/import_bio.py nfl players.csv` (commands are at the top of that script). NBA bios need Chrome, so just list any NBA player without one in the report.
+- **Notes** (`data/nfl/_notes.json`, keyed by Over The Cap ID) are written by hand. Dollar figures fill in from live data. A note hides itself when the player changes teams or signs a new contract, and the build prints `note: …`. Put those lines in the report; don't rewrite notes in the daily run.
