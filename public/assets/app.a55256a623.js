@@ -945,7 +945,7 @@ function viewNflPlayer(ix){const t=nflById[ix.tid],col=teamCol('nfl',t.id),pl=NF
     <div class="stat"><div class="lab">Fully guaranteed</div><div class="val">${fm(pl.fg)}</div><div class="sm">${pl.tv?(pl.fg/pl.tv*100).toFixed(0):0}% of the deal</div></div>
     <div class="stat"><div class="lab">Career earnings</div><div class="val">${pl.car!=null?fm(pl.car):'—'}</div><div class="sm">${pl.pot!=null?fm(pl.pot)+' if he plays out this deal':''}</div></div>
   </div>
-  ${pl.note?`<h2>${esc(pl.note[0])}</h2>${pl.note[1].map(x=>`<p class="story">${esc(x)}</p>`).join('')}<p class="note">Written ${new Date(pl.note[2]+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}; dollar figures update daily.</p>`:''}
+  ${noteB(pl.note)}
   <h2>The whole contract</h2><p class="note">Every season of his current deal, including bonus money spread across the years. ${Y.some(y=>y[2]==null)?TM('void','Void years')+' exist only to spread bonus money and are never played.':''}</p>
   <div class="chart">${barsSvg(Y.map(y=>[String(y[0]),y[6],y[2]==null?'#94a3b8':col,0,y[0]>2026&&y[2]!=null?.6:0]),{h:220,min:420})}</div>
   <div class="tablewrap" style="margin-top:12px"><table class="tb"><thead><tr><th>Season</th><th class="ph-hide">Age</th><th class="ph-hide">Base salary</th><th class="ph-hide">${TM('prorated','Prorated bonus')}</th><th class="ph-hide">Other bonuses</th><th class="ph-hide">Guaranteed salary</th><th>Cap hit</th>${CA?'<th>Cash due</th>':''}</tr></thead><tbody>
@@ -977,11 +977,12 @@ function bioB(b,lg){if(!b)return '';const out=[],c=(l,v)=>out.push(`<div><dt>${l
   if(lg==='nba'&&b.first)c('First season',`${b.first}-${String(b.first+1).slice(-2)}`);
   const ht=typeof b.ht==='number'?`${Math.floor(b.ht/12)}'${b.ht%12}"`:b.ht?b.ht.replace('-',"'")+'"':'';if(ht)c('Size',ht+(b.wt?`, ${b.wt} lb`:''));
   return `<section class="biob"><h2 class="bioh">Bio</h2><dl class="bio">${out.join('')}</dl></section>`}
+function noteB(n){return n?`<h2>${esc(n[0])}</h2>${n[1].map(x=>`<p class="story">${esc(x)}</p>`).join('')}<p class="note">Written ${new Date(n[2]+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}; dollar figures update daily.</p>`:''}
 function clsB(c,pl,lg){if(!c)return '';const [yr,g,rk,n,top]=c,per=lg==='nba'?'2026-27 salary':'yearly pay',me=top.some(r=>r[1]===pl.slug);
   const row=(r,i)=>`<tr${r[1]===pl.slug?' class="tot"':''}><td>${i}</td><td>${r[1]===pl.slug?`<b>${esc(r[0])}</b>`:`<a class="tl" href="/${lg}/player/${r[1]}">${esc(r[0])}</a>`} <span class="dim">${r[2]}</span></td><td>${fm(r[3])}</td></tr>`;
   return `<h2>How his pay compares with his class</h2><p class="story">${esc(pl.n)} ranks <b>${ord(rk)} of ${n}</b> ${g} from the ${yr} class in ${per}. That counts everyone on a current roster who entered the ${lg==='nba'?'NBA':'NFL'} that year, drafted or not.</p>
   <table class="brk"><tr><th>Rank</th><th>Player</th><th>${lg==='nba'?'Salary':'Per year'}</th></tr>${top.map((r,i)=>row(r,top.filter(z=>z[3]>r[3]).length+1)).join('')}${me?'':row([pl.n,pl.slug,pl.tid,pl.v],rk)}</table>`}
-function nbaBio(slug){const x=PSUM&&PSUM[slug],pl=NBAP_BY_SLUG[slug];if(!x||!pl||!$('#plBio'))return;$('#plBio').innerHTML=bioB(x.bio,'nba');$('#plCls').innerHTML=clsB(x.cls,{...pl,v:pl.s[0]},'nba')}
+function nbaBio(slug){const x=PSUM&&PSUM[slug],pl=NBAP_BY_SLUG[slug];if(!x||!pl||!$('#plBio'))return;$('#plBio').innerHTML=bioB(x.bio,'nba');$('#plNote').innerHTML=noteB(x.note);$('#plCls').innerHTML=clsB(x.cls,{...pl,v:pl.s[0]},'nba')}
 function loadPlayerSummaries(slug){if(PSUM)nbaBio(slug);if(PSUM)return;fetch('/nba/player-summaries.json').then(r=>r.json()).then(j=>{PSUM=j;const el=$('#plSum');if(el&&j[slug])el.innerHTML=tldr(j[slug]);nbaBio(slug)}).catch(()=>{})}
 function minOut(S){let lo=0,hi=S;for(let i=0;i<60;i++){const m=(lo+hi)/2;if(matchAllowed(m)>=S)hi=m;else lo=m}return hi}
 function viewNbaPlayer(pl){const T=NBA_T,t=nbaById[pl.tid],S=pl.s[0];
@@ -1019,6 +1020,7 @@ function viewNbaPlayer(pl){const T=NBA_T,t=nbaById[pl.tid],S=pl.s[0];
     <div class="stat"><div class="lab">Owed from here</div><div class="val">${fm(total)}</div><div class="sm">${yrs.length} season${yrs.length>1?'s':''}, through ${yrs[yrs.length-1][0]}</div></div>
     <div class="stat"><div class="lab">Free agency</div><div class="val">${faYear}</div><div class="sm">${faTxt} in summer ${faYear}</div></div>
   </div>
+  <div id="plNote"></div>
   <h2>Contract by season</h2><p class="note">Salary each season. Caps after 2026-27 (marked *) are league projections.</p>
   <div class="chart">${barsSvg(yrs.map(([y,v,c],i)=>[y,v,col,0,i?.6:0]),{h:220,min:420})}</div>
   <div class="tablewrap" style="margin-top:12px"><table class="tb"><thead><tr><th>Season</th><th>Salary</th><th>Projected cap</th><th>% of cap</th></tr></thead><tbody>${yrs.map(([y,v,c],i)=>`<tr><td>${y}</td><td>${fm(v,2)}</td><td>${fm(c,1)}${i?'*':''}</td><td>${(v/c*100).toFixed(1)}%</td></tr>`).join('')}<tr class="tot"><td>Total</td><td>${fm(total,2)}</td><td></td><td></td></tr></tbody></table></div>

@@ -1,0 +1,394 @@
+{
+ "Cade Cunningham": {
+  "h": "The first pick in 2021 is paid like it",
+  "p": "Cunningham is in the early part of a long deal in Detroit. He makes {s1} this season, and his salary climbs to {s4} by 2029-30. || No one from the 2021 class has a higher salary, though Evan Mobley's matches it to the dollar. || The Pistons have {left} on the books for him over the next four seasons, so everything else they build has to fit around that number.",
+  "d": "2026-12-26",
+  "tid": "DET",
+  "s": [
+   50.1,
+   53.8,
+   57.5,
+   61.2
+  ]
+ },
+ "Giannis Antetokounmpo": {
+  "h": "A {s1} salary in a new city",
+  "p": "Antetokounmpo went 15th overall to Milwaukee in 2013 and is now in Miami. He makes {s1} this season and {s2} next season, the last year on his current deal. || He'd earned {car} before this season started. || With Bam Adebayo also on the books, two players take up well over half of the Heat's salary cap. That's the cost of having him, and few teams would turn it down.",
+  "d": "2026-12-26",
+  "tid": "MIA",
+  "s": [
+   58.5,
+   62.8
+  ]
+ },
+ "Isaiah Hartenstein": {
+  "h": "Oklahoma City kept its center",
+  "p": "Hartenstein was a second-round pick in 2017 who bounced around before finding his place. He makes {s1} this season, with {left} on the books through 2028-29. || The Thunder have several stars to pay, so a center at this price is something they can plan around. || His deal has a 15% trade kicker, which makes him a little harder to move. A team trading for him would have to account for the extra money.",
+  "d": "2026-12-26",
+  "tid": "OKC",
+  "s": [
+   23.1,
+   25.0,
+   26.9
+  ]
+ },
+ "Norman Powell": {
+  "h": "A steady scorer on a two-year deal",
+  "p": "Powell has gone from the 46th pick in 2015 to {car} in career earnings before this season. Chicago has him at {s1} this year and {s2} next year. || That's a useful size of contract at the trade deadline. It's big enough to match salary and short enough that the next team isn't stuck. || He's 33, so the Bulls have a reason to listen.",
+  "d": "2026-12-26",
+  "tid": "CHI",
+  "s": [
+   21.5,
+   22.6
+  ]
+ },
+ "Kon Knueppel": {
+  "h": "Fourth pick, first contract",
+  "p": "Charlotte drafted Knueppel fourth overall in 2025. He makes {s1} this season, a small number for a player taken that high. || Rookie contracts are the best value in the league when the player produces. The Hornets have him on this one for {left} more over three seasons, counting option years. || They don't have to think about a bigger deal until the summer of 2028.",
+  "d": "2026-12-26",
+  "tid": "CHA",
+  "s": [
+   10.5,
+   11.0,
+   13.9
+  ]
+ },
+ "Peyton Watson": {
+  "h": "Paid in Cleveland",
+  "p": "Watson was the 30th pick in 2022. He makes {s1} this season as part of a deal that runs through 2028-29, with {left} on the books. || The Cavaliers have almost no room under their hard cap, so what they already have is close to what they'll finish with. || His contract includes a 7.5% trade kicker.",
+  "d": "2026-12-26",
+  "tid": "CLE",
+  "s": [
+   20.5,
+   21.4,
+   22.5
+  ]
+ },
+ "Saddiq Bey": {
+  "h": "A big raise is on the way",
+  "p": "Bey makes {s1} this season, but next year he goes to {s2}, and New Orleans has him on the books through 2029-30. || That jump is worth knowing at the deadline. A team trading for him now pays the small number today and the larger ones later. || The Pelicans owe him {left} over the full deal.",
+  "d": "2026-12-26",
+  "tid": "NOP",
+  "s": [
+   6.6,
+   17.1,
+   18.5,
+   19.9
+  ]
+ },
+ "Collin Gillespie": {
+  "h": "Undrafted to {left}",
+  "p": "Gillespie went undrafted out of Villanova in 2022. He now makes {s1} for Phoenix, with {left} on the books through 2029-30. || It's one of the better climbs in his class: he makes more than most of the players who were actually drafted that year. || The Suns are over the first apron, where every mid-sized contract limits what else they can do.",
+  "d": "2026-12-26",
+  "tid": "PHX",
+  "s": [
+   10.7,
+   11.6,
+   12.4,
+   13.3
+  ]
+ },
+ "Stephen Curry": {
+  "h": "Still the highest-paid player in the NBA",
+  "p": "Curry makes {s1} this season, more than anyone else in the league. By the end of the year he'll have earned {after} in salary alone, all of it from Golden State. || He has {left} on the books through 2028-29, when he'll be 41. || That's why the Warriors' payroll always starts in the same place. They're hard-capped this season with very little room, so one salary shapes every other move.",
+  "d": "2026-12-26",
+  "tid": "GSW",
+  "s": [
+   62.6,
+   55.7,
+   60.2
+  ]
+ },
+ "Nikola Jokić": {
+  "h": "The 41st pick makes {s1}",
+  "p": "Denver took Jokic in the second round in 2014. Twelve years later he has the second-highest salary in the league. || He's on the books for {s2} next season, the last year on the deal right now. || It includes a 15% trade kicker, though that only matters if the Nuggets ever decide to move him.",
+  "d": "2026-12-26",
+  "tid": "DEN",
+  "s": [
+   59.0,
+   62.8
+  ]
+ },
+ "Jayson Tatum": {
+  "h": "{left} over four seasons",
+  "p": "Tatum's deal is one of the largest in league history. He makes {s1} this season and climbs to {s4} in 2029-30. || Boston built its roster around salaries this size, and the tax bills that come with it, for years. || There's a 15% trade kicker in the contract as well.",
+  "d": "2026-12-26",
+  "tid": "BOS",
+  "s": [
+   58.5,
+   62.8,
+   67.1,
+   71.5
+  ]
+ },
+ "Anthony Davis": {
+  "h": "A huge number in Washington",
+  "p": "Davis was the first pick in 2012 and had earned {car} before this season. The Wizards have him at {s1} this year and {s2} next year. || Contracts this size are hard to trade because so few teams can match them without breaking up their roster. || It also ends in 2028, which gives Washington a clean slate at a useful time.",
+  "d": "2026-12-26",
+  "tid": "WAS",
+  "s": [
+   58.5,
+   62.8
+  ]
+ },
+ "Joel Embiid": {
+  "h": "Philadelphia is all in",
+  "p": "Embiid makes {s1} this season, and he's on the books for {left} through 2028-29. || The 76ers now have him next to Jaylen Brown, who makes almost the same amount. Those two alone take up about 70% of the salary cap. || He's 32, so the length of this deal matters as much as the size.",
+  "d": "2026-12-26",
+  "tid": "PHI",
+  "s": [
+   58.0,
+   62.6,
+   67.3
+  ]
+ },
+ "Jaylen Brown": {
+  "h": "Out of Boston, same big contract",
+  "p": "Brown went third overall in 2016 and spent his first ten seasons with the Celtics. Philadelphia now has him at {s1} this year, rising to {s3} in 2028-29. || The 76ers took on {left} in total. || Players at this price rarely change teams, because the salaries going back have to come close to matching.",
+  "d": "2026-12-26",
+  "tid": "PHI",
+  "s": [
+   57.7,
+   61.7,
+   65.6
+  ]
+ },
+ "Karl-Anthony Towns": {
+  "h": "One of two big salaries in New York",
+  "p": "Towns makes {s1} this season and {s2} next season, the last year on his deal. || The Knicks are well over the tax line and the first apron, so they can't take back more salary than they send out in a trade. || He's the largest number on the payroll and has a 10% trade kicker, which makes any deal involving him complicated.",
+  "d": "2026-12-26",
+  "tid": "NYK",
+  "s": [
+   57.1,
+   61.0
+  ]
+ },
+ "Devin Booker": {
+  "h": "Phoenix's one constant",
+  "p": "Booker was the 13th pick in 2015 and has played his whole career with the Suns. He makes {s1} this season and climbs to {s4} in 2029-30. || Phoenix has {left} on the books for him. || The Suns have changed almost everything else around him, and with a payroll over the first apron, each change has to match salary closely.",
+  "d": "2026-12-26",
+  "tid": "PHX",
+  "s": [
+   57.1,
+   61.0,
+   63.7,
+   68.8
+  ]
+ },
+ "Jimmy Butler": {
+  "h": "A {s1} expiring contract",
+  "p": "Butler is in the last year of his deal with Golden State at age 37. || Expiring contracts this large are rare, and they give a team two choices. The Warriors can let it run out and clear the money, or use it before February 11 to match salary in a trade. || He'd earned {car} before this season, starting from the 30th pick in 2011.",
+  "d": "2026-12-26",
+  "tid": "GSW",
+  "s": [
+   56.8
+  ]
+ },
+ "Paul George": {
+  "h": "Boston's veteran at {s1}",
+  "p": "George was the 10th pick in 2010 and had earned {car} before this season. The Celtics have him for {s2} next year too. || He's 36, and that second season is the part of the deal teams think hardest about. || It comes off the books in 2028.",
+  "d": "2026-12-26",
+  "tid": "BOS",
+  "s": [
+   54.1,
+   56.6
+  ]
+ },
+ "Kawhi Leonard": {
+  "h": "Back in Toronto on a big deal",
+  "p": "Leonard won a title with the Raptors in 2019 and has returned. He makes {s1} this season and is on the books for {left} through 2028-29. || Toronto is hard-capped at the first apron with very little room, so any trade it makes has to keep salaries close to even. || He's 35, and his number keeps rising each year of the deal.",
+  "d": "2026-12-26",
+  "tid": "TOR",
+  "s": [
+   50.3,
+   56.1,
+   58.9
+  ]
+ },
+ "Evan Mobley": {
+  "h": "Cleveland's long-term bet",
+  "p": "The Cavaliers drafted Mobley third overall in 2021. He makes {s1} this season and reaches {s4} by 2029-30. || His salary is identical to Donovan Mitchell's this year. Together they take up about 60% of the cap. || He's 25, which makes him the longer-term piece of the two. His deal has a 15% trade kicker.",
+  "d": "2026-12-26",
+  "tid": "CLE",
+  "s": [
+   50.1,
+   53.8,
+   57.5,
+   61.2
+  ]
+ },
+ "Donovan Mitchell": {
+  "h": "{left} through 2030-31",
+  "p": "Mitchell makes {s1} this season, then jumps to {s2} next year. By the last season on the books he's at {s5}. || No other NBA contract has more money left on it. || The Cavaliers are up against their hard cap right now, and his raise next year is a big part of what they have to plan for.",
+  "d": "2026-12-26",
+  "tid": "CLE",
+  "s": [
+   50.1,
+   61.6,
+   66.5,
+   71.5,
+   76.4
+  ]
+ },
+ "Jamal Murray": {
+  "h": "Denver's second star, at {s1}",
+  "p": "Murray has spent his whole career with the Nuggets since they drafted him seventh overall in 2016. He's on the books for {left} through 2028-29. || He and Nikola Jokic make about $109M between them this season, roughly two-thirds of the salary cap. || That's why Denver spends so much time looking for value at the end of its roster.",
+  "d": "2026-12-26",
+  "tid": "DEN",
+  "s": [
+   50.1,
+   53.8,
+   57.5
+  ]
+ },
+ "Luka Doncic": {
+  "h": "The Lakers' next era has a price",
+  "p": "Doncic makes {s1} this season, with {left} on the books through 2028-29. || He's 27, and the same salary as Trae Young puts him at the top of the 2018 class. || His deal has a 15% trade kicker. The Lakers are hard-capped at the first apron, so they have to build around him carefully.",
+  "d": "2026-12-26",
+  "tid": "LAL",
+  "s": [
+   49.5,
+   53.5,
+   57.4
+  ]
+ },
+ "Bam Adebayo": {
+  "h": "Miami's other big salary",
+  "p": "Adebayo was the 14th pick in 2017 and has only played for the Heat. He makes {s1} this season and {s3} in 2028-29. || Next to Giannis Antetokounmpo, that's about $108M for two players this year. || Miami is hard-capped at the first apron, which leaves little space to add around them during the season.",
+  "d": "2026-12-26",
+  "tid": "MIA",
+  "s": [
+   49.5,
+   53.5,
+   57.4
+  ]
+ },
+ "De'Aaron Fox": {
+  "h": "San Antonio paid for a point guard",
+  "p": "Fox makes {s1} this season and is on the books for {left} through 2029-30. || The Spurs can carry that because Victor Wembanyama and other young players came in on rookie contracts. || That gets harder once those players sign their next deals, so the timing matters more than the number.",
+  "d": "2026-12-26",
+  "tid": "SAS",
+  "s": [
+   49.5,
+   53.5,
+   57.4,
+   61.4
+  ]
+ },
+ "Trae Young": {
+  "h": "A fresh start in Washington",
+  "p": "Young was the fifth pick in 2018. The Wizards have him at {s1} this season, and he's on the books for {left} through 2029-30. || Washington also has Anthony Davis, so two players account for about $108M this year. || Young's deal has a 7.5% trade kicker.",
+  "d": "2026-12-26",
+  "tid": "WAS",
+  "s": [
+   49.5,
+   50.5,
+   54.4,
+   58.4
+  ]
+ },
+ "Jaren Jackson Jr.": {
+  "h": "Utah's biggest commitment",
+  "p": "Jackson makes {s1} this season, and his salary only grows a little each year, reaching {s4} in 2029-30. || Flat contracts like that get easier to carry as the salary cap rises. || The Jazz have him next to Lauri Markkanen, and the two make about $95M this season.",
+  "d": "2026-12-26",
+  "tid": "UTA",
+  "s": [
+   49.0,
+   50.5,
+   52.0,
+   53.5
+  ]
+ },
+ "Zach LaVine": {
+  "h": "An expiring {s1}",
+  "p": "LaVine is in the last year of his contract with Sacramento. Only one other player with a salary near $50M or higher has an expiring deal this season, Jimmy Butler. || That gives the Kings options. They can let it expire and clear a lot of money, or trade it by February 11 to a team that wants the same thing. || He'd earned {car} before this season.",
+  "d": "2026-12-26",
+  "tid": "SAC",
+  "s": [
+   49.0
+  ]
+ },
+ "Pascal Siakam": {
+  "h": "The 27th pick at {s1}",
+  "p": "Siakam has turned a late first-round selection in 2016 into {car} in earnings before this season. || Indiana has him this year and next, at {s1} and {s2}. || He and Tyrese Haliburton make the same amount this season, about $98M together.",
+  "d": "2026-12-26",
+  "tid": "IND",
+  "s": [
+   48.9,
+   52.3
+  ]
+ },
+ "Tyrese Haliburton": {
+  "h": "Indiana's cornerstone",
+  "p": "Haliburton makes {s1} this season, with {left} on the books through 2028-29. || He ties Anthony Edwards for the top salary in the 2020 class, even though he was picked 11 spots later. || There's a 15% trade kicker in the deal, which would only matter if he were traded.",
+  "d": "2026-12-26",
+  "tid": "IND",
+  "s": [
+   48.9,
+   52.3,
+   55.7
+  ]
+ },
+ "Anthony Edwards": {
+  "h": "Minnesota's first pick, and biggest salary",
+  "p": "Edwards went first overall in 2020 and makes {s1} this season. He's on the books for {left} through 2028-29. || He's 25, so the Timberwolves have him for what should be the best years of his career. || Minnesota is over the first apron, which means it can't take back extra salary in a trade to help him.",
+  "d": "2026-12-26",
+  "tid": "MIN",
+  "s": [
+   48.9,
+   52.3,
+   55.7
+  ]
+ },
+ "Kevin Durant": {
+  "h": "Half a billion dollars, and counting",
+  "p": "Durant had earned {car} in NBA salary before this season, second only to LeBron James among active players. Houston has him at {s1} this year and {s2} next year. || Both are below what a player with his history could ask for. That helps the Rockets, who are hard-capped at the second apron. || He's 38, and the deal ends in 2028.",
+  "d": "2026-12-26",
+  "tid": "HOU",
+  "s": [
+   43.9,
+   46.1
+  ]
+ },
+ "OG Anunoby": {
+  "h": "The Knicks' defender at {s1}",
+  "p": "Anunoby was the 23rd pick in 2017 and has {left} on the books in New York through 2028-29. || With Karl-Anthony Towns, he's part of a group that keeps the Knicks well over the tax. || His contract carries a 15% trade kicker, so moving him would cost the other team extra.",
+  "d": "2026-12-26",
+  "tid": "NYK",
+  "s": [
+   42.5,
+   45.4,
+   48.4
+  ]
+ },
+ "Darius Garland": {
+  "h": "A new team for the fifth pick in 2019",
+  "p": "Garland makes {s1} for the Clippers this season and {s2} next year. || Two others from his class, Zion Williamson and Ja Morant, make exactly the same amount. || His deal ends in 2028, which gives Los Angeles time to see how he fits before paying him again.",
+  "d": "2026-12-26",
+  "tid": "LAC",
+  "s": [
+   42.2,
+   44.9
+  ]
+ },
+ "Zion Williamson": {
+  "h": "The same pay as his whole class",
+  "p": "Williamson was the first pick in 2019. He makes {s1} this season, identical to Ja Morant and Darius Garland. || New Orleans has him for {s2} next year, and that's the last season on the books. || His contract has drawn attention for years because of his health. For the Pelicans, the next real decision is what comes after it.",
+  "d": "2026-12-26",
+  "tid": "NOP",
+  "s": [
+   42.2,
+   44.9
+  ]
+ },
+ "Ja Morant": {
+  "h": "Starting over in Portland",
+  "p": "Morant went second overall in 2019 and is now with the Trail Blazers at {s1} this season and {s2} next season. || Two years is a short commitment for a player at this price. Portland gets to find out what it has before deciding on a longer deal. || He'd earned {car} before this season.",
+  "d": "2026-12-26",
+  "tid": "POR",
+  "s": [
+   42.2,
+   44.9
+  ]
+ }
+}

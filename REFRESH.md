@@ -131,4 +131,4 @@ End with a short summary: mode, teams refreshed, notable changes (e.g. a team cr
 
 ## Player bios and notes
 - **Bios** (`data/nfl/_bio.json`, `data/nba/_bio.json`): on full (Sunday) runs, if any NFL player on the site has no bio, download the nflverse players file and run `python3 scripts/import_bio.py nfl players.csv` (commands are at the top of that script). NBA bios need Chrome, so just list any NBA player without one in the report.
-- **Notes** (`data/nfl/_notes.json`, keyed by Over The Cap ID) are written by hand. Dollar figures fill in from live data. A note hides itself when the player changes teams or signs a new contract, and the build prints `note: …`. Put those lines in the report; don't rewrite notes in the daily run.
+- **Notes** (`data/nfl/_notes.json`, keyed by Over The Cap ID, and `data/nba/_notes.json`, keyed by name) are written by hand. Dollar figures fill in from live data. A note hides itself when the player changes teams or signs a new contract, and the build prints `note: …`. Put those lines in the report; don't rewrite notes in the daily run.
