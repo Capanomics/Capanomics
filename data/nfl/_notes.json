@@ -1126,5 +1126,629 @@
   "p": "The Bills got Hooker from Tennessee with his three-year, {tv} contract. He counts {hit26} this season and {hit27} in 2027. || Since the Titans paid the bonus, Buffalo could release him next year and owe nothing on the cap. || That doesn't make it likely. It just means the Bills hold all the choices.",
   "d": "2026-12-26",
   "tid": "BUF"
+ },
+ "7942": {
+  "n": "Andrew Van Ginkel",
+  "tv": 23.0,
+  "h": "One more year, then free agency",
+  "p": "Van Ginkel signed with Minnesota for two years and $20.0M in 2024, then got a one-year extension worth {tv}. That extension ends after this season. || He counts {hit26} now. If he leaves, the void years in the deal put {dead27} of dead cap on the Vikings' 2027 books. || He'll be 32 when next season starts, and he's made {car} so far. His first contract, as a fifth-round pick, was worth {first}.",
+  "d": "2026-12-26",
+  "tid": "MIN"
+ },
+ "4720": {
+  "n": "DeForest Buckner",
+  "tv": 46.0,
+  "h": "Back with the team that drafted him",
+  "p": "The 49ers took Buckner seventh overall in 2016 and traded him to Indianapolis in 2020. Now he's back in San Francisco, finishing the two-year, {tv} extension he signed with the Colts. || He counts only {hit26} for the 49ers this season. If he leaves in free agency, {dead27} in dead cap stays behind. || He's made {car}, and he'll be 33 when the 2027 season starts.",
+  "d": "2026-12-26",
+  "tid": "SF"
+ },
+ "6898": {
+  "n": "Daron Payne",
+  "tv": 90.0,
+  "h": "The end of a {tv} deal",
+  "p": "Washington tagged Payne in 2023, then signed him for four years and {tv}. The last season of that deal counts {hit26}. || He landed on injured reserve this season, which is tough timing for a player about to hit the market. || If he leaves, the Commanders have {dead27} in dead cap in 2027. He'll be 30 next season.",
+  "d": "2026-12-26",
+  "tid": "WAS"
+ },
+ "6891": {
+  "n": "Quenton Nelson",
+  "tv": 80.0,
+  "h": "A clean slate in March",
+  "p": "Nelson is finishing the four-year, {tv} extension he signed with the Colts in 2022, now as a Seahawk. Seattle's share of it this season is {hit26}. || There are no void years, so if he leaves, the Seahawks don't owe anything on the 2027 cap. || He went sixth overall in 2018, has made {car}, and will be 31 next season.",
+  "d": "2026-12-26",
+  "tid": "SEA"
+ },
+ "5600": {
+  "n": "Marlon Humphrey",
+  "tv": 97.5,
+  "h": "Ten years in Baltimore, and an {dead27} bill",
+  "p": "Humphrey has been a Raven since they took him 16th overall in 2017. The five-year, {tv} extension he signed in 2020 is finally running out, and he counts {hit26} in its last season. || Leaving isn't free for Baltimore. The void years put {dead27} in dead cap on a 2027 cap that's already over the limit. || He'll be 31 next season.",
+  "d": "2026-12-26",
+  "tid": "BAL"
+ },
+ "8875": {
+  "n": "Kevin Dotson",
+  "tv": 48.0,
+  "h": "From a fourth-round pick to a big free agent",
+  "p": "The Steelers drafted Dotson 135th overall in 2020 and traded him to the Rams in 2023. A year later Los Angeles gave him three years and {tv}. || That deal ends this season with a {hit26} cap hit and no void years behind it. || He's barely left the field in 2026, which is what teams want to see from a guard heading to free agency.",
+  "d": "2026-12-26",
+  "tid": "LAR"
+ },
+ "4804": {
+  "n": "Jacoby Brissett",
+  "tv": 15.5,
+  "h": "Another one-year stop",
+  "p": "Brissett has played for New England, Indianapolis, Miami, Cleveland, Washington and Arizona, and now Baltimore, which took on the one-year, {tv} deal he had with the Cardinals. || He counts only {hit26} for the Ravens, and nothing is left on their books after this year. || He's made {car} in his career. He'll be 34 when next season starts and a free agent again.",
+  "d": "2026-12-26",
+  "tid": "BAL"
+ },
+ "9619": {
+  "n": "Jaylon Moore",
+  "tv": 30.0,
+  "h": "From backup to {apy} a year",
+  "p": "Moore was a fifth-round pick by the 49ers in 2021. Kansas City gave him two years and {tv} in 2025, with {fg} fully guaranteed. || Most of the cost landed this season at {hit26}, and none of it carries into 2027. || He'll be 29 next season, which is still a good age for a tackle on the open market.",
+  "d": "2026-12-26",
+  "tid": "KC"
+ },
+ "3865": {
+  "n": "Arik Armstead",
+  "tv": 43.5,
+  "h": "A {dead27} reminder in Jacksonville",
+  "p": "Armstead signed for three years and {tv} in 2024 after nine seasons with the 49ers. He counts {hit26} in the last year. || The Jaguars pushed money into void years, so {dead27} lands on their 2027 cap if he isn't re-signed. || He's made {car}, and he'll be 33 when next season starts.",
+  "d": "2026-12-26",
+  "tid": "JAX"
+ },
+ "8768": {
+  "n": "Patrick Queen",
+  "tv": 41.0,
+  "h": "A free agent at 27",
+  "p": "Queen signed with Pittsburgh for three years and {tv} in 2024 after four seasons in Baltimore. The last year counts {hit26}. || He's played nearly every snap this season, and he won't turn 28 until August 2027. || There are no void years, so the Steelers owe nothing on him if he goes.",
+  "d": "2026-12-26",
+  "tid": "PIT"
+ },
+ "5730": {
+  "n": "Grover Stewart",
+  "tv": 39.0,
+  "h": "Ten seasons, all with the Colts",
+  "p": "Indianapolis drafted Stewart in the fourth round in 2017 out of Albany State, and he's signed there twice since. This deal was for three years and {tv}. || He counts {hit26} in the last season and landed on injured reserve this year. || He's made {car}. He'll be 33 when next season starts, and the Colts have no dead cap waiting if they move on.",
+  "d": "2026-12-26",
+  "tid": "IND"
+ },
+ "1779": {
+  "n": "Harrison Smith",
+  "tv": 12.25,
+  "h": "Fifteen seasons, one team",
+  "p": "The Vikings drafted Smith 29th overall in 2012, and every contract he's signed since has been in Minnesota. The latest is one year and {tv}. || He counts only {hit26} now because the rest was pushed forward. If he retires or leaves, {dead27} lands on the 2027 cap. || He turns 38 in February 2027 and has made {car}.",
+  "d": "2026-12-26",
+  "tid": "MIN"
+ },
+ "10198": {
+  "n": "Tariq Woolen",
+  "tv": 12.0,
+  "h": "He bet on himself for {tv}",
+  "p": "Woolen was a fifth-round pick by Seattle in 2022 and signed a one-year deal with the Eagles this spring, all of it guaranteed. || He counts {hit26} for Philadelphia this year. The other {dead27} is sitting in void years and hits in 2027 if he leaves. || He'll be 28 next season, so this is his best shot at a long contract.",
+  "d": "2026-12-26",
+  "tid": "PHI"
+ },
+ "5607": {
+  "n": "Evan Engram",
+  "tv": 23.0,
+  "h": "The end of two years in Denver",
+  "p": "Engram signed with the Broncos for two years and {tv} in 2025. He counts {hit26} this season, and {dead27} in dead cap follows in 2027. || He went 23rd overall to the Giants in 2017 and later got a three-year, $41.2M contract in Jacksonville. || He turns 33 in September 2027. He's made {car} so far.",
+  "d": "2026-12-26",
+  "tid": "DEN"
+ },
+ "8813": {
+  "n": "Davon Hamilton",
+  "tv": 34.5,
+  "h": "Drafted, extended and nearly done in Jacksonville",
+  "p": "The Jaguars took Hamilton in the third round in 2020 and extended him for three years and {tv}. This is the last season, at {hit26}. || He landed on injured reserve this year. If he leaves, {dead27} in dead cap stays on the 2027 books. || He turns 30 in February 2027.",
+  "d": "2026-12-26",
+  "tid": "JAX"
+ },
+ "1443": {
+  "n": "Kirk Cousins",
+  "tv": 11.3,
+  "h": "{car}, and back in Minnesota",
+  "p": "Cousins was a fourth-round pick who got rich on guaranteed money. Washington tagged him twice, and then Minnesota gave him $84.0M over three years with every dollar guaranteed. Atlanta followed with four years and $180.0M in 2024. || He signed with the Raiders in 2026 and is now back with the Vikings, where he counts just {hit26} this season. || Money from the deal is still on Minnesota's 2027 books. He turns 39 in August.",
+  "d": "2026-12-26",
+  "tid": "MIN"
+ },
+ "9543": {
+  "n": "Malcolm Koonce",
+  "tv": 11.01,
+  "h": "Two one-year deals in a row",
+  "p": "Koonce was a third-round pick by the Raiders in 2021. They've brought him back on one-year deals worth $11.0M in each of the last two years. || He counts {hit26} and leaves nothing behind when it ends. || The Raiders have plenty of 2027 cap space, so a longer deal is possible if both sides want one. He'll be 29 next season.",
+  "d": "2026-12-26",
+  "tid": "LV"
+ },
+ "7001": {
+  "n": "Dorance Armstrong Jr.",
+  "tv": 33.0,
+  "h": "Three years in Washington are up",
+  "p": "Armstrong left Dallas for the Commanders in 2024 on a three-year, {tv} deal. He counts {hit26} in the last year. || If he leaves, {dead27} in dead cap goes on Washington's 2027 books. || He was a fourth-round pick in 2018 and has made {car}. He turns 30 in June 2027.",
+  "d": "2026-12-26",
+  "tid": "WAS"
+ },
+ "8760": {
+  "n": "K'Lavon Chaisson",
+  "tv": 11.0,
+  "h": "From the practice squad to {tv}",
+  "p": "Jacksonville took Chaisson 20th overall in 2020. By 2024 he was signing practice squad deals with the Raiders. || One season in New England on a $3.0M contract changed that, and Washington gave him one year and {tv} in 2026. || He counts {hit26} and is a free agent again after the season. He'll be 28.",
+  "d": "2026-12-26",
+  "tid": "WAS"
+ },
+ "9475": {
+  "n": "Justin Fields",
+  "tv": 11.0,
+  "h": "A bargain backup in Kansas City",
+  "p": "Fields signed with the Jets for two years and $40.0M in 2025. He's now with the Chiefs, where he counts just {hit26}. || Nothing is left on Kansas City's books after this season, so he can sign anywhere in March. || The Bears took him 11th overall in 2021. He turns 28 in March 2027.",
+  "d": "2026-12-26",
+  "tid": "KC"
+ },
+ "4833": {
+  "n": "David Onyemata",
+  "tv": 10.5,
+  "h": "From Manitoba to {car}",
+  "p": "Onyemata played college football in Canada and went to the Saints in the fourth round in 2016. He's since signed with Atlanta and now the Jets. || His one-year, {tv} deal counts {hit26} in 2026, with another {dead27} in void years for 2027 if he leaves. || He'll be 34 when next season starts.",
+  "d": "2026-12-26",
+  "tid": "NYJ"
+ },
+ "7245": {
+  "n": "Frankie Luvu",
+  "tv": 31.0,
+  "h": "Undrafted, and still getting paid",
+  "p": "Luvu went undrafted in 2018 and spent three seasons on small Jets contracts. Carolina gave him his first real deal, and Washington followed with three years and {tv} in 2024. || That contract ends this season at {hit26}, with {dead27} in dead cap left over if he leaves. || He turns 31 in September 2027.",
+  "d": "2026-12-26",
+  "tid": "WAS"
+ },
+ "7799": {
+  "n": "T.J. Hockenson",
+  "tv": 10.25,
+  "h": "A new deal to get to free agency sooner",
+  "p": "Hockenson signed a four-year, $66.0M extension with Minnesota in 2023. In 2026 the two sides replaced the rest of it with one year and {tv}. || He still counts {hit26} because of bonus money from before. If he leaves, {dead27} in dead cap follows. || He went eighth overall in 2019 and has made {car}. He turns 30 in July 2027.",
+  "d": "2026-12-26",
+  "tid": "MIN"
+ },
+ "8922": {
+  "n": "Michael Onwenu",
+  "tv": 10.0,
+  "h": "A sixth-round pick who made {car}",
+  "p": "The Patriots drafted Onwenu 182nd overall in 2020 and gave him three years and $57.0M in 2024. This year he took a reworked one-year deal worth {tv}. || He counts {hit26} and landed on injured reserve this season. || New England has no dead cap waiting in 2027 if he leaves. He'll be 29 when the season starts.",
+  "d": "2026-12-26",
+  "tid": "NE"
+ },
+ "4759": {
+  "n": "A'Shawn Robinson",
+  "tv": 10.0,
+  "h": "Another year, another team",
+  "p": "Robinson has played for the Lions, Rams, Giants and Panthers, and he's in Tampa Bay on a one-year, {tv} deal. || All of it counts this season, so the Buccaneers owe nothing in 2027. That helps, since they're already over next year's cap. || He's made {car} and will be 32 next season.",
+  "d": "2026-12-26",
+  "tid": "TB"
+ },
+ "6933": {
+  "n": "Uchenna Nwosu",
+  "tv": 19.51,
+  "h": "A {hit26} cap hit in the last year",
+  "p": "Nwosu signed a three-year, $45.0M extension with Seattle in 2023, then took a reworked deal in 2025 worth {tv} over two years. || He counts {hit26} this season, one reason the Seahawks get real relief when it ends. There are no void years behind it. || He'll be 30 when the 2027 season starts, and he's made {car}.",
+  "d": "2026-12-26",
+  "tid": "SEA"
+ },
+ "10224": {
+  "n": "Kingsley Enagbare",
+  "tv": 9.0,
+  "h": "A one-year audition with the Jets",
+  "p": "Enagbare was a fifth-round pick who played out a {first} rookie deal in Green Bay. The Jets gave him one year and {tv} in 2026. || He counts {hit26} now, and {dead27} goes on the 2027 cap if he leaves. || He'll be 27 next season, and the Jets have the space to keep him.",
+  "d": "2026-12-26",
+  "tid": "NYJ"
+ },
+ "10828": {
+  "n": "Anthony Richardson",
+  "tv": 33.994,
+  "h": "The fourth overall pick reaches free agency",
+  "p": "The Colts took Richardson fourth in 2023 and gave him a fully guaranteed {tv} rookie contract. They didn't use the fifth-year option, so he's a free agent after this season. || He counts {hit26} in the last year, and nothing carries into 2027. || He'll only be 25 next season, which is very young for a quarterback on the open market.",
+  "d": "2026-12-26",
+  "tid": "IND"
+ },
+ "8804": {
+  "n": "Jeremy Chinn",
+  "tv": 16.258,
+  "h": "Coming off a full season",
+  "p": "Chinn signed with the Raiders for two years and {tv} in 2025 after one season in Washington. He counts {hit26} in the last year. || He's played nearly every snap in 2026. || He's made {car} since going in the second round in 2020, and he'll be 29 next season. Las Vegas has the cap space to bring him back.",
+  "d": "2026-12-26",
+  "tid": "LV"
+ },
+ "8798": {
+  "n": "Ezra Cleveland",
+  "tv": 24.0,
+  "h": "A starter with an expiring deal",
+  "p": "Minnesota drafted Cleveland 58th overall in 2020 and traded him to Jacksonville. The Jaguars then signed him for three years and {tv}. || He counts {hit26} this season. If he leaves, {dead27} in dead cap lands in 2027. || He's started all year and will be 29 next season.",
+  "d": "2026-12-26",
+  "tid": "JAX"
+ },
+ "3994": {
+  "n": "Stefon Diggs",
+  "tv": 8.0,
+  "h": "{car} later, on a one-year deal",
+  "p": "Diggs went in the fifth round in 2015 and became one of the league's best-paid receivers, with a four-year, $96.0M extension in Buffalo. || Since then he's been with Houston and New England, and he's now on a one-year, {tv} deal in Washington. || It all counts this season, so the Commanders owe nothing in 2027. He'll be 33 when next season starts.",
+  "d": "2026-12-26",
+  "tid": "WAS"
+ },
+ "10050": {
+  "n": "Kayvon Thibodeaux",
+  "tv": 31.339,
+  "h": "The fifth-year option is almost up",
+  "p": "The Giants took Thibodeaux fifth overall in 2022. He's playing 2026 on his fifth-year option, which counts {hit26}. || He's never signed a second contract, so this is his first trip to free agency. The Giants could also tag him to keep him. || He'll be 26 when next season starts, the kind of age teams pay for.",
+  "d": "2026-12-26",
+  "tid": "NYG"
+ },
+ "9554": {
+  "n": "Patrick Jones II",
+  "tv": 15.0,
+  "h": "Two years in Carolina",
+  "p": "Jones left Minnesota for the Panthers in 2025 on a two-year, {tv} deal. Most of the cost is this season, when he counts {hit26}. || There are no void years, so Carolina's books are clear if he leaves. || He was a third-round pick in 2021 and turns 29 in September 2027.",
+  "d": "2026-12-26",
+  "tid": "CAR"
+ },
+ "9569": {
+  "n": "Baron Browning",
+  "tv": 15.0,
+  "h": "Arizona's trade addition",
+  "p": "The Cardinals traded for Browning in 2024, then kept him with a two-year, {tv} contract. || He counts {hit26} in the final season and leaves nothing on the 2027 cap. || Denver drafted him in the third round in 2021. He'll be 28 next season and a free agent for the second time.",
+  "d": "2026-12-26",
+  "tid": "ARI"
+ },
+ "7948": {
+  "n": "Blake Cashman",
+  "tv": 22.5,
+  "h": "He came home and got paid",
+  "p": "Cashman played his college football at Minnesota, and the Vikings signed him for three years and {tv} in 2024. || He counts {hit26} this season, with {dead27} in dead cap in 2027 if he leaves. || He was a fifth-round pick by the Jets in 2019 and has made {car}. He'll be 31 next season.",
+  "d": "2026-12-26",
+  "tid": "MIN"
+ },
+ "8873": {
+  "n": "Colby Parkinson",
+  "tv": 22.5,
+  "h": "Three years with the Rams are up",
+  "p": "Parkinson went from a fourth-round pick in Seattle to a three-year, {tv} deal with the Rams in 2024. || He counts {hit26} in the last season, and there's no dead cap after it. || He'll be 28 next season and has made {car}.",
+  "d": "2026-12-26",
+  "tid": "LAR"
+ },
+ "6981": {
+  "n": "Harrison Phillips",
+  "tv": 15.0,
+  "h": "An extension he's finishing in New York",
+  "p": "Phillips signed a two-year, {tv} extension with the Vikings in 2024 and is playing the last season of it for the Jets. || He counts {hit26} and leaves nothing behind when it ends. || He's made {car} since Buffalo drafted him in the third round in 2018, and he'll be 31 next season.",
+  "d": "2026-12-26",
+  "tid": "NYJ"
+ },
+ "1481": {
+  "n": "Cameron Jordan",
+  "tv": 7.5,
+  "h": "Sixteen seasons, all in New Orleans",
+  "p": "The Saints drafted Jordan 24th overall in 2011. Every contract since has been with them, and the latest is one year and {tv}. || He counts {hit26} this season. The other {dead27} is in void years and lands in 2027 when the deal ends. || He's made {car}, and he turns 38 in July 2027.",
+  "d": "2026-12-26",
+  "tid": "NO"
+ },
+ "7919": {
+  "n": "Tony Pollard",
+  "tv": 21.75,
+  "h": "Three years in Tennessee are up",
+  "p": "Dallas tagged Pollard for $10.1M in 2023, and the Titans signed him the next year for three seasons and {tv}. || He counts {hit26} in the last one, and nothing follows him onto the 2027 cap. || He turns 30 in April 2027, right as he's looking for his next contract. That's a hard age for a running back.",
+  "d": "2026-12-26",
+  "tid": "TEN"
+ },
+ "9637": {
+  "n": "Tedarrell Slaton",
+  "tv": 14.1,
+  "h": "A quick two years in Cincinnati",
+  "p": "Slaton left Green Bay for the Bengals in 2025 on a two-year, {tv} contract with {fg} fully guaranteed. || He counts {hit26} this season, and there's no dead cap once it's over. || He was a fifth-round pick in 2021 and will be 29 when next season starts.",
+  "d": "2026-12-26",
+  "tid": "CIN"
+ },
+ "6934": {
+  "n": "Dallas Goedert",
+  "tv": 7.0,
+  "h": "The Eagles keep going year to year",
+  "p": "Philadelphia drafted Goedert 49th overall in 2018 and gave him a four-year, $57.0M extension in 2021. The last two years he's played on one-year deals, for $10.0M and then {tv}. || He counts {hit26} this season. The Eagles have pushed a lot of his money into void years, so he'll be on their 2027 cap whether he returns or not. || He turns 32 in January.",
+  "d": "2026-12-26",
+  "tid": "PHI"
+ },
+ "4777": {
+  "n": "Kevin Byard",
+  "tv": 7.0,
+  "h": "Still an every-down safety",
+  "p": "Byard signed a one-year, {tv} deal with New England in 2026 after two seasons in Chicago. He's played nearly every snap. || He counts {hit26}, and the Patriots owe nothing on him in 2027. || He turns 34 in August 2027 and has made {car} since Tennessee took him in the third round in 2016.",
+  "d": "2026-12-26",
+  "tid": "NE"
+ },
+ "9544": {
+  "n": "Divine Deablo",
+  "tv": 14.0,
+  "h": "A short deal that's ending",
+  "p": "Deablo left the Raiders for Atlanta in 2025 on a two-year, {tv} contract. He counts {hit26} this season and landed on injured reserve. || The Falcons go into 2027 with more cap space than anyone and no dead cap on his deal. || He'll be 29 next season.",
+  "d": "2026-12-26",
+  "tid": "ATL"
+ },
+ "3850": {
+  "n": "Marcus Mariota",
+  "tv": 7.0,
+  "h": "Washington's backup, three years running",
+  "p": "Mariota has signed a one-year deal with the Commanders in each of the last three years. This one is worth {tv} and counts {hit26}. || Tennessee took him second overall in 2015, and he's made {car} since. || He'll be 33 when next season starts. Nothing is left on Washington's cap if he moves on.",
+  "d": "2026-12-26",
+  "tid": "WAS"
+ },
+ "8758": {
+  "n": "Austin Jackson",
+  "tv": 7.0,
+  "h": "{dead27} if he walks",
+  "p": "Jackson was Miami's first-round pick in 2020 and signed a three-year, $36.0M extension in 2023. He took a reworked one-year deal worth {tv} this year. || His cap hit is only {hit26} because so much was pushed out. If he leaves in March, {dead27} in dead cap lands on the Dolphins' 2027 books. || He'll be 28 next season.",
+  "d": "2026-12-26",
+  "tid": "MIA"
+ },
+ "9480": {
+  "n": "Zaven Collins",
+  "tv": 14,
+  "h": "A first-round pick on a modest deal",
+  "p": "Arizona took Collins 16th overall in 2021 and gave him a two-year, {tv} extension in 2024 instead of a long contract. || He counts {hit26} in the last season, and it's off the books after that. || He'll be 28 next season and has made {car}.",
+  "d": "2026-12-26",
+  "tid": "ARI"
+ },
+ "9531": {
+  "n": "Davis Mills",
+  "tv": 7.0,
+  "h": "A backup who could look around",
+  "p": "Mills signed a one-year, {tv} extension with Houston in 2025. He counts {hit26} this season behind C.J. Stroud. || If he leaves, {dead27} in dead cap stays with a Texans team that's already the furthest over the 2027 cap. || He was a third-round pick in 2021 and will be 28 when next season starts.",
+  "d": "2026-12-26",
+  "tid": "HOU"
+ },
+ "10051": {
+  "n": "Ikem Ekwonu",
+  "tv": 27.568,
+  "h": "A free agent after a lost season",
+  "p": "Carolina took Ekwonu sixth overall in 2022. He's on his fifth-year option, which counts {hit26}, but he opened 2026 on the physically unable to perform list. || Left tackles rarely reach free agency at his age, 26 when next season starts. The question is what teams make of the injury. || The Panthers could tag him or sign him to a deal that protects both sides.",
+  "d": "2026-12-26",
+  "tid": "CAR"
+ },
+ "9907": {
+  "n": "Christian Elliss",
+  "tv": 13.508,
+  "h": "From the practice squad to a starting job",
+  "p": "Elliss went undrafted in 2021 and kept signing practice squad contracts, mostly with the Eagles. New England kept him in 2025 with a two-year, {tv} deal. || He's rarely come off the field this season and counts {hit26}. || He'll be 28 next season. The Patriots have the space to keep him and no dead cap if they don't.",
+  "d": "2026-12-26",
+  "tid": "NE"
+ },
+ "8810": {
+  "n": "Brandon Jones",
+  "tv": 20.0,
+  "h": "Three years in Denver are done",
+  "p": "Jones moved from Miami to the Broncos in 2024 for three years and {tv}. The last season counts {hit26}. || There's no dead cap in 2027 if he leaves. || He was a third-round pick in 2020 and turns 29 in April 2027.",
+  "d": "2026-12-26",
+  "tid": "DEN"
+ },
+ "6940": {
+  "n": "Donte Jackson",
+  "tv": 13.0,
+  "h": "A veteran corner on the market again",
+  "p": "Jackson signed with the Chargers for two years and {tv} in 2025 after a season in Pittsburgh. He counts {hit26} in the last year. || He's made {car} since Carolina drafted him in the second round in 2018. || He'll be 31 when next season starts. The Chargers have plenty of 2027 space and nothing left to pay on this deal.",
+  "d": "2026-12-26",
+  "tid": "LAC"
+ },
+ "5641": {
+  "n": "Dalvin Tomlinson",
+  "tv": 6.5,
+  "h": "Five teams, {car}",
+  "p": "Tomlinson has played for the Giants, Vikings, Browns and Cardinals, and he joined the Chargers in 2026 for one year and {tv}. || He counts {hit26}, and the books are clean when it ends. || He'll be 33 next season, so another one-year deal looks likely.",
+  "d": "2026-12-26",
+  "tid": "LAC"
+ },
+ "10831": {
+  "n": "Tyree Wilson",
+  "tv": 25.006,
+  "h": "A top-ten pick on the open market",
+  "p": "The Raiders took Wilson seventh overall in 2023, and he's finishing that rookie contract in New Orleans. He counts {hit26} for the Saints. || His fifth-year option wasn't picked up, so he's a free agent after the season. || He'll be 27 next season and has made {car} so far.",
+  "d": "2026-12-26",
+  "tid": "NO"
+ },
+ "5653": {
+  "n": "Alvin Kamara",
+  "tv": 6.0,
+  "h": "{dead27} left to settle",
+  "p": "Kamara has been a Saint since they took him in the third round in 2017. He signed a five-year, $75.0M extension in 2020 and has reworked his deal more than once since. || He counts {hit26} this season. When the contract ends, {dead27} in dead cap lands on New Orleans in 2027. || He turns 32 in July 2027 and has made {car}.",
+  "d": "2026-12-26",
+  "tid": "NO"
+ },
+ "7914": {
+  "n": "Ben Powers",
+  "tv": 6.0,
+  "h": "A pay cut before free agency",
+  "p": "Powers signed with Denver for four years and $52.0M in 2023. In 2026 the last year was replaced with a one-year, {tv} deal. || He still counts {hit26}, and {dead27} in dead cap follows in 2027 if he leaves. || He was a fourth-round pick by the Ravens in 2019 and has made {car}. He'll be 30 when next season starts.",
+  "d": "2026-12-26",
+  "tid": "DEN"
+ },
+ "7632": {
+  "n": "Coleman Shelton",
+  "tv": 12.0,
+  "h": "Undrafted, and on his third stint with the Rams",
+  "p": "Shelton went undrafted in 2018 and bounced between practice squads before sticking in Los Angeles. He left for Chicago in 2024, then came back for two years and {tv}. || He counts {hit26} this season, with nothing left for 2027. || He's made {car} and turns 32 in July.",
+  "d": "2026-12-26",
+  "tid": "LAR"
+ },
+ "7924": {
+  "n": "Jarrett Stidham",
+  "tv": 12.0,
+  "h": "Bo Nix's backup is a free agent",
+  "p": "Stidham has been in Denver since 2023 and is finishing a two-year, {tv} deal. He counts {hit26} this season. || Nothing carries over, so the Broncos can start fresh with him or someone else. || New England drafted him in the fourth round in 2019. He'll be 31 next season.",
+  "d": "2026-12-26",
+  "tid": "DEN"
+ },
+ "8152": {
+  "n": "Keisean Nixon",
+  "tv": 18.0,
+  "h": "From a minimum deal to a starting job",
+  "p": "Nixon went undrafted in 2019 and joined Green Bay on a minimum contract in 2022. Two years later the Packers gave him three years and {tv}. || He's played almost every snap this season for a {hit26} cap hit. || There's no dead cap if he leaves. He turns 30 in June 2027.",
+  "d": "2026-12-26",
+  "tid": "GB"
+ },
+ "3970": {
+  "n": "Za'Darius Smith",
+  "tv": 6.0,
+  "h": "Falcons team number seven",
+  "p": "Smith has been with the Ravens, Packers, Vikings, Browns, Lions and Eagles, and he's in Atlanta on a one-year, {tv} deal. || He counts {hit26}, all of it gone after this season. || He's made {car}. He turns 35 in September 2027, so any new deal would likely be short.",
+  "d": "2026-12-26",
+  "tid": "ATL"
+ },
+ "7939": {
+  "n": "Dre Greenlaw",
+  "tv": 6.0,
+  "h": "Back in San Francisco after a year away",
+  "p": "Greenlaw left the 49ers for a three-year, $31.5M deal with Denver in 2025. A year later he was back in San Francisco for one year and {tv}, fully guaranteed. || He counts {hit26} now, and {dead27} lands on the 2027 cap if he leaves again. || He turns 30 in May 2027.",
+  "d": "2026-12-26",
+  "tid": "SF"
+ },
+ "1383": {
+  "n": "Joe Flacco",
+  "tv": 6.0,
+  "h": "Still going, {car} later",
+  "p": "The Ravens drafted Flacco 18th overall in 2008, and he once signed a six-year, $120.6M contract in Baltimore. He's now with Cincinnati on a one-year, {tv} deal. || He counts {hit26} this season, with {dead27} left for 2027. || He turns 42 in January 2027.",
+  "d": "2026-12-26",
+  "tid": "CIN"
+ },
+ "11401": {
+  "n": "T.J. Bass",
+  "tv": 5.767,
+  "h": "One year, nothing guaranteed",
+  "p": "Bass went undrafted in 2023 and made the Cowboys. Dallas kept him this year with a one-year restricted free agent tender worth {tv}. || He landed on injured reserve this season. || Now he can sign with any team. Dallas is tight against the 2027 cap but doesn't owe anything on this deal.",
+  "d": "2026-12-26",
+  "tid": "DAL"
+ },
+ "7969": {
+  "n": "Gardner Minshew",
+  "tv": 5.75,
+  "h": "A quarterback who keeps moving",
+  "p": "Minshew has been with the Jaguars, Eagles, Colts, Raiders, Chiefs and Cardinals. This year's deal in Arizona is one year and {tv}. || He landed on injured reserve this season and counts {hit26}. || He was a sixth-round pick in 2019 and has made {car}. He'll be 31 next season.",
+  "d": "2026-12-26",
+  "tid": "ARI"
+ },
+ "5768": {
+  "n": "Aaron Jones",
+  "tv": 5.56,
+  "h": "A pay cut, then the market",
+  "p": "Jones re-signed with Minnesota for two years and $20.0M in 2025. This year that was cut to a one-year deal worth {tv}. || He still counts {hit26}, but nothing is left after the season. || He's made {car} since Green Bay drafted him in the fifth round in 2017. He'll be 32 when next season starts.",
+  "d": "2026-12-26",
+  "tid": "MIN"
+ },
+ "8951": {
+  "n": "Isaiah Rodgers",
+  "tv": 11.045,
+  "h": "A sixth-round pick with a starter's deal",
+  "p": "Rodgers signed with the Vikings for two years and {tv} in 2025. When he joined Philadelphia in 2023, it was for about $1M. || He counts {hit26} in the last year, with only {dead27} in dead cap left for 2027. || He'll be 29 next season.",
+  "d": "2026-12-26",
+  "tid": "MIN"
+ },
+ "385": {
+  "n": "Calais Campbell",
+  "tv": 5.5,
+  "h": "Nineteen seasons and {car}",
+  "p": "Campbell was a second-round pick by Arizona in 2008. He's back in Baltimore on a one-year, {tv} deal. || He counts {hit26}, and the Ravens owe nothing on him in 2027. || He turns 41 on September 1, 2027, so the first question is whether he plays at all.",
+  "d": "2026-12-26",
+  "tid": "BAL"
+ },
+ "10093": {
+  "n": "Jaquan Brisker",
+  "tv": 5.5,
+  "h": "A prove-it year in Pittsburgh",
+  "p": "Brisker finished his rookie deal in Chicago and signed with the Steelers for one year and {tv}. || He's played nearly every snap, which is what a one-year deal is for. It counts {hit26} and ends with no dead cap. || He'll be 28 next season.",
+  "d": "2026-12-26",
+  "tid": "PIT"
+ },
+ "2940": {
+  "n": "Jadeveon Clowney",
+  "tv": 5.5,
+  "h": "Back where it started",
+  "p": "Houston took Clowney first overall in 2014. He's since played for the Seahawks, Titans, Browns, Ravens, Panthers and Cowboys, and he returned to the Texans this year for one year and {tv}. || He counts {hit26}, with nothing left for 2027. || He's made {car} and turns 34 in February 2027.",
+  "d": "2026-12-26",
+  "tid": "HOU"
+ },
+ "4092": {
+  "n": "Trent Brown",
+  "tv": 5.5,
+  "h": "A seventh-round pick who made {car}",
+  "p": "Brown went 244th overall in 2015. The Raiders gave him four years and $66.0M in 2019, and he's signed short deals ever since. || He's with Houston for one year and {tv}, counting {hit26}. || He turns 34 in April 2027. The Texans have no dead cap on him if he leaves.",
+  "d": "2026-12-26",
+  "tid": "HOU"
+ },
+ "2": {
+  "n": "Von Miller",
+  "tv": 5.5,
+  "h": "{car} and counting",
+  "p": "Miller went second overall in 2011 and later signed a six-year, $114.5M deal in Denver and a six-year, $120.0M deal in Buffalo. || This year's one-year contract, worth {tv}, started in Dallas and moved with him to the Giants, where he counts only {hit26}. || He turns 38 in March 2027 and will be a free agent again.",
+  "d": "2026-12-26",
+  "tid": "NYG"
+ },
+ "5764": {
+  "n": "Davon Godchaux",
+  "tv": 11.0,
+  "h": "Cheap for Jacksonville",
+  "p": "Godchaux signed a two-year, {tv} deal with New Orleans in 2025 and is finishing it with the Jaguars, where he counts just {hit26}. || Nothing is left on Jacksonville's cap after the season. || He was a fifth-round pick by Miami in 2017 and has made {car}. He'll be 32 when next season starts.",
+  "d": "2026-12-26",
+  "tid": "JAX"
+ },
+ "4628": {
+  "n": "Jason Myers",
+  "tv": 21.1,
+  "h": "Eight years as Seattle's kicker",
+  "p": "Myers is finishing a four-year, {tv} deal, his second long contract with the Seahawks. He counts {hit26} in the last season. || Seattle has no dead cap on him in 2027. || He went undrafted in 2015, has made {car}, and turns 36 in May.",
+  "d": "2026-12-26",
+  "tid": "SEA"
+ },
+ "9547": {
+  "n": "Tommy Tremble",
+  "tv": 10.5,
+  "h": "A young tight end on the market",
+  "p": "Carolina drafted Tremble in the third round in 2021 and kept him with a two-year, {tv} deal in 2025. || He counts {hit26} this season, and the Panthers owe nothing after it. || He'll only be 27 next season, younger than most players on their second trip to free agency.",
+  "d": "2026-12-26",
+  "tid": "CAR"
+ },
+ "7949": {
+  "n": "Michael Jackson Sr.",
+  "tv": 10.5,
+  "h": "It took five teams",
+  "p": "Jackson was a fifth-round pick by Dallas in 2019 and passed through the Lions, Patriots and Seahawks before landing in Carolina. The Panthers gave him two years and {tv} in 2025. || He counts {hit26} in the last season and leaves no dead cap. || He turns 30 in January 2027.",
+  "d": "2026-12-26",
+  "tid": "CAR"
+ },
+ "10413": {
+  "n": "Jordan Mason",
+  "tv": 10.5,
+  "h": "Undrafted, traded and paid",
+  "p": "Mason went undrafted in 2022 and made the 49ers. Minnesota traded for him in 2025 and gave him two years and {tv}. || He counts {hit26} this season, and {dead27} in dead cap follows if he leaves. || He'll be 28 next season, and he hasn't had the heavy workload of most running backs his age.",
+  "d": "2026-12-26",
+  "tid": "MIN"
+ },
+ "5599": {
+  "n": "Malik Hooker",
+  "tv": 5.0,
+  "h": "A reworked deal, then the market",
+  "p": "Hooker signed a three-year, $21.0M extension with the Cowboys in 2023. This year he took a reworked one-year deal worth {tv}. || He counts {hit26} and is a free agent after the season, with no dead cap behind him. || He went 15th overall to the Colts in 2017 and has made {car}. He'll be 31 next season.",
+  "d": "2026-12-26",
+  "tid": "DAL"
+ },
+ "7898": {
+  "n": "Anthony Nelson",
+  "tv": 10.0,
+  "h": "Eight years in Tampa Bay",
+  "p": "The Buccaneers drafted Nelson in the fourth round in 2019 and have re-signed him twice, both times for two years and $10.0M. || He counts {hit26} this season. If he leaves, {dead27} in dead cap goes on a 2027 cap that's already over. || He turns 30 in March 2027.",
+  "d": "2026-12-26",
+  "tid": "TB"
+ },
+ "5646": {
+  "n": "Chidobe Awuzie",
+  "tv": 5.0,
+  "h": "A veteran corner on a one-year deal",
+  "p": "Awuzie signed a three-year, $36.0M contract with Tennessee in 2024. A year later he was in Baltimore on a minimum deal, and the Ravens brought him back for {tv} in 2026. || He counts {hit26}, and it's off the books after the season. || He's made {car} and turns 32 in May.",
+  "d": "2026-12-26",
+  "tid": "BAL"
  }
 }

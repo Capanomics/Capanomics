@@ -1453,7 +1453,7 @@ function viewNflPlayer(ix){const t=nflById[ix.tid],col=teamCol('nfl',t.id),pl=NF
   <div class="grid g4">
     <div class="stat"><div class="lab">2026 ${TM('cap_hit','cap hit')}</div><div class="val">${fm(cur[6])}</div><div class="sm">${(cur[6]/NFL_CAP*100).toFixed(1)}% of the cap</div></div>
     <div class="stat"><div class="lab">Contract</div><div class="val">${fm(pl.tv)}</div><div class="sm">${fm(pl.apy)} a year</div></div>
-    <div class="stat"><div class="lab">Fully guaranteed</div><div class="val">${fm(pl.fg)}</div><div class="sm">${pl.tv?(pl.fg/pl.tv*100).toFixed(0):0}% of the deal</div></div>
+    <div class="stat"><div class="lab">Fully guaranteed</div><div class="val">${fm(pl.fg)}</div><div class="sm">${pl.fg>pl.tv*1.005?'includes years already on his deal':(pl.tv?(pl.fg/pl.tv*100).toFixed(0):0)+'% of the deal'}</div></div>
     <div class="stat"><div class="lab">Career earnings</div><div class="val">${pl.car!=null?fm(pl.car):'—'}</div><div class="sm">${pl.pot!=null?fm(pl.pot)+' if he plays out this deal':''}</div></div>
   </div>
   ${noteB(pl.note)}
