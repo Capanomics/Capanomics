@@ -816,12 +816,21 @@ function viewHow(){const top=NFL.slice().sort((a,b)=>b.space-a.space)[0],over=NF
   return `<div class="crumb"><a href="/">Home</a> / <a href="/nfl">NFL</a> / How the cap works</div>
   <h1>How the NFL salary cap works</h1>
   <p class="story">Every team gets the same limit, <b>$301.2M</b> in 2026, plus any room it saved from last year. It can't go over. But when a player gets paid and when he counts on the cap are often years apart, and that's where most of the confusion comes from.</p>
-  <p class="story">Here's one made-up contract. Press through what can happen to it.</p>
+  <h2>The contract</h2>
+  <p>We made up a deal to show how it works: <b>four years, $80M</b>. Half is a signing bonus and half is salary.</p>
+  <div class="tablewrap"><table class="tb hdeal"><thead><tr><th></th><th>Year 1</th><th>Year 2</th><th>Year 3</th><th>Year 4</th><th>Total</th></tr></thead><tbody><tr><td>Bonus</td><td>$40M</td><td>—</td><td>—</td><td>—</td><td>$40M</td></tr><tr><td>Salary</td><td>$1M</td><td>$9M</td><td>$15M</td><td>$15M</td><td>$40M</td></tr></tbody></table></div>
+  <h3 style="margin-top:20px">Why is his salary $1M, then $9M, then $15M?</h3>
+  <p class="hwhy"><b>Year 1 is low because of the bonus.</b> He just got $40M, so he can play for about the minimum. That keeps his first cap hit small.</p>
+  <p class="hwhy"><b>Later years are higher because the team can still get out.</b> Those salaries often aren't guaranteed. If he's not worth $15M by Year 3, they can cut him and not pay it.</p>
+  <p class="hwhy"><b>The cap usually goes up, too.</b> A $25M cap hit in Year 4 takes up less of the cap than it would today.</p>
+  <p class="hwhy">Not every deal looks exactly like this, but a lot of the big ones start small and grow.</p>
+  <h2>What can happen to it</h2>
   <div class="how"><div class="seg" role="tablist" aria-label="What happens to the contract">${HOW.map((x,i)=>`<button type="button" role="tab" data-how="${i}" aria-selected="${!i}" class="${i?'':'on'}">${x.k}</button>`).join('')}</div>
    ${HOW.map((x,i)=>`<div class="hp" role="tabpanel" data-hp="${i}"${i?' hidden':''}><h2>${x.h}</h2>${x.p.map(t=>`<p>${t}</p>`).join('')}</div>`).join('')}
-   <p class="hcap">What he counts on the cap each year</p><div class="hbars" id="hBars" role="img" aria-label="Cap hit by year">${[0,1,2,3,4].map(()=>`<div class="hbar"><b></b><i style="background:${HOWC[3][0]}"></i><i style="background:${HOWC[2][0]}"></i><i style="background:${HOWC[0][0]}"></i><i style="background:${HOWC[1][0]}"></i></div>`).join('')}</div>
+   <p class="hcap">What he counts on the cap each year</p><div class="hbars" id="hBars" role="group" aria-label="Cap hit by year">${[0,1,2,3,4].map(y=>`<div class="hbar" data-y="${y}" tabindex="0" role="button"><b></b><i style="background:${HOWC[3][0]}"></i><i style="background:${HOWC[2][0]}"></i><i style="background:${HOWC[0][0]}"></i><i style="background:${HOWC[1][0]}"></i></div>`).join('')}</div>
    <div class="hrow">${['Year 1','Year 2','Year 3','Year 4','After'].map(t=>`<span>${t}</span>`).join('')}</div>
    <div class="hrow paid" id="hPaid"></div>
+   <p class="hnote" id="hNote" aria-live="polite"></p>
    <div class="legend" id="hLeg"></div>
    <p class="hsum" id="hSum"></p>
    ${HOW.map((x,i)=>{const r=howReal(i);return r?`<div class="hreal" data-hr="${i}"${i?' hidden':''}><b>Real example:</b> ${r}</div>`:''}).join('')}
@@ -834,7 +843,12 @@ function viewHow(){const top=NFL.slice().sort((a,b)=>b.space-a.space)[0],over=NF
    [`Is a bigger contract always a bigger cap hit?`,`No. A player on a huge new deal can count less than one on an older, smaller deal, because the first years are usually the cheapest on the cap.`]])}
   <a class="mechcta" href="/nfl/cap-mechanic" style="margin-top:24px"><span><b>Now try it yourself</b><span>Pick a team and cut, trade and restructure until it's under the 2027 cap.</span></span><span class="go">Be a Cap Mechanic</span></a>
   <p class="note">The contract is made up. The real examples come from Over The Cap and update daily, as of ${DATA.asof}. More terms in the <a href="/glossary">glossary</a>.</p>`}
-function mountHow(){let cur=0;const draw=i=>{cur=i;const x=HOW[i],H=innerWidth<=600?140:178;
+function mountHow(){let cur=0;const YR=['Year 1','Year 2','Year 3','Year 4','After the deal'],NM=['salary','signing bonus','new bonus','dead cap'];
+  const note=y=>{$('#hBars').classList.toggle('pick',y!=null);$$('#hBars .hbar').forEach((b,k)=>b.classList.toggle('on',k===y));
+    if(y==null){$('#hNote').textContent=(matchMedia('(hover:hover)').matches?'Hover over':'Tap')+" a bar to see what's in it.";return}
+    const c=HOW[cur].cap[y],t=+c.reduce((a,v)=>a+v,0).toFixed(1),o=c.map((v,k)=>v?hm(v)+' '+NM[k]:'').filter(Boolean);
+    $('#hNote').innerHTML=`<b>${YR[y]}: ${t?hm(t):'$0'}</b><br>${!t?'Nothing counts on the cap.':o.length>1?o.join(' + '):'All of it is '+NM[c.findIndex(v=>v)]+'.'}`};
+  const draw=i=>{cur=i;const x=HOW[i],H=innerWidth<=600?140:178;
     $$('[data-how]').forEach(b=>{const on=+b.dataset.how===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
     $$('[data-hp]').forEach(e=>e.hidden=+e.dataset.hp!==i);$$('[data-hr]').forEach(e=>e.hidden=+e.dataset.hr!==i);
     $$('#hBars .hbar').forEach((b,y)=>{const c=x.cap[y],t=c.reduce((a,v)=>a+v,0);b.querySelector('b').textContent=t?hm(+t.toFixed(1)):'';
@@ -842,7 +856,8 @@ function mountHow(){let cur=0;const draw=i=>{cur=i;const x=HOW[i],H=innerWidth<=
     $('#hBars').setAttribute('aria-label','Cap hit by year: '+x.cap.map((c,y)=>(y<4?'Year '+(y+1):'After')+' '+hm(+c.reduce((a,v)=>a+v,0).toFixed(1))).join(', '));
     $('#hPaid').innerHTML=x.paid.map(v=>`<span><small>Paid</small>${v?hm(v):'$0'}</span>`).join('');
     $('#hLeg').innerHTML=HOWC.filter((c,k)=>x.cap.some(y=>y[k])).map(c=>`<span><i style="background:${c[0]}"></i>${c[1]}</span>`).join('');
-    $('#hSum').textContent=x.s;$('#hNext').textContent=i<HOW.length-1?'Next: '+HOW[i+1].k.toLowerCase().replace('june','June'):'Start over'};
+    $$('#hBars .hbar').forEach((b,y)=>b.setAttribute('aria-label',YR[y]+' cap hit'));note(null);$('#hSum').textContent=x.s;$('#hNext').textContent=i<HOW.length-1?'Next: '+HOW[i+1].k.toLowerCase().replace('june','June'):'Start over'};
+  $$('#hBars .hbar').forEach((b,y)=>{b.onpointerenter=e=>{if(e.pointerType==='mouse')note(y)};b.onfocus=b.onclick=()=>note(y)});$('#hBars').onpointerleave=e=>{if(e.pointerType==='mouse')note(null)};
   $$('[data-how]').forEach(b=>b.onclick=()=>draw(+b.dataset.how));$('#hNext').onclick=()=>{draw((cur+1)%HOW.length);const e=$('.how');if(e.getBoundingClientRect().top<0)scrollTo({top:e.getBoundingClientRect().top+scrollY-80})};draw(0)}
 /* ================= 2027 free agents ================= */
 const faSeg=()=>{const x=location.pathname.toLowerCase().replace(/\.html$/,'').split('/').filter(Boolean)[2];return (DATA.faPos||[]).find(p=>p[0]===x)||null};
