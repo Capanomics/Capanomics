@@ -938,7 +938,7 @@ function viewNflPlayer(ix){const t=nflById[ix.tid],col=teamCol('nfl',t.id),pl=NF
   const f2=v=>v==null?'<span class="dim">Void</span>':fm(v,2);
   const sv=v=>`<span class="${v>0.05?'pos':v<-0.05?'neg':''}">${v<0?'−'+fm(-v,2):fm(v,2)}</span>`;
   const mates=NFLPI.filter(p=>p.tid===t.id&&p!==ix);
-  return head+incB+`${moneyBar(Y.map(y=>[String(y[0]),y[6],y[2]==null]),col)}${tldr({sum:pl.sum})}
+  return head+bioB(pl.bio,'nfl')+incB+`${moneyBar(Y.map(y=>[String(y[0]),y[6],y[2]==null]),col)}${tldr({sum:pl.sum})}
   <div class="grid g4">
     <div class="stat"><div class="lab">2026 ${TM('cap_hit','cap hit')}</div><div class="val">${fm(cur[6])}</div><div class="sm">${(cur[6]/NFL_CAP*100).toFixed(1)}% of the cap</div></div>
     <div class="stat"><div class="lab">Contract</div><div class="val">${fm(pl.tv)}</div><div class="sm">${fm(pl.apy)} a year</div></div>
@@ -946,7 +946,6 @@ function viewNflPlayer(ix){const t=nflById[ix.tid],col=teamCol('nfl',t.id),pl=NF
     <div class="stat"><div class="lab">Career earnings</div><div class="val">${pl.car!=null?fm(pl.car):'—'}</div><div class="sm">${pl.pot!=null?fm(pl.pot)+' if he plays out this deal':''}</div></div>
   </div>
   ${pl.note?`<h2>${esc(pl.note[0])}</h2>${pl.note[1].map(x=>`<p class="story">${esc(x)}</p>`).join('')}<p class="note">Written ${new Date(pl.note[2]+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}; dollar figures update daily.</p>`:''}
-  ${bioB(pl.bio,'nfl')}
   <h2>The whole contract</h2><p class="note">Every season of his current deal, including bonus money spread across the years. ${Y.some(y=>y[2]==null)?TM('void','Void years')+' exist only to spread bonus money and are never played.':''}</p>
   <div class="chart">${barsSvg(Y.map(y=>[String(y[0]),y[6],y[2]==null?'#94a3b8':col,0,y[0]>2026&&y[2]!=null?.6:0]),{h:220,min:420})}</div>
   <div class="tablewrap" style="margin-top:12px"><table class="tb"><thead><tr><th>Season</th><th class="ph-hide">Age</th><th class="ph-hide">Base salary</th><th class="ph-hide">${TM('prorated','Prorated bonus')}</th><th class="ph-hide">Other bonuses</th><th class="ph-hide">Guaranteed salary</th><th>Cap hit</th>${CA?'<th>Cash due</th>':''}</tr></thead><tbody>
@@ -968,17 +967,16 @@ const PL=(tid,name)=>{const p=NBAP_BY_KEY[tid+'|'+name];return p?`<a class="tl" 
 let PSUM=null;
 /* Player background: draft, college, age, size, and where his pay ranks in his draft class */
 const DTEAM=(id,yr)=>id==='LA'?(yr<2016?'St. Louis Rams':'Los Angeles Rams'):id==='LV'&&yr<2020?'Oakland Raiders':id==='LAC'&&yr<2017?'San Diego Chargers':id==='WAS'&&yr<2022?'Washington':(nflById[id==='LA'?'LAR':id]||{name:id}).name;
-function bioB(b,lg){if(!b)return '';const c=(l,v,s)=>`<div class="stat bio"><div class="lab">${l}</div><div class="val">${v}</div><div class="sm">${s||''}</div></div>`,out=[];
-  const by=b.by?nick(DTEAM(b.by,b.yr)):'';
-  if(b.yr)out.push(c('Drafted',`${ord(b.pk)} in ${b.yr}`,`Round ${b.rd}${by?', '+esc(b.by==='WAS'&&b.yr<2022?'Washington':by):''}`));
-  else if(b.first)out.push(c('Drafted','Undrafted',`Entered the ${lg==='nba'?'NBA':'NFL'} in ${b.first}`));
-  if(lg==='nfl')out.push(c('College',esc(b.col[0]||'None listed'),b.col.length>1?'Also '+esc(b.col.slice(1).join(', ')):''));
-  else if(b.from)out.push(c(b.kind==='hs'?'High school':b.kind==='pro'?'Came from':'College',esc(b.from.replace(/ HS$/,'')),b.ctry&&b.ctry!=='USA'?esc(b.ctry==='DRC'?'DR Congo':b.ctry):''));
-  else if(b.ctry)out.push(c('Country',esc(b.ctry),''));
-  if(b.dob){const d=new Date(b.dob+'T12:00:00'),n=new Date(DATA.asof+'T12:00:00');let a=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;out.push(c('Age',a,'Born '+d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})))}
-  const ht=typeof b.ht==='number'?`${Math.floor(b.ht/12)}'${b.ht%12}"`:b.ht?b.ht.replace('-',"'")+'"':'';if(ht)out.push(c('Size',ht,b.wt?b.wt+' lb':''));
-  if(lg==='nba'&&b.first)out.push(c('Experience',b.first===2026?'Rookie':`Since ${b.first}`,b.first===2026?'First NBA season':'First NBA season: '+b.first+'-'+String(b.first+1).slice(-2)));
-  return out.length?`<h2>Background</h2><div class="grid g4" style="margin-top:8px">${out.join('')}</div>`:''}
+function bioB(b,lg){if(!b)return '';const out=[],c=(l,v)=>out.push(`<div><dt>${l}</dt><dd>${v}</dd></div>`);
+  const by=b.by?b.by==='WAS'&&b.yr<2022?'Washington':nick(DTEAM(b.by,b.yr)):'';
+  if(b.yr)c('Drafted',`${b.yr}, round ${b.rd}, pick ${b.pk}${by?` (${esc(by)})`:''}`);else if(b.first)c('Drafted',`Undrafted, ${b.first}`);
+  if(lg==='nfl')c('College',esc(b.col.join(', ')||'None listed'));
+  else if(b.from)c(b.kind==='hs'?'High school':b.kind==='pro'?'Came from':'College',esc(b.from.replace(/ HS$/,''))+(b.ctry&&b.ctry!=='USA'?` (${esc(b.ctry==='DRC'?'DR Congo':b.ctry)})`:''));
+  else if(b.ctry)c('Country',esc(b.ctry));
+  if(b.dob){const d=new Date(b.dob+'T12:00:00'),n=new Date(DATA.asof+'T12:00:00');let a=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;c('Age',`${a} (${d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})})`)}
+  if(lg==='nba'&&b.first)c('First season',`${b.first}-${String(b.first+1).slice(-2)}`);
+  const ht=typeof b.ht==='number'?`${Math.floor(b.ht/12)}'${b.ht%12}"`:b.ht?b.ht.replace('-',"'")+'"':'';if(ht)c('Size',ht+(b.wt?`, ${b.wt} lb`:''));
+  return `<h2 class="bioh">Bio</h2><dl class="bio">${out.join('')}</dl>`}
 function clsB(c,pl,lg){if(!c)return '';const [yr,g,rk,n,top]=c,per=lg==='nba'?'2026-27 salary':'yearly pay',me=top.some(r=>r[1]===pl.slug);
   const row=(r,i)=>`<tr${r[1]===pl.slug?' class="tot"':''}><td>${i}</td><td>${r[1]===pl.slug?`<b>${esc(r[0])}</b>`:`<a class="tl" href="/${lg}/player/${r[1]}">${esc(r[0])}</a>`} <span class="dim">${r[2]}</span></td><td>${fm(r[3])}</td></tr>`;
   return `<h2>How his pay compares with his class</h2><p class="story">${esc(pl.n)} ranks <b>${ord(rk)} of ${n}</b> ${g} from the ${yr} class in ${per}. That counts everyone on a current roster who entered the ${lg==='nba'?'NBA':'NFL'} that year, drafted or not.</p>
@@ -1012,6 +1010,7 @@ function viewNbaPlayer(pl){const T=NBA_T,t=nbaById[pl.tid],S=pl.s[0];
   return `<div class="crumb"><a href="/">Home</a> / <a href="/nba">NBA</a> / <a href="${P('nba-'+t.id.toLowerCase())}">${t.name}</a> / ${esc(pl.n)}</div>
   <div class="thead" style="${teamHead('nba',t.id)}"><div><div class="kicker">${pl.pos} for the <a href="${P('nba-'+t.id.toLowerCase())}">${t.name}</a>, age ${pl.age}</div><h1 class="tn">${esc(pl.n)}</h1></div>
     <div class="chips"><span class="chip out">No. ${pl.rank} salary in the NBA</span>${yrs.length===1?`<span class="chip out">${TM('expiring','Expiring')}</span>`:''}${pl.kick?`<span class="chip out">${TM('trade_kicker','Trade kicker')}&nbsp;${pl.kick}%</span>`:''}</div></div>
+  <div id="plBio">${PSUM&&PSUM[pl.slug]?bioB(PSUM[pl.slug].bio,'nba'):''}</div>
   ${moneyBar(yrs.map(r=>[String(r[0]).slice(-5),r[1]]),col)}
   <div id="plSum">${PSUM&&PSUM[pl.slug]?tldr(PSUM[pl.slug]):''}</div>
   <div class="grid g4">
@@ -1020,7 +1019,6 @@ function viewNbaPlayer(pl){const T=NBA_T,t=nbaById[pl.tid],S=pl.s[0];
     <div class="stat"><div class="lab">Owed from here</div><div class="val">${fm(total)}</div><div class="sm">${yrs.length} season${yrs.length>1?'s':''}, through ${yrs[yrs.length-1][0]}</div></div>
     <div class="stat"><div class="lab">Free agency</div><div class="val">${faYear}</div><div class="sm">${faTxt} in summer ${faYear}</div></div>
   </div>
-  <div id="plBio"></div>
   <h2>Contract by season</h2><p class="note">Salary each season. Caps after 2026-27 (marked *) are league projections.</p>
   <div class="chart">${barsSvg(yrs.map(([y,v,c],i)=>[y,v,col,0,i?.6:0]),{h:220,min:420})}</div>
   <div class="tablewrap" style="margin-top:12px"><table class="tb"><thead><tr><th>Season</th><th>Salary</th><th>Projected cap</th><th>% of cap</th></tr></thead><tbody>${yrs.map(([y,v,c],i)=>`<tr><td>${y}</td><td>${fm(v,2)}</td><td>${fm(c,1)}${i?'*':''}</td><td>${(v/c*100).toFixed(1)}%</td></tr>`).join('')}<tr class="tot"><td>Total</td><td>${fm(total,2)}</td><td></td><td></td></tr></tbody></table></div>

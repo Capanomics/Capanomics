@@ -49,5 +49,5 @@ See ROADMAP.md (running list started 12/15: trades tracker, player-page detail, 
 - `FAST=1 python3 scripts/build.py` skips the slow page rendering for local checks. Never publish a FAST build.
 
 ## Dec 26, 2026: player backgrounds
-- Every player page has a Background section (draft, college, age, size) and "How his pay compares with his class" (same league entry year and position in the NFL, whole class in the NBA). Code: `scripts/bios.py`, `scripts/import_bio.py`; `bioB`/`clsB` in app.html. NBA bios ship in `player-summaries.json`, not the main data file.
+- Every player page has a compact Bio list right under the name (draft, college, age, size) and "How his pay compares with his class" (same league entry year and position in the NFL, whole class in the NBA). Code: `scripts/bios.py`, `scripts/import_bio.py`; `bioB`/`clsB` in app.html. NBA bios ship in `player-summaries.json`, not the main data file.
 - Hand-written NFL notes started with 8 players ranking 8-11 in Google (Dortch, Bishop, Purdy, Barkley, Kincaid, Coleman, Jacobs, Caleb Williams). Keep notes about the contract, not in-season stats, so they don't go stale.
