@@ -91,6 +91,7 @@ def cards(DATA, T, NFLP, cols, slug, nba_tier):
     for p, title, sub in (("/trade", "NBA trade machine", "Check salary matching, apron limits and hard caps for any trade."),
                           ("/nba/trades", "NBA trade tracker", "Every 2026-27 trade and what it did to both teams' payrolls and tax bills."),
                           ("/nfl/cap-mechanic", "Be a Cap Mechanic", "Cut, trade, restructure. Can you fix your NFL team's 2027 cap?"),
+                          ("/nfl/how-the-cap-works", "How the NFL salary cap works", "One contract, from signing to release. See what each move does to the cap."),
                           ("/nfl/free-agents", "2027 NFL free agents", "Every expiring contract by position, with age, average pay and cap hit."),
                           ("/nfl/2027-cap-space", "NFL cap space 2027", "Every team's projected room, plus the cuts, restructures and free agents that change it."),
                           ("/nfl/incentives", "NFL incentive watch", "Who can still cash in on contract bonuses this week, and how close they are."),

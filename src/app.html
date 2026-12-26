@@ -100,6 +100,21 @@ nav.tabs a[data-v=nfl].on{border-bottom-color:var(--nfl)}
 h1{font-weight:600;font-size:clamp(40px,5.8vw,72px);line-height:1;letter-spacing:-.03em;margin:8px 0 20px}
 h2{font-weight:600;font-size:29px;line-height:1.1;letter-spacing:-.025em;margin:64px 0 10px;padding-top:16px;border-top:2px solid var(--ink);scroll-margin-top:96px}
 h3{font-weight:600;font-size:17px;letter-spacing:-.005em;margin:0 0 6px}
+.how{border:1px solid var(--rule);border-radius:var(--r);padding:22px;margin-top:18px}
+.how .seg{margin-bottom:18px}
+.how h2{margin:0 0 8px;border:0;padding:0}.how .hcap{margin:18px 0 0;font-weight:600;font-size:15px}.hreal a{color:var(--ink);text-decoration:none;border:0}.hreal a:hover{text-decoration:underline}.how .hp p{margin:0 0 10px;max-width:66ch}
+.hbars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:0;align-items:end}
+.hbar{display:flex;flex-direction:column;justify-content:flex-end;height:210px;border-bottom:1px solid var(--rule)}
+.hbar i{display:block;width:100%;height:0;transition:height .45s ease}
+.hbar i:first-of-type{border-radius:4px 4px 0 0}
+.hbar b{font-size:15px;text-align:center;padding-bottom:5px}
+.hrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;text-align:center;font-size:14px;color:var(--ink2);padding-top:7px}
+.hrow.paid{color:var(--ink);font-weight:600}.hrow span small{display:block;font-weight:400;color:var(--ink3);font-size:12px}
+.how .legend{margin-top:14px}.hsum{background:var(--card2);border-radius:var(--r);padding:12px 14px;margin:16px 0 0;font-size:16px}
+.hreal{border-top:1px solid var(--rule);margin-top:16px;padding-top:14px;font-size:16px;color:var(--ink2)}
+.hnext{margin-top:16px}
+@media(max-width:600px){.how{padding:16px 14px}.how .seg{display:flex}.how .seg button{padding:7px 7px;font-size:13px}.hbars,.hrow{gap:6px}.hbar{height:170px}.hbar b{font-size:13px}.hrow{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){.hbar i{transition:none}}
 .lede{font-size:20px;color:var(--ink2);max-width:62ch;line-height:1.5}
 .note{font-size:14px;color:var(--ink3);max-width:80ch}
 h2+.note{margin-top:0}
@@ -502,7 +517,7 @@ nav.tabs .ddp a:hover{color:var(--accent)}
   <button class="mbtn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="jump"><button class="mbtn qclose" id="qClose" type="button" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="srch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Find a team or player" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="qres" aria-autocomplete="list" aria-label="Find a team or player"><kbd>/</kbd><div id="qres" class="qres" role="listbox" hidden></div></div><button class="theme" id="themeBtn" type="button" aria-label="Switch to night mode" title="Night mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button></div>
 </div>
-<nav class="menu" id="menu" hidden aria-label="Site"><a href="/" data-v="home">Home</a><a href="/nfl/cap-mechanic" data-v="nflmech">Be a Cap Mechanic</a><a href="/nba" data-v="nba">NBA salary cap</a><a href="/nba/trades" data-v="nbatrades">NBA trade tracker</a><details class="mteams"><summary>NBA teams</summary><div class="mtg" id="mnba"></div></details><a href="/nfl" data-v="nfl">NFL salary cap</a><a href="/nfl/incentives" data-v="nflinc">NFL incentive watch</a><a href="/nfl/free-agents" data-v="nflfa">NFL 2027 free agents</a><a href="/nfl/2027-cap-space" data-v="nfl27">NFL 2027 cap space</a><details class="mteams"><summary>NFL teams</summary><div class="mtg" id="mnfl"></div></details><a href="/trade" data-v="trade">Trade machine</a><a href="/deadline" data-v="deadline">Trade deadline</a><a href="/compare" data-v="compare">NBA vs NFL</a><a href="/glossary" data-v="glossary">Glossary</a><a href="/about" data-v="about">About</a><button type="button" id="menuTheme">Night mode</button></nav>
+<nav class="menu" id="menu" hidden aria-label="Site"><a href="/" data-v="home">Home</a><a href="/nfl/cap-mechanic" data-v="nflmech">Be a Cap Mechanic</a><a href="/nba" data-v="nba">NBA salary cap</a><a href="/nba/trades" data-v="nbatrades">NBA trade tracker</a><details class="mteams"><summary>NBA teams</summary><div class="mtg" id="mnba"></div></details><a href="/nfl" data-v="nfl">NFL salary cap</a><a href="/nfl/how-the-cap-works" data-v="nflhow">How the NFL cap works</a><a href="/nfl/incentives" data-v="nflinc">NFL incentive watch</a><a href="/nfl/free-agents" data-v="nflfa">NFL 2027 free agents</a><a href="/nfl/2027-cap-space" data-v="nfl27">NFL 2027 cap space</a><details class="mteams"><summary>NFL teams</summary><div class="mtg" id="mnfl"></div></details><a href="/trade" data-v="trade">Trade machine</a><a href="/deadline" data-v="deadline">Trade deadline</a><a href="/compare" data-v="compare">NBA vs NFL</a><a href="/glossary" data-v="glossary">Glossary</a><a href="/about" data-v="about">About</a><button type="button" id="menuTheme">Night mode</button></nav>
 </header>
 <main class="wrap" id="app"></main>
 <div class="tip" id="tip"></div>
@@ -558,6 +573,7 @@ const keyFromPath=()=>{const seg=location.pathname.toLowerCase().replace(/\.html
   if(seg.length===3&&(seg[0]==='nba'||seg[0]==='nfl')&&SUBS[seg[0]].includes(seg[2])){const t=(seg[0]==='nba'?NBA:NFL).find(x=>slug(x.name)===seg[1]);return t?seg[0]+'-'+t.id.toLowerCase()+'~'+seg[2]:seg[0]}
   if(seg.length===2&&seg[0]==='nfl'&&seg[1]==='incentives')return 'nflinc';
   if(seg.length===2&&seg[0]==='nfl'&&seg[1]==='2027-cap-space')return 'nfl27';
+  if(seg.length===2&&seg[0]==='nfl'&&seg[1]==='how-the-cap-works')return 'nflhow';
   if(seg.length===2&&seg[0]==='nba'&&seg[1]==='trades')return 'nbatrades';
   if(seg.length===2&&seg[0]==='nfl'&&seg[1]==='cap-mechanic')return 'nflmech';
   if(seg[0]==='nfl'&&seg[1]==='free-agents'&&seg.length<=3)return 'nflfa';
@@ -918,7 +934,7 @@ function viewNFL(){const most=NFL.slice().sort((a,b)=>b.space-a.space)[0];const 
     <div class="card"><h3>Adjusted cap</h3><p>A team's real limit is the base cap plus unused space rolled over from last year, plus or minus incentive adjustments. That's why many teams have more than $301.2M to work with.</p></div>
     <div class="card"><h3>Top 51, then everyone</h3><p>In the offseason only the 51 largest cap hits count. Once the season starts, everyone counts: the 53-man roster, practice squad and injured reserve.</p></div>
   </div>
-  <h3 style="margin-top:24px">Anatomy of a cap hit</h3>
+  <p class="note" style="margin-top:20px"><b><a href="/nfl/how-the-cap-works">New to the cap? Follow one contract from signing to release</a></b></p><h3 style="margin-top:24px">Anatomy of a cap hit</h3>
   <div class="ladder">${[['Base salary','Paid weekly during the season and counted in the year it\'s paid. Often only partly guaranteed.'],['Signing bonus','Paid up front but prorated evenly over the contract, up to five years. A $50M bonus on a 5-year deal counts $10M a year.'],['Roster / option bonus','Due on a set date if the player is on the roster. Option bonuses can be prorated like signing bonuses.'],['Workout bonus','Paid for attending offseason workouts.'],['Incentives','"Likely to be earned" incentives count now; "not likely" don\'t. Mismatches settle against next year\'s cap.']].map(r=>`<div class="rung" style="grid-template-columns:190px 1fr"><div class="nm">${r[0]}</div><div class="ds">${r[1]}</div></div>`).join('')}</div>
   <div class="grid g3" style="margin-top:14px">
     <div class="card"><h3>Dead cap</h3><p>Cut or trade a player and his remaining prorated bonus accelerates onto the cap immediately. A post-June 1 designation splits it across this year and next.</p></div>
@@ -1293,6 +1309,67 @@ function viewNfl27(){const Z=DATA.nfl27||{},yn=(v,d=1)=>v<0?'−'+fm(-v,d):fm(v,
     [`Which NFL teams are over the 2027 cap?`,over.length?`${over.length} teams project below zero effective space: ${over.slice().reverse().slice(0,6).map(t=>esc(nick(t.name))).join(', ')}${over.length>6?' and more':''}. They'll clear room with releases, restructures and extensions.`:'None right now.'],
     [`What is effective cap space?`,`Cap space minus the cost of filling out a 51-man offseason roster and signing the draft class. It's what a team can actually spend in free agency.`],
     [`Does unused 2026 cap space carry over?`,`Yes. Any 2026 room a team doesn't use rolls over to 2027, dollar for dollar. The numbers here already include Over The Cap's estimate; the real figure is set after the regular season.`]]))+`<p class="note">Cap and team projections from Over The Cap; player contract math from Over The Cap contract pages, as of ${DATA.asof}. Player lists cover the contracts tracked on this site.</p>`;}
+/* ================= How the NFL cap works =================
+   One made-up deal: 4 years, $80M, $40M signing bonus, salaries of 1, 9, 15 and 15. Each step lists, per year,
+   [salary, signing bonus, restructure bonus, dead cap] on the cap and the cash paid. Both always add up to the same total. */
+const HOW=[
+ {k:'Sign',h:'He signs for four years and $80M',cap:[[1,10,0,0],[9,10,0,0],[15,10,0,0],[15,10,0,0],[0,0,0,0]],paid:[41,9,15,15,0],
+  p:["Half of it is a $40M signing bonus. He's paid that right away, but the cap spreads it evenly over the four years, so it counts $10M a year.","That's why a player can be paid $41M in a year when he only counts $11M. <b>What he's paid and what he counts are two different numbers.</b>"],
+  s:'Paid: $80M. Counted on the cap: $80M. It just counts later than he gets it.'},
+ {k:'Restructure',h:'His team needs room in Year 3',cap:[[1,10,0,0],[9,10,0,0],[1,10,7,0],[15,10,7,0],[0,0,0,0]],paid:[41,9,15,15,0],
+  p:["He's due a $15M salary in Year 3. The team pays $14M of it as a new bonus instead, and that bonus gets split across the two years left.","His Year 3 cap hit drops from $25M to $18M. Year 4 goes up from $25M to $32M. <b>He's still paid the same. The team just moved the bill.</b>"],
+  s:"$7M saved in Year 3, $7M added to Year 4."},
+ {k:'Void years',h:'What if they want even more room?',cap:[[1,10,0,0],[9,10,0,0],[1,10,2.8,0],[15,10,2.8,0],[0,0,0,8.4]],paid:[41,9,15,15,0],
+  p:["The team can add three fake years to the end of the deal. He'll never play them. They're only there so the $14M bonus can be split five ways instead of two.","Year 3 drops to $13.8M. But the contract ends after Year 4, and the $8.4M that hasn't counted yet lands all at once. <b>The team is paying for a player who may be gone.</b>"],
+  s:"$11.2M saved in Year 3. $8.4M of dead cap the year after he's done."},
+ {k:'Cut',h:'Or they cut him after Year 2',cap:[[1,10,0,0],[9,10,0,0],[0,0,0,20],[0,0,0,0],[0,0,0,0]],paid:[41,9,0,0,0],
+  p:["Say none of that happened, and they release him after two years. Only half of his signing bonus has counted so far. The other $20M counts right away. <b>That's dead cap.</b>","It isn't a new payment. He got that money the day he signed. They skip his $15M salary, but Year 3 only gets $5M cheaper, from $25M to $20M."],
+  s:'Paid: $50M. Counted on the cap: $50M. (If any salary was still guaranteed, that would count too.)'},
+ {k:'June 1',h:'Same cut, but after June 1',cap:[[1,10,0,0],[9,10,0,0],[0,0,0,10],[0,0,0,10],[0,0,0,0]],paid:[41,9,0,0,0],
+  p:["If the release counts as after June 1, the $20M of dead cap is split over two years: $10M now and $10M next year.","That saves $15M in Year 3 instead of $5M. <b>Teams can cut two players a year in March and have them treated this way</b>, but they don't get the room until June, after most of free agency is over."],
+  s:'Same $20M of dead cap, spread over two years.'}];
+const HOWC=[['var(--nfl)','Salary'],['var(--ink)','Signing bonus'],['var(--warn)','New bonus from the restructure'],['var(--bad)','Dead cap']];
+const hm=v=>'$'+(v%1?v.toFixed(1):v)+'M';
+function howReal(i){const T=id=>{const t=nflById[id];return t?`<a href="/nfl/${slug(t.name)}">${esc(nick(t.name))}</a>`:''},X=DATA.nflHow||{};
+  if(i===0&&X.cash){const [n,t,c,h]=X.cash;return `The ${T(t)} are paying ${PLF(t,n)} <b>${fm(c)}</b> this season. He counts <b>${fm(h)}</b> on their cap.`}
+  if(i===1){const o=[];for(const t of NFL)(((DATA.nfl27||{})[t.id]||{}).rs||[]).forEach(r=>o.push([t.id,...r]));const r=o.sort((a,b)=>b[6]-a[6])[0];
+    return r?`${PLF(r[0],r[1])} is set to count <b>${fm(r[4])}</b> for the ${T(r[0])} in 2027. A restructure could clear about <b>${fm(r[6])}</b> of that and push it into later years.`:''}
+  if(i===2){const r=(DATA.nflFA||[]).slice().sort((a,b)=>(b[7]||0)-(a[7]||0))[0];return r&&r[7]?`${PLF(r[1],r[0])}'s contract ends after this season. If he leaves, the ${T(r[1])} still have <b>${fm(r[7])}</b> to count in 2027.`:''}
+  if(i===3){const o=[];for(const t of NFL)(t.deadList||[]).forEach(r=>{if((NFLP_BY_SLUG[slug(r[0])]||{}).tid!==t.id)o.push([t.id,...r])});const r=o.sort((a,b)=>b[2]-a[2])[0];return r?`${esc(r[1])} is no longer on the ${T(r[0])}, but he still counts <b>${fm(r[2])}</b> on their cap this season. It's the biggest dead cap charge in the league.`:''}
+  if(i===4&&X.june){const [n,t,a,b]=X.june;return `If the ${T(t)} released ${PLF(t,n)} next offseason, they'd save <b>${fm(a)}</b> on the 2027 cap before June 1, or <b>${fm(b)}</b> after it.`}
+  return ''}
+function viewHow(){const top=NFL.slice().sort((a,b)=>b.space-a.space)[0],over=NFL.filter(t=>t.eff27<0).length;
+  return `<div class="crumb"><a href="/">Home</a> / <a href="/nfl">NFL</a> / How the cap works</div>
+  <h1>How the NFL salary cap works</h1>
+  <p class="story">Every team gets the same limit, <b>$301.2M</b> in 2026, plus any room it saved from last year. It can't go over. But when a player gets paid and when he counts on the cap are often years apart, and that's where most of the confusion comes from.</p>
+  <p class="story">Here's one made-up contract. Press through what can happen to it.</p>
+  <div class="how"><div class="seg" role="tablist" aria-label="What happens to the contract">${HOW.map((x,i)=>`<button type="button" role="tab" data-how="${i}" aria-selected="${!i}" class="${i?'':'on'}">${x.k}</button>`).join('')}</div>
+   ${HOW.map((x,i)=>`<div class="hp" role="tabpanel" data-hp="${i}"${i?' hidden':''}><h2>${x.h}</h2>${x.p.map(t=>`<p>${t}</p>`).join('')}</div>`).join('')}
+   <p class="hcap">What he counts on the cap each year</p><div class="hbars" id="hBars" role="img" aria-label="Cap hit by year">${[0,1,2,3,4].map(()=>`<div class="hbar"><b></b><i style="background:${HOWC[3][0]}"></i><i style="background:${HOWC[2][0]}"></i><i style="background:${HOWC[0][0]}"></i><i style="background:${HOWC[1][0]}"></i></div>`).join('')}</div>
+   <div class="hrow">${['Year 1','Year 2','Year 3','Year 4','After'].map(t=>`<span>${t}</span>`).join('')}</div>
+   <div class="hrow paid" id="hPaid"></div>
+   <div class="legend" id="hLeg"></div>
+   <p class="hsum" id="hSum"></p>
+   ${HOW.map((x,i)=>{const r=howReal(i);return r?`<div class="hreal" data-hr="${i}"${i?' hidden':''}><b>Real example:</b> ${r}</div>`:''}).join('')}
+   <button type="button" class="btn nfl hnext" id="hNext"></button></div>
+  <h2>Questions people ask</h2>${faqList([
+   [`How do teams that are over the cap keep signing players?`,`They move money into later years. Restructures turn this year's salary into a bonus that counts over several years, and new deals are built with small first-year cap hits. The bill still comes, but the cap usually goes up every year, so it takes up a smaller share.`],
+   [`Is dead cap money the team still has to pay?`,`Mostly no. It's usually bonus money the player already received that hasn't counted on the cap yet. If part of his salary was still guaranteed when he was cut, the team does owe that.`],
+   [`Can a team lose cap space it doesn't use?`,`No. Whatever is left at the end of the season carries over to the next one.`],
+   [`What happens in March?`,`The new league year starts, and every team has to be under the new cap. ${over} teams are projected over for 2027 once a full roster is counted, so expect cuts and restructures in the weeks before.`],
+   [`Is a bigger contract always a bigger cap hit?`,`No. A player on a huge new deal can count less than one on an older, smaller deal, because the first years are usually the cheapest on the cap.`]])}
+  <a class="mechcta" href="/nfl/cap-mechanic" style="margin-top:24px"><span><b>Now try it yourself</b><span>Pick a team and cut, trade and restructure until it's under the 2027 cap.</span></span><span class="go">Be a Cap Mechanic</span></a>
+  <p class="note">The contract is made up. The real examples come from Over The Cap and update daily, as of ${DATA.asof}. More terms in the <a href="/glossary">glossary</a>.</p>`}
+function mountHow(){let cur=0;const draw=i=>{cur=i;const x=HOW[i],H=innerWidth<=600?140:178;
+    $$('[data-how]').forEach(b=>{const on=+b.dataset.how===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+    $$('[data-hp]').forEach(e=>e.hidden=+e.dataset.hp!==i);$$('[data-hr]').forEach(e=>e.hidden=+e.dataset.hr!==i);
+    $$('#hBars .hbar').forEach((b,y)=>{const c=x.cap[y],t=c.reduce((a,v)=>a+v,0);b.querySelector('b').textContent=t?hm(+t.toFixed(1)):'';
+      const el=b.querySelectorAll('i');[3,2,0,1].forEach((k,n)=>el[n].style.height=c[k]/32*H+'px')});
+    $('#hBars').setAttribute('aria-label','Cap hit by year: '+x.cap.map((c,y)=>(y<4?'Year '+(y+1):'After')+' '+hm(+c.reduce((a,v)=>a+v,0).toFixed(1))).join(', '));
+    $('#hPaid').innerHTML=x.paid.map(v=>`<span><small>Paid</small>${v?hm(v):'$0'}</span>`).join('');
+    $('#hLeg').innerHTML=HOWC.filter((c,k)=>x.cap.some(y=>y[k])).map(c=>`<span><i style="background:${c[0]}"></i>${c[1]}</span>`).join('');
+    $('#hSum').textContent=x.s;$('#hNext').textContent=i<HOW.length-1?'Next: '+HOW[i+1].k.toLowerCase().replace('june','June'):'Start over'};
+  $$('[data-how]').forEach(b=>b.onclick=()=>draw(+b.dataset.how));$('#hNext').onclick=()=>{draw((cur+1)%HOW.length);const e=$('.how');if(e.getBoundingClientRect().top<0)scrollTo({top:e.getBoundingClientRect().top+scrollY-80})};draw(0)}
 /* ================= 2027 free agents ================= */
 const faSeg=()=>{const x=location.pathname.toLowerCase().replace(/\.html$/,'').split('/').filter(Boolean)[2];return (DATA.faPos||[]).find(p=>p[0]===x)||null};
 const faTitle=()=>{const g=faSeg();return g?`2027 NFL Free Agent ${g[0]==='specialists'?'Kickers & Punters':g[1]}: Full List`:'2027 NFL Free Agents: Full List by Position'};
@@ -1585,7 +1662,7 @@ function teamDD(){for(const lg of ['nba','nfl']){const L=(lg==='nba'?NBA:NFL).sl
     L.sort((a,b)=>key(a).localeCompare(key(b))||a.name.localeCompare(b.name));const groups=[];L.forEach(t=>{const k=key(t);if(!groups.length||groups[groups.length-1][0]!==k)groups.push([k,[]]);groups[groups.length-1][1].push(t)});
     const lab=k=>lg==='nba'?k.replace(/^(\w+) /,''):k;
     const html=groups.map(([k,ts])=>`<div><div class="ddg">${esc(lab(k))}</div>${ts.map(t=>`<a href="/${lg}/${slug(t.name)}">${esc(t.name)}</a>`).join('')}</div>`).join('');
-    const d=$('#dd'+lg);if(d)d.innerHTML=(lg==='nba'&&DATA.nbaTrades?'<div class="ddf"><a href="/nba/trades">Trade tracker</a><span>Every 2026-27 trade and what it did to each payroll</span></div>':'')+(lg==='nfl'&&DATA.nflInc?'<div class="ddf"><a href="/nfl/incentives">Incentive Watch</a><span>Who can still cash in on contract bonuses this week</span></div><div class="ddf"><a href="/nfl/cap-mechanic">Be a Cap Mechanic</a><span>Cut, trade and restructure to fix a 2027 salary cap</span></div><div class="ddf"><a href="/nfl/free-agents">2027 free agents</a><span>Expiring contracts by position, sortable</span></div><div class="ddf"><a href="/nfl/2027-cap-space">2027 cap space</a><span>Every team ranked, plus cut candidates and restructures</span></div>':'')+html;const m=$('#m'+lg);if(m)m.innerHTML=L.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(t=>`<a href="/${lg}/${slug(t.name)}">${esc(t.name)}</a>`).join('')}}
+    const d=$('#dd'+lg);if(d)d.innerHTML=(lg==='nba'&&DATA.nbaTrades?'<div class="ddf"><a href="/nba/trades">Trade tracker</a><span>Every 2026-27 trade and what it did to each payroll</span></div>':'')+(lg==='nfl'&&DATA.nflInc?'<div class="ddf"><a href="/nfl/incentives">Incentive Watch</a><span>Who can still cash in on contract bonuses this week</span></div><div class="ddf"><a href="/nfl/how-the-cap-works">How the cap works</a><span>Follow one contract from signing to release</span></div><div class="ddf"><a href="/nfl/cap-mechanic">Be a Cap Mechanic</a><span>Cut, trade and restructure to fix a 2027 salary cap</span></div><div class="ddf"><a href="/nfl/free-agents">2027 free agents</a><span>Expiring contracts by position, sortable</span></div><div class="ddf"><a href="/nfl/2027-cap-space">2027 cap space</a><span>Every team ranked, plus cut candidates and restructures</span></div>':'')+html;const m=$('#m'+lg);if(m)m.innerHTML=L.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(t=>`<a href="/${lg}/${slug(t.name)}">${esc(t.name)}</a>`).join('')}}
 teamDD();
 const HDR=document.querySelector('header.top'),MENU=$('#menu'),MB=$('#menuBtn');
 function closeMenu(){MENU.hidden=true;MB.setAttribute('aria-expanded','false')}
@@ -1611,9 +1688,9 @@ function route(){if(timer){clearInterval(timer);timer=null}{const ae=document.ac
   if(h.startsWith('nbap-')){player=NBAP_BY_SLUG[h.slice(5)];view=player?'nbaplayer':'nba'}
   else if(h.startsWith('nflp-')){player=NFLP_BY_SLUG[h.slice(5)];view=player?'nflplayer':'nfl'}
   else if(m){lg=m[1];team=(lg==='nba'?nbaById:nflById)[m[2].toUpperCase()];sub=m[3]||'';if(team&&sub==='dead-money'&&!team.dead.length)sub='';if(team&&lg==='nfl'&&!sub&&location.hash==='#outlook'){sub='2027';history.replaceState(null,'','/nfl/'+slug(team.name)+'/2027')}view=team?lg+'team':'home'}
-  else if(['nba','nfl','trade','deadline','compare','glossary','about','home','nflinc','nfl27','nbatrades','nflmech','nflfa'].includes(h))view=h;
+  else if(['nba','nfl','trade','deadline','compare','glossary','about','home','nflinc','nfl27','nbatrades','nflmech','nflfa','nflhow'].includes(h))view=h;
   document.body.className=view.startsWith('nba')||view==='trade'?'nba':view.startsWith('nfl')?'nfl':'';
-  const navKey=view==='nflplayer'||view==='nflinc'||view==='nfl27'||view==='nflfa'?'nfl':view==='nbateam'||view==='nbaplayer'||view==='nbatrades'?'nba':view==='nflteam'?'nfl':view;$$('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===navKey));
+  const navKey=view==='nflplayer'||view==='nflinc'||view==='nfl27'||view==='nflfa'||view==='nflhow'?'nfl':view==='nbateam'||view==='nbaplayer'||view==='nbatrades'?'nba':view==='nflteam'?'nfl':view;$$('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===navKey));
 
   const app=$('#app');
   if(view==='home'){app.innerHTML=viewHome();mountHome()}
@@ -1630,10 +1707,11 @@ function route(){if(timer){clearInterval(timer);timer=null}{const ae=document.ac
   else if(view==='about'){app.innerHTML=viewAbout()}
   else if(view==='nflinc'){app.innerHTML=viewNflInc()}
   else if(view==='nfl27'){app.innerHTML=viewNfl27()}
+  else if(view==='nflhow'){app.innerHTML=viewHow();mountHow()}
   else if(view==='nbatrades'){app.innerHTML=viewNbaTrades()}
   else if(view==='nflmech'){app.innerHTML=viewMech();mountMech()}
   else if(view==='nflfa'){app.innerHTML=viewNflFA();drawFA();const on=$('#app .ttabs a.on');if(on)on.parentElement.scrollLeft=on.offsetLeft-on.parentElement.offsetLeft-40}
-  if(!team&&!player)document.title=({nba:'NBA Salary Cap 2026-27: All 30 Team Payrolls — Cap Mechanics',nfl:"NFL Salary Cap 2026: All 32 Teams' Cap Space — Cap Mechanics",trade:'NBA Trade Machine 2026-27 — Cap Mechanics',deadline:'NBA Trade Deadline Tracker 2027 — Cap Mechanics',nflinc:'NFL Contract Incentives 2026: Who Can Cash In',nfl27:'NFL Cap Space 2027: All 32 Teams Ranked — Cap Mechanics',nbatrades:"NBA Trade Tracker 2026-27: Every Trade's Cap Impact",nflmech:"Be a Cap Mechanic: Fix Your NFL Team's 2027 Cap",nflfa:faTitle(),compare:'NBA vs NFL Salary Cap Compared — Cap Mechanics',glossary:'Salary Cap Glossary: NBA & NFL Terms | Cap Mechanics',about:'About Cap Mechanics: Who Runs It and Our Sources'})[view]||'Cap Mechanics — NBA & NFL Salary Cap Explorer';
+  if(!team&&!player)document.title=({nba:'NBA Salary Cap 2026-27: All 30 Team Payrolls — Cap Mechanics',nfl:"NFL Salary Cap 2026: All 32 Teams' Cap Space — Cap Mechanics",trade:'NBA Trade Machine 2026-27 — Cap Mechanics',deadline:'NBA Trade Deadline Tracker 2027 — Cap Mechanics',nflinc:'NFL Contract Incentives 2026: Who Can Cash In',nfl27:'NFL Cap Space 2027: All 32 Teams Ranked — Cap Mechanics',nbatrades:"NBA Trade Tracker 2026-27: Every Trade's Cap Impact",nflmech:"Be a Cap Mechanic: Fix Your NFL Team's 2027 Cap",nflfa:faTitle(),nflhow:'How the NFL Salary Cap Works, in Plain English',compare:'NBA vs NFL Salary Cap Compared — Cap Mechanics',glossary:'Salary Cap Glossary: NBA & NFL Terms | Cap Mechanics',about:'About Cap Mechanics: Who Runs It and Our Sources'})[view]||'Cap Mechanics — NBA & NFL Salary Cap Explorer';
   setSp(location.hash.slice(1));
   $$('#app tr[data-team]').forEach(el=>el.onclick=e=>{if(!e.target.closest('a'))go(el.dataset.team)});
   scrollTo(0,0);

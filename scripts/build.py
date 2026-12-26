@@ -126,6 +126,22 @@ def _nfl_fa():
 
 DATA["nflFA"], DATA["faPos"], DATA["snapsAsof"] = _nfl_fa(), FA_POS, _SNAPS["asof"]
 assert all(any(r[2] in c for _, _, c in FA_POS) for r in DATA["nflFA"]), [r for r in DATA["nflFA"] if not any(r[2] in c for _, _, c in FA_POS)][:5]
+
+
+def _how():
+    """Real players for the cap explainer: biggest gap between cash and cap hit, and the cut that gains most from June 1."""
+    cash, june = [], []
+    for p in NFLP:
+        y = {r[0]: r for r in p.get("yrs") or []}
+        c = (p.get("cash") or {}).get("2026")
+        if c and 2026 in y and p.get("st") == "A" and "signed 2026" in p.get("hdr", "") and p["hdr"].startswith(("Extension", "UFA")):
+            cash.append((c - y[2026][6], [p["n"], p["tid"], round(c, 2), round(y[2026][6], 2)]))
+        if 2027 in y and y[2027][2] and y[2027][8][0] > 1:
+            june.append((y[2027][8][1] - y[2027][8][0], [p["n"], p["tid"], round(y[2027][8][0], 2), round(y[2027][8][1], 2)]))
+    return {"cash": max(cash, key=lambda r: r[0])[1] if cash else None, "june": max(june, key=lambda r: r[0])[1] if june else None}
+
+
+DATA["nflHow"] = _how()
 attach_writeups(DATA, T, NFLP, ROOT)
 data_txt = json.dumps(DATA, separators=(",", ":"), ensure_ascii=False)
 # The league data and the app code are shared by every page, so they live in two files the
@@ -288,6 +304,10 @@ pages.append(("/nfl/cap-mechanic", "Be a Cap Mechanic: Fix Your NFL Team's 2027 
               "nfl/cap-mechanic.html"))
 _r27 = sorted(DATA["nfl"], key=lambda t: -t["eff27"])
 _over27 = [t for t in _r27 if t["eff27"] < 0]
+pages.append(("/nfl/how-the-cap-works", "How the NFL Salary Cap Works, in Plain English",
+              clip("The NFL salary cap explained with one contract: signing bonuses, restructures, void years, dead cap and post-June 1 cuts, with real examples."),
+              "<h1>How the NFL salary cap works</h1><p>Follow one contract from signing to release and see what each move does to the cap.</p>",
+              "nfl/how-the-cap-works.html"))
 pages.append(("/nfl/2027-cap-space", "NFL Cap Space 2027: All 32 Teams Ranked — Cap Mechanics",
               clip(f"2027 NFL cap space for all 32 teams against the projected $327M cap: {_r27[0]['name']} lead with "
                    f"{m(_r27[0]['eff27'])} effective, {len(_over27)} teams projected over. Cut candidates, restructures and free agents."),
