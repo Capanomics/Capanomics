@@ -2,13 +2,13 @@
 
 > NBA and NFL salary cap tracker for every team: payrolls, cap space, luxury tax and apron status, dead money, player contracts and plain-English explanations of the rules. Updated daily. Run by Ian Méndez.
 
-Numbers below are as of 2026-12-25. Every page on the site shows its own update date.
+Numbers below are as of 2026-12-26. Every page on the site shows its own update date.
 
 ## What the site covers
 
 - All 30 NBA teams for the 2026-27 season: payroll against the $164.961M salary cap, the $200.428M luxury tax line, the $209.015M first apron and the $221.686M second apron; hard caps, exceptions, tax bills and every contract.
 - All 32 NFL teams for 2026: cap space against the $301.2M cap, adjusted cap, dead cap, the full active roster's cap hits, 2027 cap space and effective cap space, and money committed through 2030.
-- 436 NBA player contract pages and 1780 NFL player contract pages, with cut, trade and waiver scenarios.
+- 437 NBA player contract pages and 1781 NFL player contract pages, with cut, trade and waiver scenarios.
 - Tools: an NBA trade machine that checks salary matching and apron rules, an NBA trade deadline tracker, and an NBA vs NFL cap comparison.
 
 ## Sources and updates
@@ -28,7 +28,7 @@ Numbers below are as of 2026-12-25. Every page on the site shows its own update 
 - [NBA vs NFL salary cap](https://www.capmechanics.com/compare): how a soft cap and a hard cap differ.
 - [About Cap Mechanics](https://www.capmechanics.com/about): who runs the site, sources and update schedule.
 
-## Current headlines (as of 2026-12-25)
+## Current headlines (as of 2026-12-26)
 
 - Highest NBA payroll: New York Knicks, $220.9M. Lowest: Memphis Grizzlies, $161.2M.
 - NBA teams over the luxury tax line: 13; above the second apron: 0.
@@ -66,7 +66,7 @@ Each team page answers questions like "How much cap space do the Dolphins have?"
 - [Orlando Magic salary cap](https://www.capmechanics.com/nba/orlando-magic): $220.3M payroll, above the first apron.
 - [Philadelphia 76ers salary cap](https://www.capmechanics.com/nba/philadelphia-76ers): $207.2M payroll, a luxury-tax team.
 - [Phoenix Suns salary cap](https://www.capmechanics.com/nba/phoenix-suns): $210.3M payroll, above the first apron.
-- [Portland Trail Blazers salary cap](https://www.capmechanics.com/nba/portland-trail-blazers): $192.1M payroll, over the cap but under the luxury tax.
+- [Portland Trail Blazers salary cap](https://www.capmechanics.com/nba/portland-trail-blazers): $193.6M payroll, over the cap but under the luxury tax.
 - [Sacramento Kings salary cap](https://www.capmechanics.com/nba/sacramento-kings): $196.9M payroll, over the cap but under the luxury tax.
 - [San Antonio Spurs salary cap](https://www.capmechanics.com/nba/san-antonio-spurs): $198.3M payroll, over the cap but under the luxury tax.
 - [Toronto Raptors salary cap](https://www.capmechanics.com/nba/toronto-raptors): $201.4M payroll, a luxury-tax team.
@@ -88,7 +88,7 @@ Each team page answers questions like "How much cap space do the Dolphins have?"
 - [Detroit Lions salary cap](https://www.capmechanics.com/nfl/detroit-lions): $32.4M cap space, $35.3M dead cap.
 - [Green Bay Packers salary cap](https://www.capmechanics.com/nfl/green-bay-packers): $6.8M cap space, $51.4M dead cap.
 - [Houston Texans salary cap](https://www.capmechanics.com/nfl/houston-texans): $3.4M cap space, $77.9M dead cap.
-- [Indianapolis Colts salary cap](https://www.capmechanics.com/nfl/indianapolis-colts): $36.0M cap space, $76.8M dead cap.
+- [Indianapolis Colts salary cap](https://www.capmechanics.com/nfl/indianapolis-colts): $33.9M cap space, $76.8M dead cap.
 - [Jacksonville Jaguars salary cap](https://www.capmechanics.com/nfl/jacksonville-jaguars): $6.1M cap space, $63.3M dead cap.
 - [Kansas City Chiefs salary cap](https://www.capmechanics.com/nfl/kansas-city-chiefs): $1.7M cap space, $18.2M dead cap.
 - [Las Vegas Raiders salary cap](https://www.capmechanics.com/nfl/las-vegas-raiders): $8.7M cap space, $62.1M dead cap.
