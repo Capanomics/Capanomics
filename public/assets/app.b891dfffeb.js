@@ -802,6 +802,7 @@ const HOW=[
  {k:'June 1',h:'Same cut, but after June 1',cap:[[1,10,0,0],[9,10,0,0],[0,0,0,10],[0,0,0,10],[0,0,0,0]],paid:[41,9,0,0,0],
   p:["If the release counts as after June 1, the $20M of dead cap is split over two years: $10M now and $10M next year.","That saves $15M in Year 3 instead of $5M. <b>Teams can cut two players a year in March and have them treated this way</b>, but they don't get the room until June, after most of free agency is over."],
   s:'Same $20M of dead cap, spread over two years.'}];
+const HOWP='#b4bdcc';
 const HOWC=[['var(--nfl)','Salary'],['var(--ink)','Signing bonus'],['var(--warn)','New bonus from the restructure'],['var(--bad)','Dead cap']];
 const hm=v=>'$'+(v%1?v.toFixed(1):v)+'M';
 function howReal(i){const T=id=>{const t=nflById[id];return t?`<a href="/nfl/${slug(t.name)}">${esc(nick(t.name))}</a>`:''},X=DATA.nflHow||{};
@@ -827,9 +828,8 @@ function viewHow(){const top=NFL.slice().sort((a,b)=>b.space-a.space)[0],over=NF
   <h2>What can happen to it</h2>
   <div class="how"><div class="seg" role="tablist" aria-label="What happens to the contract">${HOW.map((x,i)=>`<button type="button" role="tab" data-how="${i}" aria-selected="${!i}" class="${i?'':'on'}">${x.k}</button>`).join('')}</div>
    ${HOW.map((x,i)=>`<div class="hp" role="tabpanel" data-hp="${i}"${i?' hidden':''}><h2>${x.h}</h2>${x.p.map(t=>`<p>${t}</p>`).join('')}</div>`).join('')}
-   <p class="hcap">What he counts on the cap each year</p><div class="hbars" id="hBars" role="group" aria-label="Cap hit by year">${[0,1,2,3,4].map(y=>`<div class="hbar" data-y="${y}" tabindex="0" role="button"><b></b><i style="background:${HOWC[3][0]}"></i><i style="background:${HOWC[2][0]}"></i><i style="background:${HOWC[0][0]}"></i><i style="background:${HOWC[1][0]}"></i></div>`).join('')}</div>
+   <p class="hcap">What he's paid vs. what he counts on the cap <span class="hmil">(in millions)</span></p><div class="hbars" id="hBars" role="group" aria-label="Cap hit by year">${[0,1,2,3,4].map(y=>`<div class="hbar" data-y="${y}" tabindex="0" role="button"><div class="hb cash"><b></b><i style="background:${HOWP}"></i></div><div class="hb cap"><b></b><i style="background:${HOWC[3][0]}"></i><i style="background:${HOWC[2][0]}"></i><i style="background:${HOWC[0][0]}"></i><i style="background:${HOWC[1][0]}"></i></div></div>`).join('')}</div>
    <div class="hrow">${['Year 1','Year 2','Year 3','Year 4','After'].map(t=>`<span>${t}</span>`).join('')}</div>
-   <div class="hrow paid" id="hPaid"></div>
    <p class="hnote" id="hNote" aria-live="polite"></p>
    <div class="legend" id="hLeg"></div>
    <p class="hsum" id="hSum"></p>
@@ -846,17 +846,16 @@ function viewHow(){const top=NFL.slice().sort((a,b)=>b.space-a.space)[0],over=NF
 function mountHow(){let cur=0;const YR=['Year 1','Year 2','Year 3','Year 4','After the deal'],NM=['salary','signing bonus','new bonus','dead cap'];
   const note=y=>{$('#hBars').classList.toggle('pick',y!=null);$$('#hBars .hbar').forEach((b,k)=>b.classList.toggle('on',k===y));
     if(y==null){$('#hNote').textContent=(matchMedia('(hover:hover)').matches?'Hover over':'Tap')+" a bar to see what's in it.";return}
-    const c=HOW[cur].cap[y],t=+c.reduce((a,v)=>a+v,0).toFixed(1),o=c.map((v,k)=>v?hm(v)+' '+NM[k]:'').filter(Boolean);
-    $('#hNote').innerHTML=`<b>${YR[y]}: ${t?hm(t):'$0'}</b><br>${!t?'Nothing counts on the cap.':o.length>1?o.join(' + '):'All of it is '+NM[c.findIndex(v=>v)]+'.'}`};
-  const draw=i=>{cur=i;const x=HOW[i],H=innerWidth<=600?140:178;
+    const pd=HOW[cur].paid[y],c=HOW[cur].cap[y],t=+c.reduce((a,v)=>a+v,0).toFixed(1),o=c.map((v,k)=>v?hm(v)+' '+NM[k]:'').filter(Boolean);
+    $('#hNote').innerHTML=`<b>${YR[y]}: he's paid ${pd?hm(pd):'$0'} and counts ${t?hm(t):'$0'}</b><br>${!t?'Nothing counts on the cap.':o.length>1?'Cap hit: '+o.join(' + '):'The whole cap hit is '+NM[c.findIndex(v=>v)]+'.'}`};
+  const draw=i=>{cur=i;const x=HOW[i],H=innerWidth<=600?165:200,lb=v=>hm(v).replace('M','<u>M</u>');
     $$('[data-how]').forEach(b=>{const on=+b.dataset.how===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
     $$('[data-hp]').forEach(e=>e.hidden=+e.dataset.hp!==i);$$('[data-hr]').forEach(e=>e.hidden=+e.dataset.hr!==i);
-    $$('#hBars .hbar').forEach((b,y)=>{const c=x.cap[y],t=c.reduce((a,v)=>a+v,0);b.querySelector('b').textContent=t?hm(+t.toFixed(1)):'';
-      const el=b.querySelectorAll('i');[3,2,0,1].forEach((k,n)=>el[n].style.height=c[k]/32*H+'px')});
+    $$('#hBars .hbar').forEach((b,y)=>{const c=x.cap[y],t=c.reduce((a,v)=>a+v,0);const pd=x.paid[y];b.querySelector('.cash b').innerHTML=t||pd?(pd?lb(pd):'$0'):'';b.querySelector('.cash i').style.height=pd/41*H+'px';b.querySelector('.cap b').innerHTML=t?lb(+t.toFixed(1)):'';
+      const el=b.querySelectorAll('.cap i');[3,2,0,1].forEach((k,n)=>el[n].style.height=c[k]/41*H+'px')});
     $('#hBars').setAttribute('aria-label','Cap hit by year: '+x.cap.map((c,y)=>(y<4?'Year '+(y+1):'After')+' '+hm(+c.reduce((a,v)=>a+v,0).toFixed(1))).join(', '));
-    $('#hPaid').innerHTML=x.paid.map(v=>`<span><small>Paid</small>${v?hm(v):'$0'}</span>`).join('');
-    $('#hLeg').innerHTML=HOWC.filter((c,k)=>x.cap.some(y=>y[k])).map(c=>`<span><i style="background:${c[0]}"></i>${c[1]}</span>`).join('');
-    $$('#hBars .hbar').forEach((b,y)=>b.setAttribute('aria-label',YR[y]+' cap hit'));note(null);$('#hSum').textContent=x.s;$('#hNext').textContent=i<HOW.length-1?'Next: '+HOW[i+1].k.toLowerCase().replace('june','June'):'Start over'};
+    $('#hLeg').innerHTML=`<span><i style="background:${HOWP}"></i>Cash he's paid</span>`+HOWC.filter((c,k)=>x.cap.some(y=>y[k])).map(c=>`<span><i style="background:${c[0]}"></i>${c[1]}</span>`).join('');
+    $$('#hBars .hbar').forEach((b,y)=>b.setAttribute('aria-label',YR[y]+': cash and cap hit'));note(null);$('#hSum').textContent=x.s;$('#hNext').textContent=i<HOW.length-1?'Next: '+HOW[i+1].k.toLowerCase().replace('june','June'):'Start over'};
   $$('#hBars .hbar').forEach((b,y)=>{b.onpointerenter=e=>{if(e.pointerType==='mouse')note(y)};b.onfocus=b.onclick=()=>note(y)});$('#hBars').onpointerleave=e=>{if(e.pointerType==='mouse')note(null)};
   $$('[data-how]').forEach(b=>b.onclick=()=>draw(+b.dataset.how));$('#hNext').onclick=()=>{draw((cur+1)%HOW.length);const e=$('.how');if(e.getBoundingClientRect().top<0)scrollTo({top:e.getBoundingClientRect().top+scrollY-80})};draw(0)}
 /* ================= 2027 free agents ================= */
