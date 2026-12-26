@@ -12,7 +12,7 @@
 "2026-12-13"
 ],
 "/deadline": [
-"1c896cecf7f3b245",
+"9da389cd6da1aa31",
 "2026-12-26"
 ],
 "/glossary": [
@@ -24,264 +24,360 @@
 "2026-12-26"
 ],
 "/nba/atlanta-hawks": [
-"9d9ba0698cb06bfd",
-"2026-12-24"
+"3785dff21cf977f5",
+"2026-12-26"
 ],
 "/nba/atlanta-hawks/contracts": [
-"17a4d1dbeab40e5c",
-"2026-12-24"
+"ba52d4f01b127fb2",
+"2026-12-26"
 ],
 "/nba/atlanta-hawks/dead-money": [
-"b4702010195683f6",
-"2026-12-24"
+"b9a6a577265d21dd",
+"2026-12-26"
+],
+"/nba/atlanta-hawks/trade-deadline": [
+"5a394e88eb88e25e",
+"2026-12-26"
 ],
 "/nba/boston-celtics": [
-"3f6cd0bdace46277",
-"2026-12-24"
+"fe0fa8ac2d2f9f16",
+"2026-12-26"
 ],
 "/nba/boston-celtics/contracts": [
-"45641c22aa769990",
-"2026-12-24"
+"8e666ebe71a30d6f",
+"2026-12-26"
+],
+"/nba/boston-celtics/trade-deadline": [
+"f39fae649b29d51b",
+"2026-12-26"
 ],
 "/nba/brooklyn-nets": [
-"aa79f8120105e5fd",
-"2026-12-24"
+"613ee5452400c724",
+"2026-12-26"
 ],
 "/nba/brooklyn-nets/contracts": [
-"b8bafb42ae1ef6e4",
-"2026-12-24"
+"af11bef47841371d",
+"2026-12-26"
+],
+"/nba/brooklyn-nets/trade-deadline": [
+"4f7add3f46eec8fd",
+"2026-12-26"
 ],
 "/nba/charlotte-hornets": [
-"e182d3fcf64e000d",
-"2026-12-24"
+"37fe564f87167005",
+"2026-12-26"
 ],
 "/nba/charlotte-hornets/contracts": [
-"d02ecce1fe25368f",
+"c88813159112ddcb",
 "2026-12-26"
 ],
 "/nba/charlotte-hornets/dead-money": [
-"585d3e811103375f",
-"2026-12-24"
+"c9a3f3862af90ac9",
+"2026-12-26"
+],
+"/nba/charlotte-hornets/trade-deadline": [
+"fef89b945dab0d12",
+"2026-12-26"
 ],
 "/nba/chicago-bulls": [
-"512611fe0ad78d22",
+"94c330466a699fa2",
 "2026-12-26"
 ],
 "/nba/chicago-bulls/contracts": [
-"d6de9d2285e98711",
+"b25c245ae95e64fb",
 "2026-12-26"
 ],
 "/nba/chicago-bulls/dead-money": [
-"a1da1c6ba2bdfd42",
+"1529dffdd14e8740",
+"2026-12-26"
+],
+"/nba/chicago-bulls/trade-deadline": [
+"4e2b36fb1d3c9aed",
 "2026-12-26"
 ],
 "/nba/cleveland-cavaliers": [
-"330b80b0dcdcd5d5",
-"2026-12-24"
+"b4dc12e589720bc9",
+"2026-12-26"
 ],
 "/nba/cleveland-cavaliers/contracts": [
-"dc86e1a28ddb6983",
-"2026-12-24"
+"e4edc0d8f1efdb03",
+"2026-12-26"
 ],
 "/nba/cleveland-cavaliers/dead-money": [
-"7713ed738306e07c",
-"2026-12-24"
+"a596eb8ae9dd63df",
+"2026-12-26"
+],
+"/nba/cleveland-cavaliers/trade-deadline": [
+"fa8f63d17dcb3622",
+"2026-12-26"
 ],
 "/nba/dallas-mavericks": [
-"e33dc18913b2cb23",
-"2026-12-24"
+"a7520be02cbba76c",
+"2026-12-26"
 ],
 "/nba/dallas-mavericks/contracts": [
-"c5a282365223aa57",
-"2026-12-24"
+"cb6435b4135e2ebd",
+"2026-12-26"
 ],
 "/nba/dallas-mavericks/dead-money": [
-"a97ee10b9ed81767",
-"2026-12-24"
+"23d527c288624ef9",
+"2026-12-26"
+],
+"/nba/dallas-mavericks/trade-deadline": [
+"e3810a071f1d60f8",
+"2026-12-26"
 ],
 "/nba/denver-nuggets": [
-"df5f52cb43790a2e",
+"89de5a6346c0595d",
 "2026-12-26"
 ],
 "/nba/denver-nuggets/contracts": [
-"b350c594bb403feb",
+"7091538fec739215",
 "2026-12-26"
 ],
 "/nba/denver-nuggets/dead-money": [
-"5e6cfb794ccb68c8",
+"1d2a01a153c40744",
+"2026-12-26"
+],
+"/nba/denver-nuggets/trade-deadline": [
+"09e4748f2960589f",
 "2026-12-26"
 ],
 "/nba/detroit-pistons": [
-"9346160117c940be",
-"2026-12-24"
+"63a80cbc264ced05",
+"2026-12-26"
 ],
 "/nba/detroit-pistons/contracts": [
-"93996a62e4afd430",
-"2026-12-24"
+"d5b5e1ebd056fce9",
+"2026-12-26"
 ],
 "/nba/detroit-pistons/dead-money": [
-"a7d34d615ec074c8",
-"2026-12-24"
+"c4977a0a5678c843",
+"2026-12-26"
+],
+"/nba/detroit-pistons/trade-deadline": [
+"f52282a01c6645fe",
+"2026-12-26"
 ],
 "/nba/golden-state-warriors": [
-"be0d56975eca00ca",
-"2026-12-24"
+"7be8382e61d6fa56",
+"2026-12-26"
 ],
 "/nba/golden-state-warriors/contracts": [
-"5066db4ad6a4ffb2",
-"2026-12-24"
+"6e3940253d085211",
+"2026-12-26"
+],
+"/nba/golden-state-warriors/trade-deadline": [
+"6835e9032f376b2d",
+"2026-12-26"
 ],
 "/nba/houston-rockets": [
-"a0d32c009fb2f0c5",
-"2026-12-24"
+"2f47449d94f7d7ff",
+"2026-12-26"
 ],
 "/nba/houston-rockets/contracts": [
-"9cb43390e0ed23cf",
-"2026-12-24"
+"a778355807a23463",
+"2026-12-26"
+],
+"/nba/houston-rockets/trade-deadline": [
+"70032384fc77ced8",
+"2026-12-26"
 ],
 "/nba/indiana-pacers": [
-"aa81016db3e11850",
-"2026-12-24"
+"f312ed7748382896",
+"2026-12-26"
 ],
 "/nba/indiana-pacers/contracts": [
-"e1a014463bc73bb0",
-"2026-12-24"
+"68f691be4d1df36d",
+"2026-12-26"
+],
+"/nba/indiana-pacers/trade-deadline": [
+"c8051b368ce09a60",
+"2026-12-26"
 ],
 "/nba/la-clippers": [
-"d17e711d7d1e2082",
+"455f6fb4615b17f2",
 "2026-12-26"
 ],
 "/nba/la-clippers/contracts": [
-"f8f99aa81309da3b",
+"e1b3171d99606d18",
 "2026-12-26"
 ],
 "/nba/la-clippers/dead-money": [
-"9d20aa2bc3b0e039",
+"725e209ce58c51ab",
+"2026-12-26"
+],
+"/nba/la-clippers/trade-deadline": [
+"929daccc1b1ef2f5",
 "2026-12-26"
 ],
 "/nba/los-angeles-lakers": [
-"77293aa7ca6a8fd0",
-"2026-12-24"
+"2a4642d9e0a2dae3",
+"2026-12-26"
 ],
 "/nba/los-angeles-lakers/contracts": [
-"cf8160b1f97c5c2f",
-"2026-12-24"
+"16aa8edf3351200a",
+"2026-12-26"
 ],
 "/nba/los-angeles-lakers/dead-money": [
-"0bcb96223c9a62ec",
-"2026-12-24"
+"0caa0570a869b4cd",
+"2026-12-26"
+],
+"/nba/los-angeles-lakers/trade-deadline": [
+"4294ebd62d2d5f6b",
+"2026-12-26"
 ],
 "/nba/memphis-grizzlies": [
-"0a045879a5d71b82",
-"2026-12-24"
+"8842e87d50d03491",
+"2026-12-26"
 ],
 "/nba/memphis-grizzlies/contracts": [
-"7a35274f60d3aeba",
-"2026-12-24"
+"a0e90a0045226782",
+"2026-12-26"
 ],
 "/nba/memphis-grizzlies/dead-money": [
-"26acbf97ce52b8fb",
-"2026-12-24"
+"4e8662663fc028c7",
+"2026-12-26"
+],
+"/nba/memphis-grizzlies/trade-deadline": [
+"acc92bd80434ca0e",
+"2026-12-26"
 ],
 "/nba/miami-heat": [
-"064e8fcb2d71f478",
-"2026-12-24"
+"77562735fef972c7",
+"2026-12-26"
 ],
 "/nba/miami-heat/contracts": [
-"67152571962cfc3c",
-"2026-12-24"
+"7404482c34d65d01",
+"2026-12-26"
+],
+"/nba/miami-heat/trade-deadline": [
+"c42b902bbce379f8",
+"2026-12-26"
 ],
 "/nba/milwaukee-bucks": [
-"96ef9a49d8bce17d",
-"2026-12-24"
+"76a7eda2b9fe8e80",
+"2026-12-26"
 ],
 "/nba/milwaukee-bucks/contracts": [
-"b1ff2eeb1405c746",
-"2026-12-24"
+"85d4fc8eba7124ca",
+"2026-12-26"
 ],
 "/nba/milwaukee-bucks/dead-money": [
-"0d66384122a1554f",
-"2026-12-24"
+"234e19eaa386cd83",
+"2026-12-26"
+],
+"/nba/milwaukee-bucks/trade-deadline": [
+"5ba6a48feb8b9ed4",
+"2026-12-26"
 ],
 "/nba/minnesota-timberwolves": [
-"f173ac1922645433",
-"2026-12-24"
+"77d9c59d5b527211",
+"2026-12-26"
 ],
 "/nba/minnesota-timberwolves/contracts": [
-"993379f43913968d",
-"2026-12-24"
+"b79f442269c6524a",
+"2026-12-26"
 ],
 "/nba/minnesota-timberwolves/dead-money": [
-"b35599e651d0a235",
-"2026-12-24"
+"ddf621cf18fc2320",
+"2026-12-26"
+],
+"/nba/minnesota-timberwolves/trade-deadline": [
+"492a37f7e41757fe",
+"2026-12-26"
 ],
 "/nba/new-orleans-pelicans": [
-"6dbc29ba8bf5b1c2",
-"2026-12-24"
+"50514ad20f83c617",
+"2026-12-26"
 ],
 "/nba/new-orleans-pelicans/contracts": [
-"9286e267ceed61b0",
-"2026-12-24"
+"601218ee5c6f21ab",
+"2026-12-26"
 ],
 "/nba/new-orleans-pelicans/dead-money": [
-"fd0c2903491eefa9",
-"2026-12-24"
+"113c2bd1f12a2f9c",
+"2026-12-26"
+],
+"/nba/new-orleans-pelicans/trade-deadline": [
+"1f84cc4d0ee37b36",
+"2026-12-26"
 ],
 "/nba/new-york-knicks": [
-"51e9a21c7e37e5e9",
-"2026-12-24"
+"8e0effe93155a710",
+"2026-12-26"
 ],
 "/nba/new-york-knicks/contracts": [
-"23c038ac3172a687",
-"2026-12-24"
+"d7393eb6fee0d64f",
+"2026-12-26"
 ],
 "/nba/new-york-knicks/dead-money": [
-"d75f4268b993aa23",
-"2026-12-24"
+"8f2b103e0afa9447",
+"2026-12-26"
+],
+"/nba/new-york-knicks/trade-deadline": [
+"1846388bfdfa090a",
+"2026-12-26"
 ],
 "/nba/oklahoma-city-thunder": [
-"751eddf7f2cbb138",
-"2026-12-24"
+"c76a5b9341c1416c",
+"2026-12-26"
 ],
 "/nba/oklahoma-city-thunder/contracts": [
-"70d9a39c60ed54c8",
+"6e815ecbfe21a67c",
 "2026-12-26"
 ],
 "/nba/oklahoma-city-thunder/dead-money": [
-"ef7b7ae653ac63b8",
-"2026-12-24"
+"7dd0235ba7c3a02d",
+"2026-12-26"
+],
+"/nba/oklahoma-city-thunder/trade-deadline": [
+"434955369da9ff86",
+"2026-12-26"
 ],
 "/nba/orlando-magic": [
-"6660c8be5e8e2d39",
-"2026-12-24"
+"2f190baeab1e7684",
+"2026-12-26"
 ],
 "/nba/orlando-magic/contracts": [
-"3f8ba5ca606e71e5",
-"2026-12-24"
+"8052a825a35d6248",
+"2026-12-26"
 ],
 "/nba/orlando-magic/dead-money": [
-"daf5274721927c4d",
-"2026-12-24"
+"85bcd61fa7b21419",
+"2026-12-26"
+],
+"/nba/orlando-magic/trade-deadline": [
+"41cc8563ad36fa87",
+"2026-12-26"
 ],
 "/nba/philadelphia-76ers": [
-"1f182e23d73efe26",
-"2026-12-24"
+"e3332bf09665d2d2",
+"2026-12-26"
 ],
 "/nba/philadelphia-76ers/contracts": [
-"94dffe461d3acdcb",
+"6fb66729cbefba09",
+"2026-12-26"
+],
+"/nba/philadelphia-76ers/trade-deadline": [
+"b3ee187afd3b0716",
 "2026-12-26"
 ],
 "/nba/phoenix-suns": [
-"55d4e9638c7f3198",
-"2026-12-24"
+"239471d60671f6f0",
+"2026-12-26"
 ],
 "/nba/phoenix-suns/contracts": [
-"e74366835b88cb32",
-"2026-12-24"
+"441a2cd3250a1acc",
+"2026-12-26"
 ],
 "/nba/phoenix-suns/dead-money": [
-"a54f6a0980ae0c1d",
-"2026-12-24"
+"dcb9329b26209678",
+"2026-12-26"
+],
+"/nba/phoenix-suns/trade-deadline": [
+"f977efae7e6781ec",
+"2026-12-26"
 ],
 "/nba/player/a-j-johnson": [
 "1b647e031e7fa18e",
@@ -2032,68 +2128,92 @@
 "2026-12-26"
 ],
 "/nba/portland-trail-blazers": [
-"4f43e420fa81987c",
+"d276a10f8c4594c1",
 "2026-12-26"
 ],
 "/nba/portland-trail-blazers/contracts": [
-"20b9e745ad8e3122",
+"730f0451785bd817",
 "2026-12-26"
 ],
 "/nba/portland-trail-blazers/dead-money": [
-"0f1adb319d5896f8",
+"80bedaf84089256c",
+"2026-12-26"
+],
+"/nba/portland-trail-blazers/trade-deadline": [
+"210473d4e05f4f15",
 "2026-12-26"
 ],
 "/nba/sacramento-kings": [
-"10b2f55a67fa8f16",
-"2026-12-24"
+"d916b0acc1d14bd7",
+"2026-12-26"
 ],
 "/nba/sacramento-kings/contracts": [
-"91d9fbf691b31a47",
+"3e179a5b03efb616",
 "2026-12-26"
 ],
 "/nba/sacramento-kings/dead-money": [
-"3261d5edb27e66e1",
-"2026-12-24"
+"2cf4f5167f00b6eb",
+"2026-12-26"
+],
+"/nba/sacramento-kings/trade-deadline": [
+"d29ff86f45c1a623",
+"2026-12-26"
 ],
 "/nba/san-antonio-spurs": [
-"ecd0aabc8513a9ab",
-"2026-12-24"
+"e965082c37941790",
+"2026-12-26"
 ],
 "/nba/san-antonio-spurs/contracts": [
-"569eb4e977935f39",
-"2026-12-24"
+"ebfa0c38a4039885",
+"2026-12-26"
+],
+"/nba/san-antonio-spurs/trade-deadline": [
+"1a698fe3a5903766",
+"2026-12-26"
 ],
 "/nba/toronto-raptors": [
-"d01aad52cbf9752f",
-"2026-12-24"
+"5c2cd88fa6ec63a8",
+"2026-12-26"
 ],
 "/nba/toronto-raptors/contracts": [
-"d3d882d9126d046a",
-"2026-12-24"
+"f35a6c392996bb61",
+"2026-12-26"
+],
+"/nba/toronto-raptors/trade-deadline": [
+"1c1409272e7f37df",
+"2026-12-26"
 ],
 "/nba/trades": [
 "29b1f87d1f0e4816",
 "2026-12-24"
 ],
 "/nba/utah-jazz": [
-"61e14738bf9f8c0e",
-"2026-12-24"
+"30fc9cfc7156fd3c",
+"2026-12-26"
 ],
 "/nba/utah-jazz/contracts": [
-"b599b6269078a227",
-"2026-12-24"
+"1bbb8e3d25c04a68",
+"2026-12-26"
 ],
 "/nba/utah-jazz/dead-money": [
-"ebd7f9e4df462e4b",
-"2026-12-24"
+"a589159aa2d24ebc",
+"2026-12-26"
+],
+"/nba/utah-jazz/trade-deadline": [
+"10e689dee9f8f508",
+"2026-12-26"
 ],
 "/nba/washington-wizards": [
-"6f96c979257399ff",
-"2026-12-24"
+"9ded906ae278d151",
+"2026-12-26"
 ],
 "/nba/washington-wizards/contracts": [
-"afa5bc1c456f910f",
-"2026-12-24"
+"7b882ccf427a8cf3",
+"2026-12-26"
+],
+"/nba/washington-wizards/trade-deadline": [
+"54163beddc13eb56",
+"2026-12-26"
 ],
 "/nfl": [
 "d30d508acc1d2290",
@@ -9796,7 +9916,7 @@
 "2026-12-24"
 ],
 "/trade": [
-"2595f25a2e232a41",
-"2026-12-24"
+"903f12742ab6eee0",
+"2026-12-26"
 ]
 }

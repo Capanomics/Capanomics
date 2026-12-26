@@ -352,6 +352,12 @@ for t in DATA["nba"]:
                   f"<h1>{H.escape(n)} contracts</h1><p>{len(t['p'])} players under contract for 2026-27. Data as of {asof}.</p>"
                   + ul(f"{H.escape(r[0])} — {m(r[3])}" for r in _all), f"nba/{s}/contracts.html"))
     SUBPAGE[f"/nba/{s}/contracts"] = (f"/nba/{s}", "Contracts")
+    pages.append((f"/nba/{s}/trade-deadline", f"{n} Trade Deadline 2027",
+                  clip(f"What the {n} can trade for by Feb 11, 2027: the most salary they can take back for each player, "
+                       f"trade exceptions, hard cap and tax. {m(t['tp'])} payroll. Updated {asof}."),
+                  f"<h1>{H.escape(n)} trade deadline</h1><p>{m(t['tp'])} payroll. Exceptions: {H.escape(t['exc'])}. Data as of {asof}.</p>",
+                  f"nba/{s}/trade-deadline.html"))
+    SUBPAGE[f"/nba/{s}/trade-deadline"] = (f"/nba/{s}", "Trade deadline")
     if t.get("dead"):
         _ds = sum(d[1] for d in t["dead"])
         pages.append((f"/nba/{s}/dead-money", f"{n} Dead Money 2026-27",
@@ -487,7 +493,7 @@ for _tid in sorted({p["tid"] for p in NFLP}):
                                                   separators=(",", ":"), ensure_ascii=False))
 write("nba/player-summaries.json", json.dumps(PSUM, separators=(",", ":"), ensure_ascii=False))
 # Render every page in a headless browser so crawlers get the full content (falls back to summaries).
-FPS = prerender(PUB, [(p[0], p[4]) for p in pages])
+FPS = None if os.environ.get("FAST") else prerender(PUB, [(p[0], p[4]) for p in pages])  # FAST=1: quick local look, never publish it
 # Sitemap lastmod = the date a page's content last changed, not today's date for every page.
 _lmf = os.path.join(ROOT, "data", "_lastmod.json")
 _lm = json.load(open(_lmf)) if os.path.exists(_lmf) else {}

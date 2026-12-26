@@ -16,7 +16,7 @@ def apply(t, a, T, today):
     ap = t["tp"] + a["extra"]
     line = {"a1": T["a1"], "a2": T["a2"]}.get(t["hc"]["level"])
     room = line - ap if line else None
-    items, blocked = [], 0.0
+    items, blocked, tpes = [], 0.0, []  # tpes: [player, amount, expiry, usable, made last season]
     if a["mle"]:
         items.append(["mle", a["mle"][1], a["mle"][0]])
     if a["bae"]:
@@ -24,7 +24,9 @@ def apply(t, a, T, today):
     for name, amt, exp in a["tpe"]:
         if exp < today:
             continue
-        if ap > T["a1"] and exp < SEASON_END:
+        old = exp < SEASON_END
+        tpes.append([name, amt, exp, 0 if ap > T["a1"] and old else 1, 1 if old else 0])
+        if ap > T["a1"] and old:
             blocked += amt
         else:
             items.append(["tpe", amt, name])
@@ -43,6 +45,7 @@ def apply(t, a, T, today):
         s += f". The hard cap leaves {f2(room)} of room to use {'them' if len(items) > 1 else 'it'}"
     elif line is None and a["mle"] and a["mle"][0] == "Taxpayer" and a["mle"][1] > T["a2"] - ap > 0:
         s += f". Using the mid-level would hard-cap them at the second apron, {f2(T['a2'] - ap)} away"
+    t["tpes"], t["mle"], t["bae"] = sorted(tpes, key=lambda x: -x[1]), a["mle"], a["bae"]
     t["exc"], t["best"] = s, (items[0] if items else None)
     top = [x for x in items if x[0] == "tpe"]
     t["tpeTop"] = top[0][1] if top else None

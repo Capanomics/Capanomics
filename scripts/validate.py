@@ -76,8 +76,9 @@ if _dl:
             a = _one("deadline", _hc, nm + r" (?:1st|2nd) apron \$[\d.]+M \$([\d.]+)M", t["id"] + " hard-cap room")
             b = _one(rel, tx, r"Room to hard cap \$([\d.]+)M", "hard-cap room")
             c = _one(rel, tx, r"hard-capped at the (?:first|second) apron of \$[\d.]+M for the rest of 2026-27, which leaves \$([\d.]+)M", "hard-cap room in the Q&A")
+            e = _one(rel + "/trade-deadline", _text(rel + "/trade-deadline"), r"apron and have \$([\d.]+)M of room", "hard-cap room")
             d = _re.search(r"The hard cap leaves \$([\d.]+)M", t["exc"])
-            got = {x[0] for x in (a, b, c) if x} | ({d.group(1)} if d else set())
+            got = {x[0] for x in (a, b, c, e) if x} | ({d.group(1)} if d else set())
             if len(got) > 1: errors.append(f"consistency: NBA {t['id']} hard-cap room differs between pages: {sorted(got)}")
         elif t["name"] + " 1st apron" in _hc or t["name"] + " 2nd apron" in _hc:
             errors.append(f"consistency: NBA {t['id']} is in the hard-cap table but isn't hard-capped")

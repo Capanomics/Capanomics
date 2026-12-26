@@ -42,3 +42,8 @@ See ROADMAP.md (running list started 12/15: trades tracker, player-page detail, 
 - "Biggest cap hit" counts injured players everywhere. NFL off/def/special teams totals already include IR and the practice squad.
 - `scripts/validate.py` reads the finished pages and fails the build if hard-cap room, the biggest cap hit or the IR total differs between pages.
 - `"Franchise"` in the contract data means the deal followed a tag, not that he's playing on one.
+
+## Dec 24, 2026: trade deadline pages and share cards
+- `/nba/<team>/trade-deadline` (30 pages, `deadlineTeam` in app.html): most salary each contract can bring back (`maxBack`, same rules as the trade machine's `sideCheck`), usable exceptions (`t.tpes` from `scripts/exceptions.py`), tax math. Everything recalculates with the daily data. `/trade#NYK` opens the trade machine on that team with its limits explained (`tradeLimits`); "Pick a team" on /deadline links there.
+- Be a Cap Mechanic: `mechCard` draws the share image in the browser, `mechShare` is the dialog, and a link that already has moves shows "Try to beat it" (`MECH.goal`).
+- `FAST=1 python3 scripts/build.py` skips the slow page rendering for local checks. Never publish a FAST build.

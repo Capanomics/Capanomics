@@ -229,6 +229,8 @@ table.cmp td:first-child{font-weight:600;width:18%}
 .pl{display:flex;flex-direction:column;gap:0;max-height:380px;overflow:auto;border-top:1px solid var(--ink);background:transparent}
 .pl label{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;font-weight:500;color:var(--ink);margin:0;padding:8px 6px;cursor:pointer;border-bottom:1px solid var(--rule)}
 .pl label:hover{background:var(--card)}
+.pl label.big{color:var(--ink3,var(--ink2));opacity:.6}.pl label.big .sal::before{content:'Too much · ';font-weight:400}
+.lim{margin:8px 0 0;padding:0;list-style:none;font-size:14.5px;line-height:1.45;color:var(--ink2)}.lim li{padding:8px 0;border-bottom:1px solid var(--rule)}.lim b{color:var(--ink)}.back{margin:14px 0;font-size:15px;line-height:1.45}
 .pl label.sel{background:var(--nba-soft);font-weight:600}
 .pl .sal{font-size:13.5px;color:var(--ink2)}
 .verdict{border-radius:var(--r);padding:16px 20px;background:color-mix(in srgb,var(--c) 10%,var(--card));border-left:4px solid var(--c)}
@@ -307,6 +309,8 @@ a.line-i:hover b{text-decoration:underline;text-underline-offset:3px}
 .faq{border-top:1px solid var(--ink)}
 .qa{padding:16px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px}
 .qa h3{font-size:17px;margin:0}.qa p{margin:0;color:var(--ink2);font-size:16.5px;max-width:64ch}
+.brk.exc td,.brk.exc th{white-space:normal}.stat .val small{font-size:.62em;font-weight:600}
+.mdlg{border:1px solid var(--rule);border-radius:var(--r);background:var(--card);color:var(--ink);padding:16px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}.mdlg::backdrop{background:rgba(15,23,42,.6)}.mdlg img{display:block;width:auto;max-width:100%;height:auto;max-height:58dvh;margin:0 auto 14px;border:1px solid var(--rule);border-radius:8px}.mdb{display:flex;flex-wrap:wrap;gap:8px}
 .mechcta{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:32px;padding:16px 18px;border:1px solid var(--rule);border-left:4px solid var(--nfl);border-radius:var(--r);background:var(--card);color:var(--ink);text-decoration:none}
 .mechcta:hover{border-color:var(--nfl)}.mechcta b{display:block;font-size:18px}.mechcta span span{color:var(--ink2);font-size:14.5px;line-height:1.45}.mechcta .go{flex:none;font-weight:600;color:var(--nfl)}
 .moreb{display:none}.tstat{display:none}
@@ -516,6 +520,6 @@ nav.tabs .ddp a:hover{color:var(--accent)}
 <div class="tip" id="tip"></div>
 <footer><div class="wrap" id="foot"></div></footer>
 
-<script src="/assets/data.8c41fa2456.js"></script><script src="/assets/app.54a32981d5.js"></script>
+<script src="/assets/data.bbad9a1125.js"></script><script src="/assets/app.4f64fad473.js"></script>
 </body>
 </html>

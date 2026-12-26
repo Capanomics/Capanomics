@@ -42,7 +42,7 @@ function showTip(e,html){tip.innerHTML=html;tip.style.display='block';tip.style.
 function hideTip(){tip.style.display='none'}
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const P=h=>{h=String(h).toLowerCase().replace(/^#/,'');if(h.startsWith('nbap-'))return '/nba/player/'+h.slice(5);if(h.startsWith('nflp-'))return '/nfl/player/'+h.slice(5);const m=h.match(/^(nba|nfl)-([a-z]+)$/);if(m){const t=(m[1]==='nba'?NBA:NFL).find(x=>x.id.toLowerCase()===m[2]);return t?`/${m[1]}/${slug(t.name)}`:'/'}return h==='home'||!h?'/':'/'+h};
-const SUBS={nfl:['roster','dead-cap','2027'],nba:['contracts','dead-money']};
+const SUBS={nfl:['roster','dead-cap','2027'],nba:['contracts','dead-money','trade-deadline']};
 const keyFromPath=()=>{const seg=location.pathname.toLowerCase().replace(/\.html$/,'').replace(/\/index$/,'').split('/').filter(Boolean);
   if(seg.length===3&&(seg[0]==='nba'||seg[0]==='nfl')&&SUBS[seg[0]].includes(seg[2])){const t=(seg[0]==='nba'?NBA:NFL).find(x=>slug(x.name)===seg[1]);return t?seg[0]+'-'+t.id.toLowerCase()+'~'+seg[2]:seg[0]}
   if(seg.length===2&&seg[0]==='nfl'&&seg[1]==='incentives')return 'nflinc';
@@ -300,11 +300,11 @@ function viewNbaTeam(t,sub=''){const T=NBA_T,p=t.payroll,q=apSal(t),tr=nbaTier(p
   ${sub?'':`<div class="gauge">${gaugeNba(p,hc,teamCol('nba',t.id))}</div>`}
   <div class="grid g4" style="margin-top:8px">
     <div class="stat"><div class="lab">Tax payroll</div><div class="val">${fm(p)}</div><div class="sm">${ord(rank)} of 30, ${(p/T.cap*100).toFixed(0)}% of the cap</div></div>
-    <div class="stat"><div class="lab">Luxury ${TM('tax','tax line')}</div><div class="val ${cls(T.tax-p)}">${ou(p-T.tax)}</div><div class="sm">Line: $200.428M</div></div>
+    <div class="stat"><div class="lab">Luxury ${TM('tax','tax line')}</div><div class="val ${cls(T.tax-p)}">${fm(Math.abs(p-T.tax))}<small>${p>T.tax?' over':' under'}</small></div><div class="sm">Line: $200.428M</div></div>
     <div class="stat"><div class="lab">${hc?'Room to '+TM('hard_cap','hard cap'):'Room to '+TM('apron2','2nd apron')}</div><div class="val ${cls((hc||T.a2)-q)}">${fm((hc||T.a2)-q,2)}</div><div class="sm">Line: ${fm(hc||T.a2,3)}${t.ax>.02?`, counted on ${fm(q,2)} of ${TM('apron_salary','apron salary')}`:''}</div></div>
     <div class="stat"><div class="lab">Est. ${TM('tax','tax bill')}</div><div class="val">${tx.bill?fm(tx.bill):'$0'}</div><div class="sm">${tx.bill?'Total cost '+fm(p+tx.bill):'Not a taxpayer right now'}</div></div>
   </div>
-  ${teamTabs('nba',t,sub)}`+(sub==='contracts'?`<p class="story">The ${nick(t.name)} have ${t.p.length} players under contract for 2026-27 totaling ${fm(yearTot[0]-deadSum)}${deadSum?`, plus ${fm(deadSum,2)} in dead money`:''}. ${exp.length} of those contracts expire after this season, and ${fm(yearTot[1])} is already committed for 2027-28.</p>
+  ${teamTabs('nba',t,sub)}`+(sub==='trade-deadline'?deadlineTeam(t):sub==='contracts'?`<p class="story">The ${nick(t.name)} have ${t.p.length} players under contract for 2026-27 totaling ${fm(yearTot[0]-deadSum)}${deadSum?`, plus ${fm(deadSum,2)} in dead money`:''}. ${exp.length} of those contracts expire after this season, and ${fm(yearTot[1])} is already committed for 2027-28.</p>
 
   <h2>Roster &amp; contracts</h2><p class="note">Salary by season. Blank = not under contract that season (free agent, or the deal ends). Click a column header to sort.</p>
   <div class="tablewrap"><table class="tb" id="roster"><thead><tr><th class="s" data-i="n">Player</th><th>Pos</th><th class="s" data-i="a">Age</th>${yrsHtml}<th>% of cap</th></tr></thead><tbody></tbody>
@@ -335,15 +335,35 @@ function viewNbaTeam(t,sub=''){const T=NBA_T,p=t.payroll,q=apSal(t),tr=nbaTier(p
   <div class="can"><div class="card"><h3>Available</h3><ul>${can.yes.map(x=>`<li class="yes">${x}</li>`).join('')}</ul></div><div class="card"><h3>Off the table</h3><ul>${can.no.map(x=>`<li class="no">${x}</li>`).join('')}${hc?`<li class="no">Can't exceed the ${hc===T.a1?'1st':'2nd'}-apron hard cap of ${fm(hc,3)}</li>`:''}</ul></div></div>
   <div class="card" style="margin-top:12px"><h3>Hard cap status</h3><p>${hc?`Hard-capped at the ${hc===T.a1?'first':'second'} apron, ${fm(hc,3)}, with ${fm(hc-q,2)} of room. ${hcWhy(t)?`How it happened: ${esc(hcWhy(t).charAt(0).toLowerCase()+hcWhy(t).slice(1))}.`:`JJNBA lists them as hard-capped but doesn't say which move did it.`}`:'Not hard-capped.'} <span class="note">(Updated ${DATA.asof}.)</span></p></div>
 
-  <h2>Trade deadline lens</h2>
-  <div class="grid g2">
-    <div class="card"><h3>Biggest expiring contracts</h3><p class="note">Players with no 2027-28 salary listed: the usual trade ballast.</p>
-      <table class="brk"><tr><th>Player</th><th>2026-27</th><th>Can bring back*</th></tr>${exp.slice(0,6).map(r=>`<tr><td>${esc(r[0])}</td><td>${fm(r[3],2)}</td><td>${q-r[3]+matchAllowed(r[3])>T.a1?fm(r[3],2)+' (100%)':fm(matchAllowed(r[3]),2)}</td></tr>`).join('')||'<tr><td colspan="3">None</td></tr>'}</table>
-      <p class="note">*For that salary alone, under 2026-27 matching rules, given the team's current payroll${hc?'; the hard cap may limit it further':''}.</p></div>
-    <div class="card"><h3>What the deadline means here</h3><p>${p>T.tax?`Getting under the tax line requires shedding ${fm(p-T.tax,2)} without taking salary back, which would save about ${fm(tx.bill)} in tax and restore a share of the tax payout.`:p>T.tax-6?`They sit only ${fm(T.tax-p,2)} under the tax line, so any salary taken back in a trade could tip them into the tax.`:p<T.cap?`With ${fm(T.cap-p,2)} of cap space they can absorb a contract outright, a valuable service for taxpayers looking to dump salary.`:`They have ${fm(T.tax-p)} of room below the tax line to take on salary in trades.`}</p>
-      <a class="btn nba" href="/trade" id="toTrade">Build a trade with the ${nick(t.name)}</a></div>
-  </div>
+  <a class="tmore" href="/nba/${slug(t.name)}/trade-deadline">What they can trade for by Feb 11</a>
   </section>`);}
+/* Most salary a team can take back for one outgoing salary, or for a package of n players. Follows the same rules as sideCheck. */
+function maxBack(t,out,n=1){const T=NBA_T,left=apSal(t)-out,hc=hardCapLine(t)??Infinity;
+  const same=Math.min(out,hc-left,n>1?T.a2-left:Infinity),more=Math.min(matchAllowed(out),T.a1-left,hc-left);
+  return Math.max(0,same,more)}
+function deadlineTeam(t){const T=NBA_T,nk=esc(nick(t.name)),p=t.payroll,q=apSal(t),hc=hardCapLine(t),tx=nbaTax(p,t.rep),over=q>=T.a1,done=DATA.asof>'2027-02-11',base='/nba/'+slug(t.name);
+  const ps=t.p.slice().sort((a,b)=>b[3]-a[3]),f2=v=>fm(v,2),yrs=r=>r[4]==null?'Expiring':`Runs through ${NBA_YRS[r.slice(3).reduce((a,v,i)=>v!=null?i:a,0)]}`;
+  const pl=r=>{const x=DATA.nbaPlayers.find(z=>z.tid===t.id&&z.n===r[0]);return x?`<a class="tl" href="/nba/player/${x.slug}">${esc(r[0])}</a>`:esc(r[0])};
+  const rows=ps.filter(r=>r[3]>=2.5).slice(0,14),mid=ps.slice(2).filter(r=>r[3]>=5),exp=mid.filter(r=>r[4]==null),pair=mid.slice(0,2),pairOut=pair.reduce((a,r)=>a+r[3],0),pairIn=pair.length===2?maxBack(t,pairOut,2):0;
+  const live=t.tpes.filter(x=>x[3]),dead=t.tpes.filter(x=>!x[3]),dt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  const cap=x=>Math.max(0,Math.min(x[1],(hc??Infinity)-q,x[4]?T.a1-q:Infinity)),top=live.slice().sort((a,b)=>cap(b)-cap(a))[0];
+  const need=p-T.tax,dump=need>0?ps.filter(r=>r[3]>=need).slice(-1)[0]:null,ln=hc===T.a1?'first':'second',tr=(DATA.nbaTrades?DATA.nbaTrades.trades:[]).filter(x=>x.teams.some(y=>y.id===t.id));
+  const rule=hc?`They're hard-capped at the ${ln} apron and have <b>${f2(hc-q)}</b> of room, so their salary can't grow by more than that in any trade.${over?` They're also over the first apron, so they can't take back more salary than they send out.`:''}`:over?`They're over the first apron, so they can't take back more salary than they send out unless the trade itself drops them below it.`:`They're ${f2(T.a1-q)} under the first apron, so they can take back more salary than they send out. Doing that would hard-cap them at the first apron for the rest of the season.`;
+  const best=top&&cap(top)<1?`Their trade exceptions don't fit under that limit.`:top?`They can also add a player making up to <b>${f2(cap(top))}</b> with a ${TM('tpe','trade exception')}, without sending anyone back.`:`They have no trade exception they can use.`;
+  const taxS=need>0?`They're ${f2(need)} over the tax line, with an estimated bill of ${fm(tx.bill)}.`:`They're ${f2(-need)} under the tax line.`;
+  return `${done?'<p class="note"><b>The 2027 deadline has passed.</b> These numbers show where the team stands now.</p>':''}<p class="story">${done?'':`The NBA trade deadline is Thursday, February 11, 2027, at 3:00 pm ET. `}${rule} ${best} ${taxS}</p>
+  <h2>What each contract can bring back</h2><p class="note">The most salary the ${nk} could take back for that player alone. Each row counts the ${over||hc?'aprons and any hard cap':'matching rules and the first apron'}, using today's payroll.</p>
+  <div class="tablewrap"><table class="tb"><thead><tr><th>Player</th><th>2026-27</th><th style="text-align:left">Contract</th><th>Most they can take back</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${pl(r)}</td><td>${f2(r[3])}</td><td style="text-align:left;font-family:var(--body)">${yrs(r)}</td><td><b>${f2(maxBack(t,r[3]))}</b></td></tr>`).join('')}</tbody></table></div>
+  <p class="note">Some players can't be traded yet because of when they signed, and a few can block a trade. The site doesn't mark those.</p>
+  ${pair.length===2&&pairIn>0?`<h2>Combining salaries</h2><p class="story">Outside their two highest-paid players, the biggest pair is ${pl(pair[0])} and ${pl(pair[1])}: ${f2(pairOut)} together, which could bring back up to <b>${f2(pairIn)}</b>. ${hc?'':'Combining players in a trade would hard-cap them at the second apron.'}${exp.length?` Their largest expiring ${exp.length>1?'deals':'deal'} in that group: ${exp.slice(0,3).map(r=>`${pl(r)} (${f2(r[3])})`).join(', ')}.`:''}</p>`:''}
+  <h2>Exceptions they can use</h2>${live.length||t.mle||t.bae?`<table class="brk exc"><tr><th>Exception</th><th>Amount</th><th>Expires</th></tr>${live.map(x=>`<tr><td>Trade exception${x[0]?` (${esc(x[0])})`:''}</td><td>${f2(x[1])}${cap(x)<x[1]-.005?`<br><span class="dim">${f2(cap(x))} fits</span>`:''}</td><td>${x[0]?dt(x[2]):'Not listed yet'}</td></tr>`).join('')}${t.mle?`<tr><td>${esc(t.mle[0])} mid-level</td><td>${f2(t.mle[1])}</td><td>End of season</td></tr>`:''}${t.bae?`<tr><td>Bi-annual</td><td>${f2(t.bae)}</td><td>End of season</td></tr>`:''}</table>`:`<p class="story">None left.</p>`}
+  ${live.some(x=>x[4])?`<p class="note">Using a trade exception from last season (any that expires before July) hard-caps the team at the first apron.</p>`:''}${dead.length?`<p class="note">They also hold ${dead.map(x=>`${f2(x[1])} (${esc(x[0])})`).join(', ')} from last season, which can't be used while they're over the first apron.</p>`:''}
+  <h2>The tax math</h2><p class="story">${need>0?`Getting under the line means shedding ${f2(need)} and would save about ${fm(tx.bill)} in tax. ${dump?`The smallest contract that does it alone is ${pl(dump)} at ${f2(dump[3])}, if another team takes him and sends no salary back.`:'No single contract is big enough to do it alone.'}`:need>-8?`Taking back more than ${f2(-need)} in extra salary would make them a taxpayer.`:`The tax isn't a concern: they could add ${f2(-need)} in salary before reaching the line.`}</p>
+  ${tr.length?`<h2>Their trades so far</h2><ul class="story">${tr.map(x=>`<li>${dt(x.date)}: ${esc(x.title)}</li>`).join('')}</ul><a class="tmore" href="/nba/trades">What each trade did to payroll</a>`:''}
+  <p style="margin:24px 0 0"><a class="btn nba" href="/trade#${t.id}">Build a ${nk} trade</a></p>
+  ${faqList([[`Can the ${nk} take back more salary than they send out?`,over?`No, not while they're over the first apron. They can match dollar for dollar or take back less.`:hc?`Yes, within the matching rules, but they're hard-capped at the ${ln} apron and can't add more than ${f2(hc-q)}.`:`Yes, as long as they finish under the first apron. They have ${f2(T.a1-q)} of room below it.`],
+    [`Do the ${nk} have a trade exception?`,live.length?`Yes, ${live.length}. The largest is ${f2(live[0][1])}${live[0][0]?` from the ${esc(live[0][0])} trade`:''}${cap(live[0])<live[0][1]-.005?`, though only ${f2(cap(live[0]))} fits under their hard cap or the first apron`:''}.`:dead.length?`Only from last season, and teams over the first apron can't use those.`:`No.`],
+    [`When is the 2027 NBA trade deadline?`,`Thursday, February 11, 2027, at 3:00 pm ET. See <a href="/deadline">where all 30 teams stand</a>.`]])}`}
 function mountNbaTeam(t){let sortI=0,dir=-1;const T=NBA_T;if(!$('#roster')){const b=$('#toTrade');if(b)b.onclick=()=>{state.tradeA=t.id;state.selA=new Set();if(state.tradeB===t.id)state.tradeB=t.id==='BKN'?'MEM':'BKN';state.selB=new Set()};return}
   const draw=()=>{const rows=t.p.slice().sort((a,b)=>{if(sortI==='n')return dir*a[0].localeCompare(b[0]);if(sortI==='a')return dir*(a[2]-b[2]);return dir*((a[3+sortI]||0)-(b[3+sortI]||0))});
     $('#roster tbody').innerHTML=rows.map(r=>`<tr><td>${PL(t.id,r[0])}${r[4]==null?' <span class="chip" style="--c:#94a3b8;font-size:9.5px">expiring</span>':''}</td><td>${r[1]}</td><td>${r[2]}</td>${[0,1,2,3,4].map(i=>`<td class="${r[3+i]==null?'dim':''}">${r[3+i]==null?'—':fm(r[3+i],2)}</td>`).join('')}<td>${(r[3]/T.cap*100).toFixed(1)}%</td></tr>`).join('');};
@@ -450,12 +470,12 @@ function nflFuture(t){const f=t.fut;if(!f)return '';const ys=Object.keys(f).sort
   ${hasC&&C['2026']?cashNote(t,C):''}`}
 function cashNote(t,C){const cap=t.fut&&t.fut['2026']?t.fut['2026'][0]:t.adj,k=C['2026'][1],d=k-cap;
   return `<p class="note"><b>Cash due vs cap.</b> The cap counts a signing bonus a little each year; the player gets the cash up front. So cash due is what the team actually pays out in a season, including dead cap. In 2026 the ${t.name.split(' ').pop()} pay ${fm(k)} in cash against ${fm(cap)} on the cap, ${fm(Math.abs(d))} ${d>=0?'more':'less'}${d>=0?', mostly bonuses paid now and charged to later years':', because bonuses paid in earlier years still count on this year\'s cap'}.</p>`}
-const SUBLAB={'':'Overview',roster:'Roster','dead-cap':'Dead cap','2027':'2027 cap',contracts:'Contracts','dead-money':'Dead money'};
+const SUBLAB={'':'Overview',roster:'Roster','dead-cap':'Dead cap','2027':'2027 cap',contracts:'Contracts','dead-money':'Dead money','trade-deadline':'Trade deadline'};
 function teamTitle(lg,t,sub){const n=t.name;if(lg==='nfl')return sub==='2027'?n+' 2027 Cap Space, Cuts & Free Agents':sub==='roster'?n+' Roster Cap Hits 2026':sub==='dead-cap'?n+' Dead Cap 2026: Every Charge':n+' Salary Cap 2026: Space & Dead Cap';
-  return sub==='contracts'?n+' Contracts & Salaries 2026-27':sub==='dead-money'?n+' Dead Money 2026-27':n+' Salary Cap & Payroll 2026-27'}
+  return sub==='contracts'?n+' Contracts & Salaries 2026-27':sub==='trade-deadline'?n+' Trade Deadline 2027':sub==='dead-money'?n+' Dead Money 2026-27':n+' Salary Cap & Payroll 2026-27'}
 function teamTabs(lg,t,cur){const base='/'+lg+'/'+slug(t.name);
   const T=lg==='nfl'?[['','Overview'],['roster','Roster'],['dead-cap','Dead cap'],['2027','2027 cap']]
-    :[['','Overview'],['contracts','Contracts'],...(t.dead.length?[['dead-money','Dead money']]:[]),['#options','What they can do']];
+    :[['','Overview'],['contracts','Contracts'],['trade-deadline','Trade deadline'],...(t.dead.length?[['dead-money','Dead money']]:[]),['#options','What they can do']];
   return `<nav class="ttabs" aria-label="${esc(t.name)} sections">${T.map(([k,l])=>{const href=k.startsWith('#')?base+k:k?base+'/'+k:base;return `<a href="${href}" data-tab="${k}"${!k.startsWith('#')&&k===cur?' class="on"':''}>${l}</a>`}).join('')}</nav>`}
 function teamCrumb(lg,t,sub){const base='/'+lg+'/'+slug(t.name);return `<div class="crumb"><a href="/">Home</a> / <a href="/${lg}">${lg.toUpperCase()}</a> / ${sub?`<a href="${base}">${t.name}</a> / ${SUBLAB[sub]}`:t.name}</div>`}
 function setPanel(){const ps=$$('#app .tpanel');if(!ps.length)return;const h=location.hash;const want=ps.some(p=>p.dataset.panel===h)?h:'';
@@ -545,23 +565,35 @@ function viewNflTeam(t,sub=''){const rank=NFL.slice().sort((a,b)=>b.space-a.spac
 `;}
 
 /* ================= TRADE MACHINE ================= */
-function viewTrade(){return `<section class="hero"><h1>Trade machine</h1>
-  <p class="lede">Pick two teams and the players each sends out. The machine checks salary matching, apron restrictions and hard caps for both sides, and shows how each payroll and tax bill would change.</p></section>
+/* The rules that box a team in, in plain English, for the trade machine */
+function tradeLimits(t){const T=NBA_T,f2=v=>fm(v,2),q=apSal(t),hc=hardCapLine(t),over=q>=T.a1,need=t.payroll-T.tax,x=t.tpes.filter(z=>z[3])[0],L=[];
+  if(hc)L.push(`<b>${f2(hc-q)} of room.</b> They're ${TM('hard_cap','hard-capped')} at the ${hc===T.a1?'first':'second'} apron, so no trade can add more salary than that.`);
+  if(over)L.push(`<b>No extra salary back.</b> They're over the ${TM('apron1','first apron')}, so they can't take back more than they send unless the trade drops them below it.`);
+  else L.push(`<b>Can take back more than they send,</b> by up to about ${hc&&hc-q<MATCH.t1?f2(hc-q)+' because of the hard cap':fm(MATCH.t1)+' on most salaries'}.${hc?'':` Doing it hard-caps them at the first apron, ${f2(T.a1-q)} away.`}`);
+  if(!hc)L.push(`<b>Combining players has a cost.</b> Sending out two or more together hard-caps them at the second apron, ${f2(T.a2-q)} away.`);
+  L.push(need>0?`<b>${f2(need)} over the tax line.</b> Every dollar they shed lowers the bill, now about ${fm(nbaTax(t.payroll,t.rep).bill)}.`:need>-10?`<b>${f2(-need)} under the tax line.</b> Adding more than that makes them a taxpayer.`:`<b>No tax worry.</b> They're ${f2(-need)} under the line.`);
+  if(x)L.push(`<b>${f2(x[1])} trade exception.</b> It's their largest, and this machine doesn't count it.`);
+  return `<ul class="lim">${L.map(l=>`<li>${l}</li>`).join('')}</ul><a class="tmore" style="margin-top:4px" href="/nba/${slug(t.name)}/trade-deadline">What each ${esc(nick(t.name))} contract can bring back</a>`}
+function viewTrade(){const pt=nbaById[location.hash.slice(1).toUpperCase()];return `<section class="hero"><h1>Trade machine</h1>
+  <p class="lede">${pt?`Build a ${esc(nick(pt.name))} trade. Their limits are listed first. Pick who they send out, then a partner and who comes back.</p></section>`:`Pick two teams and the players each sends out. The machine checks salary matching, apron restrictions and hard caps for both sides, and shows how each payroll and tax bill would change.</p></section>`}
   <div class="tstat" id="tstat" role="status"></div>
-  <div class="grid g2">${['A','B'].map(s=>`<div class="tool"><label>Team ${s}</label><select id="tt${s}">${NBA.map(t=>`<option value="${t.id}">${t.name}</option>`).join('')}</select><div id="info${s}" class="note" style="margin:8px 0"></div><label>Players team ${s} sends out</label><div class="pl" id="pl${s}"></div></div>`).join('')}</div>
+  <div class="grid g2">${['A','B'].map(s=>`<div class="tool"><label>Team ${s}</label><select id="tt${s}">${NBA.map(t=>`<option value="${t.id}">${t.name}</option>`).join('')}</select><div id="info${s}" class="note" style="margin:8px 0"></div><div id="lim${s}"></div><p class="back" id="back${s}" role="status"></p><label>Players team ${s} sends out</label><div class="pl" id="pl${s}"></div></div>`).join('')}</div>
   <div id="tradeOut" style="margin-top:16px"></div>
   <details class="gl" style="margin-top:16px"><summary>Rules this machine applies</summary><div class="bd">
   <p><b>Salary matching</b> (for teams over the cap after the trade, below the 1st apron): sending out up to ≈$9.1M lets a team take back 200% + $250K; ≈$9.1M–$35.3M lets it take back outgoing + ≈$9.1M; above that, 125% + $250K.</p>
   <p><b>Apron teams</b>: a team above the 1st apron after the trade can take back no more than 100% of what it sends. A team above the 2nd apron after the trade can't combine two or more salaries.</p>
   <p><b>Hard caps</b>: teams hard-capped from earlier moves can't end up above their apron. Using expanded matching (taking back more than you send) also hard-caps a team at the 1st apron.</p>
   <p><b>Not modeled</b>: traded player exceptions, cash, draft picks, trade bonuses, players who recently signed and can't be traded yet, the two-month aggregation wait after acquiring a player, and the $250K/$100K cap-room cushion. Real deals need league approval.</p></div></details>`;}
-function mountTrade(){const sA=$('#ttA'),sB=$('#ttB');sA.value=state.tradeA;sB.value=state.tradeB;
+function mountTrade(){const sA=$('#ttA'),sB=$('#ttB'),pre=location.hash.slice(1).toUpperCase();
+  if(nbaById[pre]&&(state.tradePre!==pre||state.tradeA!==pre)){state.tradePre=state.tradeA=pre;if(state.tradeB===pre)state.tradeB=pre==='BKN'?'MEM':'BKN';state.selA=new Set();state.selB=new Set();state.example=false;state.tradeSeen=true}
+  sA.value=state.tradeA;sB.value=state.tradeB;
   if(!state.tradeSeen&&!state.selA.size&&!state.selB.size){state.tradeSeen=true;/* open with an example that works: the biggest one-for-one swap that passes, leaving out each team's top salary */
     const A=nbaById[state.tradeA],B=nbaById[state.tradeB],ps=t=>t.p.slice().sort((a,b)=>b[3]-a[3]).slice(1);let best=null;
     for(const a of ps(A))for(const b of ps(B)){const v=a[3]+b[3];if((!best||v>best[2])&&!sideCheck(A,[a],[b]).issues.length&&!sideCheck(B,[b],[a]).issues.length)best=[a[0],b[0],v]}
     if(best){state.selA=new Set([best[0]]);state.selB=new Set([best[1]]);state.example=true}}
   const fill=s=>{const t=nbaById[s==='A'?state.tradeA:state.tradeB],sel=s==='A'?state.selA:state.selB;
     $('#info'+s).innerHTML=`${fm(t.payroll)} payroll, <span class="chip" style="--c:${TIER_COL[nbaTier(t.payroll,t.ax).k]}">${nbaTier(t.payroll,t.ax).short}</span>${hardCapLine(t)?` <span class="chip" style="--c:#dc2626">Hard cap ${fm(hardCapLine(t),1)}</span>`:''}, <a href="${P(`nba-${t.id.toLowerCase()}`)}">team page</a>`;
+    $('#lim'+s).innerHTML=`<h3 style="margin:14px 0 0">What limits the ${esc(nick(t.name))}</h3>${tradeLimits(t)}`;
     $('#pl'+s).innerHTML=t.p.slice().sort((a,b)=>b[3]-a[3]).map(r=>`<label class="${sel.has(r[0])?'sel':''}"><span><input type="checkbox" data-n="${esc(r[0])}" ${sel.has(r[0])?'checked':''}> ${esc(r[0])}</span><span class="sal">${fm(r[3],2)}</span></label>`).join('');
     $('#pl'+s).querySelectorAll('input').forEach(cb=>cb.onchange=()=>{state.example=false;cb.checked?sel.add(cb.dataset.n):sel.delete(cb.dataset.n);cb.closest('label').classList.toggle('sel',cb.checked);evalTrade()});};
   sA.onchange=()=>{if(sA.value===state.tradeB){sA.value=state.tradeA;return}state.tradeA=sA.value;state.selA=new Set();fill('A');evalTrade()};
@@ -581,8 +613,12 @@ function sideCheck(t,outP,inP){const T=NBA_T,out=outP.reduce((a,r)=>a+r[3],0),in
   return{out,inn,post,issues,notes,allowed,rule,before,after,roster};}
 function evalTrade(){const A=nbaById[state.tradeA],B=nbaById[state.tradeB];
   const aOut=A.p.filter(r=>state.selA.has(r[0])),bOut=B.p.filter(r=>state.selB.has(r[0]));
+  const sum=a=>a.reduce((x,r)=>x+r[3],0),room=(t,o)=>Math.max(maxBack(t,sum(o),o.length),NBA_T.cap-t.payroll+sum(o));
+  for(const [s,t,o,z,inP] of [['A',A,aOut,'B',bOut],['B',B,bOut,'A',aOut]]){const most=o.length?room(t,o):null,left=o.length?most-sum(inP):Infinity;
+    $('#back'+s).innerHTML=o.length?`Sending ${fm(sum(o),2)}. The most they can take back is <b>${fm(most,2)}</b>.`:`Pick who the ${esc(nick(t.name))} send out to see the most they can take back.`;
+    $$('#pl'+z+' label').forEach(l=>{const i=l.querySelector('input'),r=(z==='A'?A:B).p.find(r=>r[0]===i.dataset.n),big=!i.checked&&r[3]>left+1e-9;l.classList.toggle('big',big);l.title=big?`Too much salary for the ${nick(t.name)} to take back`:''})}
   if(!aOut.length&&!bOut.length){$('#tstat').innerHTML='';$('#tradeOut').innerHTML='<div class="card"><p>Select at least one player on either side to evaluate a trade.</p></div>';return}
-  const ra=sideCheck(A,aOut,bOut),rb=sideCheck(B,bOut,aOut);const ok=!ra.issues.length&&!rb.issues.length;
+  const ra=sideCheck(A,aOut,bOut),rb=sideCheck(B,bOut,aOut);const ok=!ra.issues.length&&!rb.issues.length,half=!ok&&(!aOut.length||!bOut.length),nx=nick((aOut.length?B:A).name);
   const side=(t,r,outP,inP)=>{const trB=nbaTier(t.payroll,t.ax),trA=nbaTier(r.post,t.ax);return `<div class="card"><h3>${t.name}</h3>
     <table class="brk"><tr><td>Sends out</td><td>${outP.map(p=>esc(p[0])).join(', ')||'—'}</td><td>${fm(r.out,2)}</td></tr><tr><td>Takes back</td><td>${inP.map(p=>esc(p[0])).join(', ')||'—'}</td><td>${fm(r.inn,2)}</td></tr>
     <tr><td>Payroll</td><td>${fm(t.payroll,2)} → <b>${fm(r.post,2)}</b></td><td class="${cls(t.payroll-r.post)}">${fs(r.post-t.payroll,2)}</td></tr>
@@ -590,9 +626,9 @@ function evalTrade(){const A=nbaById[state.tradeA],B=nbaById[state.tradeB];
     <tr><td>Est. tax</td><td colspan="2">${fm(r.before)} → <b>${fm(r.after)}</b> ${r.after!==r.before?`<span class="${r.after<r.before?'pos':'neg'}">(${fs(r.after-r.before)})</span>`:''}</td></tr>
     <tr><td>Rule</td><td colspan="2">${r.rule}${r.allowed!=null?`, max incoming ${fm(r.allowed,2)}`:''}</td></tr></table>
     ${r.issues.map(i=>`<p class="neg">✕ ${i}</p>`).join('')}${r.notes.map(i=>`<p class="note">• ${i}</p>`).join('')}${!r.issues.length?'<p class="pos">✓ Works for this side</p>':''}</div>`};
-  const ts=$('#tstat');ts.style.setProperty('--c',ok?'#16a34a':'#dc2626');ts.innerHTML=`<b>${ok?'✓ This trade works':'✕ Doesn\'t work yet'}</b>${ok?`${A.id} ${fs(ra.post-A.payroll)}, ${B.id} ${fs(rb.post-B.payroll)} in payroll`:(()=>{const x=ra.issues.length?[A,ra]:[B,rb];return x[0].id+': '+x[1].issues[0]})()}`;
-  $('#tradeOut').innerHTML=(state.example?'<p class="note" style="margin:0 0 8px">A made-up example that passes the rules, not a rumor. Pick your own players above.</p>':'')+`<div class="verdict" style="--c:${ok?'#16a34a':'#dc2626'}"><h3>${ok?'This trade works under the salary rules':'This trade doesn\'t work as built'}</h3><p class="note">${ok?'Both sides satisfy matching, apron and hard-cap checks (rules not modeled are listed below).':'Fix the issues flagged below, for example by adding or removing salary on one side.'}</p></div>
-  <div class="grid g2" style="margin-top:12px">${side(A,ra,aOut,bOut)}${side(B,rb,bOut,aOut)}</div>`;}
+  const ts=$('#tstat');ts.style.setProperty('--c',ok?'#16a34a':half?'#64748b':'#dc2626');ts.innerHTML=half?`<b>Now pick who the ${esc(nx)} send back</b>Players marked "Too much" don't fit.`:`<b>${ok?'✓ This trade works':'✕ Doesn\'t work yet'}</b>${ok?`${A.id} ${fs(ra.post-A.payroll)}, ${B.id} ${fs(rb.post-B.payroll)} in payroll`:(()=>{const x=ra.issues.length?[A,ra]:[B,rb];return x[0].id+': '+x[1].issues[0]})()}`;
+  $('#tradeOut').innerHTML=(state.example?'<p class="note" style="margin:0 0 8px">A made-up example that passes the rules, not a rumor. Pick your own players above.</p>':'')+(half?`<div class="card"><p>Now pick who the ${esc(nx)} send back.</p></div>`:`<div class="verdict" style="--c:${ok?'#16a34a':'#dc2626'}"><h3>${ok?'This trade works under the salary rules':'This trade doesn\'t work as built'}</h3><p class="note">${ok?'Both sides satisfy matching, apron and hard-cap checks (rules not modeled are listed below).':'Fix the issues flagged below, for example by adding or removing salary on one side.'}</p></div>
+  <div class="grid g2" style="margin-top:12px">${side(A,ra,aOut,bOut)}${side(B,rb,bOut,aOut)}</div>`);}
 
 /* ================= DEADLINE ================= */
 function viewDeadline(){const T=NBA_T;
@@ -609,6 +645,8 @@ function viewDeadline(){const T=NBA_T;
     <div class="card"><div class="kicker">End of regular season</div><p>Tax bills are calculated on each team's payroll on the final day of the regular season.</p></div>
   </div>
   ${DATA.nbaTrades?`<p class="story" style="margin-top:18px"><b>${DATA.nbaTrades.trades.length} trades</b> are official so far this season. <a href="/nba/trades">See what each one did to both teams' payrolls</a>.</p>`:''}
+  <h2>Pick a team, build a trade</h2><p class="note">Opens the trade machine with that team loaded and its limits explained. Room is to their hard cap, or to the next apron if they don't have one.</p>
+  <div class="mteam">${NBA.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(t=>`<a href="/trade#${t.id}"><span>${esc(t.name)}</span><span class="dim" style="font-weight:400">${fm((hardCapLine(t)||(apSal(t)<T.a1?T.a1:T.a2))-apSal(t),2)} of room</span></a>`).join('')}</div>
   <h2>Tax line watch</h2><p class="note">Teams within $8M below the tax line up to just past the 2nd apron. Bars show distance from the $200.428M tax line. The estimated tax is what a team saves by getting under the line; the last column is how much salary it would have to shed. <sup>R</sup> marks teams paying the higher ${TM('repeater','repeater')} rates.</p>
   <div class="tablewrap"><table class="tb"><thead><tr><th>Team</th><th>Payroll</th><th>vs tax line</th><th style="text-align:left;width:32%">Position</th><th>Est. tax</th><th>Cut needed to duck tax</th></tr></thead><tbody>
   ${watch.map(t=>{const d=t.payroll-T.tax,bill=nbaTax(t.payroll,t.rep).bill;const w=Math.min(Math.abs(d)/25*50,50);return `<tr class="link" data-team="#nba-${t.id.toLowerCase()}"><td>${TL('nba',t)}</td><td>${fm(t.payroll)}</td><td class="${d>0?'neg':'pos'}">${ou(d,Math.abs(d)<1?2:1)}</td><td style="text-align:left"><div style="position:relative;height:12px;background:#eef1f5"><div style="position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#0f172a"></div><div style="position:absolute;top:0;bottom:0;${d>0?`left:50%;width:${w}%;background:#ea580c`:`right:50%;width:${w}%;background:#2563eb`}"></div></div></td><td>${bill?fm(bill)+(t.rep?'<sup>R</sup>':''):'—'}</td><td>${d>0?fm(d,2):'—'}</td></tr>`}).join('')}</tbody></table></div>
@@ -804,10 +842,39 @@ function viewMech(){mechParse();const t=MECH.tid&&nflById[MECH.tid],R=NFL.slice(
 const mechNotes=()=>faqList([[`How does the simulator work?`,`Each move uses the player's real contract from Over The Cap. The starting point is the team's projected 2027 effective space, which already counts a full 51-man roster, the draft class and leftover 2026 room.`],
   [`What does each move do?`,`<b>Cut</b> saves the player's cap hit minus the dead cap left behind. <b>Cut after June 1</b> saves more in 2027 but moves dead cap to 2028; a team gets two of those before June, and the savings don't arrive until June 2. <b>Trade</b> assumes a deal before June 1 for draft picks only: his salary leaves, and bonus money already paid stays behind as dead cap. If you'd get a player back, add that player's cap hit. <b>Restructure</b> turns most of his salary into a bonus and spreads it over up to five years.`],
   [`What's simplified?`,`When a player leaves and the roster drops below 51, a minimum-salary placeholder (about $0.9M) takes his spot, because that many players count against the cap in the offseason. It's a bookkeeping spot, not a real replacement, so re-sign or sign someone to see the true cost. Restructures leave a base salary of about $1.3M and don't add void years. No-trade clauses, extensions and guarantees that kick in on certain dates aren't modeled.`]]);
+/* Share card: drawn in the browser, so nothing is uploaded */
+async function mechCard(){const c=mechCalc(),t=c.t,nk=nick(t.name),W=1080,rowsN=Math.min(9,c.log.length),H=Math.max(980,506+rowsN*70+230),cv=document.createElement('canvas'),g=cv.getContext('2d'),F="'Hanken Grotesk',system-ui,sans-serif";cv.width=W;cv.height=H;
+  try{await Promise.all(['400','600','800'].map(w=>document.fonts.load(w+' 40px '+F)))}catch(_){}
+  const yn=v=>v<0?'−'+fm(-v):fm(v),tx=(s,x,y,sz,w,col,al='left',max=W-160)=>{g.textAlign=al;g.fillStyle=col;do{g.font=w+' '+sz+'px '+F;sz-=2}while(g.measureText(s).width>max&&sz>18);g.fillText(s,x,y)};
+  const ink='#0f172a',dim='#56627a',red='#c81e1e',grn='#1d7a45',fixed=c.eff>=0&&t.eff27<0;
+  g.fillStyle='#ffffff';g.fillRect(0,0,W,H);g.fillStyle=teamCol('nfl',t.id);g.fillRect(0,0,W,22);
+  tx('Be a Cap Mechanic',80,104,34,'600',dim);
+  tx(fixed?`I got the ${nk} under the cap`:`My ${nk} 2027 cap plan`,80,190,70,'800',ink);
+  tx('Before',80,270,30,'600',dim);tx(yn(t.eff27),80,350,76,'800',t.eff27<0?red:grn,'left',420);
+  tx('After',580,270,30,'600',dim);tx(yn(c.eff),580,350,76,'800',c.eff<0?red:grn,'left',420);
+  tx('2027 effective cap space',80,400,28,'400',dim);
+  g.fillStyle='#dfe4ec';g.fillRect(80,436,W-160,2);
+  const L=c.log.slice().sort((a,b)=>Math.abs(b[2])-Math.abs(a[2])),show=L.length>9?L.slice(0,8):L;
+  show.forEach(([p,k,v],i)=>{const y=506+i*70;tx(sg(v),W-80,y,38,'800',v<0?red:grn,'right',220);tx(`${MVN[k]} ${p.n}`,80,y,38,'600',ink,'left',W-400)});
+  if(L.length>show.length)tx(`and ${L.length-show.length} more moves`,80,506+show.length*70,34,'400',dim);
+  tx([`${c.log.length} move${c.log.length>1?'s':''}`,c.later>.05?`${fm(c.later)} pushed to later years`:'',`${fm(c.dead)} dead cap`].filter(Boolean).join('  ·  '),80,H-174,32,'600',ink);
+  g.fillStyle='#0f172a';g.fillRect(0,H-130,W,130);tx('Think you can do better?',80,H-53,36,'800','#ffffff','left',430);tx('capmechanics.com/nfl/cap-mechanic',W-80,H-53,30,'600','#ffffff','right',500);
+  return new Promise(r=>cv.toBlob(r,'image/png'))}
+async function mechShare(btn){const old=btn.textContent;btn.textContent='Making it…';let blob=null;try{blob=await mechCard()}catch(_){}btn.textContent=old;
+  const c=mechCalc(),nk=nick(c.t.name),url=location.href,name=slug(nk)+'-2027-cap-plan.png',file=blob&&new File([blob],name,{type:'image/png'}),src=blob?URL.createObjectURL(blob):'';
+  const canFile=file&&navigator.canShare&&navigator.canShare({files:[file]}),track=m=>{try{if(window.gtag)gtag('event','share',{method:m,item_id:MECH.tid})}catch(_){}};
+  const d=document.createElement('dialog');d.className='mdlg';d.setAttribute('aria-label','Share your plan');
+  d.innerHTML=`${src?`<img src="${src}" alt="${esc(mechText())}" width="1080">`:''}<div class="mdb">${canFile?'<button class="btn nfl" type="button" data-s="img">Share image</button>':''}${src?`<a class="btn ${canFile?'ghost':'nfl'}" href="${src}" download="${name}" data-s="save">Save image</a>`:''}<button class="btn ghost" type="button" data-s="link">Copy link</button><button class="btn ghost" type="button" data-s="text">Copy as text</button><button class="btn ghost" type="button" data-s="x">Close</button></div><p class="note">The link opens your exact plan, and anyone can try to beat it.</p>`;
+  document.body.appendChild(d);d.addEventListener('close',()=>{if(src)URL.revokeObjectURL(src);d.remove()});
+  d.addEventListener('click',e=>{if(e.target===d)return d.close();const b=e.target.closest('[data-s]');if(!b)return;const k=b.dataset.s;
+    if(k==='x')return d.close();track('cap_mechanic_'+k);
+    if(k==='img')navigator.share({files:[file],text:`My ${nk} cap plan. Beat it: ${url}`}).catch(()=>{});
+    if(k==='link'||k==='text'){const o=b.textContent;navigator.clipboard.writeText(k==='link'?url:mechText()+'\n'+url).then(()=>{b.textContent='Copied'},()=>{b.textContent='Couldn\'t copy'}).then(()=>setTimeout(()=>b.textContent=o,1800))}});
+  d.showModal()}
 function mechDraw(){const el=$('#mech');if(!el||!MECH.tid||!NFLPD[MECH.tid])return;const c=mechCalc(),t=c.t,yn=v=>v<0?'−'+fm(-v):fm(v),n=c.log.length;
   $('#mbar').innerHTML=`<div class="mrow"><div><div class="mk">2027 effective space</div><div class="mv ${cls(c.eff)}">${yn(c.eff)}</div><div class="mk">${n?`${n} move${n>1?'s':''}, from <b>${yn(t.eff27)}</b>`:c.eff<0?'Over the cap':'Under the cap'}</div></div>
     <div class="mbtns"><button class="btn nfl" type="button" data-mx="share"${n?'':' disabled style="opacity:.45"'}>Share</button><button class="btn ghost" type="button" data-mx="reset"${n?'':' disabled style="opacity:.45"'}>Reset</button></div></div>
-    ${n?`<p class="mk2">${c.eff>=0&&t.eff27<0?`<b>Fixed.</b> The ${esc(nick(t.name))} are under the 2027 cap. `:''}2027 dead cap: ${fm(c.dead)}.${c.later>.05?` Pushed into 2028 and later: <b>${fm(c.later)}</b>.`:''}${c.fill>.05?` Replacing departed players: ${fm(c.fill)}.`:''}${c.post?' Post-June 1 savings don\'t arrive until June 2.':''}</p>`:''}`;
+    ${n?`<p class="mk2">${c.eff>=0&&t.eff27<0?`<b>Fixed.</b> The ${esc(nick(t.name))} are under the 2027 cap. `:''}2027 dead cap: ${fm(c.dead)}.${c.later>.05?` Pushed into 2028 and later: <b>${fm(c.later)}</b>.`:''}${c.fill>.05?` Replacing departed players: ${fm(c.fill)}.`:''}${c.post?' Post-June 1 savings don\'t arrive until June 2.':''}</p>`:''}${MECH.goal&&MECH.goal.tid===t.id?(()=>{const G=MECH.goal,w=n&&c.eff>=G.eff-.05&&n<=G.n&&(c.eff>G.eff+.05||n<G.n);return `<p class="mk2">${w?'<b>You beat it.</b> ':''}Plan to beat: <b>${yn(G.eff)}</b> in ${G.n} move${G.n>1?'s':''}.${w?'':' Finish with more space in no more moves, or the same space in fewer.'}</p>`})():''}`;
   $('#mlog').innerHTML=n?`<h2>Your plan</h2><table class="brk">${c.log.map(([p,k,v])=>`<tr><td><b>${MVN[k]}</b> ${esc(p.n)}</td><td class="${v<0?'neg':'pos'}">${sg(v)}</td></tr>`).join('')}</table>`:'';
   $$('#mech [data-mv]').forEach(b=>{const m=MECH.mv[b.dataset.id];b.setAttribute('aria-pressed',!!m&&m[0]===b.dataset.mv)});
   $$('#mech .mp').forEach(d=>d.classList.toggle('on',!!MECH.mv[d.dataset.p]));$$('#mech [data-back]').forEach(d=>d.hidden=(MECH.mv[d.dataset.back]||[])[0]!=='t');
@@ -817,7 +884,8 @@ function mechBuild(){const el=$('#mech');if(!el)return;const PL=Object.values(NF
   const bt=(p,k,x)=>x?`<button type="button" data-mv="${k}" data-id="${mechId(p)}" aria-pressed="false">${MVN[k]}<span>${x.s>=0?'Saves '+fm(x.s):'Costs '+fm(-x.s)}</span></button>`:'';
   const row=([p,o])=>`<div class="mp" data-p="${mechId(p)}"><div class="mh"><div>${nm(p)}</div><div><b>${fm(o.y[6])}</b></div></div><div class="ma">${bt(p,'c',o.c)}${o.p.l>.05?bt(p,'p',o.p):''}${bt(p,'t',o.t)}${bt(p,'r',o.r)}</div><div class="mx2" data-back="${mechId(p)}" hidden><label for="mb${mechId(p)}">Traded for draft picks. Getting a player back? Add his 2027 cap hit, $M</label><input id="mb${mechId(p)}" type="number" inputmode="decimal" min="0" max="80" step="0.5" value="${(MECH.mv[mechId(p)]||[])[1]||0}" data-amt="${mechId(p)}"></div></div>`;
   const big=A.slice(0,18),rest=A.slice(18);
-  el.innerHTML=`<div class="mstat" id="mbar" aria-live="polite"></div>
+  const sh=!MECH.built&&Object.keys(MECH.mv).length?mechCalc():null;MECH.built=true;
+  el.innerHTML=`${sh?`<div class="card" id="mshared"><h3>You're looking at a shared plan</h3><p>${sh.log.length} move${sh.log.length>1?'s':''}, finishing at <b>${sh.eff<0?'−':''}${fm(Math.abs(sh.eff))}</b> in effective space. Change it below, or start from scratch and try to beat it.</p><p style="margin:12px 0 0"><button class="btn nfl" type="button" data-mx="beat">Try to beat it</button></p></div>`:''}<div class="mstat" id="mbar" aria-live="polite"></div>
   <h2>Players under contract</h2><p class="note">Biggest 2027 cap hits first.</p>${big.map(row).join('')}${rest.length?`<details class="gl"><summary>Show ${rest.length} more players</summary><div class="bd">${rest.map(row).join('')}</div></details>`:''}
   <h2>Keep your own free agents</h2><p class="note">Set a first-year cap hit in $M. The default is his current average pay; long deals often start lower.</p>
   ${F.map(p=>{const id=mechId(p),m=MECH.mv[id];return `<div class="mp" data-p="${id}"><div class="mh"><div>${nm(p)}</div><div style="display:flex;gap:8px;align-items:center"><label class="dim" for="ms${id}">$M</label><input id="ms${id}" type="number" inputmode="decimal" min="0.9" max="80" step="0.5" value="${m&&m[0]==='s'?m[1]:Math.max(1,p.apy||1).toFixed(1)}" data-amt="${id}"></div></div><div class="ma"><button type="button" data-mv="s" data-id="${id}" aria-pressed="false">Re-sign<span>${esc(faLabel(p.fa))}</span></button></div></div>`}).join('')}
@@ -834,10 +902,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('#mech [data-mv]'
   if(e.target.closest('#mech [data-add]')){const q=$('#maName').value.trim(),lab=r=>`${r[0]} (${r[2]}, ${nick(nflById[r[1]].name)})`,O=DATA.nflFA.filter(r=>r[1]!==MECH.tid),h=O.filter(r=>lab(r)===q),n=h.length?h:O.filter(r=>r[0].toLowerCase()===q.toLowerCase());
     $('#maErr').textContent=n.length===1?'':n.length?'Two free agents share that name. Pick one from the list.':'Pick a player from the free agent list.';if(n.length===1){MECH.mv[n[0][8]]=['a',Math.max(0,Math.min(100,+$('#maAmt').value||0))];$('#maName').value='';mechSave()}return}
   const x=e.target.closest('#mech [data-mx]');if(!x)return;
-  if(x.dataset.mx==='reset'){MECH.mv={};mechSave();return}
-  const url=location.href,text=mechText();try{if(window.gtag)gtag('event','share',{method:'cap_mechanic',item_id:MECH.tid})}catch(_){}
-  if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({title:'My '+nick(nflById[MECH.tid].name)+' cap plan',text,url}).catch(()=>{});
-  else navigator.clipboard.writeText(text+'\n'+url).then(()=>{x.textContent='Copied';setTimeout(()=>{if(x.isConnected)x.textContent='Share'},1800)}).catch(()=>{x.textContent='Copy the page link'})});
+  if(x.dataset.mx==='beat'){const c=mechCalc();MECH.goal={tid:MECH.tid,eff:c.eff,n:c.log.length};MECH.mv={};$('#mshared').remove();mechSave();return}
+  if(x.dataset.mx==='share'){mechShare(x);return}
+  if(x.dataset.mx==='reset'){MECH.mv={};mechSave();return}});
 document.addEventListener('input',e=>{const i=e.target.closest('#mech [data-amt]');if(!i)return;const m=MECH.mv[i.dataset.amt];if(m&&(m[0]==='s'||m[0]==='t')){m[1]=Math.max(0,Math.min(100,+i.value||0));mechSave()}});
 function viewNflInc(){if(!INC)return '<p>No incentive data yet.</p>';
   const open=INC.items.filter(x=>x.status!=='earned'&&x.status!=='missed'),tot=open.filter(x=>!x.esc).reduce((a,x)=>a+x.amt,0),escT=open.filter(x=>x.esc).reduce((a,x)=>a+x.amt,0),etot=INC.earned.reduce((a,x)=>a+x.amt,0);
