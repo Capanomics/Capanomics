@@ -95,6 +95,30 @@ for _p in NFLP:  # {OTC id: position} where OTC's label doesn't match where he p
 _sf = os.path.join(ROOT, "data", "nfl", "_snaps.json")
 _SNAPS = json.load(open(_sf)) if os.path.exists(_sf) else {"asof": "", "snaps": {}}
 import bios as _bios
+
+
+def _fix_cash():
+    """Over The Cap's cash line can lag the salary it counts on the cap. A rookie deal's final-year raise (the proven performance
+    escalator) is real cash, so use that salary; for any other year paying less than its own salary, drop the cash figure."""
+    n = 0
+    for p in NFLP:
+        c = p.get("cash") or {}
+        for y in p.get("yrs") or []:
+            k, sal, hit = str(y[0]), y[2], y[6] or 0
+            if c.get(k) is None or sal is None or c[k] >= sal - .05 or sal > hit - (y[3] or 0) + .03:
+                continue
+            n += 1
+            if (p.get("hdr") or "").startswith("Drafted"):
+                new = round(sal + (y[4] or 0), 3)
+                if p.get("pot") is not None:
+                    p["pot"] = round(p["pot"] + new - c[k], 3)
+                c[k] = new
+            else:
+                c[k] = None
+    print(f"cash: fixed {n} years listed below their own salary")
+
+
+_fix_cash()
 _bios.attach_nfl(NFLP, ROOT)
 NBABIO = _bios.attach_nba(DATA["nbaPlayers"], ROOT)
 DATA["nfl27"] = _nfl27()
