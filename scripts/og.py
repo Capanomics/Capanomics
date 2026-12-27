@@ -132,6 +132,9 @@ def cards(DATA, T, NFLP, cols, slug, nba_tier):
                 + _figs([("2026 cap space", _m(t["space"]), "pos" if t["space"] >= 0 else "neg"), ("Dead cap", _m(t["dead"]), ""),
                          ("2027 effective space", _m(t["eff27"]), "pos" if t["eff27"] >= 0 else "neg")]) + "</div>" + bar)
         out.append((f"/nfl/{slug(t['name'])}", _page(c1, c2, body)))
+        nk, e = H.escape(t["name"].split()[-1]), t["eff27"]
+        out.append((f"/nfl/cap-mechanic/{slug(t['name'])}", _page(c1, c2, f"<div class='in'><div class='k'>Be a Cap Mechanic: 2027 salary cap</div><div class='big'>Fix the {nk}' cap</div><div class='sub'>"
+                    + (f"They're {_m(-e)} over. Cut, trade and restructure until they're not." if e < 0 else f"They have {_m(e)} to work with. How would you use it?") + "</div></div>")))
     # Player pages reuse their team's card (thousands of player cards would bloat the site for little gain).
     return out
 

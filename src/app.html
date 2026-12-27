@@ -582,7 +582,7 @@ const keyFromPath=()=>{const seg=location.pathname.toLowerCase().replace(/\.html
   if(seg.length===2&&seg[0]==='nfl'&&seg[1]==='how-the-cap-works')return 'nflhow';
   if(seg.length===2&&seg[0]==='nfl'&&CAPQ[seg[1]])return 'nflq';
   if(seg.length===2&&seg[0]==='nba'&&seg[1]==='trades')return 'nbatrades';
-  if(seg.length===2&&seg[0]==='nfl'&&seg[1]==='cap-mechanic')return 'nflmech';
+  if(seg[0]==='nfl'&&seg[1]==='cap-mechanic'&&seg.length<=3)return 'nflmech';
   if(seg[0]==='nfl'&&seg[1]==='free-agents'&&seg.length<=3)return 'nflfa';
   if(seg.length===3&&seg[0]==='nba'&&seg[1]==='player')return NBAP_BY_SLUG[seg[2]]?'nbap-'+seg[2]:'nba';
   if(seg.length===3&&seg[0]==='nfl'&&seg[1]==='player')return NFLP_BY_SLUG[seg[2]]?'nflp-'+seg[2]:'nfl';
@@ -1081,7 +1081,7 @@ function viewNflTeam(t,sub=''){const rank=NFL.slice().sort((a,b)=>b.space-a.spac
   <div class="gauge">${stackBar([['Committed',t.active27,tc],['Dead cap',t.dead27,tc,'hatch'],['Space',s27,tc,'soft']],tot27,NFL_CAP27,'Projected cap $327M')}</div>
   ${t.space27<0?`<p class="note">Committed 2027 money already exceeds the projected cap by ${fm(-t.space27)}.</p>`:''}
   ${t.no27?'':`<h2>Where the ${esc(nk)} could find room</h2>
-  <p style="margin:0 0 10px"><a class="btn nfl" href="/nfl/cap-mechanic#${t.id}">Fix the ${esc(nk)}' cap yourself</a></p>
+  <p style="margin:0 0 10px"><a class="btn nfl" href="${mechUrl(t)}">Fix the ${esc(nk)}' cap yourself</a></p>
   <p class="story" style="margin-top:4px">${L.cut.length?`Releasing their top three cut candidates would free about <b>${fm(c3)}</b> before June 1. `:''}${L.rs.length?`Restructuring ${esc(L.rs[0][0])} could create roughly ${fm(L.rs[0][5])} on its own. `:''}${bigFa?`${esc(bigFa[0])} heads the list of pending free agents${bigFa[2]!=null?` (a ${fm(bigFa[2],1)} cap hit this season)`:''}.`:''}</p>
   `}${capWalk27(t)}${faqList([[`How much cap space do the ${t.name} have in 2027?`,`${yn(t.space27)} projected against a $327M cap, or ${yn(t.eff27)} of effective space once a full roster and draft class are counted (${ord(rank27)} in the NFL).`],
     L.cut[0]&&[`Who could the ${t.name} cut to save cap space in 2027?`,`The biggest savings: ${L.cut.slice(0,3).map(r=>`${esc(r[0])} (${fm(r[4],1)})`).join(', ')}, each before June 1.`],
@@ -1116,7 +1116,7 @@ function viewNflTeam(t,sub=''){const rank=NFL.slice().sort((a,b)=>b.space-a.spac
    <div class="card"><h3>Biggest cap hits</h3><table class="brk">${players.slice(0,5).map(r=>`<tr><td>${PLF(t.id,r[0])}</td><td>${fm(r[1],2)}</td></tr>`).join('')}</table><a class="tmore" href="${base}/roster">Full roster</a></div>
   </div>
   <div class="card" style="margin-top:12px"><h3>Dead cap</h3><p>${fm(t.dead)} in 2026 (${(t.dead/t.adj*100).toFixed(1)}% of the adjusted cap)${dl[0]?`, led by ${esc(dl[0][0])} at ${fm(dl[0][1],2)}`:''}.</p><a class="tmore" href="${base}/dead-cap">Every charge</a></div>
-  <div class="card" style="margin-top:12px"><h3>2027 outlook</h3><p>${t.space27<0?'−'+fm(-t.space27):fm(t.space27)} of projected 2027 cap space, ${t.eff27<0?'−'+fm(-t.eff27):fm(t.eff27)} effective (${ord(rank27)} in the NFL), with ${t.n27} players signed.</p><a class="tmore" href="${base}/2027">Cut candidates, restructures and free agents</a><p style="margin:12px 0 0"><a class="btn nfl" href="/nfl/cap-mechanic#${t.id}">Fix the ${esc(nick(t.name))}' cap yourself</a></p></div>
+  <div class="card" style="margin-top:12px"><h3>2027 outlook</h3><p>${t.space27<0?'−'+fm(-t.space27):fm(t.space27)} of projected 2027 cap space, ${t.eff27<0?'−'+fm(-t.eff27):fm(t.eff27)} effective (${ord(rank27)} in the NFL), with ${t.n27} players signed.</p><a class="tmore" href="${base}/2027">Cut candidates, restructures and free agents</a><p style="margin:12px 0 0"><a class="btn nfl" href="${mechUrl(t)}">Fix the ${esc(nick(t.name))}' cap yourself</a></p></div>
   </section>
 `;}
 
@@ -1503,9 +1503,12 @@ function viewNflFA(){const g=faSeg(),A=DATA.nflFA,R=g?A.filter(r=>g[2].includes(
 const MECH={tid:null,mv:{}};
 const MIN27=.93,VET27=1.3; // rough 2027 minimums: a rookie-scale replacement, and a veteran's base after a restructure
 const mechId=p=>(p.url||'').split('/').pop();
-function mechParse(){const [tid,...ms]=decodeURIComponent(location.hash.slice(1)).split('-');const T=(tid||'').toUpperCase();MECH.tid=nflById[T]?T:null;MECH.mv={};
+/* Each team has its own address, /nfl/cap-mechanic/<team>, with the moves after the #. Older links (/nfl/cap-mechanic#CHI-c123) still work and are rewritten to the new address. */
+const mechUrl=t=>'/nfl/cap-mechanic/'+slug(t.name);
+function mechParse(){const seg=location.pathname.toLowerCase().replace(/\.html$/,'').split('/').filter(Boolean)[2],pt=NFL.find(t=>slug(t.name)===seg||t.id.toLowerCase()===seg),ms=decodeURIComponent(location.hash.slice(1)).split('-').filter(Boolean),old=nflById[(ms[0]||'').toUpperCase()];if(old)ms.shift();
+  const t=pt||old;MECH.tid=t?t.id:null;MECH.mv={};
   for(const x of ms){const m=x.match(/^([cptrsa])(\d+)(?:x(\d+))?$/);if(m)MECH.mv[m[2]]='sat'.includes(m[1])?[m[1],Math.min(100,(+m[3]||0)/10)]:[m[1]]}}
-const mechHash=()=>'#'+[MECH.tid,...Object.entries(MECH.mv).map(([id,[k,v]])=>k+id+(v?'x'+Math.round(v*10):''))].join('-');
+const mechHash=()=>{const m=Object.entries(MECH.mv).map(([id,[k,v]])=>k+id+(v?'x'+Math.round(v*10):''));return m.length?'#'+m.join('-'):''};
 function mechOpts(p){const y=p.yrs.find(y=>y[0]===2027);if(!y||y[2]==null||!y[6]||/^2027/.test(p.fa||''))return null;
   const n=Math.min(5,p.yrs.filter(z=>z[0]>=2027&&z[6]).length),conv=Math.max(0,y[2]-VET27);
   return {y,c:{s:y[8][0],d:y[7][0],l:0},p:{s:y[8][1],d:y[7][1],l:Math.max(0,y[7][0]-y[7][1])},t:{s:y[8][2],d:y[7][2],l:0},r:n>=2&&conv>=1?{s:conv*(1-1/n),d:0,l:conv*(1-1/n)}:null}}
@@ -1519,12 +1522,12 @@ function mechCalc(){const t=nflById[MECH.tid],PL=Object.values(NFLPD[MECH.tid]||
 const MVN={c:'Cut',p:'Cut after June 1',t:'Trade',r:'Restructure',s:'Re-sign',a:'Sign'};
 const sg=(v,d=1)=>(v<0?'−':'+')+fm(Math.abs(v),d);
 function mechText(){const c=mechCalc();return `My ${nick(c.t.name)} 2027 cap plan: ${c.eff<0?'−':''}${fm(Math.abs(c.eff))} in effective space (started at ${c.t.eff27<0?'−':''}${fm(Math.abs(c.t.eff27))})\n`+c.log.map(([p,k,v])=>`- ${MVN[k]} ${p.n}: ${sg(v)}`).join('\n')}
-function viewMech(){mechParse();const t=MECH.tid&&nflById[MECH.tid],R=NFL.slice().sort((a,b)=>a.eff27-b.eff27),yn=v=>v<0?'−'+fm(-v):fm(v);
+function viewMech(){mechParse();if(MECH.tid){const u=mechUrl(nflById[MECH.tid]);if(location.pathname!==u)history.replaceState(null,'',u+mechHash())}const t=MECH.tid&&nflById[MECH.tid],R=NFL.slice().sort((a,b)=>a.eff27-b.eff27),yn=v=>v<0?'−'+fm(-v):fm(v);
   const top=`<div class="crumb"><a href="/">Home</a> / <a href="/nfl">NFL</a> / ${t?`<a href="/nfl/cap-mechanic">Be a Cap Mechanic</a> / ${esc(nick(t.name))}`:'Be a Cap Mechanic'}</div>`;
   if(t)return top+`<h1>Fix the ${esc(nick(t.name))}' 2027 cap</h1><p class="story">${t.eff27<0?`The ${esc(nick(t.name))} project to be <b>${fm(-t.eff27)}</b> short once a full roster is counted. Get them to zero or better.`:`The ${esc(nick(t.name))} project to have <b>${fm(t.eff27)}</b> to spend. Clear more, or use it to keep their own free agents.`} Tap a move to make it, tap again to undo it.</p><div id="mech"><p class="note">Loading contracts…</p></div>`;
   return top+`<h1>Be a Cap Mechanic</h1><p class="story">Pick a team and fix its 2027 salary cap. Cut, trade, restructure and re-sign players, watch the cap space change, then share your plan. <b>${R.filter(t=>t.eff27<0).length} teams</b> start in the red.</p>
   <h2>Pick your team</h2><p class="note">Sorted from the toughest job to the easiest. The number is projected 2027 ${TM('eff_space','effective space')}.</p>
-  <div class="mteam">${R.map(t=>`<a href="/nfl/cap-mechanic#${t.id}"><span>${esc(t.name)}</span><span class="${cls(t.eff27)}">${yn(t.eff27)}</span></a>`).join('')}</div>
+  <div class="mteam">${R.map(t=>`<a href="${mechUrl(t)}"><span>${esc(t.name)}</span><span class="${cls(t.eff27)}">${yn(t.eff27)}</span></a>`).join('')}</div>
   ${mechNotes()}`}
 const mechNotes=()=>faqList([[`How does the simulator work?`,`Each move uses the player's real contract from Over The Cap. The starting point is the team's projected 2027 effective space, which already counts a full 51-man roster, the draft class and leftover 2026 room.`],
   [`What does each move do?`,`<b>Cut</b> saves the player's cap hit minus the dead cap left behind. <b>Cut after June 1</b> saves more in 2027 but moves dead cap to 2028; a team gets two of those before June, and the savings don't arrive until June 2. <b>Trade</b> assumes a deal before June 1 for draft picks only: his salary leaves, and bonus money already paid stays behind as dead cap. If you'd get a player back, add that player's cap hit. <b>Restructure</b> turns most of his salary into a bonus and spreads it over up to five years.`],
@@ -1545,7 +1548,7 @@ async function mechCard(){const c=mechCalc(),t=c.t,nk=nick(t.name),W=1080,rowsN=
   show.forEach(([p,k,v],i)=>{const y=506+i*70;tx(sg(v),W-80,y,38,'800',v<0?red:grn,'right',220);tx(`${MVN[k]} ${p.n}`,80,y,38,'600',ink,'left',W-400)});
   if(L.length>show.length)tx(`and ${L.length-show.length} more moves`,80,506+show.length*70,34,'400',dim);
   tx([`${c.log.length} move${c.log.length>1?'s':''}`,c.later>.05?`${fm(c.later)} pushed to later years`:'',`${fm(c.dead)} dead cap`].filter(Boolean).join('  ·  '),80,H-174,32,'600',ink);
-  g.fillStyle='#0f172a';g.fillRect(0,H-130,W,130);tx('Think you can do better?',80,H-53,36,'800','#ffffff','left',430);tx('capmechanics.com/nfl/cap-mechanic',W-80,H-53,30,'600','#ffffff','right',500);
+  g.fillStyle='#0f172a';g.fillRect(0,H-130,W,130);tx('Think you can do better?',80,H-53,36,'800','#ffffff','left',430);tx('capmechanics.com'+mechUrl(t),W-80,H-53,30,'600','#ffffff','right',500);
   return new Promise(r=>cv.toBlob(r,'image/png'))}
 async function mechShare(btn){const old=btn.textContent;btn.textContent='Making it…';let blob=null;try{blob=await mechCard()}catch(_){}btn.textContent=old;
   const c=mechCalc(),nk=nick(c.t.name),url=location.href,name=slug(nk)+'-2027-cap-plan.png',file=blob&&new File([blob],name,{type:'image/png'}),src=blob?URL.createObjectURL(blob):'';
@@ -1842,7 +1845,7 @@ function route(){if(timer){clearInterval(timer);timer=null}{const ae=document.ac
   else if(view==='nbatrades'){app.innerHTML=viewNbaTrades()}
   else if(view==='nflmech'){app.innerHTML=viewMech();mountMech()}
   else if(view==='nflfa'){app.innerHTML=viewNflFA();drawFA();const on=$('#app .ttabs a.on');if(on)on.parentElement.scrollLeft=on.offsetLeft-on.parentElement.offsetLeft-40}
-  if(!team&&!player)document.title=({nba:'NBA Salary Cap 2026-27: All 30 Team Payrolls — Cap Mechanics',nfl:"NFL Salary Cap 2026: All 32 Teams' Cap Space — Cap Mechanics",trade:'NBA Trade Machine 2026-27 — Cap Mechanics',deadline:'NBA Trade Deadline Tracker 2027 — Cap Mechanics',nflinc:'NFL Contract Incentives 2026: Who Can Cash In',nfl27:'NFL Cap Space 2027: All 32 Teams Ranked — Cap Mechanics',nbatrades:"NBA Trade Tracker 2026-27: Every Trade's Cap Impact",nflmech:"Be a Cap Mechanic: Fix Your NFL Team's 2027 Cap",nflfa:faTitle(),nflq:(CAPQ[capqKey()]||{}).ti,nflhow:'How the NFL Salary Cap Works, in Plain English',compare:'NBA vs NFL Salary Cap Compared — Cap Mechanics',glossary:'Salary Cap Glossary: NBA & NFL Terms | Cap Mechanics',about:'About Cap Mechanics: Who Runs It and Our Sources'})[view]||'Cap Mechanics — NBA & NFL Salary Cap Explorer';
+  if(!team&&!player)document.title=({nba:'NBA Salary Cap 2026-27: All 30 Team Payrolls — Cap Mechanics',nfl:"NFL Salary Cap 2026: All 32 Teams' Cap Space — Cap Mechanics",trade:'NBA Trade Machine 2026-27 — Cap Mechanics',deadline:'NBA Trade Deadline Tracker 2027 — Cap Mechanics',nflinc:'NFL Contract Incentives 2026: Who Can Cash In',nfl27:'NFL Cap Space 2027: All 32 Teams Ranked — Cap Mechanics',nbatrades:"NBA Trade Tracker 2026-27: Every Trade's Cap Impact",nflmech:MECH.tid?`Fix the ${nick(nflById[MECH.tid].name)}' 2027 Cap: Be a Cap Mechanic`:"Be a Cap Mechanic: Fix Your NFL Team's 2027 Cap",nflfa:faTitle(),nflq:(CAPQ[capqKey()]||{}).ti,nflhow:'How the NFL Salary Cap Works, in Plain English',compare:'NBA vs NFL Salary Cap Compared — Cap Mechanics',glossary:'Salary Cap Glossary: NBA & NFL Terms | Cap Mechanics',about:'About Cap Mechanics: Who Runs It and Our Sources'})[view]||'Cap Mechanics — NBA & NFL Salary Cap Explorer';
   setSp(location.hash.slice(1));
   $$('#app tr[data-team]').forEach(el=>el.onclick=e=>{if(!e.target.closest('a'))go(el.dataset.team)});
   scrollTo(0,0);

@@ -238,7 +238,7 @@ SUBPAGE = {}  # team sub-page path -> (team page path, label)
 def page(path, title, desc, body_html):
     url = SITE + ("/" if path == "/" else path)
     t, d = H.escape(title), H.escape(desc)
-    head = (f"<title>{t}</title>\n<meta name=\"description\" content=\"{d}\">\n"
+    head = ("<meta name=\"robots\" content=\"noindex\">\n" if path in NOINDEX else "") + (f"<title>{t}</title>\n<meta name=\"description\" content=\"{d}\">\n"
             f"<link rel=\"canonical\" href=\"{url}\">\n"
             f"<meta property=\"og:title\" content=\"{t}\">\n<meta property=\"og:description\" content=\"{d}\">\n"
             f"<meta property=\"og:url\" content=\"{url}\">\n<meta property=\"og:type\" content=\"website\">\n"
@@ -329,6 +329,16 @@ pages.append(("/nfl/cap-mechanic", "Be a Cap Mechanic: Fix Your NFL Team's 2027 
               "<h1>Be a Cap Mechanic</h1><p>Pick a team and fix its 2027 salary cap: cut, trade, restructure and re-sign players, then share your plan.</p>"
               + ul(f"{H.escape(t['name'])} — {m(t['eff27'])} effective 2027 cap space" for t in sorted(DATA["nfl"], key=lambda t: t["eff27"])),
               "nfl/cap-mechanic.html"))
+# One address per team, for sharing and analytics. Kept out of search (noindex, no sitemap entry): /nfl/<team>/2027 is the page that should rank.
+NOINDEX = set()
+for _t in DATA["nfl"]:
+    _nk, _e = _t["name"].split()[-1], _t["eff27"]
+    _p = f"/nfl/cap-mechanic/{slug(_t['name'])}"
+    NOINDEX.add(_p)
+    pages.append((_p, f"Fix the {_nk}' 2027 Cap: Be a Cap Mechanic",
+                  clip((f"The {_nk} are projected {m(-_e)} over the 2027 cap. Cut, trade and restructure until they're under, then share your plan." if _e < 0 else
+                        f"The {_nk} are projected to have {m(_e)} in 2027 cap space. Decide how to use it, then share your plan.")),
+                  f"<h1>Fix the {H.escape(_nk)}' 2027 cap</h1>", _p[1:] + ".html"))
 _r27 = sorted(DATA["nfl"], key=lambda t: -t["eff27"])
 _over27 = [t for t in _r27 if t["eff27"] < 0]
 pages.append(("/nfl/how-the-cap-works", "How the NFL Salary Cap Works, in Plain English",
@@ -585,7 +595,7 @@ if FPS:
     _lm = {k: v for k, v in _lm.items() if any(k == p[0] for p in pages)}
     open(_lmf, "w").write(json.dumps(_lm, indent=0, sort_keys=True))
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-      + "".join(f"  <url><loc>{SITE}{'/' if p[0] == '/' else p[0]}</loc><lastmod>{_lm.get(p[0], [None, asof])[1]}</lastmod></url>\n" for p in pages)
+      + "".join(f"  <url><loc>{SITE}{'/' if p[0] == '/' else p[0]}</loc><lastmod>{_lm.get(p[0], [None, asof])[1]}</lastmod></url>\n" for p in pages if p[0] not in NOINDEX)
       + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n# Plain-text site summary for AI tools: {SITE}/llms.txt\n")
 
