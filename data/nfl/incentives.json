@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-23",
+ "asof": "2026-12-26",
  "season": 2026,
  "week": "Week 16",
  "source": {
@@ -60,20 +60,20 @@
    "req": "6 interceptions",
    "cur": 5,
    "thr": 6,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "No interception on Dec 19 vs Chicago"
+   "note": "No interception at Denver on Dec 25"
   },
   {
    "tid": "IND",
    "n": "Jonathan Taylor",
    "amt": 0.375,
    "req": "1,500 scrimmage yards",
-   "cur": 1366,
+   "cur": 1431,
    "thr": 1500,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "46 scrimmage yards at Tennessee on Dec 20"
+   "note": "65 scrimmage yards vs Cincinnati on Dec 26"
   },
   {
    "tid": "BAL",
@@ -126,9 +126,9 @@
    "req": "5 interceptions",
    "cur": 4,
    "thr": 5,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "No interception vs Atlanta on Dec 20"
+   "note": "No interception at Minnesota on Dec 26"
   },
   {
    "tid": "DEN",
@@ -137,9 +137,9 @@
    "req": "3 interceptions",
    "cur": 2,
    "thr": 3,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "No interception at Las Vegas on Dec 20"
+   "note": "No interception vs Buffalo on Dec 25"
   },
   {
    "tid": "NYJ",
@@ -181,9 +181,9 @@
    "req": "6 total touchdowns",
    "cur": 5,
    "thr": 6,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "Scored vs Detroit on Dec 20, one more to go"
+   "note": "No touchdown vs Washington on Dec 26"
   },
   {
    "tid": "NE",
@@ -222,38 +222,12 @@
    "tid": "GB",
    "n": "Christian Watson",
    "amt": 0.4,
-   "req": "1,200 receiving yards",
-   "cur": 1188,
-   "thr": 1200,
-   "game": "Week 16",
-   "status": "open",
-   "note": "",
-   "src": "Spotrac",
-   "esc": true
-  },
-  {
-   "tid": "GB",
-   "n": "Christian Watson",
-   "amt": 0.4,
    "req": "12 receiving touchdowns",
    "cur": 11,
    "thr": 12,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "",
-   "src": "Spotrac",
-   "esc": true
-  },
-  {
-   "tid": "GB",
-   "n": "Christian Watson",
-   "amt": 0.35,
-   "req": "75 receptions",
-   "cur": 72,
-   "thr": 75,
-   "game": "Week 16",
-   "status": "open",
-   "note": "",
+   "note": "No touchdown at Chicago on Dec 25",
    "src": "Spotrac",
    "esc": true
   },
@@ -325,9 +299,9 @@
    "req": "10 sacks",
    "cur": 8,
    "thr": 10,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "",
+   "note": "No sack vs Houston on Dec 24",
    "src": "Spotrac",
    "esc": true
   },
@@ -350,9 +324,9 @@
    "req": "12 sacks",
    "cur": 10,
    "thr": 12,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "",
+   "note": "No sack vs Washington on Dec 26",
    "src": "Spotrac"
   },
   {
@@ -387,9 +361,9 @@
    "req": "500 receiving yards",
    "cur": 428,
    "thr": 500,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "",
+   "note": "No catches at Minnesota on Dec 26",
    "src": "Spotrac"
   },
   {
@@ -397,11 +371,11 @@
    "n": "Stefon Diggs",
    "amt": 0.25,
    "req": "65 receptions",
-   "cur": 59,
+   "cur": 60,
    "thr": 65,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "",
+   "note": "1 catch at Minnesota on Dec 26",
    "src": "Spotrac"
   },
   {
@@ -409,11 +383,11 @@
    "n": "Stefon Diggs",
    "amt": 0.25,
    "req": "750 receiving yards",
-   "cur": 649,
+   "cur": 656,
    "thr": 750,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "",
+   "note": "7 yards at Minnesota on Dec 26",
    "src": "Spotrac"
   },
   {
@@ -423,36 +397,10 @@
    "req": "4 sacks",
    "cur": 3,
    "thr": 4,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "",
+   "note": "No sack at Minnesota on Dec 26",
    "src": "Spotrac"
-  },
-  {
-   "tid": "BUF",
-   "n": "Khalil Shakir",
-   "amt": 0.15,
-   "req": "900 receiving yards",
-   "cur": 860,
-   "thr": 900,
-   "game": "Week 16",
-   "status": "open",
-   "note": "",
-   "src": "Spotrac",
-   "esc": true
-  },
-  {
-   "tid": "BUF",
-   "n": "Khalil Shakir",
-   "amt": 0.15,
-   "req": "5 receiving touchdowns",
-   "cur": 4,
-   "thr": 5,
-   "game": "Week 16",
-   "status": "open",
-   "note": "",
-   "src": "Spotrac",
-   "esc": true
   },
   {
    "tid": "JAX",
@@ -484,11 +432,11 @@
    "n": "T.J. Hockenson",
    "amt": 0.15,
    "req": "70 receptions",
-   "cur": 61,
+   "cur": 67,
    "thr": 70,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "",
+   "note": "6 catches vs Washington on Dec 26",
    "src": "Spotrac"
   },
   {
@@ -496,11 +444,11 @@
    "n": "T.J. Hockenson",
    "amt": 0.15,
    "req": "725 receiving yards",
-   "cur": 604,
+   "cur": 658,
    "thr": 725,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "",
+   "note": "54 yards vs Washington on Dec 26",
    "src": "Spotrac"
   },
   {
@@ -510,13 +458,41 @@
    "req": "8 receiving touchdowns",
    "cur": 6,
    "thr": 8,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "",
+   "note": "No touchdown at Minnesota on Dec 26",
    "src": "Spotrac"
   }
  ],
  "earned": [
+  {
+   "tid": "GB",
+   "n": "Christian Watson",
+   "amt": 0.4,
+   "req": "1,200 receiving yards: 57 at Chicago on Dec 25 took him to 1,245",
+   "esc": true
+  },
+  {
+   "tid": "GB",
+   "n": "Christian Watson",
+   "amt": 0.35,
+   "req": "75 receptions: 4 catches at Chicago on Dec 25 took him to 76",
+   "esc": true
+  },
+  {
+   "tid": "BUF",
+   "n": "Khalil Shakir",
+   "amt": 0.15,
+   "req": "900 receiving yards: 103 at Denver on Dec 25 took him to 963",
+   "esc": true
+  },
+  {
+   "tid": "BUF",
+   "n": "Khalil Shakir",
+   "amt": 0.15,
+   "req": "5 receiving touchdowns: he scored his fifth at Denver on Dec 25",
+   "esc": true
+  },
   {
    "tid": "ARI",
    "n": "Tyler Allgeier",

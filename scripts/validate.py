@@ -96,6 +96,15 @@ if _dl:
         _n += 1
     print(f"consistency: {_n} teams compared across pages")
 
+_ROOT27 = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Stale 2027 team totals: our own players' 2027 cap hits can't add up to more than the team's 2027 active cap
+_lg = json.load(open(os.path.join(_ROOT27, "data", "nfl", "_league.json")))
+for _t, _L in _lg.items():
+    _pf = os.path.join(_ROOT27, "data", "nfl", "players", _t + ".json")
+    if not os.path.exists(_pf): continue
+    _s = sum(y[6] or 0 for p in json.load(open(_pf)).values() for y in p.get("yrs") or [] if y[0] == 2027 and y[2] is not None)
+    if _s > _L["active27"] + 0.5:
+        print(f"WARN stale 2027 total: {_t} players add up to ${_s:.1f}M in 2027 but active27 is ${_L['active27']:.1f}M; re-read the 2027 table for this team")
 # NFL player contract files: cash can't be negative, and contract amounts must be sane
 import glob as _glob, os as _os
 for _f in sorted(_glob.glob(_os.path.join(_os.path.dirname(__file__), "..", "data", "nfl", "players", "*.json"))):

@@ -31,7 +31,10 @@ for id, name, conf, div in NFL_META:
 fp = os.path.join(root, "data", "nfl", "_future.json")
 fut = json.load(open(fp))["teams"] if os.path.exists(fp) else {}
 for t in nfl:
-    if t["id"] in fut: t["fut"] = fut[t["id"]]
+    if t["id"] in fut:
+        t["fut"] = fut[t["id"]]
+        # the league table is read every day and team pages aren't, so the 2027 total always comes from the league table
+        if "2027" in t["fut"]: t["fut"]["2027"] = [round(t["active27"] + t["dead27"], 3), t["n27"]]
 cfp = os.path.join(root, "data", "nfl", "_cash.json")
 cash = json.load(open(cfp))["teams"] if os.path.exists(cfp) else {}
 for t in nfl:

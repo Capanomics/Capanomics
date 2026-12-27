@@ -9,7 +9,7 @@ Fresh clone of `Capanomics/Capanomics`, latest `main`. Read this file and `data/
 Open `https://www.espn.com/nfl/scoreboard` in a new tab, then run in-page JavaScript (short calls, under 45 seconds, no polling):
 - Games: `https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=<N>`
 - Box score: `https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=<gameId>`; stats are in `boxscore.players[].statistics[]` (names `rushing`, `receiving`, `passing`, `defensive`, `interceptions`, with `labels` and `athletes[].stats`).
-Pull only teams with an open item, and only finals. ESPN spells some names differently (D.J. Wonnum is "DJ Wonnum"): if a player isn't found, match by last name before deciding he didn't play. Scrimmage yards = rushing + receiving. Total TDs = rushing + receiving + return.
+Pull only teams with an open item, and only finals. **Skip any item whose `game` is already later than this week:** that game was counted in an earlier update, and adding it again would double it. ESPN spells some names differently (D.J. Wonnum is "DJ Wonnum"): if a player isn't found, match by last name before deciding he didn't play. Scrimmage yards = rushing + receiving. Total TDs = rushing + receiving + return.
 
 If Chrome can't be reached, or a site asks for a sign-in, a permission nobody answers, or a human check: stop, change nothing, and report it. Never guess a stat.
 
@@ -23,7 +23,7 @@ Read `https://www.spotrac.com/nfl/contracts/incentives/_/year/2026` as page text
 - Also check `https://overthecap.com/2026-incentives-watch-week-<N>` if it's linked from OTC's recent posts. Where the two sources disagree on an amount, keep OTC's and note it.
 
 ## 4. Update the file
-- **Earned:** remove from `items`, add to the front of `earned` as `{tid, n, amt, req}`, with `req` like "50 receptions: 4 catches vs Buffalo on Dec 27 took him to 53". If it was an escalator, don't put it in `earned`; just remove it and mention it in the report.
+- **Earned:** remove from `items`, add to the front of `earned` as `{tid, n, amt, req}`, with `req` like "50 receptions: 4 catches vs Buffalo on Dec 27 took him to 53". If it was an escalator, add it to `earned` with `"esc": true`. The page labels it a future raise and leaves it out of the bonus totals.
 - **Still open:** update `cur` and `note` (one short line on the last game), and set `game` to `Week <N+1>`.
 - **Can't happen anymore** (out for the season, eliminated from a playoff condition): remove, and list it in the report. Playoff conditions need a news source saying the team clinched or was eliminated.
 - Set `week`, `asof`, and the source dates.
