@@ -178,7 +178,7 @@ _app_js = app[_ms + len("<script>\n"):_me - len("</script>")].replace("const DAT
 _data_js = "window.CM_DATA=" + data_txt + ";\n"
 _h = lambda t: hashlib.sha256(t.encode()).hexdigest()[:10]
 ASSETS = {f"assets/data.{_h(_data_js)}.js": _data_js, f"assets/app.{_h(_app_js)}.js": _app_js}
-app = app[:_ms] + "".join(f'<script src="/{a}"></script>' for a in ASSETS) + app[_me:]
+app = app[:_ms] + "".join(f'<script src="/{a}" onerror="cmFix(this)"></script>' for a in ASSETS) + app[_me:]
 DEFAULT_TITLE = "Cap Mechanics — NBA &amp; NFL Salary Cap Explorer"
 assert f"<title>{DEFAULT_TITLE}</title>" in app
 
@@ -505,6 +505,13 @@ for _f in os.listdir(os.path.join(ROOT, "src", "static")):
 _adir = os.path.join(PUB, "assets")
 if os.path.isdir(_adir):
     shutil.rmtree(_adir)
+# Keep the files the live site uses right now, so a page opened just before an update can still load its scripts.
+try:
+    _git = lambda *a: subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True, check=True).stdout
+    for _rel in set(re.findall(r'src="/(assets/[^"]+)"', _git("show", "HEAD:public/index.html"))):
+        write(_rel, _git("show", "HEAD:public/" + _rel))
+except Exception as _e:
+    print("note: previous assets not kept:", _e)
 for _rel, _txt in ASSETS.items():
     write(_rel, _txt)
 # Structured data per page type.

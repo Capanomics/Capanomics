@@ -31,7 +31,10 @@
 <meta name="apple-mobile-web-app-title" content="Cap Mechanics">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#16213e">
-<script>try{var th=localStorage.getItem('cm-theme');if(th)document.documentElement.dataset.theme=th}catch(e){}</script>
+<script>try{var th=localStorage.getItem('cm-theme');if(th)document.documentElement.dataset.theme=th}catch(e){}
+/* If a site script fails to load (a visit in the seconds after an update can save a "not found" for it), fetch a fresh copy past the browser's cache and reload. Tries 3 times. */
+function cmFix(s){var k='cm-fix',n=0;try{n=+sessionStorage.getItem(k)||0;if(n>=3)return;sessionStorage.setItem(k,n+1)}catch(e){return}
+if(window.cmFixing)return;window.cmFixing=1;setTimeout(function(){Promise.all([].map.call(document.querySelectorAll('script[src^="/assets/"]'),function(x){return fetch(x.src,{cache:'reload'})})).then(function(){location.reload()},function(){})},n?4000:400)}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S9N0JPRNW7"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-S9N0JPRNW7');</script>
 <style>
@@ -540,6 +543,6 @@ nav.tabs .ddp a:hover{color:var(--accent)}
 <div class="tip" id="tip"></div>
 <footer><div class="wrap" id="foot"></div></footer>
 
-<script src="/assets/data.3e1663091e.js"></script><script src="/assets/app.427eadcec0.js"></script>
+<script src="/assets/data.3e1663091e.js" onerror="cmFix(this)"></script><script src="/assets/app.6310df3fe8.js" onerror="cmFix(this)"></script>
 </body>
 </html>

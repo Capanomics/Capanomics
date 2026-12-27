@@ -11,7 +11,8 @@ def _head(path):
 try:
     # Published data lives in public/assets/data.<hash>.js (older builds inlined it in public/index.html).
     _files = subprocess.run(["git", "-C", root, "ls-tree", "--name-only", "HEAD", "public/assets/"], capture_output=True, text=True).stdout.split()
-    _df = [f for f in _files if f.startswith("public/assets/data.")]
+    _ix = _head("public/index.html")  # the previous build's files are kept too, so take the one the home page uses
+    _df = [f for f in _files if f.startswith("public/assets/data.") and f[len("public"):] in _ix]
     if _df:
         old = json.loads(_head(_df[0]).split("window.CM_DATA=", 1)[1].rsplit(";", 1)[0])
     else:

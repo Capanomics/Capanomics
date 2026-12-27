@@ -18,7 +18,10 @@
 <meta name="apple-mobile-web-app-title" content="Cap Mechanics">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#16213e">
-<script>try{var th=localStorage.getItem('cm-theme');if(th)document.documentElement.dataset.theme=th}catch(e){}</script>
+<script>try{var th=localStorage.getItem('cm-theme');if(th)document.documentElement.dataset.theme=th}catch(e){}
+/* If a site script fails to load (a visit in the seconds after an update can save a "not found" for it), fetch a fresh copy past the browser's cache and reload. Tries 3 times. */
+function cmFix(s){var k='cm-fix',n=0;try{n=+sessionStorage.getItem(k)||0;if(n>=3)return;sessionStorage.setItem(k,n+1)}catch(e){return}
+if(window.cmFixing)return;window.cmFixing=1;setTimeout(function(){Promise.all([].map.call(document.querySelectorAll('script[src^="/assets/"]'),function(x){return fetch(x.src,{cache:'reload'})})).then(function(){location.reload()},function(){})},n?4000:400)}</script>
 <!--ANALYTICS-->
 <style>
 /* Cap Mechanics: "the cap sheet". Ink on paper, Hanken Grotesk, team color only inside a team's own data. */
@@ -1819,7 +1822,7 @@ function route(){if(timer){clearInterval(timer);timer=null}{const ae=document.ac
   ROUTED=true;}
 if(/^#(home|nba|nfl|trade|deadline|compare|glossary|about|(nba|nfl)-[a-z]+)$/i.test(location.hash))history.replaceState(null,'',P(location.hash.slice(1)));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target)return;e.preventDefault();const u=a.getAttribute('href');if(u!==location.pathname)history.pushState(null,'',u);route()});
-addEventListener('popstate',route);route();
+addEventListener('popstate',route);route();try{sessionStorage.removeItem('cm-fix')}catch(e){}
 </script>
 </body>
 </html>
