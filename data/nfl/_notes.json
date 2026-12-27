@@ -1750,5 +1750,477 @@
   "p": "Awuzie signed a three-year, $36.0M contract with Tennessee in 2024. A year later he was in Baltimore on a minimum deal, and the Ravens brought him back for {tv} in 2026. || He counts {hit26}, and it's off the books after the season. || He's made {car} and turns 32 in May.",
   "d": "2026-12-26",
   "tid": "BAL"
+ },
+ "6911": {
+  "n": "Calvin Ridley",
+  "tv": 35.25,
+  "h": "{save27} on the line in Tennessee",
+  "p": "Ridley signed for four years and $92.0M in 2024. The Titans reworked it this year into two years and {tv}, which lowered his 2026 cap hit to {hit26} but left a big number for next season. || He counts {hit27} in 2027. Cutting him would save {save27} and leave {dead27} in dead cap, one of the bigger savings any team can get from one player. || He'll be 32 when next season starts. A lower salary is another way this could end.",
+  "d": "2026-12-26",
+  "tid": "TEN"
+ },
+ "1585": {
+  "n": "Cameron Heyward",
+  "tv": 18.0,
+  "h": "Sixteen seasons in, and a {hit27} cap hit",
+  "p": "Heyward has been a Steeler since they drafted him 31st overall in 2011. They gave him another extension this year, for one season and {tv}. || He counts {hit26} now and {hit27} in 2027. If he retires or they move on, Pittsburgh saves {save27} and has {dead27} in dead cap. || He'll be 38 next season, so whether he wants to keep playing comes first.",
+  "d": "2026-12-26",
+  "tid": "PIT"
+ },
+ "4791": {
+  "n": "Joe Thuney",
+  "tv": 35.0,
+  "h": "A {hit27} year at 34",
+  "p": "The Bears traded for Thuney in 2025 and gave him a two-year, {tv} extension, nearly all of it guaranteed. || He counts {hit26} this season and {hit27} in 2027. Releasing him would save {save27}, with {dead27} left in dead cap. || He'll be 34 when next season starts. Chicago could also extend him again to bring that number down.",
+  "d": "2026-12-26",
+  "tid": "CHI"
+ },
+ "7817": {
+  "n": "Montez Sweat",
+  "tv": 98.0,
+  "h": "Chicago can save {save27}",
+  "p": "The Bears traded for Sweat in 2023 and signed him for four years and {tv} right away. The last year of that deal is 2027, at {hit27}. || Most of his bonus has already counted, so cutting him would leave only {dead27} in dead cap and save {save27}. || He'll be 31 next season. That's the kind of contract where teams either extend a player or ask him to take less.",
+  "d": "2026-12-26",
+  "tid": "CHI"
+ },
+ "7354": {
+  "n": "Charvarius Ward",
+  "tv": 54.0,
+  "h": "The last year in Indianapolis",
+  "p": "Ward went undrafted in 2018 and has made {car} since. The Colts signed him for three years and {tv} in 2025. || His cap hit goes from {hit26} this season to {hit27} in 2027. Cutting him would save {save27} with {dead27} in dead cap. || He'll be 31 next season.",
+  "d": "2026-12-26",
+  "tid": "IND"
+ },
+ "5622": {
+  "n": "Budda Baker",
+  "tv": 54,
+  "h": "{hit27}, with only {dead27} left in bonuses",
+  "p": "Baker has spent his whole career in Arizona, which took him 36th overall in 2017. His latest extension was for three years and {tv}. || He counts {hit27} in 2027, the last year. There's only {dead27} left in dead cap, so moving on would save {save27}. || He'll be 31 next season. An extension could lower the number and keep him there.",
+  "d": "2026-12-26",
+  "tid": "ARI"
+ },
+ "5655": {
+  "n": "Cooper Kupp",
+  "tv": 45.0,
+  "h": "One year left in Seattle",
+  "p": "The Rams released Kupp in 2025, and he signed with the Seahawks for three years and {tv}. || He counts {hit27} in 2027, the last year of the deal. Cutting him would save {save27} and leave {dead27} in dead cap. || He'll be 34 when next season starts. He's made {car} since the Rams drafted him in the third round in 2017.",
+  "d": "2026-12-26",
+  "tid": "SEA"
+ },
+ "9957": {
+  "n": "Alaric Jackson",
+  "tv": 57.75,
+  "h": "From undrafted to {hit27}",
+  "p": "Jackson went undrafted in 2021. Four years later the Rams gave him three years and {tv} to play left tackle. || He counts {hit27} in 2027. Moving on would save {save27}, but good left tackles are hard to replace, and he'll only be 29. || An extension would help the Rams most, since it could spread out that last cap hit.",
+  "d": "2026-12-26",
+  "tid": "LAR"
+ },
+ "6948": {
+  "n": "Carlton Davis",
+  "tv": 54.0,
+  "h": "A {save27} decision for New England",
+  "p": "The Patriots signed Davis for three years and {tv} in 2025, with {fg} fully guaranteed. || That guaranteed money is mostly paid by the end of this season. In 2027 he counts {hit27}, and cutting him would save {save27} with {dead27} in dead cap. || New England already has room under the 2027 cap, so it doesn't have to do this for the money. He'll be 30 when the season starts.",
+  "d": "2026-12-26",
+  "tid": "NE"
+ },
+ "3985": {
+  "n": "Grady Jarrett",
+  "tv": 43.5,
+  "h": "Chicago can get out for {dead27}",
+  "p": "Jarrett spent ten seasons in Atlanta before the Bears signed him for three years and {tv} in 2025. || He counts {hit27} in 2027, the last year. Releasing him would save {save27} and leave {dead27} in dead cap. || He'll be 34 next season, and he's made {car} in his career.",
+  "d": "2026-12-26",
+  "tid": "CHI"
+ },
+ "6900": {
+  "n": "Kolton Miller",
+  "tv": 66.0,
+  "h": "A Raider since 2018",
+  "p": "Las Vegas drafted Miller 15th overall in 2018 and has extended him twice, most recently for three years and {tv}. || He counts {hit27} in 2027. Cutting him before June 1 would save {save27} with {dead27} in dead cap. || He'll be 31 next season, and the Raiders have plenty of cap space. They'd only move on if they had a better option at left tackle.",
+  "d": "2026-12-26",
+  "tid": "LV"
+ },
+ "6894": {
+  "n": "Mike McGlinchey",
+  "tv": 87.5,
+  "h": "Two ways to look at {hit27}",
+  "p": "McGlinchey signed with Denver for five years and {tv} in 2023. He counts {hit27} in 2027, the last real year. || Cutting him early would save {save27} and leave {dead27} in dead cap. Waiting until after June 1 would save {js27}. || He'll be 32 next season. The Broncos also have to pay their left tackle, Garett Bolles, who counts even more.",
+  "d": "2026-12-26",
+  "tid": "DEN"
+ },
+ "5604": {
+  "n": "Garett Bolles",
+  "tv": 82.0,
+  "h": "A cut would wait until June",
+  "p": "Bolles has played his whole career in Denver, which took him 20th overall in 2017. He signed a four-year, {tv} extension in 2024. || His cap hit goes from {hit26} to {hit27} in 2027. Cutting him before June 1 would leave {dead27} in dead cap, but doing it after June 1 would save {js27}. || He'll be 35 next season. A restructure would lower the number too, but it would add to the bill later.",
+  "d": "2026-12-26",
+  "tid": "DEN"
+ },
+ "5650": {
+  "n": "Taylor Moton",
+  "tv": 44.0,
+  "h": "{hit27} is a lot at 33",
+  "p": "Moton has been a Panther since 2017 and signed a two-year, {tv} extension in 2025. He landed on injured reserve this season. || His cap hit jumps from {hit26} to {hit27} in 2027. Cutting him before June 1 would save {save27} but leave {dead27} in dead cap. After June 1 the savings go up to {js27}. || He'll be 33 next season, and he's made {car}.",
+  "d": "2026-12-26",
+  "tid": "CAR"
+ },
+ "8842": {
+  "n": "Alex Highsmith",
+  "tv": 68.0,
+  "h": "The last year of a good deal",
+  "p": "Pittsburgh drafted Highsmith in the third round in 2020 and extended him for four years and {tv} in 2023. || He counts {hit27} in 2027, the last year. Cutting him would save {save27} and leave {dead27} in dead cap. || He'll be 30 next season. Teams often use the last year of a deal like this to work out an extension or a trade.",
+  "d": "2026-12-26",
+  "tid": "PIT"
+ },
+ "2973": {
+  "n": "Demarcus Lawrence",
+  "tv": 32.5,
+  "h": "Only {dead27} left on the books",
+  "p": "Lawrence left Dallas after eleven seasons and signed with Seattle for three years and {tv} in 2025. || He counts {hit27} in 2027. There's only {dead27} in dead cap left, so the Seahawks could move on and save {save27}. || He'll be 35 next season and has made {car}. If he's still playing well, {hit27} isn't a lot for a pass rusher.",
+  "d": "2026-12-26",
+  "tid": "SEA"
+ },
+ "8779": {
+  "n": "Robert Hunt",
+  "tv": 100.0,
+  "h": "A $100M guard with two years left",
+  "p": "Carolina made Hunt one of the biggest free-agent signings of 2024, at five years and {tv}. || He counts {hit27} in 2027. Cutting him before June 1 would save {save27} and leave {dead27} in dead cap. After June 1 it would save {js27}. || He'll be 31 next season. A restructure would clear room too, but it would keep him on the cap longer.",
+  "d": "2026-12-26",
+  "tid": "CAR"
+ },
+ "9507": {
+  "n": "Trevon Moehrig",
+  "tv": 51.0,
+  "h": "Three years, and the last one costs {hit27}",
+  "p": "Moehrig left the Raiders for Carolina in 2025 on a three-year, {tv} deal, with {fg} fully guaranteed. || The guaranteed part is mostly done after this season. In 2027 he counts {hit27}, and moving on would save {save27}. || He'll only be 28 next season, so an extension makes as much sense as a cut.",
+  "d": "2026-12-26",
+  "tid": "CAR"
+ },
+ "8790": {
+  "n": "Jaylon Johnson",
+  "tv": 76.0,
+  "h": "A big number in the last year",
+  "p": "The Bears tagged Johnson in 2024 and then signed him for four years and {tv}. The last year is 2027, when he counts {hit27}. || Cutting him would save {save27} with {dead27} in dead cap. || He'll be 28 next season. Chicago has several veterans in the same spot, and it doesn't need to clear all of them.",
+  "d": "2026-12-26",
+  "tid": "CHI"
+ },
+ "8815": {
+  "n": "Jonah Jackson",
+  "tv": 44.5,
+  "h": "From {hit26} to {hit27}",
+  "p": "The Bears traded for Jackson in 2025 and gave him a new three-year, {tv} deal. || His cap hit nearly doubles in 2027, from {hit26} to {hit27}. Cutting him would save {save27} and leave {dead27} in dead cap. || He'll be 30 next season.",
+  "d": "2026-12-26",
+  "tid": "CHI"
+ },
+ "5601": {
+  "n": "Jonathan Allen",
+  "tv": 25.0,
+  "h": "Third team in three years",
+  "p": "Allen spent eight seasons in Washington, one in Minnesota, and signed with the Bengals for two years and {tv} in 2026. || He counts {hit26} this season and {hit27} in 2027. Cincinnati could move on, save {save27} and carry {dead27} in dead cap. || He'll be 32 when next season starts.",
+  "d": "2026-12-26",
+  "tid": "CIN"
+ },
+ "4802": {
+  "n": "Javon Hargrave",
+  "tv": 23.0,
+  "h": "A second year that may not happen",
+  "p": "Hargrave signed with the Packers for two years and {tv} in 2026, his fourth team in five years. He landed on injured reserve this season. || His cap hit goes from {hit26} to {hit27} in 2027. Cutting him would save {save27} with {dead27} in dead cap. || He'll be 34 next season and has made {car}.",
+  "d": "2026-12-26",
+  "tid": "GB"
+ },
+ "8098": {
+  "n": "Patrick Mekari",
+  "tv": 37.5,
+  "h": "The cheap year is over",
+  "p": "Mekari went undrafted in 2019, played six seasons in Baltimore, and signed with Jacksonville for three years and {tv} in 2025. || He counts only {hit26} this season, but {hit27} in 2027. Moving on would save {save27} and leave {dead27} in dead cap. || He'll be 30 next season.",
+  "d": "2026-12-26",
+  "tid": "JAX"
+ },
+ "8809": {
+  "n": "Damien Lewis",
+  "tv": 53.0,
+  "h": "A solid deal in its last year",
+  "p": "Carolina signed Lewis for four years and {tv} in 2024. He counts {hit27} in 2027, about the same as this season. || There's only {dead27} left in dead cap, so cutting him would save {save27}. || He'll be 30 next season. The Panthers are paying a lot on the offensive line, with Robert Hunt and Taylor Moton counting even more.",
+  "d": "2026-12-26",
+  "tid": "CAR"
+ },
+ "9518": {
+  "n": "Dayo Odeyingbo",
+  "tv": 48.0,
+  "h": "Two years in, and a hard choice",
+  "p": "The Bears signed Odeyingbo for three years and {tv} in 2025. He landed on injured reserve this season. || His cap hit goes from {hit26} to {hit27} in 2027. Cutting him would save {save27}, but {dead27} would stay behind in dead cap. || He'll turn 28 in September 2027, so age isn't the issue. It's what he costs.",
+  "d": "2026-12-26",
+  "tid": "CHI"
+ },
+ "9636": {
+  "n": "Deommodore Lenoir",
+  "tv": 89.8,
+  "h": "The bill grows in 2027",
+  "p": "The 49ers drafted Lenoir in the fifth round in 2021 and extended him for five years and {tv} in 2024. || He counts {hit26} this season and {hit27} in 2027. Cutting him before June 1 would save {save27}, but he'll only be 27. || A restructure is the more likely way to bring that number down, since there are three real years left to spread it over.",
+  "d": "2026-12-26",
+  "tid": "SF"
+ },
+ "9540": {
+  "n": "Paulson Adebo",
+  "tv": 54.0,
+  "h": "The guarantees run out",
+  "p": "The Giants signed Adebo for three years and {tv} in 2025, with {fg} fully guaranteed. || Most of that is paid by the end of this season. In 2027 he counts {hit27}, and cutting him would save {save27} with {dead27} in dead cap. || He'll be 28 next season.",
+  "d": "2026-12-26",
+  "tid": "NYG"
+ },
+ "9522": {
+  "n": "Nick Bolton",
+  "tv": 45,
+  "h": "Last year of the deal in Kansas City",
+  "p": "Bolton re-signed with the Chiefs for three years and {tv} in 2025. His cap hit climbs from {hit26} to {hit27} in 2027. || Cutting him would save {save27} and leave {dead27} in dead cap. || He'll be 27 next season, so the Chiefs could also extend him and lower the number. They have to make room for Patrick Mahomes' cap hit too.",
+  "d": "2026-12-26",
+  "tid": "KC"
+ },
+ "5784": {
+  "n": "D.J. Jones",
+  "tv": 39.0,
+  "h": "A second deal in Denver",
+  "p": "Jones signed with the Broncos in 2022 and again in 2025, this time for three years and {tv}. || He counts {hit27} in 2027. Cutting him before June 1 would save {save27}, and doing it after would save {js27}. || He'll be 32 next season. He was a sixth-round pick in 2017 and has made {car}.",
+  "d": "2026-12-26",
+  "tid": "DEN"
+ },
+ "4762": {
+  "n": "Jarran Reed",
+  "tv": 22.0,
+  "h": "Easy to keep, easy to cut",
+  "p": "Seattle drafted Reed in 2016, and he came back in 2023 after stops in Kansas City and Green Bay. His current deal is three years and {tv}. || He counts {hit27} in 2027, and only {dead27} of that would stay if he's cut. The Seahawks would save {save27}. || He'll be 34 when next season starts.",
+  "d": "2026-12-26",
+  "tid": "SEA"
+ },
+ "9539": {
+  "n": "Osa Odighizuwa",
+  "tv": 80.0,
+  "h": "A Cowboys contract the 49ers are paying",
+  "p": "Dallas signed Odighizuwa for four years and {tv} in 2025, and he's now in San Francisco on that deal. || He counts just {hit26} this season, then {hit27} in 2027. Cutting him before June 1 would save {save27} and leave {dead27} in dead cap. After June 1 it would save {js27}. || He'll be 29 next season, so a restructure is just as possible.",
+  "d": "2026-12-26",
+  "tid": "SF"
+ },
+ "7006": {
+  "n": "Taron Johnson",
+  "tv": 30.75,
+  "h": "No dead cap at all",
+  "p": "Buffalo gave Johnson a three-year, {tv} extension in 2024, and he's now with the Raiders on that deal. || He counts {hit27} in 2027. The Bills already paid his bonuses, so Las Vegas could cut him and save the whole {save27}. || He'll be 31 next season. The Raiders have the cap space to keep him at that price if they want him.",
+  "d": "2026-12-26",
+  "tid": "LV"
+ },
+ "7581": {
+  "n": "Poona Ford",
+  "tv": 27.6,
+  "h": "A small bill to move on",
+  "p": "Ford went undrafted in 2018 and signed with the Rams for three years and {tv} in 2025. He landed on injured reserve this season. || He counts {hit27} in 2027. Cutting him would save {save27} and leave only {dead27} in dead cap. || He'll be 31 when next season starts.",
+  "d": "2026-12-26",
+  "tid": "LAR"
+ },
+ "9500": {
+  "n": "Jevon Holland",
+  "tv": 45.3,
+  "h": "The number doubles in 2027",
+  "p": "The Giants signed Holland for three years and {tv} in 2025. He counts {hit26} this season, then {hit27} in 2027. || Cutting him would save {save27}, but {dead27} would stay as dead cap. || He'll be 27 next season, young enough that an extension or a restructure could solve it too.",
+  "d": "2026-12-26",
+  "tid": "NYG"
+ },
+ "10085": {
+  "n": "Boye Mafe",
+  "tv": 60.0,
+  "h": "Year two of a big swing",
+  "p": "The Bengals gave Mafe three years and {tv} in 2026 after four seasons in Seattle. His first contract was worth {first}. || He counts {hit27} in 2027. Cutting him before June 1 would save {save27} and leave {dead27} in dead cap, so moving on after one year would be expensive. || He'll be 28 next season.",
+  "d": "2026-12-26",
+  "tid": "CIN"
+ },
+ "10117": {
+  "n": "Abraham Lucas",
+  "tv": 46.0,
+  "h": "Seattle's right tackle gets pricier",
+  "p": "The Seahawks drafted Lucas in the third round in 2022 and extended him for three years and {tv} in 2025. || His cap hit goes from {hit26} to {hit27} in 2027. Cutting him would save {save27} with {dead27} in dead cap. || He'll be 28 next season, which is young for a tackle on a second contract.",
+  "d": "2026-12-26",
+  "tid": "SEA"
+ },
+ "9515": {
+  "n": "Samuel Cosmi",
+  "tv": 74.0,
+  "h": "Two years left in Washington",
+  "p": "The Commanders drafted Cosmi 51st overall in 2021 and gave him a four-year, {tv} extension in 2024. || He counts {hit27} in 2027. Releasing him before June 1 would save {save27} and leave {dead27} in dead cap. || He'll be 28 next season. If Washington wants room without losing him, a restructure would do it.",
+  "d": "2026-12-26",
+  "tid": "WAS"
+ },
+ "6954": {
+  "n": "B.J. Hill",
+  "tv": 33.0,
+  "h": "A veteran the Bengals keep bringing back",
+  "p": "Cincinnati traded for Hill in 2021 and has signed him twice since, most recently for three years and {tv}. || He counts {hit27} in 2027. Cutting him would save {save27} with {dead27} in dead cap. || He'll be 32 next season.",
+  "d": "2026-12-26",
+  "tid": "CIN"
+ },
+ "7120": {
+  "n": "Zaire Franklin",
+  "tv": 18.01,
+  "h": "A new team and a new deal",
+  "p": "Franklin was a seventh-round pick who became a starter in Indianapolis. He's now in Green Bay on a reworked two-year deal worth {tv}. || He counts {hit27} in 2027, but only {dead27} of that would stay if he's cut. The Packers would save {save27}. || He'll be 31 next season.",
+  "d": "2026-12-26",
+  "tid": "GB"
+ },
+ "6927": {
+  "n": "Mike Gesicki",
+  "tv": 25.5,
+  "h": "A tight end with one year left",
+  "p": "Gesicki signed with the Bengals for one year in 2024, then came back for three years and {tv}. || He counts {hit27} in 2027. Cutting him would save {save27} and leave {dead27} in dead cap. || He'll be 31 when next season starts.",
+  "d": "2026-12-26",
+  "tid": "CIN"
+ },
+ "8427": {
+  "n": "T.J. Edwards",
+  "tv": 20.0,
+  "h": "The cap hit almost doubles",
+  "p": "Edwards went undrafted in 2019. Chicago signed him in 2023 and extended him for two years and {tv} in 2025. || He counts {hit26} this season and {hit27} in 2027. Moving on would save {save27} with {dead27} in dead cap. || He'll be 31 next season.",
+  "d": "2026-12-26",
+  "tid": "CHI"
+ },
+ "9536": {
+  "n": "Alim McNeill",
+  "tv": 97.0,
+  "h": "A lot of dead cap in the way",
+  "p": "The Lions drafted McNeill in the third round in 2021 and extended him for four years and {tv} in 2024. || He counts {hit27} in 2027. Cutting him before June 1 would leave {dead27} in dead cap and save only {save27}. After June 1 it would save {js27}. || He'll be 27 next season, so a restructure makes more sense if Detroit just needs room.",
+  "d": "2026-12-26",
+  "tid": "DET"
+ },
+ "9610": {
+  "n": "Jamien Sherwood",
+  "tv": 45.0,
+  "h": "From fifth-round pick to {tv}",
+  "p": "Sherwood broke out in 2024, and the Jets signed him for three years and {tv} the next spring. || He counts {hit27} in 2027, up from {hit26}. Cutting him before June 1 would save {save27} and leave {dead27} in dead cap. || He'll be 27 next season. The Jets have plenty of cap space, so this wouldn't be about money.",
+  "d": "2026-12-26",
+  "tid": "NYJ"
+ },
+ "9712": {
+  "n": "Will Fries",
+  "tv": 87.72,
+  "h": "Paid early in Minnesota",
+  "p": "The Vikings signed Fries for five years and {tv} in 2025. He'd been a seventh-round pick in Indianapolis. || He counts {hit27} in 2027. Cutting him before June 1 would leave more in dead cap, {dead27}, than it saves, {save27}. After June 1, the savings are {js27}. || He'll be 29 next season.",
+  "d": "2026-12-26",
+  "tid": "MIN"
+ },
+ "9589": {
+  "n": "Cam Bynum",
+  "tv": 60.0,
+  "h": "Half savings, half dead cap",
+  "p": "The Colts signed Bynum for four years and {tv} in 2025 after four seasons in Minnesota. || He counts {hit27} in 2027. Cutting him before June 1 would save {save27} and leave {dead27} in dead cap, close to an even split. || He'll be 29 next season, with another year left after that.",
+  "d": "2026-12-26",
+  "tid": "IND"
+ },
+ "9592": {
+  "n": "Dan Moore Jr.",
+  "tv": 82.0,
+  "h": "Still expensive to move on from",
+  "p": "Tennessee signed Moore for four years and {tv} in 2025 to play left tackle. He counts {hit26} this season and {hit27} in 2027. || Cutting him before June 1 would leave {dead27} in dead cap and save {save27}. After June 1, the savings go up to {js27}. || He turns 29 in September 2027.",
+  "d": "2026-12-26",
+  "tid": "TEN"
+ },
+ "7885": {
+  "n": "Jamel Dean",
+  "tv": 36.75,
+  "h": "Year two costs a lot more",
+  "p": "Dean left Tampa Bay for Pittsburgh in 2026 on a three-year, {tv} deal. He counts only {hit26} this season. || That goes to {hit27} in 2027. Cutting him before June 1 would save {save27} and leave {dead27} in dead cap. || He'll be 30 when next season starts.",
+  "d": "2026-12-26",
+  "tid": "PIT"
+ },
+ "9588": {
+  "n": "John Bates",
+  "tv": 21.0,
+  "h": "A blocking tight end on a real contract",
+  "p": "Washington drafted Bates in the fourth round in 2021 and re-signed him for three years and {tv} in 2025. || He counts {hit27} in 2027, up from {hit26}. Cutting him would save {save27} with {dead27} in dead cap. || He'll be 29 next season.",
+  "d": "2026-12-26",
+  "tid": "WAS"
+ },
+ "8783": {
+  "n": "Cole Kmet",
+  "tv": 50.0,
+  "h": "Chicago can save {save27}",
+  "p": "The Bears drafted Kmet 43rd overall in 2020 and extended him for four years and {tv} in 2023. He landed on injured reserve this season. || His cap hit goes from {hit26} to {hit27} in 2027, the last year. Cutting him would save {save27} and leave {dead27} in dead cap. || He'll be 28 next season, which could make him a trade target too.",
+  "d": "2026-12-26",
+  "tid": "CHI"
+ },
+ "7899": {
+  "n": "Julian Love",
+  "tv": 33.0,
+  "h": "A safety on a fair price",
+  "p": "Seattle signed Love in 2023 and extended him for three years and {tv} a year later. || He counts {hit27} in 2027, the last real year. Cutting him before June 1 would save {save27} with {dead27} in dead cap. || He'll be 29 next season. An extension would lower the number if the Seahawks want to keep him.",
+  "d": "2026-12-26",
+  "tid": "SEA"
+ },
+ "9568": {
+  "n": "Brandon Stephens",
+  "tv": 36.0,
+  "h": "The Jets can save {save27}",
+  "p": "Stephens left Baltimore for the Jets in 2025 on a three-year, {tv} deal. || He counts {hit27} in 2027. Cutting him before June 1 would save {save27} and leave {dead27} in dead cap. || He'll be 29 next season. The Jets have a lot of cap space, so it comes down to whether they want him at that price.",
+  "d": "2026-12-26",
+  "tid": "NYJ"
+ },
+ "4879": {
+  "n": "D.J. Reader",
+  "tv": 12.5,
+  "h": "Another two-year deal, another decision",
+  "p": "Reader has played for Houston, Cincinnati and Detroit, and he signed with the Giants for two years and {tv} in 2026. || He counts {hit27} in 2027. Cutting him would save {save27} and leave {dead27} in dead cap. || He'll be 33 next season and has made {car}.",
+  "d": "2026-12-26",
+  "tid": "NYG"
+ },
+ "7879": {
+  "n": "Cody Barton",
+  "tv": 21.0,
+  "h": "Fourth team, longest deal",
+  "p": "Barton played for Seattle, Washington and Denver before Tennessee gave him three years and {tv} in 2025. || He counts {hit27} in 2027. There's only {dead27} left in dead cap, so moving on would save {save27}. || He'll be 30 when next season starts.",
+  "d": "2026-12-26",
+  "tid": "TEN"
+ },
+ "8945": {
+  "n": "Josh Metellus",
+  "tv": 36.0,
+  "h": "The first big number arrives",
+  "p": "Metellus was a sixth-round pick who earned a three-year, {tv} extension from Minnesota in 2025. || He counts {hit26} this season and {hit27} in 2027. Cutting him before June 1 would save {save27} and leave {dead27} in dead cap. || He'll be 29 next season, with another year after that.",
+  "d": "2026-12-26",
+  "tid": "MIN"
+ },
+ "9567": {
+  "n": "Ernest Jones",
+  "tv": 28.5,
+  "h": "Seattle found him midseason and kept him",
+  "p": "Jones was on three teams in 2024, going from the Rams to the Titans to the Seahawks. Seattle then signed him for three years and {tv}. || He counts {hit27} in 2027. Cutting him before June 1 would save {save27} with {dead27} in dead cap. || He'll be 27 next season, so an extension would be no surprise.",
+  "d": "2026-12-26",
+  "tid": "SEA"
+ },
+ "9509": {
+  "n": "Walker Little",
+  "tv": 40.5,
+  "h": "A tackle in the last year",
+  "p": "Jacksonville drafted Little 45th overall in 2021 and extended him for three years and {tv} in 2024. He landed on injured reserve this season. || He counts {hit27} in 2027. Cutting him before June 1 would save {save27} and leave {dead27} in dead cap. After June 1 it would save {js27}. || He'll be 28 next season.",
+  "d": "2026-12-26",
+  "tid": "JAX"
+ },
+ "6915": {
+  "n": "Mike Hughes",
+  "tv": 18.0,
+  "h": "Little left to pay",
+  "p": "Hughes was a first-round pick by Minnesota in 2018 and joined Atlanta in 2023. The Falcons re-signed him for three years and {tv} in 2025. || He counts {hit27} in 2027. Only {dead27} would stay if he's cut, saving {save27}. || He'll be 30 next season. The Falcons have more 2027 cap space than anyone, so they don't need the money.",
+  "d": "2026-12-26",
+  "tid": "ATL"
+ },
+ "8879": {
+  "n": "Amik Robertson",
+  "tv": 15.02,
+  "h": "One year in, one to go",
+  "p": "Robertson signed with Washington for two years and {tv} in 2026 after two seasons in Detroit. || His cap hit goes from {hit26} to {hit27} in 2027. Cutting him would save {save27} with {dead27} in dead cap. || He'll be 29 next season.",
+  "d": "2026-12-26",
+  "tid": "WAS"
+ },
+ "5662": {
+  "n": "Alex Anzalone",
+  "tv": 17.0,
+  "h": "Tampa Bay needs the room",
+  "p": "Anzalone left Detroit for the Buccaneers in 2026 on a two-year, {tv} deal. || He counts {hit27} in 2027. Cutting him would save {save27} and leave {dead27} in dead cap. || Tampa Bay is over the 2027 cap right now, so smaller deals like this one matter. He turns 33 in September 2027.",
+  "d": "2026-12-26",
+  "tid": "TB"
  }
 }

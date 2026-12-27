@@ -162,7 +162,9 @@ def _how():
             cash.append((c - y[2026][6], [p["n"], p["tid"], round(c, 2), round(y[2026][6], 2)]))
         if 2027 in y and y[2027][2] and y[2027][8][0] > 1:
             june.append((y[2027][8][1] - y[2027][8][0], [p["n"], p["tid"], round(y[2027][8][0], 2), round(y[2027][8][1], 2)]))
-    return {"cash": max(cash, key=lambda r: r[0])[1] if cash else None, "june": max(june, key=lambda r: r[0])[1] if june else None}
+    cash.sort(key=lambda r: -r[0]); june.sort(key=lambda r: -r[0])
+    return {"cash": cash[0][1] if cash else None, "june": june[0][1] if june else None,
+            "cashL": [r[1] for r in cash[:10]], "juneL": [r[1] for r in june[:10]]}
 
 
 DATA["nflHow"] = _how()
@@ -332,6 +334,21 @@ pages.append(("/nfl/how-the-cap-works", "How the NFL Salary Cap Works, in Plain 
               clip("The NFL salary cap explained with one contract: signing bonuses, restructures, void years, dead cap and post-June 1 cuts, with real examples."),
               "<h1>How the NFL salary cap works</h1><p>Follow one contract from signing to release and see what each move does to the cap.</p>",
               "nfl/how-the-cap-works.html"))
+CAPQ = [  # question pages; the page itself is CAPQ in src/app.html
+    ("what-is-dead-cap", "What Is Dead Cap in the NFL? Meaning and Examples", "What is dead cap in the NFL?",
+     "Dead cap is money that counts on an NFL team's cap for a player who's no longer there. Most of it is bonus money he was already paid that the team hadn't finished counting."),
+    ("what-is-a-restructure", "What Is an NFL Contract Restructure? How It Works", "What does it mean to restructure an NFL contract?",
+     "A restructure turns part of a player's salary into a bonus, so it can be spread over the years left on his deal. The team gets cap room now and pays for it later."),
+    ("what-are-void-years", "What Are Void Years in the NFL? With Examples", "What are void years in an NFL contract?",
+     "Void years are fake seasons added to the end of a contract. They let the team spread a bonus over more years and leave a bill for after the player is gone."),
+    ("post-june-1-cut", "What Is a Post-June 1 Cut in the NFL?", "What is a post-June 1 cut?",
+     "It's a release that splits a player's dead cap over two years instead of one. Teams can cut up to two players this way as early as March."),
+    ("how-teams-over-the-cap-sign-players", "How Do NFL Teams Over the Cap Keep Signing Players?", "How do NFL teams over the cap keep signing players?",
+     "They clear room first with cuts, restructures and extensions, then build new contracts with small first-year cap hits."),
+]
+for _k, _ti, _q, _a in CAPQ:
+    pages.append((f"/nfl/{_k}", _ti, clip(_a), f"<h1>{H.escape(_q)}</h1><p>{H.escape(_a)}</p>", f"nfl/{_k}.html"))
+    LD[f"/nfl/{_k}"] = [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": _q, "acceptedAnswer": {"@type": "Answer", "text": _a}}]}, ORG]
 pages.append(("/nfl/2027-cap-space", "NFL Cap Space 2027: All 32 Teams Ranked — Cap Mechanics",
               clip(f"2027 NFL cap space for all 32 teams against the projected $327M cap: {_r27[0]['name']} lead with "
                    f"{m(_r27[0]['eff27'])} effective, {len(_over27)} teams projected over. Cut candidates, restructures and free agents."),
