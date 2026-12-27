@@ -29,6 +29,15 @@ def clean(s):
     return s[0].upper() + s[1:]
 
 
+def js_hash(s):
+    """Same hash as CHECK in picks_read.js."""
+    x = 5381
+    for c in s: x = ((x * 33) ^ ord(c)) & 0xFFFFFFFF
+    d = "0123456789abcdefghijklmnopqrstuvwxyz"; o = ""
+    while x: o = d[x % 36] + o; x //= 36
+    return o or "0"
+
+
 def main():
     a = sys.argv; asof = a[a.index("--asof") + 1]
     if "--nba" in a:
@@ -41,7 +50,13 @@ def main():
                 rows.append([int(y), int(rd[-1]), clean(txt), 2 if ok == "?" else int(ok.startswith("Yes")), int("fake" in ok.lower())])
             assert [sum(x[1] == k for x in rows) for k in (1, 2)] == d["c"], (name, d["c"])
             out[t] = rows
+        pf, hf = (os.path.join(ROOT, "data", "nba", f) for f in ("_picks.json", "_picks_hash.json"))
+        hashes = json.load(open(hf)) if os.path.exists(hf) else {}
+        for name, d in raw.items(): hashes[name] = js_hash("|".join(d["rows"]))
+        if len(out) < 30:  # weekly check: only the teams that changed
+            out = {**json.load(open(pf))["teams"], **out}
         assert len(out) == 30, len(out)
+        json.dump(hashes, open(hf, "w"), indent=0)
         json.dump({"asof": asof, "src": "https://jjnba.com/", "teams": out}, open(os.path.join(ROOT, "data", "nba", "_picks.json"), "w"), ensure_ascii=False, indent=0)
         print("nba", sum(map(len, out.values())), "picks")
     if "--nfl" in a:
