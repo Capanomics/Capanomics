@@ -117,6 +117,9 @@ Set `data/meta.json` `asof` to today's date (America/New_York) before building.
 - **PASS**: commit `data/` and `public/` (all generated pages, sitemap.xml, robots.txt) with message `Data refresh YYYY-MM-DD: <short summary>` and push to `main`.
 - **FAIL**: do not push to `main`. Push the work to a branch `data-held-YYYY-MM-DD` instead, and report which checks failed.
 
+## 5b. NBA trade check (every run, after publishing)
+Run `python3 scripts/trade_check.py`. `NO TRADES`: nothing to do. If it prints any `TRADE …` line, use `list_triggers` (enabled only) to find the scheduled task named "Cap Mechanics: NBA trade follow-up" and start it once with `fire_trigger`. It updates the trade tracker and draft picks through Ian's Chrome (see `TRADES.md`). Don't do that work here and don't run `--done`: until the follow-up finishes, the check keeps printing the trade and each daily run starts the follow-up again. Put the trade lines, and whether the follow-up was started, in the report.
+
 ## 6. Stop and ask a human when
 - **Season rollover (July):** besides new caps, every `_careers.json` entry needs the finished season's salary added to `e` and `thru` advanced. Do this as part of the human-reviewed season change, not in a routine run.
 - The NBA salary cap on JJNBA is no longer $164.96M (new season: constants in `src/app.html` need updating), or the OTC 2026 base cap is no longer $301.2M.

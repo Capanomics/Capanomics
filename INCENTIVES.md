@@ -1,6 +1,6 @@
 # Incentive Watch weekly update
 
-Run on Tuesdays during the NFL season, after Monday night's game. Updates `data/nfl/incentives.json` and the draft pick files (step 4b), and nothing else in `data/`. One run = one push. Keep it lean: no page screenshots, no extra research.
+Run on Tuesdays during the NFL season, after Monday night's game. Updates `data/nfl/incentives.json` and nothing else in `data/`. One run = one push. Keep it lean: no page screenshots, no extra research.
 
 ## 1. Setup
 Fresh clone of `Capanomics/Capanomics`, latest `main`. Read this file and `data/nfl/incentives.json` only.
@@ -27,14 +27,6 @@ Read `https://www.spotrac.com/nfl/contracts/incentives/_/year/2026` as page text
 - **Still open:** update `cur` and `note` (one short line on the last game), and set `game` to `Week <N+1>`.
 - **Can't happen anymore** (out for the season, eliminated from a playoff condition): remove, and list it in the report. Playoff conditions need a news source saying the team clinched or was eliminated.
 - Set `week`, `asof`, and the source dates.
-
-## 4b. Draft picks (NBA and NFL)
-Same Chrome tab. The JavaScript is in `scripts/picks_read.js`; run it as written, one block at a time.
-1. **NBA:** open `https://jjnba.com/`, run START, wait about 40 seconds twice, then run CHECK. Compare each team's code with `data/nba/_picks_hash.json`. Same code = nothing changed.
-2. For teams whose code changed, run ROWS with just those names and write `{"Team name": {"c": [firsts, seconds], "rows": [...]}}` to a file outside the repo. Then `python3 scripts/import_picks.py --nba <file> --asof <today>`. If nothing changed, use a file holding `{}` so only the date moves. A team that shows `null` didn't load: run START once more, and if it's still `null`, leave that team alone and report it.
-3. **NFL:** open `https://www.tankathon.com/nfl/full-draft` and run NFL. Save the pick lines (not the `rounds` line) to a file, then `python3 scripts/import_picks.py --nfl <file> --rounds <the seven numbers from the rounds line> --asof <today>`. Each team's own pick must appear once per round or the script stops: then keep the old file and report it.
-4. If more than 10 NBA teams changed at once, or a page looks different, keep the old files and report it. Don't guess a pick. If this step fails, still finish the incentives.
-In the report, list which teams' picks changed and how.
 
 ## 5. Build and push
 `python3 scripts/build.py`, then `python3 scripts/validate.py` must print `RESULT: PASS`. `grep -c 'class="inc"' public/nfl/incentives.html` must equal the number of open items; if it's 0, rebuild once. Commit as `Cap Mechanics Data Bot <noreply@capmechanics.com>`, message `Incentive Watch: Week <N> results`, and push to `main` (never force-push; if `main` moved, start again from the latest and reapply). If validation fails, push to a branch `incentives-held-YYYY-MM-DD` instead.
