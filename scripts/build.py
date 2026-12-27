@@ -168,6 +168,7 @@ def _how():
 
 
 DATA["nflHow"] = _how()
+DATA["picks"] = {lg: json.load(open(os.path.join(ROOT, "data", lg, "_picks.json"))) for lg in ("nba", "nfl") if os.path.exists(os.path.join(ROOT, "data", lg, "_picks.json"))}
 attach_writeups(DATA, T, NFLP, ROOT)
 data_txt = json.dumps(DATA, separators=(",", ":"), ensure_ascii=False)
 # The league data and the app code are shared by every page, so they live in two files the

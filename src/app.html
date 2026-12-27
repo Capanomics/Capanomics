@@ -237,7 +237,7 @@ table.cmp td:first-child{font-weight:600;width:18%}
 .pl label{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;font-weight:500;color:var(--ink);margin:0;padding:8px 6px;cursor:pointer;border-bottom:1px solid var(--rule)}
 .pl label:hover{background:var(--card)}
 .pl label.big{color:var(--ink3,var(--ink2));opacity:.6}.pl label.big .sal::before{content:'Too much · ';font-weight:400}
-.lim{margin:8px 0 0;padding:0;list-style:none;font-size:14.5px;line-height:1.45;color:var(--ink2)}.lim li{padding:8px 0;border-bottom:1px solid var(--rule)}.lim b{color:var(--ink)}.back{margin:14px 0;font-size:15px;line-height:1.45}
+.lim{margin:8px 0 0;padding:0;list-style:none;font-size:14.5px;line-height:1.45;color:var(--ink2)}.lim li{padding:8px 0;border-bottom:1px solid var(--rule)}.lim b{color:var(--ink)}.pks{list-style:none;margin:0;padding:0}.pks li{padding:2px 0;white-space:normal}.pks li.off{color:var(--ink3)}table.pkt a{color:var(--ink);text-decoration:none;border:0}table.pkt a:hover{text-decoration:underline}table.pkt tbody td:first-child{padding-top:11px}table.pkt td{vertical-align:top;white-space:normal;text-align:left}table.pkt th{text-align:left}.pl.pk{max-height:260px}.pl.pk label{font-size:14px;justify-content:flex-start}.pl.pk label.off{opacity:.55;cursor:default}.back{margin:14px 0;font-size:15px;line-height:1.45}
 .pl label.sel{background:var(--nba-soft);font-weight:600}
 .pl .sal{font-size:13.5px;color:var(--ink2)}
 .verdict{border-radius:var(--r);padding:16px 20px;background:color-mix(in srgb,var(--c) 10%,var(--card));border-left:4px solid var(--c)}
@@ -864,6 +864,7 @@ function viewNbaTeam(t,sub=''){const T=NBA_T,p=t.payroll,q=apSal(t),tr=nbaTier(p
   ${writeup(t)}
   <a class="tmore" href="/nba/${slug(t.name)}/contracts">Every contract</a>
   </section>
+  <section class="tpanel" data-panel="#picks" hidden>${nbaPicks(t)}</section>
   <section class="tpanel" data-panel="#options" hidden>
     <h2>What they can and can't do</h2>
   <div class="can"><div class="card"><h3>Available</h3><ul>${can.yes.map(x=>`<li class="yes">${x}</li>`).join('')}</ul></div><div class="card"><h3>Off the table</h3><ul>${can.no.map(x=>`<li class="no">${x}</li>`).join('')}${hc?`<li class="no">Can't exceed the ${hc===T.a1?'1st':'2nd'}-apron hard cap of ${fm(hc,3)}</li>`:''}</ul></div></div>
@@ -1008,13 +1009,34 @@ const SUBLAB={'':'Overview',roster:'Roster','dead-cap':'Dead cap','2027':'2027 c
 function teamTitle(lg,t,sub){const n=t.name;if(lg==='nfl')return sub==='2027'?n+' 2027 Cap Space, Cuts & Free Agents':sub==='roster'?n+' Roster Cap Hits 2026':sub==='dead-cap'?n+' Dead Cap 2026: Every Charge':n+' Salary Cap 2026: Space & Dead Cap';
   return sub==='contracts'?n+' Contracts & Salaries 2026-27':sub==='trade-deadline'?n+' Trade Deadline 2027':sub==='dead-money'?n+' Dead Money 2026-27':n+' Salary Cap & Payroll 2026-27'}
 function teamTabs(lg,t,cur){const base='/'+lg+'/'+slug(t.name);
-  const T=lg==='nfl'?[['','Overview'],['roster','Roster'],['dead-cap','Dead cap'],['2027','2027 cap']]
-    :[['','Overview'],['contracts','Contracts'],['trade-deadline','Trade deadline'],...(t.dead.length?[['dead-money','Dead money']]:[]),['#options','What they can do']];
+  const T=lg==='nfl'?[['','Overview'],['roster','Roster'],['dead-cap','Dead cap'],['2027','2027 cap'],['#picks','Draft picks']]
+    :[['','Overview'],['contracts','Contracts'],['trade-deadline','Trade deadline'],...(t.dead.length?[['dead-money','Dead money']]:[]),['#picks','Draft picks'],['#options','What they can do']];
   return `<nav class="ttabs" aria-label="${esc(t.name)} sections">${T.map(([k,l])=>{const href=k.startsWith('#')?base+k:k?base+'/'+k:base;return `<a href="${href}" data-tab="${k}"${!k.startsWith('#')&&k===cur?' class="on"':''}>${l}</a>`}).join('')}</nav>`}
 function teamCrumb(lg,t,sub){const base='/'+lg+'/'+slug(t.name);return `<div class="crumb"><a href="/">Home</a> / <a href="/${lg}">${lg.toUpperCase()}</a> / ${sub?`<a href="${base}">${t.name}</a> / ${SUBLAB[sub]}`:t.name}</div>`}
 function setPanel(){const ps=$$('#app .tpanel');if(!ps.length)return;const h=location.hash;const want=ps.some(p=>p.dataset.panel===h)?h:'';
   ps.forEach(p=>p.hidden=p.dataset.panel!==want);$$('#app .ttabs a').forEach(a=>{const k=a.dataset.tab;if(k===''||k.startsWith('#'))a.classList.toggle('on',k===want)})}
 addEventListener('hashchange',setPanel);
+/* Draft picks. DATA.picks.nba rows: [year, round, text, can be traded, unlikely to convey]; .nfl rows: [year, round, original team, compensatory] */
+const PKS=(lg,id)=>(((DATA.picks||{})[lg]||{}).teams||{})[id]||[];
+const rdN=r=>ord(r)+'-rounder';
+/* from = the team sending it, so "own" still makes sense once the pick moves */
+const pkLab=(r,from)=>{const x=r[2].replace(/^(Own|Better|Worse|From|Second|Third)/,m=>m.toLowerCase()),l=`${r[0]} ${r[1]===1?'1st':'2nd'}: ${x}`.replace(': from ',' from ');return from?l.replace(/: own/,' from '+from).replace(/\bown\b/g,from):l.replace(/: own/,'')};
+const pkDate=lg=>new Date(DATA.picks[lg].asof+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+function nbaPicks(t){const P=PKS('nba',t.id),nk=esc(nick(t.name));if(!P.length)return '<p class="note">No pick data yet.</p>';
+  const f=P.filter(r=>r[1]===1),s2=P.filter(r=>r[1]===2),ys=[...new Set([2027,2028,2029,2030,2031,2032,2033].concat(P.map(r=>r[0])))].sort(),n=(a,w)=>a.length+' '+w+(a.length===1?'':'s');
+  const cell=L=>L.length?`<ul class="pks">${L.map(r=>`<li${r[3]?'':' class="off"'}>${esc(r[2])}${r[4]?' <span class="dim">(unlikely to change hands)</span>':''}${r[3]===2?' <span class="dim">(trade status not listed)</span>':''}${r[3]?'':' <span class="dim">(can\'t be traded)</span>'}</li>`).join('')}</ul>`:'<span class="dim">None</span>';
+  return `<h2>Draft picks</h2><p class="story">The ${nk} hold <b>${n(f,'first-round pick')}</b> and <b>${n(s2,'second-round pick')}</b> through 2033. ${P.some(r=>!r[3])?`They can trade ${n(f.filter(r=>r[3]),'first')} and ${n(s2.filter(r=>r[3]),'second')} of those right now.`:'All of them can be traded.'}</p>
+  <p style="margin:0 0 12px"><a class="btn nba" href="/trade#${t.id}">Use them in a trade</a></p>
+  <div class="tablewrap"><table class="tb pkt"><thead><tr><th>Draft</th><th>1st round</th><th>2nd round</th></tr></thead><tbody>${ys.map(y=>`<tr><td>${y}</td><td>${cell(f.filter(r=>r[0]===y))}</td><td>${cell(s2.filter(r=>r[0]===y))}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note"><b>Own</b> is the team's own pick. <b>Protected</b> means the original team keeps it if it lands in that range. <b>Better of</b> and <b>worse of</b> are swaps: which pick they get depends on where each one lands in the draft. Picks from <a href="https://jjnba.com/" rel="noopener">JJNBA</a>, as of ${pkDate('nba')}.</p>`}
+function nflPicks(t){const P=PKS('nfl',t.id),nk=esc(nick(t.name)),T=id=>nflById[id]?nick(nflById[id].name):id;if(!DATA.picks||!DATA.picks.nfl)return '<p class="note">No pick data yet.</p>';
+  const reg=P.filter(r=>!r[3]),comp=P.filter(r=>r[3]),got=reg.filter(r=>r[2]!==t.id),away=[];NFL.forEach(z=>{if(z.id!==t.id)PKS('nfl',z.id).forEach(r=>{if(r[2]===t.id&&!r[3])away.push([r[1],z.id])})});away.sort((a,b)=>a[0]-b[0]);
+  const tl=id=>`<a href="/nfl/${slug(nflById[id].name)}">${esc(T(id))}</a>`;
+  return `<h2>2027 draft picks</h2><p class="story">The ${nk} hold <b>${reg.length} pick${reg.length===1?'':'s'}</b> in the 2027 draft${got.length?`, including ${got.length} from other teams`:''}.${away.length?` They've traded away ${away.length} of their own.`:' They still have all seven of their own.'}</p>
+  <div class="tablewrap"><table class="tb pkt"><thead><tr><th>Round</th><th>Picks they hold</th><th>Traded away</th></tr></thead><tbody>${[1,2,3,4,5,6,7].map(k=>{const L=reg.filter(r=>r[1]===k).sort((a,b)=>(b[2]===t.id)-(a[2]===t.id)),A=away.filter(r=>r[0]===k);
+    return `<tr><td>${ord(k)}</td><td>${L.length?`<ul class="pks">${L.map(r=>`<li>${r[2]===t.id?'Own':'From the '+tl(r[2])}</li>`).join('')}</ul>`:'<span class="dim">None</span>'}</td><td>${A.length?`<span class="dim">To the </span>${A.map(r=>tl(r[1])).join(', ')}`:'<span class="dim">—</span>'}</td></tr>`}).join('')}</tbody></table></div>
+  ${comp.length?`<p class="note"><b>Projected extra picks:</b> ${[...new Set(comp.map(r=>r[1]))].map(k=>{const c=comp.filter(r=>r[1]===k).length;return (c>1?c+' in the ':'')+ord(k)+' round'}).join(', ')}. The league gives these to teams that lost free agents and makes them official around March. They can't be traded until then.</p>`:''}
+  <p class="note">Trades are closed until the new league year starts in March. Some late-round picks have conditions and could still change. Only the 2027 draft is tracked for now. Pick ownership from <a href="https://www.tankathon.com/nfl/full-draft" rel="noopener">Tankathon</a>, checked against <a href="https://overthecap.com/draft" rel="noopener">Over The Cap</a>, as of ${pkDate('nfl')}.</p>`}
 /* second-level tabs inside a page; the open tab is kept in the URL so it can be shared */
 const spTabs=(label,L)=>`<div class="sptabs" role="tablist" aria-label="${esc(label)}">${L.map(([k,l],i)=>`<button type="button" role="tab" data-sp="${k}" aria-selected="${!i}">${l}</button>`).join('')}</div>`;
 const spPanel=(k,html,first)=>`<section class="spanel" role="tabpanel" data-spanel="${k}"${first?'':' hidden'}>${html}</section>`;
@@ -1086,7 +1108,7 @@ function viewNflTeam(t,sub=''){const rank=NFL.slice().sort((a,b)=>b.space-a.spac
   `+faqList([[`How much dead cap do the ${t.name} have in 2026?`,`${fm(t.dead,2)}, ${(t.dead/t.adj*100).toFixed(1)}% of their adjusted cap, ${drank===1?'the most':'the '+ord(drank)+' most'} in the NFL.${dl[0]?` The biggest charge is ${esc(dl[0][0])} at ${fm(dl[0][1],2)}.`:''}`],
     [`How much dead cap do the ${t.name} have in 2027?`,`${fm(t.dead27)} is already on the 2027 books. Players who leave from now on can add more.`],
     [`What is dead cap?`,`Cap charges for players no longer on the team, mostly signing-bonus money that was being spread over future years and lands on the cap early when a player is cut or traded. It's also called dead money.`]]);
-  return head+`<section class="tpanel" data-panel="">
+  return head+`<section class="tpanel" data-panel="#picks" hidden>${nflPicks(t)}</section><section class="tpanel" data-panel="">
   ${tldr(t)}
   ${writeup(t)}
   <div class="grid g2" style="margin-top:20px">
@@ -1109,17 +1131,18 @@ function tradeLimits(t){const T=NBA_T,f2=v=>fm(v,2),q=apSal(t),hc=hardCapLine(t)
   if(x)L.push(`<b>${f2(x[1])} trade exception.</b> It's their largest, and this machine doesn't count it.`);
   return `<ul class="lim">${L.map(l=>`<li>${l}</li>`).join('')}</ul><a class="tmore" style="margin-top:4px" href="/nba/${slug(t.name)}/trade-deadline">What each ${esc(nick(t.name))} contract can bring back</a>`}
 function viewTrade(){const pt=nbaById[location.hash.slice(1).toUpperCase()];return `<section class="hero"><h1>Trade machine</h1>
-  <p class="lede">${pt?`Build a ${esc(nick(pt.name))} trade. Their limits are listed first. Pick who they send out, then a partner and who comes back.</p></section>`:`Pick two teams and the players each sends out. The machine checks salary matching, apron restrictions and hard caps for both sides, and shows how each payroll and tax bill would change.</p></section>`}
+  <p class="lede">${pt?`Build a ${esc(nick(pt.name))} trade. Their limits are listed first. Pick who they send out, then a partner and who comes back.</p></section>`:`Pick two teams, then the players and draft picks each sends out. The machine checks salary matching, apron restrictions and hard caps for both sides, and shows how each payroll and tax bill would change.</p></section>`}
   <div class="tstat" id="tstat" role="status"></div>
-  <div class="grid g2">${['A','B'].map(s=>`<div class="tool"><label>Team ${s}</label><select id="tt${s}">${NBA.map(t=>`<option value="${t.id}">${t.name}</option>`).join('')}</select><div id="info${s}" class="note" style="margin:8px 0"></div><div id="lim${s}"></div><p class="back" id="back${s}" role="status"></p><label>Players team ${s} sends out</label><div class="pl" id="pl${s}"></div></div>`).join('')}</div>
+  <div class="grid g2">${['A','B'].map(s=>`<div class="tool"><label>Team ${s}</label><select id="tt${s}">${NBA.map(t=>`<option value="${t.id}">${t.name}</option>`).join('')}</select><div id="info${s}" class="note" style="margin:8px 0"></div><div id="lim${s}"></div><p class="back" id="back${s}" role="status"></p><label>Players team ${s} sends out</label><div class="pl" id="pl${s}"></div><label style="margin-top:16px">Draft picks team ${s} sends out</label><div class="pl pk" id="pk${s}"></div></div>`).join('')}</div>
   <div id="tradeOut" style="margin-top:16px"></div>
   <details class="gl" style="margin-top:16px"><summary>Rules this machine applies</summary><div class="bd">
   <p><b>Salary matching</b> (for teams over the cap after the trade, below the 1st apron): sending out up to ≈$9.1M lets a team take back 200% + $250K; ≈$9.1M–$35.3M lets it take back outgoing + ≈$9.1M; above that, 125% + $250K.</p>
   <p><b>Apron teams</b>: a team above the 1st apron after the trade can take back no more than 100% of what it sends. A team above the 2nd apron after the trade can't combine two or more salaries.</p>
   <p><b>Hard caps</b>: teams hard-capped from earlier moves can't end up above their apron. Using expanded matching (taking back more than you send) also hard-caps a team at the 1st apron.</p>
-  <p><b>Not modeled</b>: traded player exceptions, cash, draft picks, trade bonuses, players who recently signed and can't be traded yet, the two-month aggregation wait after acquiring a player, and the $250K/$100K cap-room cushion. Real deals need league approval.</p></div></details>`;}
-function mountTrade(){const sA=$('#ttA'),sB=$('#ttB'),pre=location.hash.slice(1).toUpperCase();
-  if(nbaById[pre]&&(state.tradePre!==pre||state.tradeA!==pre)){state.tradePre=state.tradeA=pre;if(state.tradeB===pre)state.tradeB=pre==='BKN'?'MEM':'BKN';state.selA=new Set();state.selB=new Set();state.example=false;state.tradeSeen=true}
+  <p><b>Draft picks</b>: picks have no salary, so they don't change the matching math. A team can't trade away firsts so that it has none in two drafts in a row (the Stepien rule). The check counts every first a team holds, even protected ones, so a real deal could be stricter.</p>
+  <p><b>Not modeled</b>: traded player exceptions, cash, what draft picks are worth, trade bonuses, players who recently signed and can't be traded yet, the two-month aggregation wait after acquiring a player, and the $250K/$100K cap-room cushion. Real deals need league approval.</p></div></details>`;}
+function mountTrade(){if(!state.pkA){state.pkA=new Set();state.pkB=new Set()}const sA=$('#ttA'),sB=$('#ttB'),pre=location.hash.slice(1).toUpperCase();
+  if(nbaById[pre]&&(state.tradePre!==pre||state.tradeA!==pre)){state.tradePre=state.tradeA=pre;if(state.tradeB===pre)state.tradeB=pre==='BKN'?'MEM':'BKN';state.selA=new Set();state.selB=new Set();state.pkA=new Set();state.pkB=new Set();state.example=false;state.tradeSeen=true}
   sA.value=state.tradeA;sB.value=state.tradeB;
   if(!state.tradeSeen&&!state.selA.size&&!state.selB.size){state.tradeSeen=true;/* open with an example that works: the biggest one-for-one swap that passes, leaving out each team's top salary */
     const A=nbaById[state.tradeA],B=nbaById[state.tradeB],ps=t=>t.p.slice().sort((a,b)=>b[3]-a[3]).slice(1);let best=null;
@@ -1129,10 +1152,15 @@ function mountTrade(){const sA=$('#ttA'),sB=$('#ttB'),pre=location.hash.slice(1)
     $('#info'+s).innerHTML=`${fm(t.payroll)} payroll, <span class="chip" style="--c:${TIER_COL[nbaTier(t.payroll,t.ax).k]}">${nbaTier(t.payroll,t.ax).short}</span>${hardCapLine(t)?` <span class="chip" style="--c:#dc2626">Hard cap ${fm(hardCapLine(t),1)}</span>`:''}, <a href="${P(`nba-${t.id.toLowerCase()}`)}">team page</a>`;
     $('#lim'+s).innerHTML=`<h3 style="margin:14px 0 0">What limits the ${esc(nick(t.name))}</h3>${tradeLimits(t)}`;
     $('#pl'+s).innerHTML=t.p.slice().sort((a,b)=>b[3]-a[3]).map(r=>`<label class="${sel.has(r[0])?'sel':''}"><span><input type="checkbox" data-n="${esc(r[0])}" ${sel.has(r[0])?'checked':''}> ${esc(r[0])}</span><span class="sal">${fm(r[3],2)}</span></label>`).join('');
+    const pk=s==='A'?state.pkA:state.pkB,PK=PKS('nba',t.id);$('#pk'+s).innerHTML=PK.map((r,i)=>`<label class="${pk.has(i)?'sel':''}${r[3]?'':' off'}"${r[3]?'':` title="${/frozen/i.test(r[2])?'Frozen: the team finished above the second apron':'Not tradable right now'}"`}><span><input type="checkbox" data-k="${i}" ${pk.has(i)?'checked':''}${r[3]?'':' disabled'}> ${esc(pkLab(r))}${r[3]?'':" <span class=\"dim\">(can't be traded)</span>"}</span></label>`).join('')||'<p class="note">None listed.</p>';
+    $('#pk'+s).querySelectorAll('input').forEach(cb=>cb.onchange=()=>{state.example=false;const k=+cb.dataset.k;cb.checked?pk.add(k):pk.delete(k);cb.closest('label').classList.toggle('sel',cb.checked);evalTrade()});
     $('#pl'+s).querySelectorAll('input').forEach(cb=>cb.onchange=()=>{state.example=false;cb.checked?sel.add(cb.dataset.n):sel.delete(cb.dataset.n);cb.closest('label').classList.toggle('sel',cb.checked);evalTrade()});};
-  sA.onchange=()=>{if(sA.value===state.tradeB){sA.value=state.tradeA;return}state.tradeA=sA.value;state.selA=new Set();fill('A');evalTrade()};
-  sB.onchange=()=>{if(sB.value===state.tradeA){sB.value=state.tradeB;return}state.tradeB=sB.value;state.selB=new Set();fill('B');evalTrade()};
+  sA.onchange=()=>{if(sA.value===state.tradeB){sA.value=state.tradeA;return}state.tradeA=sA.value;state.selA=new Set();state.pkA=new Set();fill('A');evalTrade()};
+  sB.onchange=()=>{if(sB.value===state.tradeA){sB.value=state.tradeB;return}state.tradeB=sB.value;state.selB=new Set();state.pkB=new Set();fill('B');evalTrade()};
   fill('A');fill('B');evalTrade();}
+/* Stepien rule: a team can't leave itself without a first-round pick in two drafts in a row. Counts every first it holds, whoever it came from. */
+function stepien(t,out,inn){const n={},b={};for(let y=2027;y<=2033;y++)n[y]=b[y]=0;PKS('nba',t.id).forEach(r=>{if(r[1]===1){b[r[0]]++;n[r[0]]++}});out.forEach(r=>{if(r[1]===1)n[r[0]]--});inn.forEach(r=>{if(r[1]===1)n[r[0]]++});
+  if(!out.some(r=>r[1]===1))return '';for(let y=2027;y<2033;y++)if(!n[y]&&!n[y+1]&&(b[y]||b[y+1]))return `This would leave them without a first-round pick in ${y} and ${y+1}. Teams can't go two drafts in a row without one (the Stepien rule).`;return ''}
 function sideCheck(t,outP,inP){const T=NBA_T,out=outP.reduce((a,r)=>a+r[3],0),inn=inP.reduce((a,r)=>a+r[3],0),post=t.payroll-out+inn,pa=post+(t.ax||0),issues=[],notes=[];let allowed=null,rule='';
   const hc=hardCapLine(t);
   if(!outP.length&&!inP.length)return null;
@@ -1151,10 +1179,12 @@ function evalTrade(){const A=nbaById[state.tradeA],B=nbaById[state.tradeB];
   for(const [s,t,o,z,inP] of [['A',A,aOut,'B',bOut],['B',B,bOut,'A',aOut]]){const most=o.length?room(t,o):null,left=o.length?most-sum(inP):Infinity;
     $('#back'+s).innerHTML=o.length?`Sending ${fm(sum(o),2)}. The most they can take back is <b>${fm(most,2)}</b>.`:`Pick who the ${esc(nick(t.name))} send out to see the most they can take back.`;
     $$('#pl'+z+' label').forEach(l=>{const i=l.querySelector('input'),r=(z==='A'?A:B).p.find(r=>r[0]===i.dataset.n),big=!i.checked&&r[3]>left+1e-9;l.classList.toggle('big',big);l.title=big?`Too much salary for the ${nick(t.name)} to take back`:''})}
+  const pA=[...state.pkA].map(i=>PKS('nba',A.id)[i]).filter(Boolean),pB=[...state.pkB].map(i=>PKS('nba',B.id)[i]).filter(Boolean);
+  if(!aOut.length&&!bOut.length&&(pA.length||pB.length)){const bad=[[A,stepien(A,pA,pB)],[B,stepien(B,pB,pA)]].filter(x=>x[1]);$('#tstat').innerHTML='';$('#tradeOut').innerHTML=`<div class="card"><h3>Picks only</h3><p>${[[A,pA],[B,pB]].filter(x=>x[1].length).map(([t,L])=>`The ${esc(nick(t.name))} send: ${L.map(r=>esc(pkLab(r,t.id))).join('; ')}.`).join(' ')}</p>${bad.map(([t,m])=>`<p class="neg">✕ ${esc(nick(t.name))}: ${m}</p>`).join('')||'<p class="note">Picks have no salary, so there\'s nothing to match. Add players to check the cap rules.</p>'}</div>`;return}
   if(!aOut.length&&!bOut.length){$('#tstat').innerHTML='';$('#tradeOut').innerHTML='<div class="card"><p>Select at least one player on either side to evaluate a trade.</p></div>';return}
-  const ra=sideCheck(A,aOut,bOut),rb=sideCheck(B,bOut,aOut);const ok=!ra.issues.length&&!rb.issues.length,half=!ok&&(!aOut.length||!bOut.length),nx=nick((aOut.length?B:A).name);
-  const side=(t,r,outP,inP)=>{const trB=nbaTier(t.payroll,t.ax),trA=nbaTier(r.post,t.ax);return `<div class="card"><h3>${t.name}</h3>
-    <table class="brk"><tr><td>Sends out</td><td>${outP.map(p=>esc(p[0])).join(', ')||'—'}</td><td>${fm(r.out,2)}</td></tr><tr><td>Takes back</td><td>${inP.map(p=>esc(p[0])).join(', ')||'—'}</td><td>${fm(r.inn,2)}</td></tr>
+  const ra=sideCheck(A,aOut,bOut),rb=sideCheck(B,bOut,aOut);[[A,ra,pA,pB],[B,rb,pB,pA]].forEach(([t,r,o,i])=>{const m=stepien(t,o,i);if(m)r.issues.push(m)});const ok=!ra.issues.length&&!rb.issues.length,half=!ok&&(!aOut.length&&!pA.length||!bOut.length&&!pB.length),nx=nick((aOut.length?B:A).name);
+  const side=(t,r,outP,inP,pO,pI)=>{const trB=nbaTier(t.payroll,t.ax),trA=nbaTier(r.post,t.ax);return `<div class="card"><h3>${t.name}</h3>
+    <table class="brk"><tr><td>Sends out</td><td>${outP.map(p=>esc(p[0])).join(', ')||'—'}</td><td>${fm(r.out,2)}</td></tr><tr><td>Takes back</td><td>${inP.map(p=>esc(p[0])).join(', ')||'—'}</td><td>${fm(r.inn,2)}</td></tr>${pO.length?`<tr><td>Picks out</td><td colspan="2">${pO.map(x=>esc(pkLab(x,t.id))).join('<br>')}</td></tr>`:''}${pI.length?`<tr><td>Picks in</td><td colspan="2">${pI.map(x=>esc(pkLab(x,t===A?B.id:A.id))).join('<br>')}</td></tr>`:''}
     <tr><td>Payroll</td><td>${fm(t.payroll,2)} → <b>${fm(r.post,2)}</b></td><td class="${cls(t.payroll-r.post)}">${fs(r.post-t.payroll,2)}</td></tr>
     <tr><td>Status</td><td colspan="2"><span class="chip" style="--c:${TIER_COL[trB.k]}">${trB.short}</span> → <span class="chip" style="--c:${TIER_COL[trA.k]}">${trA.short}</span></td></tr>
     <tr><td>Est. tax</td><td colspan="2">${fm(r.before)} → <b>${fm(r.after)}</b> ${r.after!==r.before?`<span class="${r.after<r.before?'pos':'neg'}">(${fs(r.after-r.before)})</span>`:''}</td></tr>
@@ -1162,7 +1192,7 @@ function evalTrade(){const A=nbaById[state.tradeA],B=nbaById[state.tradeB];
     ${r.issues.map(i=>`<p class="neg">✕ ${i}</p>`).join('')}${r.notes.map(i=>`<p class="note">• ${i}</p>`).join('')}${!r.issues.length?'<p class="pos">✓ Works for this side</p>':''}</div>`};
   const ts=$('#tstat');ts.style.setProperty('--c',ok?'#16a34a':half?'#64748b':'#dc2626');ts.innerHTML=half?`<b>Now pick who the ${esc(nx)} send back</b>Players marked "Too much" don't fit.`:`<b>${ok?'✓ This trade works':'✕ Doesn\'t work yet'}</b>${ok?`${A.id} ${fs(ra.post-A.payroll)}, ${B.id} ${fs(rb.post-B.payroll)} in payroll`:(()=>{const x=ra.issues.length?[A,ra]:[B,rb];return x[0].id+': '+x[1].issues[0]})()}`;
   $('#tradeOut').innerHTML=(state.example?'<p class="note" style="margin:0 0 8px">A made-up example that passes the rules, not a rumor. Pick your own players above.</p>':'')+(half?`<div class="card"><p>Now pick who the ${esc(nx)} send back.</p></div>`:`<div class="verdict" style="--c:${ok?'#16a34a':'#dc2626'}"><h3>${ok?'This trade works under the salary rules':'This trade doesn\'t work as built'}</h3><p class="note">${ok?'Both sides satisfy matching, apron and hard-cap checks (rules not modeled are listed below).':'Fix the issues flagged below, for example by adding or removing salary on one side.'}</p></div>
-  <div class="grid g2" style="margin-top:12px">${side(A,ra,aOut,bOut)}${side(B,rb,bOut,aOut)}</div>`);}
+  <div class="grid g2" style="margin-top:12px">${side(A,ra,aOut,bOut,pA,pB)}${side(B,rb,bOut,aOut,pB,pA)}</div>`);}
 
 /* ================= DEADLINE ================= */
 function viewDeadline(){const T=NBA_T;

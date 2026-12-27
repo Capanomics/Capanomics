@@ -39,3 +39,9 @@ Ian's running list of features and fixes. Newest decisions win; keep it short. E
 
 ## When the 2027 NFL league year starts (March 2027)
 - Make 2027 the main NFL view: `/nfl` and team pages switch to 2027 numbers, 2026 becomes the past season, and `/nfl/2027-cap-space` redirects into `/nfl` so its search ranking carries over. Then start a 2028 outlook. Build on a preview branch in late February.
+
+## Next: pick values (asked Dec 27)
+
+- Score draft picks so trades can be judged on value, not just salary: NBA by round, year, protections and whose pick it is; NFL can start from Over The Cap's Fitzgerald-Spielberger chart. Show a total per side in the trade machine and per team on the Draft picks tab.
+- Keep picks fresh: re-read both sources after every trade that includes picks (needs Chrome).
+- NFL picks for 2028 and beyond.
