@@ -179,7 +179,7 @@
   "parked": "2026-12-06",
   "last_try": "2026-12-13"
  },
- "Dennis Schröder|CHA": {
+ "Dennis Schr\u00f6der|CHA": {
   "why": "Basketball-Reference page has no 2026 salary line",
   "last_line": 2021,
   "parked": "2026-12-06",
@@ -893,7 +893,7 @@
   "parked": "2026-12-20",
   "last_try": "2026-12-20"
  },
- "Bogoljub Marković|MIL": {
+ "Bogoljub Markovi\u0107|MIL": {
   "why": "no Basketball-Reference page surfaced in search",
   "last_line": "none shown",
   "parked": "2026-12-20",
@@ -905,10 +905,16 @@
   "parked": "2026-12-21",
   "last_try": "2026-12-21"
  },
- "Jae’Sean Tate|HOU": {
+ "Jae\u2019Sean Tate|HOU": {
   "why": "Basketball-Reference page has no 2026 salary line",
   "last_line": 2025,
   "parked": "2026-12-21",
   "last_try": "2026-12-21"
+ },
+ "Gary Trent Jr.|POR": {
+  "why": "no 2026 salary line (page stops at 2024)",
+  "last_line": "2024",
+  "parked": "2026-12-27",
+  "last_try": "2026-12-27"
  }
 }
