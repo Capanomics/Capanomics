@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-26",
+ "asof": "2026-12-27",
  "season": 2026,
  "week": "Week 16",
  "source": {
@@ -16,9 +16,9 @@
    "req": "803 scrimmage yards",
    "cur": 704,
    "thr": 803,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "Not likely to be earned. 55 scrimmage yards on Dec 17 (4 for 51 receiving, 1 carry for 4) before leaving with a shoulder injury"
+   "note": "Out at Kansas City on Dec 27 (shoulder)"
   },
   {
    "tid": "SF",
@@ -27,9 +27,9 @@
    "req": "7 total touchdowns",
    "cur": 5,
    "thr": 7,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "No touchdown on Dec 17; left with a shoulder injury"
+   "note": "Out at Kansas City on Dec 27 (shoulder)"
   },
   {
    "tid": "LAC",
@@ -172,7 +172,7 @@
    "thr": 10,
    "game": "Week 16",
    "status": "open",
-   "note": "Packers won Dec 20, so the playoff berth can't clinch this week. Needs his 10th sack and a Lions playoff spot"
+   "note": "The Lions clinched a playoff spot on Dec 25, so his 10th sack now pays both bonuses"
   },
   {
    "tid": "MIN",
@@ -363,7 +363,7 @@
    "thr": 500,
    "game": "Week 17",
    "status": "open",
-   "note": "No catches at Minnesota on Dec 26",
+   "note": "Out at Minnesota on Dec 26 (quad)",
    "src": "Spotrac"
   },
   {
