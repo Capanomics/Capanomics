@@ -1,7 +1,9 @@
 # Google indexing requests
 
 Google allows about 11 a day (12/28/2026: 11 accepted, the 12th said Quota Exceeded). Only pages not already in Google.
-## Steps (the daily task follows these exactly)
+The Dec 29-31 task can't reach GitHub, so its prompt carries the list below; move pages to Done here afterwards from its reports.
+
+## Steps
 
 1. Load these tools in ONE ToolSearch call: mcp__claude-in-chrome__navigate, computer, browser_batch, javascript_tool, tabs_context_mcp, tabs_close_mcp.
 2. `navigate` (no tabId) to https://search.google.com/search-console/index?resource_id=sc-domain:capmechanics.com and note the tabId. If it shows a sign-in page, stop and report that; never sign in.
