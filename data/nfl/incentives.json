@@ -1,12 +1,12 @@
 {
- "asof": "2026-12-27",
+ "asof": "2026-12-28",
  "season": 2026,
  "week": "Week 16",
  "source": {
   "name": "Over The Cap, 2026 Incentives Watch, Week 15",
   "url": "https://overthecap.com/2026-incentives-watch-week-15",
   "date": "2026-12-17",
-  "stats": "Game stats from ESPN box scores"
+  "stats": "Game stats from ESPN and Sportradar box scores"
  },
  "items": [
   {
@@ -35,23 +35,12 @@
    "tid": "LAC",
    "n": "Del'Shawn Phillips",
    "amt": 0.075,
-   "req": "2 interceptions",
-   "cur": 1,
-   "thr": 2,
-   "game": "Week 16",
-   "status": "open",
-   "note": "8 tackles, no sack or interception on Dec 17"
-  },
-  {
-   "tid": "LAC",
-   "n": "Del'Shawn Phillips",
-   "amt": 0.075,
    "req": "2 sacks",
    "cur": 1,
    "thr": 2,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "8 tackles, no sack or interception on Dec 17"
+   "note": "No sack at Miami on Dec 27"
   },
   {
    "tid": "BUF",
@@ -74,17 +63,6 @@
    "game": "Week 17",
    "status": "open",
    "note": "65 scrimmage yards vs Cincinnati on Dec 26"
-  },
-  {
-   "tid": "BAL",
-   "n": "Justice Hill",
-   "amt": 0.25,
-   "req": "500 rushing yards",
-   "cur": 469,
-   "thr": 500,
-   "game": "Week 16",
-   "status": "open",
-   "note": "31 rushing yards in the 13-13 tie at Pittsburgh on Dec 20"
   },
   {
    "tid": "NYG",
@@ -142,17 +120,6 @@
    "note": "No interception vs Buffalo on Dec 25"
   },
   {
-   "tid": "NYJ",
-   "n": "Kingsley Enagbare",
-   "amt": 0.25,
-   "req": "6 sacks",
-   "cur": 4.5,
-   "thr": 6,
-   "game": "Week 16",
-   "status": "open",
-   "note": "4 QB hits but no sack at Arizona on Dec 20"
-  },
-  {
    "tid": "DET",
    "n": "D.J. Wonnum",
    "amt": 0.25,
@@ -186,37 +153,15 @@
    "note": "No touchdown vs Washington on Dec 26"
   },
   {
-   "tid": "NE",
-   "n": "Hunter Henry",
-   "amt": 0.4,
-   "req": "50 receptions",
-   "cur": 49,
-   "thr": 50,
-   "game": "Week 16",
-   "status": "open",
-   "note": "5 catches and a TD vs Kansas City on Dec 21; one more catch does it"
-  },
-  {
-   "tid": "KC",
-   "n": "Kenneth Walker III",
-   "amt": 0.2,
-   "req": "1,350 scrimmage yards",
-   "cur": 1337,
-   "thr": 1350,
-   "game": "Week 16",
-   "status": "open",
-   "note": "118 scrimmage yards and 2 TDs at New England on Dec 21; 13 yards to go"
-  },
-  {
    "tid": "KC",
    "n": "Noah Gray",
    "amt": 0.15,
    "req": "30 receptions",
-   "cur": 28,
+   "cur": 29,
    "thr": 30,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "2 catches at New England on Dec 21"
+   "note": "1 catch vs San Francisco on Dec 27; one more does it"
   },
   {
    "tid": "GB",
@@ -236,11 +181,11 @@
    "n": "Jacoby Brissett",
    "amt": 1.4,
    "req": "3,500 passing yards",
-   "cur": 3070,
+   "cur": 3287,
    "thr": 3500,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "",
+   "note": "217 yards vs Cleveland on Dec 27; 213 to go",
    "src": "Spotrac"
   },
   {
@@ -248,11 +193,11 @@
    "n": "Jalen Coker",
    "amt": 1.0,
    "req": "850 receiving yards",
-   "cur": 720,
+   "cur": 758,
    "thr": 850,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "",
+   "note": "5 catches for 38 yards and a TD at Pittsburgh on Dec 27",
    "src": "Spotrac",
    "esc": true
   },
@@ -263,9 +208,9 @@
    "req": "10 sacks",
    "cur": 9.5,
    "thr": 10,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "",
+   "note": "No sack at Las Vegas on Dec 27; half a sack to go",
    "src": "Spotrac"
   },
   {
@@ -273,11 +218,11 @@
    "n": "Tyler Allgeier",
    "amt": 0.25,
    "req": "750 rushing yards",
-   "cur": 678,
+   "cur": 749,
    "thr": 750,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "",
+   "note": "71 yards and a TD at New Orleans on Dec 27; one yard to go",
    "src": "Spotrac"
   },
   {
@@ -285,11 +230,11 @@
    "n": "Keenan Allen",
    "amt": 0.25,
    "req": "70 receptions",
-   "cur": 62,
+   "cur": 69,
    "thr": 70,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "",
+   "note": "7 catches at Kansas City on Dec 27; one more does it",
    "src": "Spotrac"
   },
   {
@@ -310,11 +255,11 @@
    "n": "Carl Granderson",
    "amt": 0.5,
    "req": "12 sacks",
-   "cur": 10.5,
+   "cur": 11.5,
    "thr": 12,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "",
+   "note": "1 sack vs Arizona on Dec 27; half a sack to go",
    "src": "Spotrac"
   },
   {
@@ -336,9 +281,9 @@
    "req": "12 sacks",
    "cur": 10,
    "thr": 12,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "",
+   "note": "No sack vs Arizona on Dec 27",
    "src": "Spotrac",
    "esc": true
   },
@@ -347,11 +292,11 @@
    "n": "Zaven Collins",
    "amt": 0.3,
    "req": "5 sacks",
-   "cur": 4,
+   "cur": 4.5,
    "thr": 5,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "",
+   "note": "Half a sack at New Orleans on Dec 27; half a sack to go",
    "src": "Spotrac"
   },
   {
@@ -409,23 +354,11 @@
    "req": "8 rushing touchdowns",
    "cur": 7,
    "thr": 8,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "",
+   "note": "1 carry, no touchdown at Dallas on Dec 27",
    "src": "Spotrac",
    "esc": true
-  },
-  {
-   "tid": "LAC",
-   "n": "Charlie Kolar",
-   "amt": 0.1,
-   "req": "25 receptions",
-   "cur": 23,
-   "thr": 25,
-   "game": "Week 16",
-   "status": "open",
-   "note": "",
-   "src": "Spotrac"
   },
   {
    "tid": "MIN",
@@ -465,6 +398,42 @@
   }
  ],
  "earned": [
+  {
+   "tid": "NE",
+   "n": "Hunter Henry",
+   "amt": 0.4,
+   "req": "50 receptions: 2 catches at the Jets on Dec 27 took him to 51"
+  },
+  {
+   "tid": "BAL",
+   "n": "Justice Hill",
+   "amt": 0.25,
+   "req": "500 rushing yards: 102 vs Cleveland on Dec 27 took him to 571"
+  },
+  {
+   "tid": "NYJ",
+   "n": "Kingsley Enagbare",
+   "amt": 0.25,
+   "req": "6 sacks: 2 vs New England on Dec 27 took him to 6.5"
+  },
+  {
+   "tid": "KC",
+   "n": "Kenneth Walker III",
+   "amt": 0.2,
+   "req": "1,350 scrimmage yards: 81 vs San Francisco on Dec 27 took him to 1,418"
+  },
+  {
+   "tid": "LAC",
+   "n": "Charlie Kolar",
+   "amt": 0.1,
+   "req": "25 receptions: 3 catches at Miami on Dec 27 took him to 26"
+  },
+  {
+   "tid": "LAC",
+   "n": "Del'Shawn Phillips",
+   "amt": 0.075,
+   "req": "2 interceptions: got his second at Miami on Dec 27"
+  },
   {
    "tid": "GB",
    "n": "Christian Watson",
