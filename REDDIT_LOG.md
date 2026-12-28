@@ -1,0 +1,9 @@
+# Reddit drafts log
+date | subreddit | player or topic | angle
+
+2026-12-27 | Patriots, 49ers, Giants, Lions, Vikings, Commanders, Packers, Bills | incentives | who's close
+2026-12-27 | Colts, Dolphins, Raiders, Titans | free agents and cap space | who to go after
+2026-12-27 | Texans, Ravens, Buccaneers, Cowboys | fix the cap | cuts and restructures
+2026-12-28 | AZCardinals | Tyler Allgeier | one yard short of $250K
+2026-12-28 | nyjets | Kingsley Enagbare | hit 6 sacks, $250K
+2026-12-28 | Saints | Carl Granderson | half a sack from $500K

@@ -17,6 +17,7 @@ Read this with CLAUDE.md before starting work. Last updated 2026-12-15.
 
 ## Scheduled tasks
 - Tasks tied to Ian's Mac can't reach GitHub (no add_repo tool, found Dec 28), so anything that needs both Chrome and the repo runs from Ian's main Cap Mechanics chat. Incentive Watch: messages wake that chat Dec 29, Jan 5 and Jan 12 at 7:50 AM ET (`INCENTIVES.md`); the old weekly task is off. NBA trades: the daily refresh reports them and Ian says "update the trade" (`TRADES.md`); the old follow-up task is off.
+- "Cap Mechanics: Reddit drafts": every day 7:12 AM ET, runs in the cloud (no Mac needed), follows `REDDIT.md`, logs to `REDDIT_LOG.md`. Drafts only; Ian posts.
 - "Cap Mechanics: Google indexing requests": Dec 29-31, 8:41 AM ET, Sonnet, Chrome only (page list is in its prompt), then turns itself off. See `INDEXING.md`.
 - 2026-12-14: both tasks switched to Sonnet (cost); paused, then turned back on by Ian the same morning. That morning's runs failed because GitHub had come unlinked (fixed by relinking at claude.ai connectors) and because the rollout fetched OTC player URLs taken from team pages, which raised an unanswered permission prompt; REFRESH 4c now requires a search before every player fetch.
 - Rollout end rule (12/14): it counts only teams with NO players file, so it turns itself off after the last new team (ARI) and writes a "rollout complete" report listing every team's missing players. Those are for Ian to handle by hand; the daily refresh keeps retrying them meanwhile.
