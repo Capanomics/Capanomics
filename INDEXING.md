@@ -1,7 +1,26 @@
 # Google indexing requests
 
 Google allows about 11 a day (12/28/2026: 11 accepted, the 12th said Quota Exceeded). Only pages not already in Google.
-How: Search Console (sc-domain:capmechanics.com) in Chrome > top search box > paste the URL > Enter > wait 10s > Request indexing > wait 50s > "Indexing requested" > Dismiss. Stop at the first "Quota Exceeded". Move done pages down to Done.
+## Steps (the daily task follows these exactly)
+
+1. Load these tools in ONE ToolSearch call: mcp__claude-in-chrome__navigate, computer, browser_batch, javascript_tool, tabs_context_mcp, tabs_close_mcp.
+2. `navigate` (no tabId) to https://search.google.com/search-console/index?resource_id=sc-domain:capmechanics.com and note the tabId. If it shows a sign-in page, stop and report that; never sign in.
+3. Read the counts with javascript_tool: `document.body.innerText.match(/Not indexed[\s\S]{0,60}Indexed\s+\S+/)[0]`. Google rounds the first number (2.18K); that's fine.
+4. For each page in "Next, in order", from the top, run ONE browser_batch with these actions (all with the tabId):
+   1. computer key Escape, then computer wait 2
+   2. computer left_click the search box at the top ("Inspect any URL"; it was at 700,32 in a 1327x678 window)
+   3. computer type the full address (https://www.capmechanics.com + path), computer key Enter, computer wait 10
+   4. javascript_tool: `const t=document.body.innerText;[t.includes('THE PATH'),(t.match(/URL is (not )?on Google[^\n]*/)||[''])[0]].join(' | ')` with THE PATH replaced
+   5. javascript_tool: `const e=[...document.querySelectorAll('[role=button],button')].find(x=>x.offsetParent&&/^request indexing$/i.test(x.innerText.trim()));const r=e&&e.getBoundingClientRect();r?Math.round(r.x+r.width/2)+','+Math.round(r.y+r.height/2):'none'`
+   Then, if the page is "URL is not on Google", a second browser_batch: left_click those coordinates (Request indexing), computer wait 10 five times, then javascript_tool: `(document.body.innerText.match(/Indexing requested|Quota Exceeded|Indexing request rejected|Something went wrong/i)||['nothing'])[0]`
+   - "Indexing requested": count it as done.
+   - "URL is on Google": don't request it. List it under Done as "already in".
+   - "Quota Exceeded": stop, that's the daily limit. That page stays in the list.
+   - "nothing": wait 20 more seconds and read once more, then take one screenshot. After two pages in a row fail, stop.
+   Do one page at a time, and never request the same page twice.
+5. Close the tab.
+6. Update this file: move the finished pages from Next to a dated line under Done, and add today's count to the "Indexed count" line. Commit as "Claude <noreply@capmechanics.com>" and push to main. Change no other file: this one doesn't cause a deploy.
+7. Report in 3 or 4 short lines: how many were submitted and the main names, how many pages are in Google now and the change from the last count, how many are left in the list.
 
 Indexed count (Pages report): 11/28: 68, 12/1: 87, 12/8: 99, 12/12: 263, 12/15 to 12/25: 273 (2,183 waiting on 12/25).
 
