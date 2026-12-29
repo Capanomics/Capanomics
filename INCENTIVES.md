@@ -26,7 +26,7 @@ Read `https://www.spotrac.com/nfl/contracts/incentives/_/year/2026` as page text
 - **Earned:** remove from `items`, add to the front of `earned` as `{tid, n, amt, req}`, with `req` like "50 receptions: 4 catches vs Buffalo on Dec 27 took him to 53". If it was an escalator, add it to `earned` with `"esc": true`. The page labels it a future raise and leaves it out of the bonus totals.
 - **Still open:** update `cur` and `note` (one short line on the last game), and set `game` to `Week <N+1>`.
 - **Can't happen anymore** (out for the season, eliminated from a playoff condition): remove, and list it in the report. Playoff conditions need a news source saying the team clinched or was eliminated.
-- Set `week`, `asof`, and the source dates.
+- Set `week` to the UPCOMING week once Monday night is in (the page says "heading into Week <N+1>"), plus `asof` and the source dates.
 
 ## 5. Build and push
 `python3 scripts/build.py` must finish without an error (new items need `"status": "open"`, or it stops and validate then checks the OLD pages). Then `python3 scripts/validate.py` must print `RESULT: PASS`. `grep -c 'class="inc"' public/nfl/incentives.html` must equal the number of open items; if it's 0, rebuild once. Commit as `Cap Mechanics Data Bot <noreply@capmechanics.com>`, message `Incentive Watch: Week <N> results`, and push to `main` (never force-push; if `main` moved, start again from the latest and reapply). If validation fails, push to a branch `incentives-held-YYYY-MM-DD` instead.
