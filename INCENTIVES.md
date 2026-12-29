@@ -9,7 +9,7 @@ Fresh clone of `Capanomics/Capanomics`, latest `main`. Read this file and `data/
 Open `https://www.espn.com/nfl/scoreboard` in a new tab, then run in-page JavaScript (short calls, under 45 seconds, no polling):
 - Games: `https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=<N>`
 - Box score: `https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=<gameId>`; stats are in `boxscore.players[].statistics[]` (names `rushing`, `receiving`, `passing`, `defensive`, `interceptions`, with `labels` and `athletes[].stats`).
-Pull only teams with an open item, and only finals. **Skip any item whose `game` is already later than this week:** that game was counted in an earlier update, and adding it again would double it. ESPN spells some names differently (D.J. Wonnum is "DJ Wonnum"): if a player isn't found, match by last name before deciding he didn't play. Scrimmage yards = rushing + receiving. Total TDs = rushing + receiving + return.
+Pull only teams with an open item, and only finals. Spotrac bundles like "48/55 Rec, 542/550 Rec. Yds, $500,000" don't say whether it's either or both: leave them out (Flournoy, Perine, Fant). **Skip any item whose `game` is already later than this week:** that game was counted in an earlier update, and adding it again would double it. ESPN spells some names differently (D.J. Wonnum is "DJ Wonnum"): if a player isn't found, match by last name before deciding he didn't play. Scrimmage yards = rushing + receiving. Total TDs = rushing + receiving + return.
 
 If Chrome can't be reached, or a site asks for a sign-in, a permission nobody answers, or a human check: stop, change nothing, and report it. Never guess a stat.
 
@@ -29,7 +29,7 @@ Read `https://www.spotrac.com/nfl/contracts/incentives/_/year/2026` as page text
 - Set `week`, `asof`, and the source dates.
 
 ## 5. Build and push
-`python3 scripts/build.py`, then `python3 scripts/validate.py` must print `RESULT: PASS`. `grep -c 'class="inc"' public/nfl/incentives.html` must equal the number of open items; if it's 0, rebuild once. Commit as `Cap Mechanics Data Bot <noreply@capmechanics.com>`, message `Incentive Watch: Week <N> results`, and push to `main` (never force-push; if `main` moved, start again from the latest and reapply). If validation fails, push to a branch `incentives-held-YYYY-MM-DD` instead.
+`python3 scripts/build.py` must finish without an error (new items need `"status": "open"`, or it stops and validate then checks the OLD pages). Then `python3 scripts/validate.py` must print `RESULT: PASS`. `grep -c 'class="inc"' public/nfl/incentives.html` must equal the number of open items; if it's 0, rebuild once. Commit as `Cap Mechanics Data Bot <noreply@capmechanics.com>`, message `Incentive Watch: Week <N> results`, and push to `main` (never force-push; if `main` moved, start again from the latest and reapply). If validation fails, push to a branch `incentives-held-YYYY-MM-DD` instead.
 
 ## 6. Report
 Short message: who earned what, week and season totals, who's closest now, any mismatches or skips. Then the two best Reddit angles, each naming the team subreddit and a one-line title in Ian's casual style. Say "next chance", not wording that sounds like a one-game deadline: incentives are season totals.

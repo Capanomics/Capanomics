@@ -1,11 +1,11 @@
 {
- "asof": "2026-12-28",
+ "asof": "2026-12-29",
  "season": 2026,
  "week": "Week 16",
  "source": {
-  "name": "Over The Cap, 2026 Incentives Watch, Week 15",
-  "url": "https://overthecap.com/2026-incentives-watch-week-15",
-  "date": "2026-12-17",
+  "name": "Over The Cap, 2026 Incentives Watch, Week 16",
+  "url": "https://overthecap.com/2026-incentives-watch-week-16",
+  "date": "2026-12-24",
   "stats": "Game stats from ESPN and Sportradar box scores"
  },
  "items": [
@@ -14,7 +14,7 @@
    "n": "Deebo Samuel",
    "amt": 0.5,
    "req": "803 scrimmage yards",
-   "cur": 704,
+   "cur": 686,
    "thr": 803,
    "game": "Week 17",
    "status": "open",
@@ -65,39 +65,6 @@
    "note": "65 scrimmage yards vs Cincinnati on Dec 26"
   },
   {
-   "tid": "NYG",
-   "n": "Isaiah Likely",
-   "amt": 0.25,
-   "req": "80 receptions",
-   "cur": 73,
-   "thr": 80,
-   "game": "Week 16",
-   "status": "open",
-   "note": "2 catches for 20 yards vs Cleveland on Dec 20"
-  },
-  {
-   "tid": "NYG",
-   "n": "Isaiah Likely",
-   "amt": 0.25,
-   "req": "850 receiving yards",
-   "cur": 783,
-   "thr": 850,
-   "game": "Week 16",
-   "status": "open",
-   "note": "2 catches for 20 yards vs Cleveland on Dec 20"
-  },
-  {
-   "tid": "NYG",
-   "n": "Isaiah Likely",
-   "amt": 0.25,
-   "req": "10 receiving touchdowns",
-   "cur": 9,
-   "thr": 10,
-   "game": "Week 16",
-   "status": "open",
-   "note": "2 catches for 20 yards vs Cleveland on Dec 20. Another $150K if the Giants make the playoffs"
-  },
-  {
    "tid": "WAS",
    "n": "Rasul Douglas",
    "amt": 0.1,
@@ -126,9 +93,9 @@
    "req": "10 sacks",
    "cur": 9,
    "thr": 10,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "No sack vs Minnesota on Dec 20"
+   "note": "No sack vs the Giants on Dec 28; one more does it"
   },
   {
    "tid": "DET",
@@ -137,9 +104,9 @@
    "req": "10 sacks and a playoff berth",
    "cur": 9,
    "thr": 10,
-   "game": "Week 16",
+   "game": "Week 17",
    "status": "open",
-   "note": "The Lions clinched a playoff spot on Dec 25, so his 10th sack now pays both bonuses"
+   "note": "No sack vs the Giants on Dec 28. The Lions are in the playoffs, so his 10th sack pays this too"
   },
   {
    "tid": "MIN",
@@ -395,9 +362,279 @@
    "status": "open",
    "note": "No touchdown at Minnesota on Dec 26",
    "src": "Spotrac"
+  },
+  {
+   "tid": "BUF",
+   "n": "Khalil Shakir",
+   "amt": 0.15,
+   "req": "1,000 receiving yards",
+   "cur": 963,
+   "thr": 1000,
+   "game": "Week 17",
+   "note": "103 yards at Denver on Dec 25; 37 to go",
+   "src": "Spotrac",
+   "esc": true,
+   "status": "open"
+  },
+  {
+   "tid": "BUF",
+   "n": "Khalil Shakir",
+   "amt": 0.15,
+   "req": "6 receiving touchdowns",
+   "cur": 5,
+   "thr": 6,
+   "game": "Week 17",
+   "note": "Scored his fifth at Denver on Dec 25; one more does it",
+   "src": "Spotrac",
+   "esc": true,
+   "status": "open"
+  },
+  {
+   "tid": "BUF",
+   "n": "Khalil Shakir",
+   "amt": 0.15,
+   "req": "80 receptions",
+   "cur": 67,
+   "thr": 80,
+   "game": "Week 17",
+   "note": "67 through Week 16; 13 to go",
+   "src": "Spotrac",
+   "esc": true,
+   "status": "open"
+  },
+  {
+   "tid": "KC",
+   "n": "Kenneth Walker III",
+   "amt": 0.2,
+   "req": "1,500 scrimmage yards",
+   "cur": 1418,
+   "thr": 1500,
+   "game": "Week 17",
+   "note": "81 yards vs San Francisco on Dec 27; 82 to go",
+   "src": "Spotrac",
+   "status": "open"
+  },
+  {
+   "tid": "NE",
+   "n": "Hunter Henry",
+   "amt": 0.4,
+   "req": "55 receptions",
+   "cur": 51,
+   "thr": 55,
+   "game": "Week 17",
+   "note": "2 catches at the Jets on Dec 27; 4 to go",
+   "src": "Spotrac",
+   "status": "open"
+  },
+  {
+   "tid": "BAL",
+   "n": "Calais Campbell",
+   "amt": 0.5,
+   "req": "5.5 sacks",
+   "cur": 5,
+   "thr": 5.5,
+   "game": "Week 17",
+   "note": "3 sacks vs Cleveland on Dec 27; half a sack to go",
+   "src": "Spotrac",
+   "status": "open"
+  },
+  {
+   "tid": "SEA",
+   "n": "Emanuel Wilson",
+   "amt": 0.25,
+   "req": "800 rushing yards",
+   "cur": 724,
+   "thr": 800,
+   "game": "Week 17",
+   "note": "724 through Week 16; 76 to go",
+   "src": "Spotrac",
+   "status": "open"
+  },
+  {
+   "tid": "CAR",
+   "n": "Tommy Tremble",
+   "amt": 0.25,
+   "req": "50 receptions",
+   "cur": 42,
+   "thr": 50,
+   "game": "Week 17",
+   "note": "No catches at Pittsburgh on Dec 27; 8 to go",
+   "status": "open"
+  },
+  {
+   "tid": "CAR",
+   "n": "Tommy Tremble",
+   "amt": 0.25,
+   "req": "500 receiving yards",
+   "cur": 427,
+   "thr": 500,
+   "game": "Week 17",
+   "note": "No catches at Pittsburgh on Dec 27; 73 to go",
+   "status": "open"
+  },
+  {
+   "tid": "CAR",
+   "n": "Michael Jackson Sr.",
+   "amt": 0.5,
+   "req": "4 interceptions",
+   "cur": 3,
+   "thr": 4,
+   "game": "Week 17",
+   "note": "2 interceptions at Pittsburgh on Dec 27; one more does it",
+   "src": "Spotrac",
+   "status": "open"
+  },
+  {
+   "tid": "ARI",
+   "n": "Zonovan Knight",
+   "amt": 0.105,
+   "req": "350 rushing yards",
+   "cur": 294,
+   "thr": 350,
+   "game": "Week 17",
+   "note": "No carries at New Orleans on Dec 27; 56 to go",
+   "src": "Spotrac",
+   "status": "open"
+  },
+  {
+   "tid": "ARI",
+   "n": "L.J. Collier",
+   "amt": 0.125,
+   "req": "3 sacks",
+   "cur": 2,
+   "thr": 3,
+   "game": "Week 17",
+   "note": "No sack at New Orleans on Dec 27; one more does it",
+   "status": "open"
+  },
+  {
+   "tid": "NE",
+   "n": "Rhamondre Stevenson",
+   "amt": 0.6,
+   "req": "1,400 scrimmage yards",
+   "cur": 1121,
+   "thr": 1400,
+   "game": "Week 17",
+   "note": "44 yards at the Jets on Dec 27; 279 to go",
+   "src": "Spotrac",
+   "status": "open"
+  },
+  {
+   "tid": "NYG",
+   "n": "D.J. Reader",
+   "amt": 0.5,
+   "req": "3 sacks",
+   "cur": 2,
+   "thr": 3,
+   "game": "Week 17",
+   "note": "No sack at Detroit on Dec 28; one more does it",
+   "src": "Spotrac",
+   "status": "open"
+  },
+  {
+   "tid": "GB",
+   "n": "Keisean Nixon",
+   "amt": 0.05,
+   "req": "2 interceptions",
+   "cur": 1,
+   "thr": 2,
+   "game": "Week 17",
+   "note": "1 through Week 16; one more does it",
+   "src": "Spotrac",
+   "status": "open"
+  },
+  {
+   "tid": "GB",
+   "n": "Christian Watson",
+   "amt": 0.4,
+   "req": "85 receptions",
+   "cur": 76,
+   "thr": 85,
+   "game": "Week 17",
+   "note": "4 catches at Chicago on Dec 25; 9 to go",
+   "src": "Spotrac",
+   "esc": true,
+   "status": "open"
+  },
+  {
+   "tid": "LAC",
+   "n": "Del'Shawn Phillips",
+   "amt": 0.075,
+   "req": "3 interceptions",
+   "cur": 2,
+   "thr": 3,
+   "game": "Week 17",
+   "note": "Got his second at Miami on Dec 27; one more does it",
+   "src": "Spotrac",
+   "status": "open"
+  },
+  {
+   "tid": "SF",
+   "n": "Keenan Allen",
+   "amt": 1.0,
+   "req": "82 receptions",
+   "cur": 69,
+   "thr": 82,
+   "game": "Week 17",
+   "note": "7 catches at Kansas City on Dec 27; 13 to go",
+   "src": "Spotrac",
+   "status": "open"
+  },
+  {
+   "tid": "SF",
+   "n": "Keenan Allen",
+   "amt": 0.5,
+   "req": "800 receiving yards",
+   "cur": 683,
+   "thr": 800,
+   "game": "Week 17",
+   "note": "79 yards at Kansas City on Dec 27; 117 to go",
+   "src": "Spotrac",
+   "status": "open"
+  },
+  {
+   "tid": "TB",
+   "n": "Chris Godwin",
+   "amt": 0.067,
+   "req": "55 receptions",
+   "cur": 44,
+   "thr": 55,
+   "game": "Week 17",
+   "note": "44 through Week 16; 11 to go",
+   "src": "Spotrac",
+   "status": "open"
+  },
+  {
+   "tid": "BUF",
+   "n": "Tyler Bass",
+   "amt": 0.1,
+   "req": "135 points",
+   "cur": 132,
+   "thr": 135,
+   "game": "Week 17",
+   "status": "open",
+   "note": "6 points at Denver on Dec 25; one field goal does it"
   }
  ],
  "earned": [
+  {
+   "tid": "NYG",
+   "n": "Isaiah Likely",
+   "amt": 0.25,
+   "req": "80 receptions: 7 catches at Detroit on Dec 28 took him to exactly 80"
+  },
+  {
+   "tid": "NYG",
+   "n": "Isaiah Likely",
+   "amt": 0.25,
+   "req": "850 receiving yards: 96 at Detroit on Dec 28 took him to 879"
+  },
+  {
+   "tid": "NYG",
+   "n": "Isaiah Likely",
+   "amt": 0.25,
+   "req": "10 receiving touchdowns: his tenth was a 40-yarder at Detroit on Dec 28"
+  },
   {
    "tid": "NE",
    "n": "Hunter Henry",
@@ -634,6 +871,6 @@
  "source2": {
   "name": "Spotrac, 2026 NFL Contract Incentives Tracker",
   "url": "https://www.spotrac.com/nfl/contracts/incentives/_/year/2026",
-  "date": "2026-12-23"
+  "date": "2026-12-29"
  }
 }

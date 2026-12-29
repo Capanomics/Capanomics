@@ -10,6 +10,7 @@ Goal: each morning, up to 3 ready-to-post Reddit drafts for Ian, built from last
 - If a sports data tool is available (fetch_sports_data), use it for scores and player stats. Otherwise search.
 - One search for last night's or yesterday's scores (skip if there were no games), one for NFL news and transactions of the last 24 hours (Pro Football Rumors' transactions page is good).
 - For each open incentive whose player played: get his game stats and work out the new season total (`cur` + game).
+- Check EVERY open incentive of a player before writing about him, not just the one in the headline: get his full stat line (catches, yards, touchdowns, sacks). On Dec 28 Isaiah Likely hit three bonuses in one game ($750K) and the draft only mentioned one. If you can't find his full line, search for the box score first; if it still can't be found, drop the draft.
 - Look for: incentives hit or close; signings, extensions and cuts; injuries and benchings of players with real money left; teams newly eliminated (free agents, cap space, who could be cut).
 - A story older than 48 hours is not news. Search results can be old: check the date.
 
