@@ -7,3 +7,4 @@ date | subreddit | player or topic | angle
 2026-12-28 | AZCardinals | Tyler Allgeier | one yard short of $250K
 2026-12-28 | nyjets | Kingsley Enagbare | hit 6 sacks, $250K
 2026-12-28 | Saints | Carl Granderson | half a sack from $500K
+2026-12-29 | NYGiants | Isaiah Likely | 10th TD, $250K
