@@ -21,6 +21,36 @@ FULL = dict(ARI="Arizona Cardinals", ATL="Atlanta Falcons", BAL="Baltimore Raven
             DAL="Dallas Cowboys", DEN="Denver Broncos", DET="Detroit Lions", GB="Green Bay Packers", HOU="Houston Texans", IND="Indianapolis Colts", JAX="Jacksonville Jaguars", KC="Kansas City Chiefs",
             LAC="Los Angeles Chargers", LAR="Los Angeles Rams", LV="Las Vegas Raiders", MIA="Miami Dolphins", MIN="Minnesota Vikings", NE="New England Patriots", NO="New Orleans Saints", NYG="New York Giants",
             NYJ="New York Jets", PHI="Philadelphia Eagles", PIT="Pittsburgh Steelers", SEA="Seattle Seahawks", SF="San Francisco 49ers", TB="Tampa Bay Buccaneers", TEN="Tennessee Titans", WAS="Washington Commanders")
+NBA = {l.split("|")[0]: l.split("|")[1] for l in """ATL|Atlanta Hawks
+BOS|Boston Celtics
+BKN|Brooklyn Nets
+CHA|Charlotte Hornets
+CHI|Chicago Bulls
+CLE|Cleveland Cavaliers
+DAL|Dallas Mavericks
+DEN|Denver Nuggets
+DET|Detroit Pistons
+GSW|Golden State Warriors
+HOU|Houston Rockets
+IND|Indiana Pacers
+LAC|LA Clippers
+LAL|Los Angeles Lakers
+MEM|Memphis Grizzlies
+MIA|Miami Heat
+MIL|Milwaukee Bucks
+MIN|Minnesota Timberwolves
+NOP|New Orleans Pelicans
+NYK|New York Knicks
+OKC|Oklahoma City Thunder
+ORL|Orlando Magic
+PHI|Philadelphia 76ers
+PHX|Phoenix Suns
+POR|Portland Trail Blazers
+SAC|Sacramento Kings
+SAS|San Antonio Spurs
+TOR|Toronto Raptors
+UTA|Utah Jazz
+WAS|Washington Wizards""".split("\n")}
 E = H.escape
 
 
@@ -89,7 +119,7 @@ def table(a):
 
 
 def page(a):
-    team = _col(team_colors(open(os.path.join(ROOT, "src/app.html")).read()), "nfl", a.team)[0]
+    team = _col(team_colors(open(os.path.join(ROOT, "src/app.html")).read()), "nba" if a.nba else "nfl", a.team)[0]
     is_t = a.req == "table"
     top = "" if a.plain else "<div class=top><span class=br><span class=mk></span>Cap Mechanics</span><span>capmechanics.com</span></div>"
     return f"""<!doctype html><meta charset=utf-8><style>
@@ -109,7 +139,7 @@ def page(a):
 .th{{border-top:4px solid {INK};border-bottom:3px solid {INK};font-size:38px;font-weight:700;letter-spacing:-.02em;padding:14px 0}}
 .tr{{display:flex;justify-content:space-between;font-size:40px;padding:14px 0;border-bottom:2px solid {RULE}}}.tr b{{font-weight:600}}.tr:last-child{{border:0}}
 </style>{top}
-<div class=in><div><div class=k>{E(FULL[a.team])}</div><h1>{E(a.name)}</h1></div>{'<div>' + table(a) + '</div>' if is_t and not a.fig else table(a).replace('<div class=th', '<div><div class=th', 1) + '</div>' if is_t and a.row else table(a) if is_t else bonus(a)}</div>
+<div class=in><div><div class=k>{E((NBA if a.nba else FULL)[a.team])}</div><h1>{E(a.name)}</h1></div>{'<div>' + table(a) + '</div>' if is_t and not a.fig else table(a).replace('<div class=th', '<div><div class=th', 1) + '</div>' if is_t and a.row else table(a) if is_t else bonus(a)}</div>
 <script>for(const [s,f0,min] of [['h1',112,56],['.req',44,28]]){{const e=document.querySelector(s);if(e)for(let f=f0;e.scrollWidth>e.clientWidth&&f>min;f-=2)e.style.fontSize=f+'px'}}</script>"""
 
 
@@ -121,6 +151,7 @@ if __name__ == "__main__":
         ap.add_argument(x)
     for x in ("--fig", "--row"):
         ap.add_argument(x, action="append")
+    ap.add_argument("--nba", action="store_true", help="NBA team (table pictures only)")
     ap.add_argument("--plain", action="store_true", help="no logo or web address, for subreddits that don't allow self-promotion")
     a = ap.parse_args()
     from playwright.sync_api import sync_playwright

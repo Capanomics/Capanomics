@@ -12,3 +12,4 @@ date | subreddit | player or topic | angle
 2026-12-29 | 49ers | Keenan Allen | one catch from $250K
 2026-12-30 | AZCardinals | GM fired | $110M dead cap, $80.3M to spend in 2027 (drafted Dec 29)
 2026-12-30 | Browns | Maliek Collins | torn Achilles, $23.4M dead cap if cut in 2027
+2026-12-30 | warriors | Anthony Davis trade | adding him lowers payroll and tax bill (drafted in chat)
