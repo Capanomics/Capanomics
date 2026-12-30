@@ -1297,7 +1297,7 @@ function viewNbaTrades(){const D=DATA.nbaTrades;if(!D)return '<p>No trades yet.<
   const sum=a=>a.reduce((x,r)=>x+(r[1]||0),0),sum2=a=>a.reduce((x,r)=>x+(r[2]||0),0);
   const dt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
   const chip=p=>{const k=nbaTier(p);return `<span class="chip" style="--c:${TIER_COL[k.k]}">${k.short}</span>`};
-  const sides=tr=>tr.teams.map(x=>{const t=nbaById[x.id];const inS=x.in.map(n=>[n,...sal(x.id,n)]),outS=tr.teams.filter(y=>y!==x).flatMap(y=>y.in.map(n=>[n,...sal(y.id,n)]));
+  const sides=tr=>tr.teams.map(x=>{const t=nbaById[x.id];const inS=x.in.map(n=>[n,...sal(x.id,n)]),outS=tr.teams.filter(y=>y!==x).flatMap(y=>y.in.map(n=>{const r=sal(y.id,n);return [n,tr.was&&tr.was[n]?tr.was[n]:r[0],r[1]]})); /* was: salary before a trade kicker */
     const after=t.payroll,before=after-sum(inS)+sum(outS),xb=nbaTax(before,t.rep).bill,xa=nbaTax(after,t.rep).bill,fut=sum2(inS)-sum2(outS);return {x,t,inS,outS,after,before,xb,xa,fut}});
   /* agreed but not official: players are still on their old teams' sheets, so work out what the payrolls will be */
   const moved=tr=>tr.teams.every(x=>x.in.every(n=>nbaById[x.id].p.some(r=>r[0]===n)));
