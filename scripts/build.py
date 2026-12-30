@@ -375,7 +375,7 @@ if DATA.get("nbaTrades"):
     pages.append(("/nba/trades", "NBA Trade Tracker 2026-27: Every Trade's Cap Impact",
                   clip(f"Every official 2026-27 NBA trade ({len(_tr['trades'])} so far) and what it did to each team's payroll, "
                        f"luxury tax and apron status before the Feb 11, 2027 deadline. Updated {_tr['asof']}."),
-                  "<h1>NBA trade tracker 2026-27</h1>" + ul(f"{H.escape(x['title'])} ({x['date']})" for x in _tr["trades"]),
+                  "<h1>NBA trade tracker 2026-27</h1>" + ul(f"{H.escape(x['title'])} (agreed {x['date']}, not official yet)" for x in _tr.get("pending", [])) + ul(f"{H.escape(x['title'])} ({x['date']})" for x in _tr["trades"]),
                   "nba/trades.html"))
 pages.append(("/deadline", "NBA Trade Deadline Tracker 2027 — Cap Mechanics",
               "Countdown to the Feb 11, 2027 NBA trade deadline, with every team near the luxury tax line, hard-capped teams and the biggest expiring contracts.",

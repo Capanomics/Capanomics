@@ -10,6 +10,7 @@ In Claude in Chrome, open `https://jjnba.com/` in a new tab and run TRADES from 
 Then read the matching deal on `https://www.nba.com/news/2026-27-nba-trade-tracker` for the official date, every team, every player and every pick. If NBA.com doesn't list it yet, stop: change nothing, don't run `--done`, and report it. The next daily refresh starts this again.
 
 ## 3. Trade tracker
+A big deal that is agreed but not official goes under `pending` in `data/nba/trades.json` (same shape, plus `note`, and `pay` for a salary that changes with the trade, such as a trade kicker). Don't touch the team files until it's official. When NBA.com lists it: move it to the top of `trades`, delete it from `pending`, and update the team files (REFRESH.md 4), aprons and picks. If it falls apart, delete it.
 Add the deal at the top of `trades` in `data/nba/trades.json`, in the same shape as the others: `date`, a plain `title` ("Nuggets trade Aaron Gordon to the Clippers"), and for each team `in` (players it got, spelled exactly as in `data/nba/<TEAM>.json`) and `other` (picks, swaps, cash, players' rights). Every player must already be on his new team in our files. If one was moved or waived since, put him in `other` as "Name (since waived)". Set `asof` to today.
 
 ## 4. Draft picks

@@ -1,5 +1,6 @@
 # Google indexing requests
 
+The limit is per rolling 24 hours, not per calendar day (12/30: blocked at 8:41 AM because the last batch went in at 3:52 PM the day before). 
 Google allows about 11 a day (12/28/2026: 11 accepted, the 12th said Quota Exceeded). Only pages not already in Google.
 The Dec 29-31 task can't reach GitHub, so its prompt carries the list below; move pages to Done here afterwards from its reports.
 
@@ -27,17 +28,6 @@ The Dec 29-31 task can't reach GitHub, so its prompt carries the list below; mov
 Indexed count (Pages report): 11/28: 68, 12/1: 87, 12/8: 99, 12/12: 263, 12/15 to 12/25: 273 (2,183 waiting on 12/25).
 
 ## Next, in order
-- /nfl/free-agents/quarterbacks
-- /nfl/free-agents/wide-receivers
-- /nfl/free-agents/running-backs
-- /nfl/free-agents/edge-rushers
-- /nfl/player/quenton-nelson
-- /nfl/player/kayvon-thibodeaux
-- /nfl/player/t-j-hockenson
-- /nfl/player/daron-payne
-- /nfl/player/tariq-woolen
-- /nfl/player/tony-pollard
-- /nfl/player/dallas-goedert
 - /nfl/player/marlon-humphrey
 - /nfl/player/andrew-van-ginkel
 - /nfl/player/patrick-queen
@@ -60,5 +50,6 @@ Indexed count (Pages report): 11/28: 68, 12/1: 87, 12/8: 99, 12/12: 263, 12/15 t
 - /nfl/player/malcolm-koonce
 
 ## Done
+- 12/29 (3:52 PM): free-agents/quarterbacks, wide-receivers, running-backs, edge-rushers, and players quenton-nelson, kayvon-thibodeaux, t-j-hockenson, daron-payne, tariq-woolen, tony-pollard, dallas-goedert
 - 12/28: /nfl/free-agents, /nfl/2027-cap-space, /nfl/incentives, and players george-pickens, travis-kelce, davante-adams, deshaun-watson, kirk-cousins, khalil-mack, stefon-diggs, justin-fields
 - 12/26-27: /nfl/how-the-cap-works, /nfl/what-is-dead-cap, /nfl/what-is-a-restructure, /nfl/what-are-void-years, /nfl/post-june-1-cut, /nfl/how-teams-over-the-cap-sign-players
