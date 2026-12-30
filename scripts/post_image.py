@@ -91,6 +91,7 @@ def table(a):
 def page(a):
     team = _col(team_colors(open(os.path.join(ROOT, "src/app.html")).read()), "nfl", a.team)[0]
     is_t = a.req == "table"
+    top = "" if a.plain else "<div class=top><span class=br><span class=mk></span>Cap Mechanics</span><span>capmechanics.com</span></div>"
     return f"""<!doctype html><meta charset=utf-8><style>
 @font-face{{font-family:H;src:url(data:font/woff2;base64,{FONT}) format('woff2');font-weight:100 900}}
 *{{box-sizing:border-box}}body{{margin:0;width:1080px;height:1080px;background:#fff;color:{INK};font-family:H,sans-serif;font-variant-numeric:tabular-nums lining-nums;overflow:hidden;display:flex;flex-direction:column}}
@@ -107,7 +108,7 @@ def page(a):
 .figs span{{display:block;font-size:31px;font-weight:500;color:{INK2}}}.figs b{{display:block;font-size:62px;letter-spacing:-.035em;line-height:1.15}}.figs small{{font-size:27px;color:{INK3}}}
 .th{{border-top:4px solid {INK};border-bottom:3px solid {INK};font-size:38px;font-weight:700;letter-spacing:-.02em;padding:14px 0}}
 .tr{{display:flex;justify-content:space-between;font-size:40px;padding:14px 0;border-bottom:2px solid {RULE}}}.tr b{{font-weight:600}}.tr:last-child{{border:0}}
-</style><div class=top><span class=br><span class=mk></span>Cap Mechanics</span><span>capmechanics.com</span></div>
+</style>{top}
 <div class=in><div><div class=k>{E(FULL[a.team])}</div><h1>{E(a.name)}</h1></div>{'<div>' + table(a) + '</div>' if is_t and not a.fig else table(a).replace('<div class=th', '<div><div class=th', 1) + '</div>' if is_t and a.row else table(a) if is_t else bonus(a)}</div>
 <script>for(const [s,f0,min] of [['h1',112,56],['.req',44,28]]){{const e=document.querySelector(s);if(e)for(let f=f0;e.scrollWidth>e.clientWidth&&f>min;f-=2)e.style.fontSize=f+'px'}}</script>"""
 
@@ -120,6 +121,7 @@ if __name__ == "__main__":
         ap.add_argument(x)
     for x in ("--fig", "--row"):
         ap.add_argument(x, action="append")
+    ap.add_argument("--plain", action="store_true", help="no logo or web address, for subreddits that don't allow self-promotion")
     a = ap.parse_args()
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:

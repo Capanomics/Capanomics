@@ -67,6 +67,15 @@ For each draft about a bonus, make a picture and send it with SendUserFile (post
 - Pictures only show in the feed on an IMAGE post (Images & Video tab), not when added to the body of a text post. Remind Ian once per report.
 - Dec 29: another account posted Likely's bonuses first and got 800 upvotes. The title told the whole story in one line (name, what happened, dollar amount). Do the same, and mark the draft that has to go out this morning "Post this one first".
 
+## 5d. Links and self-promotion
+r/Saints removed Ian's Granderson post on Dec 29 (picture with the logo and web address, plus a link). Reason not known yet.
+- Unless a subreddit is listed as "links OK" below, make the picture with `--plain` (no logo or address), leave the link out of the post, and give the link on its own line under the draft as "Link if someone asks".
+- Never write anything that hides that the site is Ian's.
+- Pick at most one draft per subreddit per week, and suggest at most 2 posts a day in total.
+
+Links OK: (none confirmed yet)
+No links: Saints (removed Dec 29, waiting to hear from the mods)
+
 ## 6. Save and report
 - Add one line per draft to `REDDIT_LOG.md`: date | subreddit | player or topic | angle. Commit as "Claude <noreply@capmechanics.com>" and push to main. Change no other file, never build (these files don't cause a deploy).
 - Report, read on a phone: each draft in normal text (never in a code block) with the subreddit, title, body and link, best one first. Under each, one short line: "Why now" and the two sources. Then one line if the site still shows an older number than the post (incentive totals update on Tuesdays). Nothing else.
