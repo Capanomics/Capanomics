@@ -62,6 +62,7 @@ For each draft about a bonus, make a picture and send it with SendUserFile (post
 - Never use player photos, team logos or someone else's graphics.
 
 ## 5c. Lessons
+- Pictures only show in the feed on an IMAGE post (Images & Video tab), not when added to the body of a text post. Remind Ian once per report.
 - Dec 29: another account posted Likely's bonuses first and got 800 upvotes. The title told the whole story in one line (name, what happened, dollar amount). Do the same, and mark the draft that has to go out this morning "Post this one first".
 
 ## 6. Save and report

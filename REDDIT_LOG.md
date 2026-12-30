@@ -9,3 +9,4 @@ date | subreddit | player or topic | angle
 2026-12-28 | Saints | Carl Granderson | half a sack from $500K
 2026-12-29 | NYGiants | Isaiah Likely | 10th TD, $250K
 2026-12-30 | ravens | Calais Campbell | 40 years old, half a sack from $500K (drafted Dec 29)
+2026-12-29 | 49ers | Keenan Allen | one catch from $250K
