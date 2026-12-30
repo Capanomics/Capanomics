@@ -1,9 +1,9 @@
 {
- "asof": "2026-12-29",
+ "asof": "2026-12-30",
  "teams": {
   "ATL": {
-   "apron": 199.648,
-   "extra": 1.198,
+   "apron": 199.866,
+   "extra": 1.416,
    "mle": [
     "Non-taxpayer",
     0.944
@@ -229,8 +229,8 @@
    ]
   },
   "HOU": {
-   "apron": 200.351,
-   "extra": 0.001,
+   "apron": 200.414,
+   "extra": 0.064,
    "mle": [
     "Non-taxpayer",
     8.98
@@ -245,8 +245,8 @@
    ]
   },
   "IND": {
-   "apron": 208.385,
-   "extra": 0.485,
+   "apron": 208.371,
+   "extra": 0.471,
    "mle": [
     "Non-taxpayer",
     6.99
@@ -406,8 +406,8 @@
    ]
   },
   "OKC": {
-   "apron": 217.649,
-   "extra": -0.001,
+   "apron": 218.149,
+   "extra": 0.499,
    "mle": [
     "Taxpayer",
     6.06
@@ -577,8 +577,8 @@
    ]
   },
   "WAS": {
-   "apron": 194.463,
-   "extra": 0.003,
+   "apron": 199.166,
+   "extra": 4.706,
    "mle": [
     "Non-taxpayer",
     15.04
