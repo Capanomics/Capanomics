@@ -53,6 +53,17 @@ Would you bring him back, and what would you pay?
 
 https://www.capmechanics.com/nfl/player/kingsley-enagbare
 
+## 5b. Picture for bonus posts
+For each draft about a bonus, make a picture and send it with SendUserFile (posts with a bold picture do much better):
+`python3 scripts/post_image.py <TEAM> "<Player>" "<req text exactly as in incentives.json>" /tmp/<player>.png`
+- It reads the numbers from `data/nfl/incentives.json`. If the site's number is older than the post (incentives update on Tuesdays), edit that number in your local copy only, make the picture, then `git checkout data/nfl/incentives.json`. Never commit that edit.
+- Several bonuses at once: add `--big '$750K' --line 'in bonuses in one night'`.
+- If Chromium is missing: `pip install playwright && playwright install chromium`. If it still fails, send the draft without a picture and say so. Look at the picture once before sending.
+- Never use player photos, team logos or someone else's graphics.
+
+## 5c. Lessons
+- Dec 29: another account posted Likely's bonuses first and got 800 upvotes. The title told the whole story in one line (name, what happened, dollar amount). Do the same, and mark the draft that has to go out this morning "Post this one first".
+
 ## 6. Save and report
 - Add one line per draft to `REDDIT_LOG.md`: date | subreddit | player or topic | angle. Commit as "Claude <noreply@capmechanics.com>" and push to main. Change no other file, never build (these files don't cause a deploy).
 - Report, read on a phone: each draft in normal text (never in a code block) with the subreddit, title, body and link, best one first. Under each, one short line: "Why now" and the two sources. Then one line if the site still shows an older number than the post (incentive totals update on Tuesdays). Nothing else.
