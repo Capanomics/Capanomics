@@ -54,11 +54,12 @@ Would you bring him back, and what would you pay?
 https://www.capmechanics.com/nfl/player/kingsley-enagbare
 
 ## 5b. Picture for bonus posts
+Ian wants these to look like the site (white, thin lines, team color only as an accent), not like an ad. Don't restyle them.
 For each draft about a bonus, make a picture and send it with SendUserFile (posts with a bold picture do much better):
 `python3 scripts/post_image.py <TEAM> "<Player>" "<req text exactly as in incentives.json>" /tmp/<player>.png`
 - It reads the numbers from `data/nfl/incentives.json`. If the site's number is older than the post (incentives update on Tuesdays), edit that number in your local copy only, make the picture, then `git checkout data/nfl/incentives.json`. Never commit that edit.
 - Several bonuses at once: add `--big '$750K' --line 'in bonuses in one night'`.
-- News that isn't about a bonus (firings, cuts, signings): use the `fact` form shown at the top of the script, with numbers from the site.
+- News that isn't about a bonus (firings, cuts, signings): use the `table` form shown at the top of the script, with numbers from the site.
 - If Chromium is missing: `pip install playwright && playwright install chromium`. If it still fails, send the draft without a picture and say so. Look at the picture once before sending.
 - Never use player photos, team logos or someone else's graphics.
 

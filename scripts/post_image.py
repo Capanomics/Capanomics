@@ -1,104 +1,130 @@
-r"""Square image (1080x1080, saved at 2x) for a Reddit post about one player's bonus.
+r"""Square image (1080x1080, saved at 2x) for a Reddit post, drawn to look like the site's own pages.
 
-Pulls the player's numbers from data/nfl/incentives.json, so the picture can't disagree with the site:
-  python3 scripts/post_image.py BAL "Calais Campbell" "5.5 sacks" /tmp/campbell.png
+A player's bonus (numbers come from data/nfl, so the picture can't disagree with the site):
+  python3 scripts/post_image.py ARI "Tyler Allgeier" "750 rushing yards" /tmp/allgeier.png
+Several bonuses at once:
   python3 scripts/post_image.py NYG "Isaiah Likely" "80 receptions" /tmp/likely.png --big '$750K' --line 'in bonuses in one night'
-Not a bonus? Use any headline number from the site, with one or two bars (label|value|percent):
-  python3 scripts/post_image.py ARI "The next Cardinals GM" fact /tmp/gm.png --big '$80.3M' --line 'to spend in 2027, 2nd most in the NFL' \
-      --row 'Dead cap 2026|$110M|100' --row 'Dead cap 2027|$22.6M|20.5'
-Open bonuses show how much is left; earned ones show a full bar. No photos, logos or team marks: we don't own those.
+Anything else (firings, cuts, signings): a title, up to 3 figures and up to 6 table rows, all copied from the site:
+  python3 scripts/post_image.py ARI '$110M in dead cap' table /tmp/dead.png --fig '2026|$110.0M|5th most in the NFL' --fig '2027|$22.6M|on the books' \
+      --head 'Biggest charges this year' --row 'Kyler Murray|$46.57M' --row 'Jacoby Brissett|$10.97M'
+No photos, logos or team marks: we don't own those.
 """
-import argparse, html as H, json, os, re, sys
+import argparse, html as H, json, os, sys
+from decimal import Decimal, ROUND_HALF_UP
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from og import FONT, INK, _lum, team_colors  # noqa: E402
+from og import FONT, INK, INK2, INK3, RULE, _col, team_colors  # noqa: E402
 
-UNIT = {"receptions": ("catch", "catches"), "sacks": ("sack", "sacks"), "interceptions": ("pick", "picks"), "points": ("point", "points")}
+FULL = dict(ARI="Arizona Cardinals", ATL="Atlanta Falcons", BAL="Baltimore Ravens", BUF="Buffalo Bills", CAR="Carolina Panthers", CHI="Chicago Bears", CIN="Cincinnati Bengals", CLE="Cleveland Browns",
+            DAL="Dallas Cowboys", DEN="Denver Broncos", DET="Detroit Lions", GB="Green Bay Packers", HOU="Houston Texans", IND="Indianapolis Colts", JAX="Jacksonville Jaguars", KC="Kansas City Chiefs",
+            LAC="Los Angeles Chargers", LAR="Los Angeles Rams", LV="Las Vegas Raiders", MIA="Miami Dolphins", MIN="Minnesota Vikings", NE="New England Patriots", NO="New Orleans Saints", NYG="New York Giants",
+            NYJ="New York Jets", PHI="Philadelphia Eagles", PIT="Pittsburgh Steelers", SEA="Seattle Seahawks", SF="San Francisco 49ers", TB="Tampa Bay Buccaneers", TEN="Tennessee Titans", WAS="Washington Commanders")
+E = H.escape
 
 
 def num(v):
     return f"{v:,.1f}".rstrip("0").rstrip(".")
 
 
-def unit(req, n):
-    for k, (one, many) in UNIT.items():
-        if k in req:
-            return one if n == 1 else many
-    base = "yard" if "yards" in req else "touchdown" if "touchdown" in req else ""
-    return base + ("" if n == 1 or not base else "s")
-
-
 def money(a):
     return f"${a:.2f}".rstrip("0").rstrip(".") + "M" if a >= 1 else f"${round(a * 1000)}K"
 
 
-def contrast(a, b):
-    x, y = sorted((_lum(a), _lum(b)), reverse=True)
-    return (x + .05) / (y + .05)
+def mil(v):
+    """$4.35M shows as $4.4M, like the site (plain rounding would give $4.3M)."""
+    return f"${Decimal(str(v)).quantize(Decimal('0.1'), ROUND_HALF_UP)}M"
 
 
-def card(a):
-    if a.req == 'fact' and not (a.big and a.line and a.row):
-        sys.exit('A fact picture needs --big, --line and at least one --row')
+def roster_row(team, name):
+    """The player's row in data/nfl/<TEAM>.json: [name, 2026 cap hit, ..., 2027 cap hit or null, status]."""
+    def walk(o):
+        if isinstance(o, list):
+            if o and o[0] == name and len(o) > 4:
+                return o
+            o = list(o)
+        elif isinstance(o, dict):
+            o = list(o.values())
+        else:
+            return None
+        return next((r for r in map(walk, o) if r), None)
+    return walk(json.load(open(os.path.join(ROOT, f"data/nfl/{team}.json"))))
+
+
+def figs(fs):
+    return "<div class=figs>" + "".join(f"<div><span>{E(a)}</span><b>{E(b)}</b><small>{E(c)}</small></div>" for a, b, c in fs) + "</div>"
+
+
+def bonus(a):
     d = json.load(open(os.path.join(ROOT, "data/nfl/incentives.json")))
+    mine = [x for x in d["earned"] if x["tid"] == a.team and x["n"] == a.name and not x.get("esc")]
     it = next((x for x in d["items"] if x["tid"] == a.team and x["n"] == a.name and x["req"] == a.req and x["status"] == "open"), None)
     er = None if it else next((x for x in d["earned"] if x["tid"] == a.team and x["n"] == a.name and x["req"].split(":")[0] == a.req), None)
-    if a.req != "fact" and not (it or er):
+    if not (it or er):
         sys.exit(f"No bonus found for {a.name} ({a.team}), {a.req!r}. Use the exact text from data/nfl/incentives.json.")
-    it = it or ({"amt": 0, "cur": 1, "thr": 2} if a.req == "fact" else None)
-    esc = (it or er).get("esc")
-    app = open(os.path.join(ROOT, "src/app.html")).read()
-    p, s = team_colors(app)["nfl"][a.team]
-    if _lum(p) > .45:
-        p, s = s, p
-    ink = "#ffffff"
-    fill = s if contrast(p, s) >= 3 else "#ffffff"
-    big = a.big or money((it or er)["amt"])
-    line = a.line or (("raise" if esc else "bonus") + " for " + a.req.replace("receptions", "catches"))
+    x = it or er
+    line = a.line or (("future salary raise" if x.get("esc") else "bonus") + " for " + a.req)
     if it:
-        left = it["thr"] - it["cur"]
-        pct = min(100 * it["cur"] / it["thr"], 97.5)
-        l, r = f"{num(it['cur'])} {unit(a.req, it['cur'])} so far", ("half a " + unit(a.req, 1) if left == .5 else f"{num(left)} {unit(a.req, left)}") + " to go"
+        pct = min(100 * it["cur"] / it["thr"], 98)
+        need = f"<span>{num(it['cur'])} of {num(it['thr'])}</span><b>{num(it['thr'] - it['cur'])} to go</b>"
     else:
-        pct, l, r = 100, "Earned", a.req.replace("receptions", "catches")
-    size = 118 if len(a.name) <= 15 else 100 if len(a.name) <= 18 else 84
-    body = f"<div class=bar><i></i></div><div class=lab><span>{H.escape(l)}</span><b>{H.escape(r)}</b></div>"
-    if a.req == "fact":
-        body = ""
-        for k, x in enumerate(a.row[:2]):
-            lb, v, w = x.split("|")
-            y = 706 + 118 * k
-            body += (f"<div class=lab style='top:{y}px;font-size:40px'><span>{H.escape(lb)}</span><b>{H.escape(v)}</b></div>"
-                     f"<div style='position:absolute;left:72px;top:{y + 54}px;height:30px;width:{936 * float(w) / 100:.0f}px;background:{fill}'></div>")
+        pct, need = 100, f"<span>{E(a.req)}</span><b>Earned</b>"
+    r = roster_row(a.team, a.name)
+    fs = [("Bonuses earned", money(sum(e["amt"] for e in mine)) if mine else "$0", "this season")]
+    if r:
+        fs += [("2026 cap hit", mil(r[1]), "this season"),
+               ("2027 cap hit", mil(r[4]), "next season") if r[4] else ("2027", "No deal", "contract is up")]
+    return (f"<div class=card><div class=amt>{E(a.big or money(x['amt']))}</div><div class=req>{E(line)}</div>"
+            f"<div class=bar><i style='width:{pct:.1f}%'></i></div><div class=meta>{need}</div></div>" + figs(fs))
+
+
+def table(a):
+    if not (a.fig or a.row):
+        sys.exit("A table picture needs at least one --fig or --row")
+    out = figs([f.split("|") for f in a.fig[:3]]) if a.fig else ""
+    if a.row:
+        out += f"<div class=th>{E(a.head or '')}</div>" + "".join("<div class=tr><b>{}</b><span>{}</span></div>".format(*map(E, r.split("|"))) for r in a.row[:6 if not a.fig else 5])
+    return out
+
+
+def page(a):
+    team = _col(team_colors(open(os.path.join(ROOT, "src/app.html")).read()), "nfl", a.team)[0]
+    is_t = a.req == "table"
     return f"""<!doctype html><meta charset=utf-8><style>
 @font-face{{font-family:H;src:url(data:font/woff2;base64,{FONT}) format('woff2');font-weight:100 900}}
-*{{box-sizing:border-box}}body{{margin:0;width:1080px;height:1080px;background:{p};color:{ink};font-family:H,sans-serif;font-variant-numeric:tabular-nums;position:relative;overflow:hidden}}
-.n{{position:absolute;left:72px;top:76px;font-size:{size}px;font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap}}
-.big{{position:absolute;left:58px;top:236px;font-size:340px;font-weight:900;letter-spacing:-.035em;line-height:1;white-space:nowrap}}
-.line{{position:absolute;left:72px;top:592px;font-size:60px;font-weight:600;letter-spacing:-.025em;line-height:1.1}}
-.bar{{position:absolute;left:72px;right:72px;top:730px;height:58px;border:4px solid {ink}}}.bar i{{display:block;height:100%;width:{pct:.1f}%;background:{fill}}}
-.lab{{position:absolute;left:72px;right:72px;top:810px;display:flex;justify-content:space-between;font-size:44px;font-weight:600;letter-spacing:-.02em}}.lab b{{font-weight:800}}
-.foot{{position:absolute;left:0;right:0;bottom:0;height:128px;background:#fff;color:{INK};display:flex;align-items:center;justify-content:space-between;padding:0 72px;font-size:40px}}
-.br{{display:flex;align-items:center;gap:20px;font-weight:700;letter-spacing:-.03em}}
-.mk{{width:65px;height:40px;background:linear-gradient({INK},{INK}) 42px 0/5px 40px no-repeat,linear-gradient(#df4f06,#df4f06) 0 12px/35px 15px no-repeat,linear-gradient(#1d7a45,#1d7a45) 35px 12px/30px 15px no-repeat}}
-</style><div class=n>{H.escape(a.name)}</div><div class=big>{H.escape(big)}</div><div class=line>{H.escape(line)}</div>
-{body}
-<div class=foot><span class=br><span class=mk></span>Cap Mechanics</span><span>capmechanics.com</span></div>
-<script>const b=document.querySelector('.big');for(let f=340;b.scrollWidth>945&&f>150;f-=6)b.style.fontSize=f+'px';const l=document.querySelector('.line');l.style.whiteSpace='nowrap';for(let f=60;l.scrollWidth>936&&f>36;f-=2)l.style.fontSize=f+'px'</script>"""
+*{{box-sizing:border-box}}body{{margin:0;width:1080px;height:1080px;background:#fff;color:{INK};font-family:H,sans-serif;font-variant-numeric:tabular-nums lining-nums;overflow:hidden;display:flex;flex-direction:column}}
+.top{{height:112px;flex:none;border-bottom:2px solid {RULE};display:flex;align-items:center;justify-content:space-between;padding:0 64px;font-size:34px;color:{INK2}}}
+.br{{display:flex;align-items:center;gap:18px;font-weight:700;font-size:40px;letter-spacing:-.03em;color:{INK}}}
+.mk{{width:58px;height:36px;background:linear-gradient({INK},{INK}) 38px 0/4.5px 36px no-repeat,linear-gradient(#df4f06,#df4f06) 0 11px/31px 13.5px no-repeat,linear-gradient(#1d7a45,#1d7a45) 31px 11px/27px 13.5px no-repeat}}
+.in{{flex:1;padding:0 64px;display:flex;flex-direction:column;justify-content:space-evenly}}
+.k{{font-size:36px;font-weight:500;color:{INK2}}}h1{{margin:4px 0 0;font-size:112px;font-weight:700;letter-spacing:-.04em;line-height:1.05;white-space:nowrap}}
+.card{{border:2px solid {RULE};border-left:12px solid {team};border-radius:18px;padding:30px 44px 36px}}
+.amt{{font-size:176px;font-weight:700;letter-spacing:-.045em;line-height:1.05}}.req{{font-size:44px;font-weight:500;white-space:nowrap}}
+.bar{{height:28px;border-radius:14px;background:{RULE};margin:30px 0 18px;overflow:hidden}}.bar i{{display:block;height:100%;background:{team}}}
+.meta{{display:flex;justify-content:space-between;font-size:40px;color:{INK2}}}.meta b{{color:{INK}}}
+.figs{{display:flex;border-top:2px solid {RULE};border-bottom:2px solid {RULE}}}.figs>div{{flex:1;padding:22px 0 24px 30px;border-left:2px solid {RULE}}}.figs>div:first-child{{padding-left:0;border:0}}
+.figs span{{display:block;font-size:31px;font-weight:500;color:{INK2}}}.figs b{{display:block;font-size:62px;letter-spacing:-.035em;line-height:1.15}}.figs small{{font-size:27px;color:{INK3}}}
+.th{{border-top:4px solid {INK};border-bottom:3px solid {INK};font-size:38px;font-weight:700;letter-spacing:-.02em;padding:14px 0}}
+.tr{{display:flex;justify-content:space-between;font-size:40px;padding:14px 0;border-bottom:2px solid {RULE}}}.tr b{{font-weight:600}}.tr:last-child{{border:0}}
+</style><div class=top><span class=br><span class=mk></span>Cap Mechanics</span><span>capmechanics.com</span></div>
+<div class=in><div><div class=k>{E(FULL[a.team])}</div><h1>{E(a.name)}</h1></div>{'<div>' + table(a) + '</div>' if is_t and not a.fig else table(a).replace('<div class=th', '<div><div class=th', 1) + '</div>' if is_t and a.row else table(a) if is_t else bonus(a)}</div>
+<script>for(const [s,f0,min] of [['h1',112,56],['.req',44,28]]){{const e=document.querySelector(s);if(e)for(let f=f0;e.scrollWidth>e.clientWidth&&f>min;f-=2)e.style.fontSize=f+'px'}}</script>"""
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     for x in ("team", "name", "req", "out"):
         ap.add_argument(x)
-    ap.add_argument("--big"), ap.add_argument("--line"), ap.add_argument("--row", action="append")
+    for x in ("--big", "--line", "--head"):
+        ap.add_argument(x)
+    for x in ("--fig", "--row"):
+        ap.add_argument(x, action="append")
     a = ap.parse_args()
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         pg = b.new_page(viewport={"width": 1080, "height": 1080}, device_scale_factor=2)
-        pg.set_content(card(a)); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(200)
+        pg.set_content(page(a)); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(200)
         pg.screenshot(path=a.out); b.close()
     print(a.out)
