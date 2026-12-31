@@ -15,3 +15,6 @@ date | subreddit | player or topic | angle
 2026-12-30 | warriors | Anthony Davis trade | adding him lowers payroll and tax bill (drafted in chat)
 2026-12-31 | GreenBayPackers | Aaron Banks | on IR, $25.4M cap hit in 2027, only a post-June 1 cut saves money
 2026-12-31 | buccaneers | Antoine Winfield Jr. | on IR, $27.6M cap hit in 2027, Bucs $13.0M short in effective space
+2026-12-31 | ravens | Brissett and Campbell | $1.9M in bonuses in reach vs Bengals (drafted in chat, replaces the Campbell-only post)
+2026-12-31 | Colts | Charvarius Ward | wants to stay, but cutting him saves $18.0M in 2027 (drafted in chat, for Jan 1-2)
+2026-12-31 | minnesotavikings | T.J. Hockenson | $1.8M earned, $500K more in reach at the Jets (drafted in chat, for Jan 2-3)
