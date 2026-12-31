@@ -1,0 +1,60 @@
+name: Tell Bing about changed pages (IndexNow)
+on:
+  push:
+    branches: [main]
+    paths: [data/_lastmod.json, .github/workflows/indexnow.yml]
+permissions:
+  contents: read
+concurrency: indexnow
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Send changed pages
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          cat > ping.py <<'PY'
+          import json, os, time, urllib.request, urllib.error
+          SITE, HOST, KEY = "https://www.capmechanics.com", "www.capmechanics.com", "dfdcf43b05881dd7ebbfd876269cf98c"
+          def get(url, h={}):
+              return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "capmechanics-indexnow", **h}), timeout=60).read()
+          def repo(path, sha):
+              return get(f"https://api.github.com/repos/{os.environ['REPO']}/contents/{path}?ref={sha}",
+                         {"Authorization": "Bearer " + os.environ["TOKEN"], "Accept": "application/vnd.github.raw+json"}).decode()
+          new = json.loads(repo("data/_lastmod.json", os.environ["AFTER"]))
+          try:
+              old = json.loads(repo("data/_lastmod.json", os.environ["BEFORE"]))
+          except urllib.error.HTTPError:
+              old = new
+          sitemap = repo("public/sitemap.xml", os.environ["AFTER"])
+          url = lambda p: SITE + p
+          listed = lambda p: f"<loc>{url(p)}</loc>" in sitemap
+          pages = [p for p in new if new[p][0] != (old.get(p) or [None])[0] and listed(p)]
+          if new == old:  # first run, or this file was edited: send the pages from the latest update
+              last = max(v[1] for v in new.values())
+              pages = [p for p in new if new[p][1] == last and listed(p)]
+          print(len(pages), "changed pages:", pages[:15])
+          if not pages:
+              raise SystemExit
+          for _ in range(40):  # wait until Vercel has put this version live
+              try:
+                  if get(SITE + "/sitemap.xml").decode() == sitemap and get(f"{SITE}/{KEY}.txt").decode().strip() == KEY:
+                      break
+              except urllib.error.HTTPError as e:
+                  print("not live yet:", e.code)
+              time.sleep(15)
+          else:
+              raise SystemExit("The new version never went live, so nothing was sent.")
+          body = json.dumps({"host": HOST, "key": KEY, "keyLocation": f"{SITE}/{KEY}.txt", "urlList": [url(p) for p in pages[:10000]]}).encode()
+          try:
+              r = urllib.request.urlopen(urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"}), timeout=60)
+              print("IndexNow answered", r.status)
+          except urllib.error.HTTPError as e:
+              raise SystemExit(f"IndexNow answered {e.code}: {e.read()[:300]}")
+          PY
+          python3 ping.py

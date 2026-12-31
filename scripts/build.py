@@ -667,4 +667,7 @@ def llms_txt():
 
 
 write("llms.txt", llms_txt())
+# IndexNow: this public file proves to Bing that we own the site (see .github/workflows/indexnow.yml)
+INDEXNOW_KEY = "dfdcf43b05881dd7ebbfd876269cf98c"
+write(INDEXNOW_KEY + ".txt", INDEXNOW_KEY)
 print(f"built {len(pages)} pages into public/ (+404, sitemap.xml, robots.txt)")
