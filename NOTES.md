@@ -12,7 +12,7 @@ Read this with CLAUDE.md before starting work. Last updated 2026-12-15.
 - Domain capmechanics.com at Namecheap (contact email verified 2026-12-12 after a WHOIS-verification outage). capanomics.com 301s to it.
 - Vercel Hobby (free) team "capanomics", project "capanomics". Limit to watch: Deployment Storage 10 GB (each deploy ~90 MB). Every push to any branch = one deployment. Second limit: 1M CDN requests per rolling 30 days (755K on Dec 31). About 80% of them are Microsoft Edge on Windows asking for /favicon.ico without opening the site (since ~Dec 21; source unknown). Icons are cached 30 days in vercel.json since Dec 31. Vercel firewall rule "Block Edge favicon requests without Capmechanics referer" (Deny) added Dec 31 with Ian's OK; denied requests don't count. If Bing/MSN visits drop (was 25 a week), turn it off under Firewall > Rules. Check at vercel.com/capanomics/~/usage.
 - GA4: property a420151985p569371039, measurement ID G-S9N0JPRNW7 (live since 2026-12-11).
-- Search Console: sc-domain:capmechanics.com. Bing Webmaster Tools imported from it. The inspect URL 404s; use the top search box for URL inspection.
+- Search Console: sc-domain:capmechanics.com. Bing Webmaster Tools imported from it. Bing on Dec 29: 1K impressions, 11 clicks, 1.7K AI citations (Copilot and partners) across 137 pages, all rising since Dec 20; mostly "<player> contract" searches. Reports: bing.com/webmasters/searchperf and /aiperformance. IndexNow not set up yet (offered Dec 31). The inspect URL 404s; use the top search box for URL inspection.
 - SEO/GEO audit doc (Claude Doc): https://claude.ai/artifact/E4m64gMVDEije7ERubFfLM
 
 ## Scheduled tasks
