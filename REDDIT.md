@@ -66,6 +66,7 @@ For each draft about a bonus, make a picture and send it with SendUserFile (post
 ## 5c. Lessons
 - Pictures only show in the feed on an IMAGE post (Images & Video tab), not when added to the body of a text post. Remind Ian once per report.
 - Dec 29: another account posted Likely's bonuses first and got 800 upvotes. The title told the whole story in one line (name, what happened, dollar amount). Do the same, and mark the draft that has to go out this morning "Post this one first".
+- Dec 30: the Cardinals GM post was the only post that day, and /nfl/cap-mechanic/arizona-cardinals became the site's top page (48 people). Big team news (firings, cuts, trades) that asks "what would you do with the cap?" is the best kind of post for visits. When a draft fits, name that team's Cap Mechanic page as the link: https://www.capmechanics.com/nfl/cap-mechanic/<team>.
 
 ## 5d. Links and self-promotion
 r/Saints removed Ian's Granderson post on Dec 29 (picture with the logo and web address, plus a link). Reason not known yet.
