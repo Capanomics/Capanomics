@@ -9,7 +9,7 @@ concurrency: indexnow
 jobs:
   ping:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - name: Send changed pages
         env:
@@ -51,10 +51,16 @@ jobs:
           else:
               raise SystemExit("The new version never went live, so nothing was sent.")
           body = json.dumps({"host": HOST, "key": KEY, "keyLocation": f"{SITE}/{KEY}.txt", "urlList": [url(p) for p in pages[:10000]]}).encode()
-          try:
-              r = urllib.request.urlopen(urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"}), timeout=60)
-              print("IndexNow answered", r.status)
-          except urllib.error.HTTPError as e:
-              raise SystemExit(f"IndexNow answered {e.code}: {e.read()[:300]}")
+          for n in range(8):  # Bing can take a while to confirm the key file, so try again
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"}), timeout=60)
+                  print("IndexNow answered", r.status)
+                  break
+              except urllib.error.HTTPError as e:
+                  msg = e.read()[:300].decode(errors="replace")
+                  print(f"IndexNow answered {e.code}: {msg}", flush=True)
+                  if "VerificationNotCompleted" not in msg or n == 7:
+                      raise SystemExit("Not sent.")
+                  time.sleep(300)
           PY
           python3 ping.py
