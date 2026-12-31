@@ -13,3 +13,5 @@ date | subreddit | player or topic | angle
 2026-12-30 | AZCardinals | GM fired | $110M dead cap, $80.3M to spend in 2027 (drafted Dec 29)
 2026-12-30 | Browns | Maliek Collins | torn Achilles, $23.4M dead cap if cut in 2027
 2026-12-30 | warriors | Anthony Davis trade | adding him lowers payroll and tax bill (drafted in chat)
+2026-12-31 | GreenBayPackers | Aaron Banks | on IR, $25.4M cap hit in 2027, only a post-June 1 cut saves money
+2026-12-31 | buccaneers | Antoine Winfield Jr. | on IR, $27.6M cap hit in 2027, Bucs $13.0M short in effective space
