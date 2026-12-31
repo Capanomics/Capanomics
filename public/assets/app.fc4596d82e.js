@@ -763,8 +763,13 @@ function viewNbaTrades(){const D=DATA.nbaTrades;if(!D)return '<p>No trades yet.<
   const sum=a=>a.reduce((x,r)=>x+(r[1]||0),0),sum2=a=>a.reduce((x,r)=>x+(r[2]||0),0);
   const dt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
   const chip=p=>{const k=nbaTier(p);return `<span class="chip" style="--c:${TIER_COL[k.k]}">${k.short}</span>`};
-  const sides=tr=>tr.teams.map(x=>{const t=nbaById[x.id];const inS=x.in.map(n=>[n,...sal(x.id,n)]),outS=tr.teams.filter(y=>y!==x).flatMap(y=>y.in.map(n=>[n,...sal(y.id,n)]));
+  const sides=tr=>tr.teams.map(x=>{const t=nbaById[x.id];const inS=x.in.map(n=>[n,...sal(x.id,n)]),outS=tr.teams.filter(y=>y!==x).flatMap(y=>y.in.map(n=>{const r=sal(y.id,n);return [n,tr.was&&tr.was[n]?tr.was[n]:r[0],r[1]]})); /* was: salary before a trade kicker */
     const after=t.payroll,before=after-sum(inS)+sum(outS),xb=nbaTax(before,t.rep).bill,xa=nbaTax(after,t.rep).bill,fut=sum2(inS)-sum2(outS);return {x,t,inS,outS,after,before,xb,xa,fut}});
+  /* agreed but not official: players are still on their old teams' sheets, so work out what the payrolls will be */
+  const moved=tr=>tr.teams.every(x=>x.in.every(n=>nbaById[x.id].p.some(r=>r[0]===n)));
+  const pend=(D.pending||[]).map(tr=>({tr,done:moved(tr),S:moved(tr)?sides(tr):tr.teams.map(x=>{const t=nbaById[x.id],o=tr.teams.filter(y=>y!==x);
+    const inS=x.in.map(n=>{const f=o.map(y=>[n,...sal(y.id,n)]).find(r=>r[1]!=null)||[n,null,null];return tr.pay&&tr.pay[n]?[n,tr.pay[n],f[2]]:f}),outS=o.flatMap(y=>y.in).map(n=>[n,...sal(x.id,n)]).filter(r=>r[1]!=null);
+    const before=t.payroll,after=before-sum(outS)+sum(inS);return {x,t,inS,outS,after,before,xb:nbaTax(before,t.rep).bill,xa:nbaTax(after,t.rep).bill,fut:sum2(inS)-sum2(outS)}})}));
   const all=D.trades.map(tr=>({tr,S:sides(tr)}));const big=all.flatMap(a=>a.S).sort((a,b)=>Math.abs(b.after-b.before)-Math.abs(a.after-a.before))[0];
   const pl=r=>{const p=DATA.nbaPlayers.find(q=>q.n===r[0]);return `${p?`<a class="tl" href="/nba/player/${p.slug}">${esc(r[0])}</a>`:esc(r[0])} <span class="dim">${r[1]!=null?fm(r[1],2):''}</span>`};
   const side=s=>{const d=s.after-s.before;return `<div class="card"><h3><a href="/nba/${slug(s.t.name)}">${esc(s.t.name)}</a></h3>
@@ -775,8 +780,9 @@ function viewNbaTrades(){const D=DATA.nbaTrades;if(!D)return '<p>No trades yet.<
     <tr><td>2027-28 money</td><td class="${s.fut>0.05?'neg':s.fut<-0.05?'pos':''}">${Math.abs(s.fut)<0.05?'No change':(s.fut>0?'+':'−')+fm(Math.abs(s.fut)).slice(1)+(s.fut>0?' added':' cleared')}</td></tr></table></div>`};
   return `<div class="crumb"><a href="/">Home</a> / <a href="/nba">NBA</a> / Trade tracker</div>
   <h1>NBA trade tracker 2026-27</h1>
-  <p class="story"><b>${D.trades.length} trades</b> are official so far this season, ahead of the Feb 11, 2027 deadline at 3:00 pm ET. Each one below shows what it did to both teams' payrolls, luxury tax position and 2027-28 books.${big?` The biggest payroll swing: the ${esc(big.t.name)}, ${big.after>big.before?'up':'down'} ${fm(Math.abs(big.after-big.before))}.`:''}</p>
+  <p class="story"><b>${D.trades.length} trades</b> are official so far this season, ahead of the Feb 11, 2027 deadline at 3:00 pm ET.${pend.length?` ${pend.length===1?'One more is':pend.length+' more are'} agreed but not official yet.`:''} Each one below shows what it did to both teams' payrolls, luxury tax position and 2027-28 books.${big?` The biggest payroll swing: the ${esc(big.t.name)}, ${big.after>big.before?'up':'down'} ${fm(Math.abs(big.after-big.before))}.`:''}</p>
   <p class="note">Payrolls are today's, with and without each trade, so moves made since then are counted on both sides. Tax estimates use the ${fm(T.tax)} tax line and assume the payroll holds through the end of the season.</p>
+  ${pend.map(({tr,S,done})=>`<h2>${esc(tr.title)}</h2><p class="note"><b>Agreed ${dt(tr.date)}, not official yet.</b> ${esc(tr.note||'')} ${done?'Our team pages already count it, like our source does.':`The numbers below are what it would do. Team pages and the trade machine change once it's official.`}</p><div class="grid g2">${S.map(side).join('')}</div>`).join('')}
   ${all.map(({tr,S})=>`<h2>${esc(tr.title)}</h2><p class="note">Official ${dt(tr.date)}</p><div class="grid g2">${S.map(side).join('')}</div>`).join('')}
   <p class="note" style="margin-top:16px">Trades from <a href="${D.source.url}" rel="noopener">${esc(D.source.name)}</a>; salaries from each team's cap sheet as of ${DATA.asof}. Try your own deal in the <a href="/trade">trade machine</a>.</p>
   `+faqList([[`When is the 2027 NBA trade deadline?`,`Thursday, Feb 11, 2027, at 3:00 pm ET.`],
