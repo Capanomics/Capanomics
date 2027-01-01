@@ -8,7 +8,7 @@ Numbers below are as of 2027-01-01. Every page on the site shows its own update 
 
 - All 30 NBA teams for the 2026-27 season: payroll against the $164.961M salary cap, the $200.428M luxury tax line, the $209.015M first apron and the $221.686M second apron; hard caps, exceptions, tax bills and every contract.
 - All 32 NFL teams for 2026: cap space against the $301.2M cap, adjusted cap, dead cap, the full active roster's cap hits, 2027 cap space and effective cap space, and money committed through 2030.
-- 435 NBA player contract pages and 1772 NFL player contract pages, with cut, trade and waiver scenarios.
+- 433 NBA player contract pages and 1772 NFL player contract pages, with cut, trade and waiver scenarios.
 - Tools: an NBA trade machine that checks salary matching and apron rules, an NBA trade deadline tracker, and an NBA vs NFL cap comparison.
 
 ## Sources and updates
@@ -71,7 +71,7 @@ Each team page answers questions like "How much cap space do the Dolphins have?"
 - [San Antonio Spurs salary cap](https://www.capmechanics.com/nba/san-antonio-spurs): $198.3M payroll, over the cap but under the luxury tax.
 - [Toronto Raptors salary cap](https://www.capmechanics.com/nba/toronto-raptors): $201.4M payroll, a luxury-tax team.
 - [Utah Jazz salary cap](https://www.capmechanics.com/nba/utah-jazz): $183.6M payroll, over the cap but under the luxury tax.
-- [Washington Wizards salary cap](https://www.capmechanics.com/nba/washington-wizards): $198.7M payroll, over the cap but under the luxury tax.
+- [Washington Wizards salary cap](https://www.capmechanics.com/nba/washington-wizards): $198.6M payroll, over the cap but under the luxury tax.
 
 ### NFL teams (2026 cap space)
 
