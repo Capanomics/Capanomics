@@ -19,3 +19,4 @@ date | subreddit | player or topic | angle
 2026-12-31 | Colts | Charvarius Ward | wants to stay, but cutting him saves $18.0M in 2027 (drafted in chat, for Jan 1-2)
 2026-12-31 | minnesotavikings | T.J. Hockenson | $1.8M earned, $500K more in reach at the Jets (drafted in chat, for Jan 2-3)
 2027-01-01 | falcons | James Pearce Jr. | released, cutting him saves only $155K on the 2027 cap ($4.42M dead)
+2027-01-01 | ravens | Jacoby Brissett | earned $1.4M vs Bengals, 3,615 yards (drafted in chat)

@@ -2,6 +2,19 @@
 
 Ian's running list of features and fixes. Newest decisions win; keep it short. Every site change goes to a preview branch first and is merged only after Ian says "ship it". Started 2026-12-15.
 
+## Current list (refreshed Jan 1, 2027; this beats the older sections below)
+
+1. **Email signup** (Ian added Jan 1): a signup page and a small box on Incentive Watch and free agent pages, plus a short weekly email ("who's close to a bonus"). First: pick a free email service, unsubscribe and privacy wording.
+2. **Draft pick scoring** (reminder set for Jan 3): see "Next: pick values" below.
+3. **Work on the Reddit drafts task** with Ian: he didn't like the Dec 31 drafts.
+4. **Highest-paid players by position**, both leagues.
+5. **Embeddable team cap charts** that link back to the site.
+6. **Share image per Cap Mechanic plan**, then extensions and signing other teams' free agents.
+7. **Sources and rules page** (methodology, CBA citations).
+8. **Make 2027 the main NFL view** (build on a preview in late February, ready for mid-March).
+9. **Ads check in early February**; needs Vercel Pro. Ian's goals: 300 real visits a day and 250 subscribers by end of March, first $100 month by end of June, $15K a month before he'd think about leaving his job.
+Reminders already set: Jan 5 and 12 Incentive Watch, Jan 6 and 22 Vercel checks.
+
 ## Up next (in order)
 
 0. **Team page cleanup: SHIPPED 12/15.** Check that /nfl/<team> still loads (it is also a folder now) and watch Search Console for the 124 new sub-pages.
