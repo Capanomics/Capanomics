@@ -174,6 +174,10 @@ select,input[type=number]{font-family:var(--body);font-size:14.5px;border:1px so
 .btn{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;background:var(--ink);color:var(--bg);padding:11px 18px;text-decoration:none;border:none;cursor:pointer;border-radius:var(--r-sm)}
 .btn:hover{opacity:.88}
 .btn.nba{background:var(--nba);color:#fff} .btn.nfl{background:var(--nfl);color:#fff}
+.mail{position:relative;border:1px solid var(--rule);border-radius:var(--r-sm);padding:18px 44px 18px 18px;margin:28px 0 20px;max-width:720px}
+.mail h3{margin:0 0 4px;font-size:18px}.mail p{margin:0;color:var(--ink2);font-size:15px}.mail form{display:flex;gap:8px;margin-top:12px}.mail input{flex:1;min-width:0;font-family:var(--body);font-size:16px;border:1px solid var(--rule);background:var(--card);color:var(--ink);padding:10px 12px;border-radius:var(--r-sm)}
+.mail .btn{font-family:var(--body)}.mail .fine{font-size:13px;color:var(--ink3);margin-top:8px}.mail .x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;background:transparent;color:var(--ink3);font-size:20px;line-height:1;cursor:pointer}.mail .x:hover{color:var(--ink)}
+@media(max-width:600px){.mail{padding:16px 40px 16px 14px}.mail form{flex-wrap:wrap;margin-right:-26px}.mail input{flex-basis:100%}.mail .btn{width:100%;justify-content:center}}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}
 
 /* charts and tables */
@@ -1244,7 +1248,7 @@ function viewAbout(){const nP=DATA.nbaPlayers.length,fP=DATA.nflPIndex.length,ad
     <li>Cap trackers count holds, incentives and dead money slightly differently, so small differences from other sites are normal.</li>
     <li>NBA salaries for later seasons include option years and money that isn't fully guaranteed. The site doesn't mark those yet.</li>
   </ul>
-  <h2>Privacy</h2><p class="story">There are no accounts and nothing to sign up for. The site uses Google Analytics, which sets cookies, to count visits and see which pages get read. Your light or dark setting is saved only in your browser.</p>`}
+  <h2>Privacy</h2><p class="story">There are no accounts. If you sign up for the weekly email, your address is stored with Kit, the service that sends it, and is only used for that email. You can unsubscribe from any message. The site uses Google Analytics, which sets cookies, to count visits and see which pages get read. Your light or dark setting is saved only in your browser.</p>`}
 function viewGlossary(){const E=Object.entries(DATA.glossary);
   const grp=lg=>E.filter(([k,g])=>g[1]===lg||(lg==='NBA'&&g[1]==='Both')).map(([k,g])=>`<div class="card" id="${k}"><h3>${esc(g[0])}</h3><p>${esc(g[2])}</p></div>`).join('');
   return `<section class="hero"><h1>Salary cap terms, in plain English</h1><p class="lede">Every cap term used on Cap Mechanics, explained without the jargon. On team pages, tap any <span class="term" data-term="cap_hit" tabindex="0" role="button">dotted term</span> to see its definition.</p></section>
@@ -1506,6 +1510,7 @@ function viewNflFA(){const g=faSeg(),A=DATA.nflFA,R=g?A.filter(r=>g[2].includes(
     [`When does 2027 NFL free agency start?`,`In mid-March 2027, when the new league year begins. Teams can re-sign their own players any time before that.`],
     [`What's the difference between UFA, RFA and ERFA?`,`UFA is unrestricted: he can sign anywhere. RFA is restricted: his team can match another team's offer. ERFA has exclusive rights: if his team offers the minimum, he can't talk to anyone else.`],
     [`Can a team keep a free agent off the market?`,`Yes, with the franchise or transition tag on one player a year, or by signing him to an extension first. Players can come off this list at any time.`]])}${g?'':'</section>'}
+  ${mailBox('Get the weekly cap email','Player bonuses for now, then the biggest signings, cuts and tags once free agency gets going.')}
   <p class="note">Tap a column to sort by it. Dead cap is what lands on the 2027 cap if he leaves. The list starts with average yearly pay on each player's current contract, so good players on rookie deals start low; sort by snaps to see who actually plays. Snaps are the share of his team's plays this season, as of ${DATA.snapsAsof} (special teams plays for kickers, punters and long snappers). Contracts from Over The Cap, as of ${DATA.asof}; covers active-roster and injured-reserve players. See what each team can spend: <a href="/nfl/2027-cap-space">2027 cap space</a>.</p>`}
 /* ================= Be a Cap Mechanic ================= */
 const MECH={tid:null,mv:{}};
@@ -1604,6 +1609,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('#mech [data-mv]'
   if(x.dataset.mx==='share'){mechShare(x);return}
   if(x.dataset.mx==='reset'){MECH.mv={};mechSave();return}});
 document.addEventListener('input',e=>{const i=e.target.closest('#mech [data-amt]');if(!i)return;const m=MECH.mv[i.dataset.amt];if(m&&(m[0]==='s'||m[0]==='t')){m[1]=Math.max(0,Math.min(100,+i.value||0));mechSave()}});
+/* Email signup box. Posts to Ian's Kit form; people confirm by email. Closed or signed up = hidden on this device. */
+const KIT='https://app.kit.com/forms/10430255/subscriptions';
+const mailOff=()=>{try{return localStorage.getItem('cm-mail')}catch(_){return null}},mailHide=v=>{try{localStorage.setItem('cm-mail',v)}catch(_){}};
+const mailBox=(h,p)=>mailOff()?'':`<aside class="mail" aria-label="Email signup"><button class="x" type="button" data-mailx aria-label="Close email signup">×</button><h3>${h}</h3><p>${p}</p><form action="${KIT}" method="post" target="_blank"><input type="email" name="email_address" required autocomplete="email" placeholder="Your email" aria-label="Your email"><button class="btn" type="submit">Sign up</button></form><p class="fine" role="status">Free, once a week. Unsubscribe anytime.</p></aside>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mailx]');if(b){mailHide('closed');b.closest('.mail').remove()}});
+document.addEventListener('submit',async e=>{const f=e.target.closest('.mail form');if(!f)return;e.preventDefault();const box=f.closest('.mail'),msg=box.querySelector('.fine'),b=f.querySelector('button');b.disabled=true;msg.textContent='Signing you up...';
+  try{const r=await fetch(KIT,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)}),j=await r.json();
+    if(j.status==='quarantined'&&/^https:\/\/[a-z.-]*(kit|convertkit)\.com\//.test(j.url||'')){location.href=j.url;return}
+    if(!r.ok||j.status==='failed')throw 0;
+    f.remove();box.querySelector('h3').textContent='Check your email';box.querySelector('p').textContent='We sent you a link. Click it to confirm and you\'re on the list.';msg.textContent='Nothing there? Look in your spam folder.';mailHide('signed-up');try{if(window.gtag)gtag('event','sign_up',{method:'email'})}catch(_){}
+  }catch(_){b.disabled=false;msg.textContent='That didn\'t go through. Check the address and try again.'}});
 function viewNflInc(){if(!INC)return '<p>No incentive data yet.</p>';
   const open=INC.items.filter(x=>x.status!=='earned'&&x.status!=='missed'),tot=open.filter(x=>!x.esc).reduce((a,x)=>a+x.amt,0),escT=open.filter(x=>x.esc).reduce((a,x)=>a+x.amt,0),etot=INC.earned.filter(x=>!x.esc).reduce((a,x)=>a+x.amt,0),np=L=>{const n=new Set(L.map(x=>x.tid+x.n)).size;return n+' player'+(n===1?'':'s')},wk=+(/\d+/.exec(INC.week)||[0])[0],mid=open.some(x=>+((/^Week (\d+)$/.exec(x.game)||[])[1]||0)>wk);
   const games=[...new Set(open.map(x=>x.game))].sort((a,b)=>(a.startsWith('Weeks')?1:0)-(b.startsWith('Weeks')?1:0));
@@ -1625,6 +1641,7 @@ function viewNflInc(){if(!INC)return '<p>No incentive data yet.</p>';
   </section><section class="spanel" role="tabpanel" data-spanel="earned" hidden><h2>Already earned in 2026</h2>
   <div class="tablewrap"><table class="tb"><thead><tr><th>Player</th><th>Team</th><th>Earned</th><th>For</th></tr></thead><tbody>${INC.earned.slice().sort((a,b)=>b.amt-a.amt).map(x=>`<tr><td>${incWho(x.tid,x.n)}</td><td>${esc(nick((nflById[x.tid]||{name:x.tid}).name))}</td><td>${fk(x.amt)}${x.esc?'<br><span class="dim">future raise</span>':''}</td><td>${esc(x.req)||'<span class="dim">Not reported</span>'}</td></tr>`).join('')}</tbody></table></div>
   </section><section class="spanel" role="tabpanel" data-spanel="how" hidden><h2>How incentives hit the cap</h2><p class="story">Every incentive is labeled likely or not likely to be earned, based on whether the player reached the mark last season. Likely ones already count on this year's cap. If a not-likely incentive is earned, it's paid now and charged to the team's 2027 cap; if a likely one is missed, the team gets that money back as 2027 cap space.</p><p class="story">An escalator is different: hitting the mark raises the player's salary in a future season instead of paying a bonus now.</p></section>
+  ${mailBox('Get this list every Tuesday','Who got paid over the weekend and who\'s one play away. After the season, it turns into the week\'s biggest cap moves.')}
   <p class="note">Incentive details from <a href="${INC.source.url}" rel="noopener">${esc(INC.source.name)}</a> (${INC.source.date})${INC.source2?` and <a href="${INC.source2.url}" rel="noopener">${esc(INC.source2.name)}</a> (${INC.source2.date}), which we also use to double-check progress`:''}; stats as of ${INC.asof}${INC.source.stats?', '+esc(INC.source.stats).toLowerCase().replace(/^game stats/,'game stats'):''}. Only incentives reported publicly are listed.</p>`}
 /* Cash next to cap hit for each year of an NFL deal, with what makes up each cap hit. Yearly row: [year, age, salary, spread bonus, other bonuses, guaranteed, cap hit] */
 const PBC=[['var(--nfl)','Salary','salary'],['var(--ink)','Bonus spread over the deal','spread-out bonus'],['var(--warn)','Other bonuses (roster, option, workout)','other bonuses'],['var(--bad)','Dead cap','dead cap']];
